@@ -1,0 +1,234 @@
+"""Offline acceptance: no model calls; pending prerequisites exit 2, faults exit 1."""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from .scope import DEFAULT_SCOPE, REPO, load_scope, sha, verify_profile
+
+
+def audit_run(directory, scope, approved_scope, *, allow_incomplete=False):
+    directory = Path(directory)
+    receipt = json.loads((directory / 'run.json').read_text())
+    if receipt['schema_version'] != 'fp-graph-run/v1' or receipt['approved_scope_sha256'] != approved_scope or receipt['profile_sha256'] != scope['profile_sha256'] or receipt['token_cap'] != scope['token_cap']:
+        raise ValueError('run approval/profile/cap differs from frozen scope')
+    expected = {u['unit_id'] for u in scope['units']}
+    rows = receipt['units']
+    if len({r['unit_id'] for r in rows}) != len(rows) or not {r['unit_id'] for r in rows} <= expected:
+        raise ValueError('run has duplicate or out-of-scope units')
+    total = 0
+    profile = verify_profile(scope)
+    for row in rows:
+        if row['status'] != 'returned' or row['usage_unknown']:
+            raise ValueError('run contains unknown usage or unresolved reservation')
+        if any(type(row[k]) is not int or row[k] < 0 for k in ('tokens_in','tokens_out','tokens_charged','tokens_reserved')):
+            raise ValueError('invalid per-unit token accounting')
+        if row['tokens_in'] + row['tokens_out'] != row['tokens_charged'] or row['tokens_reserved'] != profile['per_request_reserve'] or row['tokens_charged'] > row['tokens_reserved']:
+            raise ValueError('per-unit token accounting/envelope differs')
+        if total + row['tokens_reserved'] > scope['token_cap']:
+            raise ValueError('request admitted without sufficient token reservation')
+        total += row['tokens_charged']
+        if row['model_reported'] != profile['model_id'] or row['transport_status']:
+            raise ValueError('unexpected model or transport failure')
+        raw = (directory / row['raw_file']).resolve()
+        if not raw.is_relative_to(directory.resolve()) or sha(raw) != row['raw_sha256']:
+            raise ValueError('raw response path/hash differs')
+        provider_path = (directory / row['provider_file']).resolve()
+        if not provider_path.is_relative_to(directory.resolve()) or sha(provider_path) != row['provider_sha256']:
+            raise ValueError('provider accounting path/hash differs')
+        provider = json.loads(provider_path.read_text())
+        usage = provider['usage']
+        values = [usage.get(k,0) for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens')]
+        if any(type(v) is not int or v < 0 for v in values) or sum(values) != row['tokens_in'] or type(usage.get('output_tokens')) is not int or usage['output_tokens'] != row['tokens_out'] or provider['model'] != row['model_reported']:
+            raise ValueError('provider accounting differs from per-unit tokens/model')
+    if total != receipt['tokens_charged'] or total > scope['token_cap']:
+        raise ValueError('token total differs or cap exceeded')
+    if not (allow_incomplete and receipt['state'] == 'running') and (receipt['state'] != 'complete' or {r['unit_id'] for r in rows} != expected):
+        raise ValueError('extraction is incomplete; missing units remain unknown')
+    return receipt
+
+
+def c078(path, tools, scope):
+    """Real source fixtures require external, independent original-text labels.
+
+    This gate does not manufacture an independent label from a graph miss.
+    The synthetic unit tests remain a separate software regression instrument.
+    """
+    fixtures = json.loads(Path(path).read_text())
+    if fixtures['scope_sha256'] != scope or fixtures['label_author'] == fixtures['independent_checker'] or not fixtures['independent_checker']:
+        raise ValueError('C078 labels require scope binding and distinct original-text checker')
+    cases = fixtures['cases']
+    if len(cases) != 36 or len({c['case_id'] for c in cases}) != 36:
+        raise ValueError('C078 needs exactly 36 distinct cases')
+    from .tools import GraphTools
+    by_id = {c['case_id']:c for c in cases}
+    for kind, expected, count in [('known-present','supported',12),('no-support','no-indexed-evidence-in-scope',12),('incomplete','unknown',12)]:
+        selected = [c for c in cases if c['kind'] == kind]
+        if len(selected) != count:
+            raise ValueError('C078 needs 12 cases in each of three populations')
+        for case in selected:
+            if case['expected'] != expected or not case['original_text_checks'] or not case['independent_review_record']:
+                raise ValueError('C078 fixture lacks original-text evidence/review')
+            probe = tools
+            if kind == 'incomplete':
+                base = by_id.get(case.get('base_case_id'))
+                if not base or base['kind'] != 'no-support' or case['request'] != base['request'] or not case.get('ledger_overrides'):
+                    raise ValueError('incomplete probe must change required processing of a no-support case')
+                probe = GraphTools(tools.store, tools.reader, ledger_overrides=case['ledger_overrides'])
+            result = probe.call(case['request'])
+            if result['data'] is None or result['data']['conclusion'] != expected:
+                raise ValueError('C078 false absence/unknown/positive mismatch: ' + case['case_id'])
+            if result['metadata']['omitted_count'] and not result['metadata']['budget_truncation']:
+                raise ValueError('C078 silent truncation')
+            cert = result['data']['certificate']
+            checks = case['original_text_checks']
+            if not isinstance(checks, dict) or not set(checks) <= set(cert['required_units']):
+                raise ValueError('original-text checks must identify required catalog units')
+            for unit_id, check in checks.items():
+                units = tools.store.rows('SELECT * FROM units WHERE unit_id=?', [unit_id])
+                if len(units) != 1 or check['content_sha256'] != units[0]['content_sha256'] or not check['review_record']:
+                    raise ValueError('original-text review/check hash differs')
+                u = units[0]
+                ev = tools.reader.read(source_id=u['source_id'], locator=json.loads(u['locator']), revision=u['source_revision'])
+                if ev['content_sha256'] != check['content_sha256']:
+                    raise ValueError('reviewed original no longer opens exactly')
+            if kind == 'incomplete' and not set(case['ledger_overrides']) <= set(cert['required_units']):
+                raise ValueError('incomplete probe changes a unit outside required scope')
+            if kind == 'no-support' and set(case['original_text_checks']) != set(cert['required_units']):
+                raise ValueError('no-support label did not check every required original')
+            if kind == 'known-present' and not result['data']['evidence']:
+                raise ValueError('known-present case has no catalog evidence')
+    return len(cases)
+
+
+def validate_live_contracts(store, reader, scope):
+    """Validate actual stored assertion/evidence values, not only synthetic shapes."""
+    from .tools import GraphTools
+    tools = GraphTools(store, reader)
+    context = scope['context']
+    def req(operation, arguments):
+        return dict(schema_version='mind-tool-request/v1',operation=operation,arguments=arguments,context=context)
+    first = store.rows('SELECT * FROM trusted_assertions ORDER BY id LIMIT 1')[0]
+    method = store.rows("SELECT node_id FROM canonical_nodes WHERE node_type='Method' ORDER BY node_id LIMIT 1")
+    problem = store.rows("SELECT node_id FROM canonical_nodes WHERE node_type='Problem' ORDER BY node_id LIMIT 1")
+    requests = [req('graph_evidence',dict(assertion_id=first['id'],revision=store.snapshot)),
+                req('graph_subgraph',dict(entity_id=first['subject'],predicates=[first['predicate']],direction='both')),
+                req('graph_who_tried',dict(method_ids=[method[0]['node_id'] if method else 'unresolved-method'],
+                                         problem_ids=[problem[0]['node_id'] if problem else 'unresolved-problem'],
+                                         predicate='APPLIED_TO',direction='out',scope=scope['scope_id'])),
+                req('coverage',dict(topic=first['subject'],requirement='application',predicate=first['predicate'],scope=scope['scope_id'],snapshot=store.snapshot)),
+                req('coverage_gaps',dict(requirement_set_id='unregistered-set',scope=scope['scope_id'],snapshot=store.snapshot))]
+    cases = [(direction + '.' + r['operation'], r if direction=='request' else tools.call(r)) for r in requests for direction in ('request','response')]
+    # Validate every trusted assertion (not only the first bounded page).
+    for row in store.rows('SELECT * FROM trusted_assertions ORDER BY id'):
+        assertion = tools.assertion(row)
+        cases.append(('response.graph_subgraph',dict(schema_version='mind-tool-response/v1',data=[assertion],metadata=tools.metadata(assertion['evidence']))))
+    with tempfile.TemporaryDirectory(prefix='fp-graph-contracts-') as directory:
+        path = Path(directory) / 'cases.json'
+        path.write_text(json.dumps(cases,ensure_ascii=False))
+        program = 'import json,sys; from scripts.fp.validate_contracts import Contracts; c=Contracts(); [(c.validate(n,v)) for n,v in json.load(open(sys.argv[1]))]'
+        proc = subprocess.run([os.environ.get('FP_CONTRACT_PYTHON','python3'),'-B','-c',program,str(path)],cwd=REPO,capture_output=True,text=True)
+        if proc.returncode:
+            # Schema errors may contain source text; keep detailed private data in artifacts.
+            raise ValueError('actual graph tool/evidence v1 contract validation failed')
+    return len(cases)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scope', type=Path, default=DEFAULT_SCOPE)
+    parser.add_argument('--approved-scope')
+    parser.add_argument('--run', type=Path)
+    parser.add_argument('--database', type=Path)
+    parser.add_argument('--c078-fixtures', type=Path)
+    parser.add_argument('--catalog', type=Path)
+    parser.add_argument('--skip-software-tests', action='store_true', help='diagnosis only; cannot produce PASS')
+    args = parser.parse_args()
+    print(f'Inputs: scope={args.scope}; run={args.run}; database={args.database}; C078={args.c078_fixtures}', flush=True)
+    failures, pending = [], []
+    scope = None
+    try:
+        draft = load_scope(args.scope, ready=False)
+        verify_profile(draft)
+        print('PASS: frozen profile asset hashes and copied prompt/adapter provenance', flush=True)
+        if draft['status'] != 'frozen-for-approval' or draft['pending']:
+            pending.extend(draft['pending'])
+        else:
+            scope = load_scope(args.scope)
+        if not args.approved_scope:
+            pending.append('Gary approval SHA-256 of exact frozen P6-scope.md')
+        else:
+            load_scope(args.scope, args.approved_scope)
+    except (ValueError, KeyError, OSError) as exc:
+        failures.append(str(exc))
+    missing_deps = [name for name in ('duckdb','pytest') if importlib.util.find_spec(name) is None]
+    if missing_deps:
+        pending.append('Python dependencies in selected interpreter: ' + ', '.join(missing_deps))
+        pending.append('offline software/schema/quarantine/C078 regression tests in prepared Python environment')
+    elif args.skip_software_tests:
+        pending.append('offline software/schema/quarantine/C078 regression tests')
+    else:
+        result = subprocess.run([sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
+                                 'tests/test_fp_graph.py', 'tests/test_fp_graph_job.py'], cwd=REPO)
+        if result.returncode:
+            failures.append('offline graph regression/contract tests failed (see output)')
+        else:
+            print('PASS: software/schema/quarantine/contract and synthetic C078 regression tests')
+    if not args.run:
+        pending.append('coordinator Haiku extraction receipt with per-unit tokens under approved cap')
+    elif scope and args.approved_scope:
+        try:
+            audit_run(args.run, scope, args.approved_scope)
+            print('PASS: scope approval, complete run membership and per-unit/total token cap')
+        except (ValueError, KeyError, OSError) as exc:
+            failures.append(str(exc))
+    else:
+        pending.append('valid frozen scope/approval before extraction receipt can be accepted')
+    if not args.database:
+        pending.append('built graph with exact catalog quotes and recorded semantic review')
+    else:
+        try:
+            from knowledge_base.evidence import EvidenceReader
+            from .store import GraphStore
+            from .tools import GraphTools
+            with GraphStore(args.database) as store, EvidenceReader(args.catalog) as reader:
+                if not scope or store.profile != scope['profile_sha256'] or store.snapshot != scope['snapshot'] or store.context != scope['context']:
+                    raise ValueError('graph snapshot/profile/context differs from approved scope')
+                trusted = store.check_quotes(reader)
+                if not trusted:
+                    raise ValueError('no trusted assertions; nonempty exact-quote gate required')
+                if store.db.execute("SELECT count(*) FROM assertions WHERE semantic_state='pending'").fetchone()[0]:
+                    pending.append('semantic review of pending assertions')
+                actual = store.rows('SELECT unit_id,source_id,source_revision,content_sha256 FROM units ORDER BY unit_id')
+                expected = sorted([{k:u[k] for k in ('unit_id','source_id','source_revision','content_sha256')} for u in scope['units']], key=lambda u:u['unit_id'])
+                if actual != expected:
+                    raise ValueError('graph source/unit membership differs from frozen scope')
+                if args.run:
+                    run = audit_run(args.run, scope, args.approved_scope)
+                    for row in run['units']:
+                        stored = store.rows('SELECT raw_output FROM extractions WHERE unit_id=?', [row['unit_id']])
+                        if len(stored) != 1 or stored[0]['raw_output'] != (args.run / row['raw_file']).read_text():
+                            raise ValueError('graph extraction differs from run raw response')
+                count = validate_live_contracts(store, reader, scope)
+                print(f'PASS: {count} actual graph tool/evidence contract instances')
+                if args.c078_fixtures:
+                    count = c078(args.c078_fixtures, GraphTools(store, reader), args.approved_scope)
+                    print(f'PASS: {count} independently labeled C078 source fixtures')
+                print(f'PASS: {trusted} trusted exact quotes reopened through catalog')
+        except (ValueError, KeyError, OSError, ImportError) as exc:
+            failures.append(str(exc))
+    if not args.c078_fixtures:
+        pending.append('12 known-present + 12 independently checked no-support labels + 12 incomplete-scope source probes')
+    for value in failures:
+        print('FAIL: ' + value)
+    for value in pending:
+        print('PENDING: ' + value)
+    return 1 if failures else 2 if pending else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,17 @@
+{
+  "M6C": {
+    "path": "/Users/GaryT/Documents/Work/tools/kbu-2026-10-07/M6C",
+    "commit": null,
+    "commit_status": "unborn HEAD; working bytes are the pin"
+  },
+  "files": {
+    "vendor/m3_validator.py": "c6d762d46ebf75b2450404307e8b53e72a05d4318984fc877407e75185d87e3e",
+    "vendor/m6c_adapter.py": "1343025ec6caaa3833cd1c573bbb2714df7a4dea667a1a9594bc72713c1f4b24",
+    "vendor/prompt.txt": "e86dedec04583e9d30540a4e688788619bb5ba7a17f849a89c026c3cc5fc100e"
+  },
+  "M3_original_sha256": "315328b5cd5c681326880a78372af2f071024b6cd67d0d2f45dbe839fdffad9d",
+  "LitGraph": {
+    "path": "/Users/GaryT/Documents/Work/products/litgraph",
+    "commit": "1820290682cf1e4f424deea2ba2843b51a84d772"
+  }
+}

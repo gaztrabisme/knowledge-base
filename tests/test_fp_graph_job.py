@@ -1,0 +1,131 @@
+"""Approval, token admission, crash recovery and receipt tamper tests; fake transport only."""
+import json
+from pathlib import Path
+
+import pytest
+
+from knowledge_base.graph.accept import audit_run
+from knowledge_base.graph.extract import run
+from knowledge_base.graph.scope import PACKAGE, load_scope, recommend_cap, sha, verify_profile
+
+
+def write_scope(tmp_path, cap=None):
+    profile = json.loads((PACKAGE / 'profile.json').read_text())
+    sources = [dict(source_id=f'book:fake-{i}', source_revision='sha256:' + 'a' * 64,
+                    role='answer-benefit' if i < 14 else 'deep-learning-trial') for i in range(17)]
+    units = [dict(unit_id=f'u{i}', source_id=s['source_id'], source_revision=s['source_revision'],
+                  content_sha256=__import__('hashlib').sha256(b'source').hexdigest(), source_tokens=1,
+                  medium='book', locator={}) for i, s in enumerate(sources)]
+    value = dict(schema_version='fp-graph-scope/v1', status='frozen-for-approval', pending=[],
+                 sources=sources, units=units, token_cap=cap or profile['per_request_reserve'] * 18,
+                 profile_sha256=sha(PACKAGE / 'profile.json'), scope_id='fake-scope', snapshot='fake-snapshot',
+                 context=dict(owner_scope='gary',project_scope='fp',privacy_scope='owner-private'),
+                 transport_bound_review=dict(reviewer='synthetic test',evidence_record='synthetic bound fixture only',
+                                             profile_sha256=sha(PACKAGE / 'profile.json'),single_request_bound_verified=True))
+    path = tmp_path / 'scope.md'
+    path.write_text('# Offline synthetic scope only\n```json\n' + json.dumps(value) + '\n```\n')
+    return path, profile
+
+
+class Reader:
+    def read(self, *, source_id, locator, revision):
+        import hashlib
+        return dict(source_id=source_id, content='source', content_sha256=hashlib.sha256(b'source').hexdigest())
+
+
+def success(prompt, text, profile):
+    return dict(raw_output='{"entities":[],"relations":[]}', tokens_in=7, tokens_out=3,
+                model_reported=profile['model_id'], transport_status=None,
+                provider_record=dict(model=profile['model_id'],usage=dict(input_tokens=7,cache_creation_input_tokens=0,cache_read_input_tokens=0,output_tokens=3)))
+
+
+def test_approval_hash_and_pending_scope_precede_any_request(tmp_path):
+    path, profile = write_scope(tmp_path)
+    calls = []
+    def forbidden(*args):
+        calls.append(args)
+        raise AssertionError('request must not run')
+    for approval in [None, '0' * 64]:
+        with pytest.raises(ValueError):
+            run(path, approval, tmp_path / 'run', Reader(), executor=forbidden)
+    path.write_text(path.read_text().replace('frozen-for-approval', 'pending'))
+    with pytest.raises(ValueError, match='pending'):
+        run(path, sha(path), tmp_path / 'run', Reader(), executor=forbidden)
+    assert calls == [] and not (tmp_path / 'run').exists()
+
+
+def test_admission_stops_before_an_indivisible_request_exceeds_cap(tmp_path):
+    path, profile = write_scope(tmp_path)
+    value = load_scope(path)
+    value['token_cap'] = profile['per_request_reserve'] + 5
+    path.write_text('```json\n' + json.dumps(value) + '\n```\n')
+    result = run(path, sha(path), tmp_path / 'run', Reader(), executor=success)
+    assert result['state'] == 'token-cap-stop'
+    assert len(result['units']) == 1 and result['tokens_charged'] == 10
+    assert result['tokens_charged'] <= result['token_cap']
+    with pytest.raises(ValueError, match='incomplete'):
+        audit_run(tmp_path / 'run', value, sha(path))
+
+
+@pytest.mark.parametrize('failure', ['unknown','negative','bool','model','transport','envelope'])
+def test_usage_or_transport_fault_stops_after_one_request(tmp_path, failure):
+    path, profile = write_scope(tmp_path)
+    def faulty(*args):
+        result = success(*args)
+        if failure == 'unknown': result['tokens_in'] = None
+        if failure == 'negative': result['tokens_in'] = -1
+        if failure == 'bool': result['tokens_out'] = True
+        if failure == 'model': result['model_reported'] = 'different'
+        if failure == 'transport': result['transport_status'] = 'rate_limited'
+        if failure == 'envelope': result['tokens_in'] = profile['per_request_reserve'] + 1
+        return result
+    result = run(path, sha(path), tmp_path / 'run', Reader(), executor=faulty)
+    assert len(result['units']) == 1 and result['state'] == 'usage-or-transport-stop'
+    with pytest.raises(ValueError):
+        audit_run(tmp_path / 'run', load_scope(path), sha(path))
+
+
+def test_crash_reservation_survives_and_blocks_automatic_retry(tmp_path):
+    path, profile = write_scope(tmp_path)
+    def interrupted(*args):
+        raise RuntimeError('injected crash after external effect boundary')
+    with pytest.raises(RuntimeError):
+        run(path, sha(path), tmp_path / 'run', Reader(), executor=interrupted)
+    receipt = json.loads((tmp_path / 'run/run.json').read_text())
+    assert receipt['units'][0]['status'] == 'reserved'
+    assert receipt['tokens_charged'] == profile['per_request_reserve']
+    with pytest.raises(ValueError, match='unresolved'):
+        run(path, sha(path), tmp_path / 'run', Reader(), executor=success)
+
+
+def test_complete_run_reconciles_units_tokens_and_raw_hashes(tmp_path):
+    path, profile = write_scope(tmp_path)
+    result = run(path, sha(path), tmp_path / 'run', Reader(), executor=success)
+    assert result['state'] == 'complete' and result['tokens_charged'] == 170
+    audit_run(tmp_path / 'run', load_scope(path), sha(path))
+    (tmp_path / 'run/raw-1.txt').write_text('tampered')
+    with pytest.raises(ValueError, match='hash'):
+        audit_run(tmp_path / 'run', load_scope(path), sha(path))
+
+
+def test_calibration_is_paired_by_medium_and_headroom_is_explicit():
+    calibration = {'by_medium': {'book': dict(source_tokens=10,tokens_in=20,tokens_out=30)}}
+    actual = recommend_cap([dict(source_tokens=100,medium='book')], calibration, 1000)
+    assert actual['estimated_tokens_in'] == 200
+    assert actual['estimated_tokens_out'] == 300
+    assert actual['recommendation'] == 1625
+
+
+def test_tampered_provider_usage_and_resume_total_are_rejected(tmp_path):
+    path, profile = write_scope(tmp_path)
+    result = run(path,sha(path),tmp_path/'run',Reader(),executor=success)
+    usage = tmp_path/'run/usage-1.json'
+    value = json.loads(usage.read_text()); value['usage']['input_tokens'] = 0
+    usage.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='accounting'):
+        audit_run(tmp_path/'run',load_scope(path),sha(path))
+    receipt_path = tmp_path/'run/run.json'
+    result['state']='running'; result['tokens_charged']=0
+    receipt_path.write_text(json.dumps(result))
+    with pytest.raises(ValueError):
+        run(path,sha(path),tmp_path/'run',Reader(),executor=success)

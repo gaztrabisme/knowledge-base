@@ -1,0 +1,173 @@
+# FP graph handoff
+
+This optional package never imports search, embedding or configuration code.
+DuckDB is authoritative; read handles use `read_only=True` and never create a
+database. Install `requirements.txt` in the coordinator's chosen Python environment.
+Set `FP_GRAPH_PYTHON` for the shell entry points. The current default Python lacks
+DuckDB; local tests used the already installed LitGraph Python environment in
+read-only fashion with bytecode writing disabled. Its files were not changed.
+
+## Freeze an explicit curator selection
+
+Do not run the answer-benefit experiment or choose its held-out sources here.
+Provide a JSON selection with:
+
+```json
+{
+  "scope_id": "fp-P6g-bounded/v1",
+  "snapshot": "fp-P6g/v1",
+  "context": {"owner_scope":"gary","project_scope":"fp","privacy_scope":"owner-private"},
+  "sources": [
+    {"source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","role":"answer-benefit"}
+  ],
+  "units": [
+    {"unit_id":"stable-unit-id","source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","medium":"book","locator":{"kind":"legacy-chunk","chunk_id":"EXACT-CHUNK","parent_id":"EXACT-PARENT","page_mapping":"not found"}}
+  ],
+  "subscopes": [{"scope_id":"case-01","required_units":["stable-unit-id"]}],
+  "requirements": [{"set_id":"task-01","requirement_id":"application","topic":"EXPLICIT-ENTITY-ID-OR-UNAMBIGUOUS-ALIAS","predicate":"APPLIED_TO"}],
+  "transport_bound_review": {"reviewer":"COORDINATOR","evidence_record":"PATH-AND-HASH-OF-BOUND-VERIFICATION","profile_sha256":"CURRENT-PROFILE-HASH","single_request_bound_verified":true}
+}
+```
+
+This abbreviated shape is not a valid selection: expand it to exactly 14
+answer-benefit works plus three distinct trial books, each with exact revisions
+and ordered units. Medium values are `book`, `course`, `paper`, `code`.
+Optional `omissions` on each unit must describe material unavailable to extraction.
+Do not label inaccessible units absent. The freezer fills content hashes and
+source-token counts by opening original catalog evidence, then computes the cap.
+The complete selected membership, rather than only positive spans, defines absence.
+
+The profile contains byte pins for the unchanged M3 prompt and validator, copied
+M6C adapter, graph code, CLI binary and M3 source tokenizer. M6C has an unborn
+HEAD; its actual working-byte hashes are recorded instead of an invented commit.
+If code/CLI/tokenizer changes, run the offline profile freezer, prepare a new
+scope and obtain a new approval. Never repin the M3 prompt/validator/adapter without
+a separately measured profile change; the verifier rejects those changes.
+
+```sh
+python3 -B scripts/fp/freeze_graph_profile.py --cli /path/to/claude --tokenizer /path/to/M3/tokenizer/tokenizer.json
+python3 -B -m knowledge_base.graph.scope --selection /path/to/selection.json --output /path/to/frozen-P6-scope.md --tokenizer /path/to/M3/tokenizer/tokenizer.json
+shasum -a 256 /path/to/frozen-P6-scope.md
+```
+
+The CLI token controls have only been inspected offline. The original M6C JSON
+adapter delivers token usage after completion. Before authorizing extraction,
+verify that the exact pinned CLI/provider enforces a single request, at most 1M
+input and 64k output tokens, zero retries and zero compaction. Record the evidence
+in the selection. If no hard bound can be proved, the job must remain pending;
+replace the transport through a versioned, approved change. The run audit also
+rejects unknown usage or an envelope breach; that retrospective check is not a
+substitute for the transport bound.
+
+## Coordinator execution, build and semantic review
+
+Gary approves the final scope's exact SHA-256 before **any** extraction. These
+commands are handed off only; P6g has not run the extraction command.
+
+```sh
+bash scripts/fp/extract-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --output /path/to/private-run
+python3 -B -m knowledge_base.graph.cli build --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --run /path/to/private-run --database /path/to/private-graph.duckdb
+python3 -B -m knowledge_base.graph.cli review --database /path/to/private-graph.duckdb --reviews /path/to/reviews.json
+```
+
+Use the same Python with DuckDB for build, review and tools. Raw responses and
+provider usage records are separate hashed files. Input/cache/output totals are
+reconciled to each receipt. Before each request the job persists and fsyncs a full
+token reservation. A crash after admission leaves a durable unresolved request;
+the coordinator must reconcile it, never automatically repeat it. A stopped job
+cannot silently resume with more budget. Every required unattempted unit remains
+pending. Complete jobs are idempotent on re-entry and re-audited before reuse.
+
+Invalid JSON/schema/quote responses are immutable raw records with no assertions.
+The M3 ontology includes relations beyond v1 (for example EVALUATED_ON); these
+remain in raw responses and appear as ledger omissions. CONTAINS/IMPORTS/DEFINES
+from model text also need a structural parser witness and are not trusted as
+parsed relationships. Module may mean file, module or class in M3, so it requires
+type review rather than automatic relabeling. BlogPost has no shared ontology
+equivalent. These omissions force unknown for negative coverage conclusions.
+
+An exact assertion is initially pending semantic review. Each review record has
+`assertion_id`, `reviewer`, `verdict` (`accepted`/`rejected`), `rationale`,
+`conditions` (possibly empty), `negated` (boolean), and `applicability` (nonempty).
+Check both endpoints, predicate, direction, conditions, negation and applicability
+against the source. Quote validity alone cannot accept a semantic assertion.
+Reviews are append-only, including rejections and reversals. Conditions and
+versions distinguish assertions; ingestion does not collapse them.
+
+Entities match explicit identifiers within type, namespace and version first.
+Otherwise mentions retain source-local identities. `candidates()` returns at most
+12 same-type/name candidates in the chosen namespace; it never merges them.
+`resolution()` needs an explicit reviewer and evidence for merge/split redirects;
+the original mentions and prior decisions survive. There is no cosine merging.
+
+## Five v1 tools
+
+```sh
+python3 -B -m knowledge_base.graph.cli tool --database /path/to/private-graph.duckdb --request /path/to/v1-request.json
+```
+
+Requests/responses follow `data/baseline/contracts/v1/`. Source IDs, immutable
+revisions and locators enter through approved scope membership; graph tools take
+the IDs and selectors in the frozen contracts (which do not add source selectors
+to every request). Every returned evidence span reopens through `EvidenceReader`.
+Exact verification refers to frozen catalog text. P2 preserves derived indexed
+text; original-edition identity and physical-page mappings can remain unknown.
+Evidence responses retain derivation and locator limitations.
+Owner/project/privacy context must match the stored context. This equality check
+does not authenticate callers: the hosting harness remains responsible for login.
+
+`graph_subgraph` honors predicates/direction and query-bound cursors.
+`graph_evidence` requires the exact graph revision. `graph_who_tried` takes resolved
+Method/Problem IDs, direction, predicate and an explicit scope. Missing typed IDs
+make absence unknown. Negative assertions do not establish positive support.
+`coverage` resolves a unique topic identity and requires an explicit predicate to
+establish support; an omitted predicate yields unknown. `requirement` names the
+caller’s requested evidence criterion; this implementation proves predicate-linked
+support only, not arbitrary natural-language requirement entailment. Historical
+`as_of` filtering is unavailable and returns an explicit error. Certificates expose
+all expected/attempted/completed units, omissions, pending review and profile.
+Even a completed empty scope returns only no indexed evidence, never a confirmed
+gap. `coverage_gaps` requires the named requirement set and returns unmatched
+requirements qualified by their processing states.
+
+All reads disclose omitted counts. The evidence/subgraph contracts support
+cursors; the other contracts disclose truncation without inventing cursor input.
+Long source evidence is returned intact rather than silently cutting characters.
+
+## C078 source-label gate and acceptance
+
+Synthetic regression cases test 12 present, 12 no-indexed-support and 12 incomplete
+states, quarantine and paging. They are not independent source study labels.
+Provide an external fixture JSON with `scope_sha256`, distinct `label_author` and
+`independent_checker`, and exactly 36 distinct `cases`. Each case contains:
+
+```json
+{
+  "case_id":"negative-01",
+  "kind":"no-support",
+  "expected":"no-indexed-evidence-in-scope",
+  "request":{"schema_version":"mind-tool-request/v1","operation":"coverage","arguments":{"topic":"ENTITY-ID","requirement":"application","predicate":"APPLIED_TO","scope":"case-01","snapshot":"fp-P6g/v1"},"context":{"owner_scope":"gary","project_scope":"fp","privacy_scope":"owner-private"}},
+  "original_text_checks":{"stable-unit-id":{"content_sha256":"HASH","review_record":"PATH-AND-HASH"}},
+  "independent_review_record":"PATH-AND-HASH"
+}
+```
+
+There must be 12 `known-present`/`supported`, 12 `no-support`/
+`no-indexed-evidence-in-scope`, and 12 `incomplete`/`unknown`. No-support checks
+must cover every required original, not merely graph output. Incomplete cases
+reference a `base_case_id` from no-support, use the identical request and include
+`ledger_overrides` mapping required unit IDs to missing/locked/failed/skipped/
+truncated/pending. The gate applies these changes in memory without mutating the
+authoritative graph. Keep the independent review artifacts with the fixture file.
+Their identity/independence is an external attestation, not something code can
+authenticate. No model reviewers or study answers were generated by P6g.
+
+```sh
+bash scripts/fp/accept-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --run /path/to/private-run --database /path/to/private-graph.duckdb --c078-fixtures /path/to/independent-c078.json
+```
+
+Exit 0 means all gates passed; exit 2 means specifically listed prerequisites are
+pending; exit 1 means a checked invariant failed. A default invocation reports the
+current draft scope and missing execution/review artifacts. It does not treat
+synthetic fixtures, a supplied digest or a planned extraction as Gary's approval.
+No answer-benefit or answer-harm measurement belongs to this package.
