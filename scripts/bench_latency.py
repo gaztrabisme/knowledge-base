@@ -16,12 +16,36 @@ import argparse
 import json
 import statistics
 import time
+from pathlib import Path
 
-from knowledge_base.config import CHUNKS_DIR
-from knowledge_base.index import embed_texts
-from knowledge_base.search import get_client, hybrid_search
+GOLDEN_PATH = Path(__file__).resolve().parents[1] / "data/golden/golden_queries_hard.jsonl"
 
-GOLDEN_PATH = CHUNKS_DIR.parent / "golden" / "golden_queries_hard.jsonl"
+
+def measure_queries(queries, client, *, hybrid_search, embed_texts, after_warmup=None):
+    """Shared timing instrument for the CLI and FP gate; return unrounded ms.
+
+    Callers supply the normal search functions and a server client. Keeping ML
+    imports at the CLI boundary also permits offline tests with fake functions.
+    """
+    if not queries:
+        raise ValueError("latency benchmark requires at least one query")
+    # warm up models + lock (exclude cold-start from the measurement)
+    _ = hybrid_search(queries[0], client, top_k=10, rerank=True)
+    _ = embed_texts([queries[0]], task="retrieval.query")
+    if after_warmup is not None:
+        after_warmup()  # resource/device validation, outside every timed interval
+
+    totals, embeds, result_counts = [], [], []
+    for q in queries:
+        t0 = time.perf_counter()
+        _ = embed_texts([q], task="retrieval.query")
+        embeds.append((time.perf_counter() - t0) * 1000)
+
+        t0 = time.perf_counter()
+        results = hybrid_search(q, client, top_k=10, rerank=True)
+        totals.append((time.perf_counter() - t0) * 1000)
+        result_counts.append(len(results))
+    return {"totals_ms": totals, "embeds_ms": embeds, "result_counts": result_counts}
 
 
 def main():
@@ -34,23 +58,14 @@ def main():
     rows = [json.loads(l) for l in open(args.golden)][: args.n]
     queries = [r["query"] for r in rows]
 
+    from knowledge_base.index import embed_texts
+    from knowledge_base.search import get_client, hybrid_search
+
     client = get_client()
-
-    # warm up models + lock (exclude cold-start from the measurement)
-    _ = hybrid_search(queries[0], client, top_k=10, rerank=True)
-    _ = embed_texts([queries[0]], task="retrieval.query")
-
-    totals, embeds = [], []
-    for q in queries:
-        t0 = time.perf_counter()
-        _ = embed_texts([q], task="retrieval.query")
-        embeds.append((time.perf_counter() - t0) * 1000)
-
-        t0 = time.perf_counter()
-        _ = hybrid_search(q, client, top_k=10, rerank=True)
-        totals.append((time.perf_counter() - t0) * 1000)
-
-    client.close()
+    try:
+        samples = measure_queries(queries, client, hybrid_search=hybrid_search, embed_texts=embed_texts)
+    finally:
+        client.close()
 
     def stats(xs):
         xs = sorted(xs)
@@ -60,8 +75,8 @@ def main():
                 "p90": round(p90, 1)}
 
     print(f"===== latency [{args.label}]  n={len(queries)} (warmed) =====")
-    print(f"  full hybrid_search (ms): {stats(totals)}")
-    print(f"  query embed only  (ms): {stats(embeds)}")
+    print(f"  full hybrid_search (ms): {stats(samples['totals_ms'])}")
+    print(f"  query embed only  (ms): {stats(samples['embeds_ms'])}")
 
 
 if __name__ == "__main__":
