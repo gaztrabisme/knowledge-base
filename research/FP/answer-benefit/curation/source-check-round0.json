@@ -1,0 +1,326 @@
+{
+  "role": "source_checker",
+  "model_id": "gpt-6-astra",
+  "works": [
+    {
+      "source_id": "book:hands-on-large-language-models",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:c388992f59fac0175eea02e861856bd5c693eaa954d9067211fdca67cbf45330 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/hands-on-large-language-models.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 2280 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 542 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate. These two titles share authors but their distinct titles and contents identify different works, not editions/translations of one work."
+    },
+    {
+      "source_id": "book:natural-language-processing-transformers",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:937356f08918d9a09b4dafb144d7755f2fcc43df33678c7336ebba376707cc75 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/natural-language-processing-transformers.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 775 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 204 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:transformers-in-action",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:691b957a2dd4d4db5a278843ab185daf79021fc69fe488b90a89a42aada4a0aa matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/transformers-in-action.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 526 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 124 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by knowledge_base/config.py:125-143, AI Engineering shelf and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:build-reasoning-model",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:9cd4d35b94cac84db7802ad5433f3438f1e56b32de79a686da9d78a9ee240cbc matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/build-reasoning-model.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 844 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 165 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:domain-specific-small-language-models",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:43a0e8274fbcbca8977aca39e6dacc0a541f8bd92a3d11f6b9aecc30c489ea02 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/domain-specific-small-language-models.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 748 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 166 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:hands-on-rag-production",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:ce76d04177d82a39684aeca8fc08d5875a9c0237b17195688c14173aa8d2c857 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/hands-on-rag-production.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 797 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 172 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:ai-powered-search",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:f850fa614bee341c4dce66acdf2a6dba303658a854dadb3c465b8443ff5555c9 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/ai-powered-search.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 1296 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 280 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by knowledge_base/config.py:125-143, AI Engineering shelf and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:designing-llm-applications",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:ded4eb27614f44357da7d74e5b0641a99903c16b7740e612255e7b11b80d1fb5 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/designing-llm-applications.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 654 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 232 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:generative-ai-in-action",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:30872aa77930b9d700018e39592766059e71e991785b55a953f351710d4e2151 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/generative-ai-in-action.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 1036 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 257 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by knowledge_base/config.py:125-143, AI Engineering shelf and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:building-applications-ai-agents",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:3a5d817f5a3eb2ed4ff2f4ccf7e1471b4966279ffd8a10a5e7b71482cbfe8816 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/building-applications-ai-agents.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 722 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 196 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:illustrated-guide-ai-agents",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:cc4966f8be1e9bee9b7cb1c6c70315eac5d368c0077960d581f5dd4da3047f54 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/illustrated-guide-ai-agents.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 736 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 175 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by knowledge_base/config.py:125-143, AI Engineering shelf and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate. These two titles share authors but their distinct titles and contents identify different works, not editions/translations of one work."
+    },
+    {
+      "source_id": "book:llms-in-production",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:514b7477f2a35ed1221af1eafb66ef5b6261773ecdc8413e0a9011f366d01741 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/llms-in-production.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 1214 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 244 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by knowledge_base/config.py:125-143, AI Engineering shelf and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:llmops",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:38f65f0fb4994bc8d21df42a5592ec48fbf0a321d49e23ff5bf18b8c4584ea07 matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/llmops.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 563 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 172 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by data/intake/v8-manifest.json, matching slug with domain=ai-engineering and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    },
+    {
+      "source_id": "book:building-reliable-ai-systems",
+      "verdict": "agree",
+      "reason": "Work identity agrees: sha256:87026be8155c208818fabb4bc49b21539cda58bd3e6e94ba0354b3e023ed557e matches registry, catalog and the SHA-256 of data/catalog-fp/revisions/building-reliable-ai-systems.json, including the identical database manifest. The release v10-fp-p1 frozen membership contains 802 children for this source; all frozen parent texts agree with their child payloads, all payload/inventory hashes pass, and the ordered membership has 222 parents. The normalized chunk-file hash also matches the baseline frozen manifest; both proposed witness-file hashes and lengths pass. Domain assignment is supported by knowledge_base/config.py:125-143, AI Engineering shelf and the opened unit text. This is a distinct work within the selected 14, and is neither a prohibited figure-trial book nor either M3-exposed book. Agreement concerns frozen derived-text identity and work eligibility; original-edition binding remains unavailable and individual unit-context findings are separate."
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "hands-on-large-language-models-p59",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-large-language-models-p59; SHA-256 06872c6985d9a334d1ed79e0af19172fbd00ac3ade5ff70d67ebae0feb04b5f8 matches. Catalog ordered_membership[59] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 8151-character frozen text also matches the normalized witness at data/markdown/hands-on-large-language-models.md:2049-2120. Context agrees for the bounded topic: The architecture introduction, efficient-attention discussion and Transformer-block explanation provide interpretable enclosing prose. Figure pixels are not required for the prose claims; figure-only claims remain outside scope."
+    },
+    {
+      "unit_id": "hands-on-large-language-models-p87",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-large-language-models-p87; SHA-256 b5643937e75b217989ca1366190d67ae96882b6818880a2822557af8ad88702d matches. Catalog ordered_membership[87] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4010-character frozen text also matches the normalized witness at data/markdown/hands-on-large-language-models.md:3494-3577. Context agrees for the bounded topic: The span introduces model choice, loading and the Phi-3 chat template, including its stopping-token explanation. It supplies adequate context for the selected text-generation topic."
+    },
+    {
+      "unit_id": "hands-on-large-language-models-p91",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-large-language-models-p91; SHA-256 f73d3f4e18b876bbf45163bfed28247eae40adbfbc01f066d227cda3eb74627f matches. Catalog ordered_membership[91] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4077-character frozen text also matches the normalized witness at data/markdown/hands-on-large-language-models.md:3837-3899. Context agrees for the bounded topic: The leading sentence is a carry-over, but the Chain Prompting subsection defines the method, gives the product-name/slogan/pitch example and use cases, and reaches a clear transition. That subsection is interpretable without the carry-over."
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p34",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly natural-language-processing-transformers-p34; SHA-256 c583ce07e8c6df15722fbdbfee4e22943ef750e4a9557f486c828124a9a1a560 matches. Catalog ordered_membership[34] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5738-character frozen text also matches the normalized witness at data/markdown/natural-language-processing-transformers.md:2202-2302. Context agrees for the bounded topic: The chapter introduction identifies transformer components and the encoder/decoder architecture distinctions with application qualifications. The prose is interpretable within the selected span."
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p82",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly natural-language-processing-transformers-p82; SHA-256 8cb0e614ae52f024dd5a21c2f2aa82e7021698a436bffe418393695fef111aae matches. Catalog ordered_membership[82] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4262-character frozen text also matches the normalized witness at data/markdown/natural-language-processing-transformers.md:6212-6286. Context agrees for the bounded topic: The summarization motivation, CNN/DailyMail example and long-input/context-window limitation are present, supplying sufficient context for the dataset discussion."
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p122",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly natural-language-processing-transformers-p122; SHA-256 2a8d54a962830e9129aa3b6a170681ea109a423cba69b453fb6f6c17793584fc matches. Catalog ordered_membership[122] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5626-character frozen text also matches the normalized witness at data/markdown/natural-language-processing-transformers.md:9194-9299. Context agrees for the bounded topic: The qualitative distillation explanation defines teacher/student soft probabilities, temperature and the mixed loss, and includes the hardware qualification for latency. Equations are flattened and one symbol is a replacement character; this agreement covers interpretable prose, not an original-edition mathematical transcription check."
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p167",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly natural-language-processing-transformers-p167; SHA-256 2b895d0467f1e39ddc3722aceebdf3d720110c1d9369b18755779897b3440484 matches. Catalog ordered_membership[167] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6773-character frozen text also matches the normalized witness at data/markdown/natural-language-processing-transformers.md:12313-12443. Context unresolved: The custom-code-dataset span ends by introducing a Hugging Face download command without including it. The immediate continuation p168 supplies the command and the consequential dataset-noise/filtering choices (including the choice to take all Python files without star/usage filtering). These are material context for interpreting the dataset-construction method. Include that context in the test scope or explicitly narrow/reselect the unit before accepting it as an enclosing section."
+    },
+    {
+      "unit_id": "transformers-in-action-p26",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly transformers-in-action-p26; SHA-256 13fbda1f0ed72c0a8169fa35ad124d5328c52ec1665a4ac5473949fe8a86dc65 matches. Catalog ordered_membership[26] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 8669-character frozen text also matches the normalized witness at data/markdown/transformers-in-action.md:996-1095. Context agrees for the bounded topic: The embedding subsection defines the representation, connects it to retrieval and discusses model selection with explicit skepticism about self-reported MTEB performance. The core topic is interpretable despite a leading carry-over."
+    },
+    {
+      "unit_id": "transformers-in-action-p69",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly transformers-in-action-p69; SHA-256 c7064900e3eb9ba6aa9b5d961b61bbd15dfc978149f7a1b2452afb06a67fd548 matches. Catalog ordered_membership[69] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4554-character frozen text also matches the normalized witness at data/markdown/transformers-in-action.md:2671-2698. Context agrees for the bounded topic: The ViT subsection explains patches, embeddings and the computational motivation, and transitions explicitly to other modalities. This is eligible textual discussion of multimodality, not permission to read omitted images."
+    },
+    {
+      "unit_id": "transformers-in-action-p104",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly transformers-in-action-p104; SHA-256 adbf9f9f28f8e9a29b7514536f80ace875935430bb4e493704b57e76587d0485 matches. Catalog ordered_membership[104] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6820-character frozen text also matches the normalized witness at data/markdown/transformers-in-action.md:5174-5232. Context agrees for the bounded topic: The sharding subsection defines the technique, motivates it relative to pruning/distillation, and includes communication/synchronization tradeoffs. It has sufficient enclosing context."
+    },
+    {
+      "unit_id": "build-reasoning-model-p38",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly build-reasoning-model-p38; SHA-256 3b7e7a8366be873b5dd7e299a0a361393d4c521ef9e01bd61fc05541a543f6c6 matches. Catalog ordered_membership[38] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6545-character frozen text also matches the normalized witness at data/markdown/build-reasoning-model.md:5194-5354. Context agrees for the bounded topic: The chain-of-thought subsection provides the generation-wrapper context, motivation and explicit caveat that reasoning can be faulty or harmful on simple tasks. The method discussion is interpretable without executing the example."
+    },
+    {
+      "unit_id": "build-reasoning-model-p65",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly build-reasoning-model-p65; SHA-256 d4fa1ddc55990e8f31062d98d04f23d7c74071a852e5af6c727c0da0669248a4 matches. Catalog ordered_membership[65] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5720-character frozen text also matches the normalized witness at data/markdown/build-reasoning-model.md:8639-8805. Context agrees for the bounded topic: The prose and preserved figure-description text explain the initial-answer, critique and refinement sequence. The worked math problem distinguishes the wrong initial answer from the corrected answer; the qualitative workflow is adequately contextualized."
+    },
+    {
+      "unit_id": "build-reasoning-model-p106",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly build-reasoning-model-p106; SHA-256 5bfcdc04fd4c88208f96aad1cab595f6c948b950b11c44606231b935816dee3b matches. Catalog ordered_membership[106] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7476-character frozen text also matches the normalized witness at data/markdown/build-reasoning-model.md:13319-13455. Context unresolved: The KL-stability discussion ends at \"Instead of using\" followed by the old, simplified loss. The replacement importance-weighted loss and final qualifications are in p107 at markdown lines 13452-13518, same revision. The selected span explains the failure but omits the corrective implementation it introduces. Pin that continuation as test context or explicitly bound the unit before the correction can support labels."
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p32",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly domain-specific-small-language-models-p32; SHA-256 391b6b66ba3993b8ad9ab412614f812e678405e729fe2611a82cd4db1ba41bcc matches. Catalog ordered_membership[32] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4918-character frozen text also matches the normalized witness at data/markdown/domain-specific-small-language-models.md:2369-2472. Context agrees for the bounded topic: The generated-code example is connected to content evaluation and the evaluation-harness options, with the GPT-Neo model identity stated. The evaluation discussion is interpretable."
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p71",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly domain-specific-small-language-models-p71; SHA-256 45f14627a7a644fe30b04571595c44030d0977fe2c78fbe586db096a6e9f1875 matches. Catalog ordered_membership[71] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7428-character frozen text also matches the normalized witness at data/markdown/domain-specific-small-language-models.md:5488-5639. Context unresolved: The model-evaluation span includes AST validation and HumanEval installation but ends before the actual functional-correctness evaluation. The immediately following p72 states that generated code is executed against the HumanEval tests and records a passed boolean. That distinction between syntactic validity and functional correctness is material to interpreting the evaluation method. Include this continuation or explicitly narrow/reselect the unit."
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p109",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly domain-specific-small-language-models-p109; SHA-256 470857fcf388e74516138ac80e98a620c8ce38735bdf3c5d07bf611733a50063 matches. Catalog ordered_membership[109] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4942-character frozen text also matches the normalized witness at data/markdown/domain-specific-small-language-models.md:8751-8854. Context agrees for the bounded topic: The preceding benchmark tail is separable from the FastAPI subsection, which introduces the framework and includes the request/response model, model initialization and generation route. The central serving example is contextualized."
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p127",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly domain-specific-small-language-models-p127; SHA-256 1917a907dfc5d4a9d5786bbc68f7d0195b783ed687340e2779ef2cedb4b16d3f matches. Catalog ordered_membership[127] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4130-character frozen text also matches the normalized witness at data/markdown/domain-specific-small-language-models.md:10136-10206. Context agrees for the bounded topic: The span contains the end of an LM Studio tool example followed by the Jan subsection, with model import and local API-server instructions. Preserve that tool distinction: the opening lmstudio code must not be attributed to Jan."
+    },
+    {
+      "unit_id": "hands-on-rag-production-p48",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-rag-production-p48; SHA-256 b0e7faeb7e5d94769307c9aca3828671e9c5d8b1db97498c9f4079076a193086 matches. Catalog ordered_membership[48] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 8578-character frozen text also matches the normalized witness at data/markdown/hands-on-rag-production.md:2793-2931. Context agrees for the bounded topic: The ingestion-scale problem, managed-pipeline motivation, parallelization discussion and framework options provide an interpretable section with explicit operational context."
+    },
+    {
+      "unit_id": "hands-on-rag-production-p91",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-rag-production-p91; SHA-256 c661ece167b524455608406e9cdf2b80979dd6d751f4d6b7c7c472c777196aaa matches. Catalog ordered_membership[91] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5354-character frozen text also matches the normalized witness at data/markdown/hands-on-rag-production.md:5820-5926. Context agrees for the bounded topic: The connector comparison is followed by the RAG-sprawl/governance discussion and concrete centralized-security implications. The main governance topic is sufficiently enclosed."
+    },
+    {
+      "unit_id": "hands-on-rag-production-p103",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-rag-production-p103; SHA-256 9f4e060e307da577430a4419a965b5fed0f852a1053f31094fbaf4468629ba2c matches. Catalog ordered_membership[103] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5457-character frozen text also matches the normalized witness at data/markdown/hands-on-rag-production.md:6586-6679. Context agrees for the bounded topic: The retriever/generator distinction and missed-chunk example explain the absent 72-hour deadline and distracting retrieved material. The failure mechanism and consequence are explicit within the unit."
+    },
+    {
+      "unit_id": "hands-on-rag-production-p120",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly hands-on-rag-production-p120; SHA-256 9e0119c04d43ae49f94ace63aea9e64f2744bd55be64addd27080e4b90767b9c matches. Catalog ordered_membership[120] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7725-character frozen text also matches the normalized witness at data/markdown/hands-on-rag-production.md:8502-8649. Context unresolved: The quoted heading/chapter is materially stale: the returned text is Chapter 7, From RAG to AI Agents, covering Tool Calling and Model Context Protocol, with printed page labels 204-206; it is not a Chapter 6 LLM-as-a-Judge continuation. It also announces three MCP primitives but includes only Tools and Resources; Prompts appears in p121 at markdown lines 8641-8799, same revision. Correct the context assignment and include or explicitly bound the missing context. The claim that this selection avoids the known repeated-heading defect is false."
+    },
+    {
+      "unit_id": "ai-powered-search-p48",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly ai-powered-search-p48; SHA-256 335ffdafeeef7c8ce248b0b7c64195a353053f466930f467af44e2b24925b237 matches. Catalog ordered_membership[48] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4270-character frozen text also matches the normalized witness at data/markdown/ai-powered-search.md:1475-1520. Context agrees for the bounded topic: The additive-versus-multiplicative boosting subsection provides equivalent-query examples and the scaling/control tradeoff, ending with a clear transition. It is interpretable as a bounded ranking topic."
+    },
+    {
+      "unit_id": "ai-powered-search-p103",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly ai-powered-search-p103; SHA-256 c094a71cc2d9de5b9024048550c593c07fd9309af5c71a332d812fa1e5a1f288 matches. Catalog ordered_membership[103] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5796-character frozen text also matches the normalized witness at data/markdown/ai-powered-search.md:3922-3960. Context agrees for the bounded topic: The four query-processing phases and explanation of parsing, enrichment, transformation, searching and reranking give sufficient context, including the application-dependence qualification."
+    },
+    {
+      "unit_id": "ai-powered-search-p155",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly ai-powered-search-p155; SHA-256 a8b9d33940437e3b8798f46c25d4c1a7d5337b937c72e966dc2de120f506fd19 matches. Catalog ordered_membership[155] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4203-character frozen text also matches the normalized witness at data/markdown/ai-powered-search.md:6916-6942. Context agrees for the bounded topic: The SVM/SVMrank introduction defines binary classification and feature scaling. It is adequate for those introductory claims; the detailed ranking transformation is explicitly deferred to following text and is not established by this unit alone."
+    },
+    {
+      "unit_id": "ai-powered-search-p227",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly ai-powered-search-p227; SHA-256 4c4c952f0e17a7c2abc8e8f8a4688012bc07a66cefebecd33c6c47167316ec25 matches. Catalog ordered_membership[227] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6957-character frozen text also matches the normalized witness at data/markdown/ai-powered-search.md:10474-10573. Context agrees for the bounded topic: The MRL subsection defines nested representations, supplies an example and states its recall/compression tradeoff. The text provides enough context for that bounded method discussion."
+    },
+    {
+      "unit_id": "designing-llm-applications-p35",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly designing-llm-applications-p35; SHA-256 8e9340a2a5ef770790d56f70b7fa731a1af43be3664190ad174ce89c79dd86d1 matches. Catalog ordered_membership[35] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4332-character frozen text also matches the normalized witness at data/markdown/designing-llm-applications.md:2266-2376. Context agrees for the bounded topic: The contamination and data-mixture prose is interpretable. Table 2-2 continues into p36; this unit must not be described as the complete dataset inventory or used to infer absence of datasets from the missing continuation."
+    },
+    {
+      "unit_id": "designing-llm-applications-p104",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly designing-llm-applications-p104; SHA-256 87640d6d072fa67db98b04303d722427a423ec0943a49bad54019dc51901b3de matches. Catalog ordered_membership[104] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4167-character frozen text also matches the normalized witness at data/markdown/designing-llm-applications.md:5686-5766. Context agrees for the bounded topic: The span explains NEFTune, limits it to training, warns about regression risks and discusses batch/training parameters. Preserve the boundary between the carry-over NEFTune discussion and the batch-size topic."
+    },
+    {
+      "unit_id": "designing-llm-applications-p183",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly designing-llm-applications-p183; SHA-256 58f2d5d5ecddf78f85e19fc2d13ecb4b5af24f3021025bb1e35ee0095482d677 matches. Catalog ordered_membership[183] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5478-character frozen text also matches the normalized witness at data/markdown/designing-llm-applications.md:9443-9547. Context agrees for the bounded topic: The worked embedding-search example, similarity discussion and negation/top-k caveats provide interpretable context. Example political text is historical source content, not a current-world assertion."
+    },
+    {
+      "unit_id": "generative-ai-in-action-p37",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly generative-ai-in-action-p37; SHA-256 85c223a4946c906ef73b71e947ae0ea774107c87f121a565facecb6ea5dbc60e matches. Catalog ordered_membership[37] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5441-character frozen text also matches the normalized witness at data/markdown/generative-ai-in-action.md:1103-1143. Context agrees for the bounded topic: Model categories, availability constraints and capability/cost choices are explained in context. The GPT-3.5/GPT-4 advice is source-era guidance at this revision, not a verified current recommendation."
+    },
+    {
+      "unit_id": "generative-ai-in-action-p111",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly generative-ai-in-action-p111; SHA-256 7ae983ca637703e1d70feea5384e5c922ab5f5423e7ec9e27c043e9a10d7ebd5 matches. Catalog ordered_membership[111] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5878-character frozen text also matches the normalized witness at data/markdown/generative-ai-in-action.md:4222-4255. Context agrees for the bounded topic: The retriever subsection defines sparse and dense retrieval and the role of vector databases/indexes. It is sufficiently contextualized within the RAG workflow."
+    },
+    {
+      "unit_id": "generative-ai-in-action-p150",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly generative-ai-in-action-p150; SHA-256 175efd62ec324ecfd2c670e5da28f29a6cf3af55fa058fae5a9ffe84f925aeed matches. Catalog ordered_membership[150] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5588-character frozen text also matches the normalized witness at data/markdown/generative-ai-in-action.md:6537-6566. Context agrees for the bounded topic: The RLHF overview explains the training approach and PPO-ptx/alignment qualification. The following challenges section is outside the span; do not claim this is an exhaustive treatment of RLHF limitations."
+    },
+    {
+      "unit_id": "generative-ai-in-action-p216",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly generative-ai-in-action-p216; SHA-256 f7e5ab9784f84860cfcf292a747518a13f2635e73a81e58659c0399c45c8fdc2 matches. Catalog ordered_membership[216] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 8686-character frozen text also matches the normalized witness at data/markdown/generative-ai-in-action.md:8914-8969. Context agrees for the bounded topic: The benchmark introduction and SWE-bench, MMMU, MoCa and HaluEval descriptions supply context for what those source-era evaluations measure. References to their external papers do not add paper works to this book-only sample."
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p36",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-applications-ai-agents-p36; SHA-256 41560c884e7b7b25cf2f4e90800747e252564af6047f16f1a2dc823feddc73ac matches. Catalog ordered_membership[36] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4757-character frozen text also matches the normalized witness at data/markdown/building-applications-ai-agents.md:2928-3012. Context unresolved: The capabilities-communication section ends mid-sentence at \"Visual\". The following p37 completes the discussion with visual grouping, modality-specific choices, and the conclusion about understanding agent scope and limitations. The proposed whole-parent context omits these qualifications. Pin the continuation as test context or explicitly delimit a complete subsection before acceptance."
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p84",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-applications-ai-agents-p84; SHA-256 44480096e19bd4abf80bc580a80f90008eb72445013705e67b3ecbfbeafee206 matches. Catalog ordered_membership[84] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5809-character frozen text also matches the normalized witness at data/markdown/building-applications-ai-agents.md:6327-6431. Context unresolved: The dynamic-knowledge-graph section includes benefits and risks but cuts off at \"Implementing robust validation mechanisms with automated tools\". The following p85 at markdown lines 6429-6467 provides the actual mitigation guidance on validation, scalability, privacy and human oversight. These conditions are material to the promise/peril discussion; include them as test context or explicitly narrow/reselect the unit."
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p135",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-applications-ai-agents-p135; SHA-256 d11164a1aa1e330c165dc4a221280db8b585f107479d737cdc54ece06b2cb193 matches. Catalog ordered_membership[135] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6121-character frozen text also matches the normalized witness at data/markdown/building-applications-ai-agents.md:10772-10878. Context agrees for the bounded topic: The evaluation/metric-overfitting qualification and consistency-testing discussion provide a coherent topic with a concluding explanation of validation and oversight."
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p166",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-applications-ai-agents-p166; SHA-256 52ec937ff28866b52eac44f76c685ec7d68fc583c182b14845d55c423b59fad7 matches. Catalog ordered_membership[166] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 8174-character frozen text also matches the normalized witness at data/markdown/building-applications-ai-agents.md:13522-13669. Context unresolved: The continuous-learning span stops at \"It’s best used for\", omitting the recommended use conditions for offline retraining. The following p167 completes that sentence and explains the relationship to foundational refinements and feedback. The proposal needs that continuation as test context or an explicitly bounded complete subsection."
+    },
+    {
+      "unit_id": "illustrated-guide-ai-agents-p36",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly illustrated-guide-ai-agents-p36; SHA-256 c6ae79d9e1b5045c2b40bc660716c4942f5ea479b9f12f665fefb4c2176fa817 matches. Catalog ordered_membership[36] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 4381-character frozen text also matches the normalized witness at data/markdown/illustrated-guide-ai-agents.md:1271-1324. Context agrees for the bounded topic: The span defines train-time and test-time compute and summarizes their distinction. The next scaling-law explanation is explicitly deferred; the definitions are interpretable in the preserved prose."
+    },
+    {
+      "unit_id": "illustrated-guide-ai-agents-p84",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly illustrated-guide-ai-agents-p84; SHA-256 1cf4a87abd0179c4d99b64de2ae03a6874499be406658cd5c7dca423addb62d7 matches. Catalog ordered_membership[84] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7076-character frozen text also matches the normalized witness at data/markdown/illustrated-guide-ai-agents.md:3829-3892. Context agrees for the bounded topic: The tool-learning subsection contrasts SFT with RL, discusses tool-use rewards and provides named examples and qualifications. The prose provides enough context without figure pixels."
+    },
+    {
+      "unit_id": "illustrated-guide-ai-agents-p134",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly illustrated-guide-ai-agents-p134; SHA-256 d08f2a23c133012e2bdc37558271461bb1e5a05ea035142a4a029aeb7fc5a06f matches. Catalog ordered_membership[134] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 8313-character frozen text also matches the normalized witness at data/markdown/illustrated-guide-ai-agents.md:6340-6398. Context agrees for the bounded topic: The agent-society introduction frames the emotional-intelligence discussion and preserves uncertainty about responsibility and ethical implications. The contextual qualification is present."
+    },
+    {
+      "unit_id": "llms-in-production-p56",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly llms-in-production-p56; SHA-256 a471ca194dca47cb9a2a9a0ba1810c0c5eb1dccab5ef08f0c40c637dfab297f5 matches. Catalog ordered_membership[56] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5316-character frozen text also matches the normalized witness at data/markdown/llms-in-production.md:2140-2168. Context agrees for the bounded topic: The infrastructure introduction explains the relationship to DataOps, DevOps and MLOps and frames tooling choices. It is a coherent introduction, not the later detailed infrastructure survey."
+    },
+    {
+      "unit_id": "llms-in-production-p113",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly llms-in-production-p113; SHA-256 e9a238af7c62cbcc967383294ac3be81b937b69fde26becc4b01efaa58a19719 matches. Catalog ordered_membership[113] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6651-character frozen text also matches the normalized witness at data/markdown/llms-in-production.md:4576-4605. Context agrees for the bounded topic: The RLHF discussion provides the reward-design example and concludes with the authors’ explicit limitations and recommendation. The qualifying context is preserved."
+    },
+    {
+      "unit_id": "llms-in-production-p159",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly llms-in-production-p159; SHA-256 7791c9088471c54be16137ecffb5366d7bd34e7d6155add06364f8d8126107b8 matches. Catalog ordered_membership[159] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5297-character frozen text also matches the normalized witness at data/markdown/llms-in-production.md:6455-6487. Context agrees for the bounded topic: The prompt-components prelude and prompting-hyperparameter definitions, including frequency versus presence penalty, provide sufficient context. API support is explicitly qualified."
+    },
+    {
+      "unit_id": "llmops-p31",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly llmops-p31; SHA-256 1f80d166a5b7a29b928df4b7ef2e0e4090e7ccdfc91d9b349d40aa892083d942 matches. Catalog ordered_membership[31] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 6026-character frozen text also matches the normalized witness at data/markdown/llmops.md:2506-2618. Context unresolved: The A2A interaction procedure is cut after Step 5, Execution. The following p32 at markdown lines 2613-2699 supplies Step 6, Response, and the concluding qualifications. Thus the proposed enclosing protocol section omits the return/result step. Include the continuation or explicitly narrow the unit; the omitted step must not become a no-support example."
+    },
+    {
+      "unit_id": "llmops-p109",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly llmops-p109; SHA-256 e74de91427e696922185b2544bd3dc2bf47aac5fbb7a46d91680564c7dd88cc5 matches. Catalog ordered_membership[109] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5526-character frozen text also matches the normalized witness at data/markdown/llmops.md:5961-6106. Context unresolved: The deployment workflow stops at the heading Step 5: Set Up Monitoring, without its body. The continuation is in p110 at markdown lines 6063-6194. The proposed context is incomplete for the deployment/operations workflow; pin the continuation as test context or explicitly restrict the unit to its completed earlier steps."
+    },
+    {
+      "unit_id": "llmops-p135",
+      "verdict": "unresolved",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly llmops-p135; SHA-256 a68a0e46d53d0900fce8e0a991dcfcc8c4f2305ba0d677dcf6a471df5adb8db3 matches. Catalog ordered_membership[135] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 5750-character frozen text also matches the normalized witness at data/markdown/llmops.md:8093-8188. Context unresolved: The span announces four observability stages but ends during Stage 3, Drift detection. The following p136 at markdown lines 8183-8230 completes drift detection, gives Stage 4, Feedback Signal Monitoring, and the integration guidance. Because the selected unit is specifically assigned to Capturing Feedback, the missing feedback-monitoring context is material. Include it or explicitly narrow/reselect the unit."
+    },
+    {
+      "unit_id": "building-reliable-ai-systems-p32",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-reliable-ai-systems-p32; SHA-256 a9bdc8de5524251282f4803910239241e69049c9e79db836de3aaeddaa71e65c matches. Catalog ordered_membership[32] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7019-character frozen text also matches the normalized witness at data/markdown/building-reliable-ai-systems.md:1328-1452. Context agrees for the bounded topic: The RAG query/retrieval/generation stages, prompt context and worked answer example make the method interpretable within the unit."
+    },
+    {
+      "unit_id": "building-reliable-ai-systems-p94",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-reliable-ai-systems-p94; SHA-256 70c772ebaec3a4d6e7ffb0517219bf23d13eefb2a4695389fc206f0fc05b69a5 matches. Catalog ordered_membership[94] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7143-character frozen text also matches the normalized witness at data/markdown/building-reliable-ai-systems.md:4352-4463. Context agrees for the bounded topic: The distillation section defines teacher/student transfer, production motivation and practical evaluation/retraining considerations. Its prose is adequately enclosed."
+    },
+    {
+      "unit_id": "building-reliable-ai-systems-p164",
+      "verdict": "agree",
+      "reason": "Source-plus-locator read through knowledge_base/evidence.py at the proposed revision returned exactly building-reliable-ai-systems-p164; SHA-256 2f989ce16911ff3e41becafb25d4aa429b7cd3662ab8e7762bcdef24a5b0508b matches. Catalog ordered_membership[164] is this parent; status=mapped, verification=exact, no read errors or reader truncation. The 7841-character frozen text also matches the normalized witness at data/markdown/building-reliable-ai-systems.md:7861-7978. Context agrees for the bounded topic: The section explicitly distinguishes application-level batching from an offline Batch API workflow and closes with use-case and turnaround-time qualifications. It supplies sufficient textual context at this source revision."
+    }
+  ],
+  "composition_verdict": "unresolved",
+  "composition_reason": "Unresolved as a freeze-ready composition/shortfall ledger; a book-only preparation proposal remains feasible. Independently verified: 14 distinct selected works, 48 distinct parent units (6 works x 4 plus 8 x 3), 14 natural work-group IDs, 288949 frozen characters, and 48 opening markdown-line locators with matching revisions, hashes and zero-based ordinals. None of the three prohibited figure-trial books or the two M3-exposed books is selected. All 14 works pass the membership/revision checks. The database SHA-256 is 128bebd4731169b35fd6974e2576cf99e66a345ff36f26961120b650dfd07d88; its 1755533312-byte size matches storage.json. The permanent data/fp/frozen-manifest.json matches the baseline-pinned SHA-256, and its membership identity ba08b7ee1686a263682632e6607c34b05e73a4c7a28a3e5c406e4e163bfc0c69 matches baseline.json and tested-release-v10.json. All selected frozen source-file hashes, payload inventories and current normalized witnesses were checked offline. No retrieval experiment or embedding was run.\n\nInventory/count basis: registry.json has 338 source records, all kind=book. There are 328 source IDs in developer_knowledge_v10 and 10 philosophy editions outside that common snapshot; no eligible course, paper or repository exists. SQL counts reproduce 330778 v10 child points. The curator's no-drift predicate yields 327 source IDs, then 324 after the three figure exclusions and 322 after the two M3 exclusions. Those are SOURCE-ID counts, not independent-work counts: book:designing-distributed-systems and book:designing-distributed-systems-2e are editions of Brendan Burns's work and must be collapsed under PLAN.md:35. The older frozen p0 names Burns and the 2018 title/ISBN; the second catalog title explicitly says 2nd Edition (Burns). Neither is selected, so selected-work independence is unaffected. Under the curator's additional no-drift restriction, the independent-work counts are therefore 323 before M3 exclusion and 321 for confirmatory use.\n\nThe reported eligible_counts_by_medium uses the PLAN's common-frozen-text, work-independence, explicit figure exclusions and M3-held-out requirements: 328 v10 IDs minus 1 duplicate-edition ID minus 3 figure-trial works minus 2 M3-exposed works = 322 independent book-kind works. This count includes PostgreSQL 14 Internals: its frozen inventory is complete and archive/index are completed; EvidenceReader opens postgresql-14-internals-p6 exactly at sha256:24a45a72b70e50d39d6489efd6c2582806a5cb22a2fa15bfd8bb7f696c59c59b through its legacy locator, while explicitly reporting current-witness drift. Drift is a locator/witness qualification, not proof that frozen common text is absent (see data/catalog-fp/USAGE.md and research/FP/units/P2-report.md). An optional clean-witness restriction is reasonable if declared, but the ledger must not call this source unavailable as common text. The clean-witness count and independent-work count happen to offset in the unexposed totals; they are not interchangeable definitions. These are catalog medium labels, not a fresh bibliographic reclassification of documentation/standards stored as book.\n\nThe original 2/2/8/2-work, 12-units-per-medium targets are quoted correctly, and the zero-course/paper/repository shortfalls and exclusion of M3's noncommon excerpts are supported. Domain membership independently reproduces 30 AI-engineering sources: 17 from knowledge_base/config.py:125-143, 12 ingest rows in v8-manifest.json and 1 in v9-manifest.json; excluding Essential GraphRAG and AI Engineering leaves 28. All 14 selected works are in that union and their opened text supports the proposed foundations/RAG/search/agents/operations/evaluation domain. The M3 exposure basis was checked in the main checkout data/intake/kbu-2026-10-07/reports/M3-REPORT.md, Sample and Sources sections.\n\nRequired corrections: (1) inspection_notes.unit_conventions and caveats reserve adjacent ordinals for development/calibration. This directly contradicts PLAN.md:103-115: neighboring sections stay with the same work group, and development/calibration must use separate works and source groups. Any context continuations identified here belong to the held-out test work, never calibration. (2) Ten units have unresolved enclosing-context findings despite passing every mechanical read check. In particular hands-on-rag-production-p120 is Chapter 7 tool-calling/MCP text, not the stated Chapter 6 LLM-as-a-Judge section, so the shortfall claim that selected units avoid known heading defects is inaccurate. Several other parent boundaries interrupt material procedures or qualifications; pin the needed context or explicitly narrow/reselect the units before freezing. Other agreements cover bounded complete topics, not every dangling fragment or an entire logical section. Preserved chapter_num values are parser metadata, not verified printed chapter numbers. (3) The caveat treating frozen parent membership as the completely processed C078 scope is insufficient: inventory_complete and archive/index completion do not establish parse/extraction completion. Catalog parse/extraction states are pending with unknown counts. Preserve those unknowns, and establish the required processing/read-review ledger before making no-support labels; known support in continuations cannot be withheld to manufacture a negative (PLAN.md:78-90).\n\nThe narrower claim is appropriate only as a conditional, purposive book-only AI-engineering pilot: it cannot establish benefit for courses, papers, repositories, cross-medium relations, other domains or the whole library. Fourteen natural source groups are currently feasible, but the final number is not fixed until all question/label dependencies are joined transitively; retain 96 questions and at least 8 independent groups, each represented in all four classes (PLAN.md:103-110). The stated need for Gary's composition approval and matching plan/schema changes before freeze is correct: manifest.schema.json:34-35 still enforces the original composition. blocked=false is defensible only for continuing source preparation, not as readiness to freeze or execute. Existing files were read-only; prohibited directories and secrets were not read.",
+  "eligible_counts_by_medium": {
+    "book": 322,
+    "course": 0,
+    "paper": 0,
+    "repository": 0
+  }
+}
