@@ -12,6 +12,7 @@ import platform
 import statistics
 import sys
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from scripts.bench_latency import measure_queries
-from scripts.fp.latency_health import Refusal, mac_health, require_quiet
+from scripts.fp.latency_health import DEFAULT_PYTHON_RSS_GB, Refusal, mac_health, require_quiet
 
 LIMIT_PATH = ROOT / 'data/bench/latency-limit-2026-10-16.json'
 RECEIPT_PATH = ROOT / 'data/bench/latency-receipt-P5L.json'
@@ -124,8 +125,9 @@ def run_check(receipt_path, *, timing_source, health_source, metadata_source):
 
 class LiveTimingSource:
     """Server-only read client: deliberately avoid get_client's embedded fallback."""
-    def __init__(self):
+    def __init__(self, *, health_source=None):
         self.client = None
+        self.health_source = health_source or mac_health
 
     def metadata(self):
         # Both embedder and reranker read KB_DEVICE from the environment (config.py
@@ -169,7 +171,7 @@ class LiveTimingSource:
             if any(device.split(':')[0] != 'cpu' for device in devices.values()):
                 raise Refusal('loaded embedder and reranker must both be on CPU')
             warmup['model_devices'] = devices
-            warmup['health_after_warmup'] = mac_health()
+            warmup['health_after_warmup'] = self.health_source()
             require_quiet(warmup['health_after_warmup'])
 
         samples = measure_queries(queries, self.client, hybrid_search=hybrid_search,
@@ -185,11 +187,14 @@ class LiveTimingSource:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--receipt', type=Path, default=RECEIPT_PATH)
+    parser.add_argument('--python-rss-gb', type=float, default=DEFAULT_PYTHON_RSS_GB,
+                        help='generic Python tenant RSS threshold in GiB (default: 4)')
     args = parser.parse_args()
-    live = LiveTimingSource()
+    health_source = partial(mac_health, python_rss_gb=args.python_rss_gb)
+    live = LiveTimingSource(health_source=health_source)
     try:
         return run_check(args.receipt, timing_source=live.measure,
-                         health_source=mac_health, metadata_source=live.metadata)
+                         health_source=health_source, metadata_source=live.metadata)
     finally:
         live.close()
 

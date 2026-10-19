@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock, patch
+from urllib.error import URLError
 
 from scripts.fp import check_latency as check
 from scripts import bench_latency as bench
@@ -120,12 +121,14 @@ class LatencyTests(unittest.TestCase):
             health_checks.parse_memory_pressure('no percentage')
 
     def test_gpu_tenant_output_never_contains_process_arguments(self):
-        tenants = health_checks.find_gpu_tenants(
-            '42 /opt/homebrew/bin/omlx serve --api-key SECRET\n'
-            '43 /Applications/LM Studio.app/Contents/llmster\n'
-            '44 /usr/bin/python -m mlx_lm.server\n'
-            '45 /usr/bin/python knowledge_base/server.py\n')
-        self.assertEqual({t['pid'] for t in tenants}, {42, 43, 44, 45})
+        with patch.object(health_checks, 'read_omlx_status',
+                          return_value={'models_loaded': 1, 'models_loading': 0}):
+            tenants = health_checks.find_gpu_tenants(
+                '42 100 /opt/homebrew/bin/omlx serve --api-key SECRET\n'
+                '43 100 /Applications/LM Studio.app/Contents/llmster\n'
+                '44 100 /usr/bin/python -m mlx_lm.server\n'
+                '45 100 /usr/bin/python knowledge_base/server.py\n')
+        self.assertEqual({t['pid'] for t in tenants}, {42, 43, 44})
         self.assertNotIn('SECRET', json.dumps(tenants))
 
     def test_empty_process_inventory_is_a_refusal(self):
@@ -135,16 +138,158 @@ class LatencyTests(unittest.TestCase):
 
     def test_prompts_and_search_patterns_are_not_gpu_tenants(self):
         self.assertEqual(health_checks.find_gpu_tenants(
-            '123 /usr/bin/rg omlx README.md\n'
-            '124 codex --prompt review omlx GPU refusal logic with unbalanced "quotes\n'), [])
+            '123 100 /usr/bin/rg omlx README.md\n'
+            '124 100 codex --prompt review omlx GPU refusal logic with unbalanced "quotes\n'
+            '125 10485760 /usr/bin/python worker.py --prompt mcp.server\n'),
+            [{'pid': 125, 'kind': 'Python worker (possible GPU tenant)'}])
 
     def test_generic_python_worker_cannot_hide_an_mps_tenant(self):
         tenants = health_checks.find_gpu_tenants(
-            '125 /usr/bin/python train.py --device mps\n'
-            '126 /usr/bin/python main.py\n'
-            '127 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python train.py\n'
-            '128 /usr/bin/pythonw3.11 train.py\n')
+            '125 10485760 /usr/bin/python train.py --device mps\n'
+            '126 10485760 /usr/bin/python main.py\n'
+            '127 10485760 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python main.py\n'
+            '128 10485760 /usr/bin/pythonw3.11 main.py\n')
         self.assertEqual({t['pid'] for t in tenants}, {125, 126, 127, 128})
+        with self.assertRaisesRegex(check.Refusal, 'GPU tenant present'):
+            health_checks.require_quiet({'free_percent': 92, 'gpu_tenants': tenants})
+
+    def test_october_17_idle_omlx_and_small_tooling_processes_are_quiet(self):
+        # PIDs from the refusal receipt; launch identities from the P5Lb brief.
+        # The receipt omits argv/RSS, so commands and small RSS are fixture data.
+        workers = [3619, 3652, 3715, 8226, 8234, 8248, 14670, 14687, 14692,
+                   17315, 17319, 17330, 41520, 55949, 7959, 7965, 7983, 9714]
+        commands = ['-m subagent_mcp', '/tools/subagent-mcp/server.py',
+                    '-m knowledge_base.server', '/tools/pyright-langserver.py',
+                    '-c from multiprocessing.resource_tracker import main;main(5)',
+                    '-m mcp.server']
+        inventory = ('708 204800 /Applications/oMLX.app/Contents/MacOS/oMLX\n'
+                     '4418 204800 /opt/homebrew/bin/omlx-server\n')
+        inventory += ''.join(f'{pid} 102400 /usr/bin/python {commands[i % len(commands)]}\n'
+                             for i, pid in enumerate(workers))
+        with patch.object(health_checks, 'read_omlx_status',
+                          return_value={'models_loaded': 0, 'models_loading': 0}) as status:
+            tenants = health_checks.find_gpu_tenants(inventory)
+        self.assertEqual(tenants, [])
+        status.assert_called_once_with()
+        health_checks.require_quiet({'free_percent': 92, 'gpu_tenants': tenants})
+
+    def test_omlx_loaded_or_loading_models_refuse_even_with_small_rss(self):
+        for loaded, loading in [(1, 0), (0, 1)]:
+            with self.subTest(loaded=loaded, loading=loading), \
+                    patch.object(health_checks, 'read_omlx_status',
+                                 return_value={'models_loaded': loaded, 'models_loading': loading}):
+                tenants = health_checks.find_gpu_tenants(
+                    '708 100 /Applications/oMLX.app/Contents/MacOS/oMLX\n'
+                    '4418 100 /usr/bin/python -m omlx.server\n')
+                self.assertEqual({t['pid'] for t in tenants}, {708, 4418})
+                with self.assertRaisesRegex(check.Refusal, 'GPU tenant present'):
+                    health_checks.require_quiet({'free_percent': 92, 'gpu_tenants': tenants})
+
+    def test_python_rss_threshold_is_strict_and_configurable(self):
+        inventory = ('1 4194304 /usr/bin/python worker.py\n'
+                     '2 4194305 /usr/bin/python worker.py\n'
+                     '3 10485760 /usr/bin/python worker.py\n')
+        self.assertEqual({t['pid'] for t in health_checks.find_gpu_tenants(inventory)}, {2, 3})
+        self.assertEqual(health_checks.find_gpu_tenants(inventory, python_rss_gb=10), [])
+
+    def test_large_tooling_is_allowlisted_but_named_model_workers_stay_tenants(self):
+        tooling = ['-m subagent_mcp', '/tools/subagent-mcp/server.py',
+                   '-m knowledge_base.server', 'knowledge_base/server.py',
+                   '/tools/pyright-langserver.py', '-m mcp.server',
+                   '-m mcp_server_git', '-m mcp.server.fastmcp',
+                   '-c from multiprocessing.resource_tracker import main;main(5)']
+        inventory = ''.join(f'{i} 10485760 /usr/bin/python {cmd}\n'
+                            for i, cmd in enumerate(tooling, start=1))
+        inventory += ('100 100 /usr/bin/python -m mlx_lm.generate\n'
+                      '101 100 /usr/bin/python -m mlx_lm.server\n'
+                      '102 100 /usr/bin/python -m torch.distributed.run train.py\n'
+                      '103 100 /usr/bin/python train.py\n')
+        self.assertEqual({t['pid'] for t in health_checks.find_gpu_tenants(inventory)},
+                         {100, 101, 102, 103})
+
+    def test_omlx_status_failure_refuses_without_printing_credentials(self):
+        with patch.object(Path, 'read_text', return_value='{"auth":{"api_key":"SECRET"}}'), \
+                patch.object(health_checks, 'HTTPConnection',
+                             side_effect=URLError('SECRET')):
+            with self.assertRaisesRegex(check.Refusal, 'oMLX.*unknown') as error:
+                health_checks.find_gpu_tenants('708 100 /opt/homebrew/bin/omlx-server\n')
+        self.assertNotIn('SECRET', str(error.exception))
+
+    def test_omlx_status_uses_authenticated_read_and_rejects_invalid_counters(self):
+        for payload in [{'models_loaded': 0, 'models_loading': 0}, {},
+                        {'models_loaded': -1, 'models_loading': 0},
+                        {'models_loaded': True, 'models_loading': 0},
+                        {'models_loaded': '0', 'models_loading': 0}]:
+            with self.subTest(payload=payload), \
+                    patch.object(Path, 'read_text', return_value='{"auth":{"api_key":"SECRET"}}'), \
+                    patch.object(health_checks, 'HTTPConnection') as request:
+                response = io.BytesIO(json.dumps(payload).encode())
+                response.status = 200
+                request.return_value.getresponse.return_value = response
+                if payload == {'models_loaded': 0, 'models_loading': 0}:
+                    self.assertEqual(health_checks.read_omlx_status(), payload)
+                    request.assert_called_once_with('127.0.0.1', 8000, timeout=5)
+                    request.return_value.request.assert_called_once_with(
+                        'GET', '/api/status', headers={'Authorization': 'Bearer SECRET'})
+                    request.return_value.close.assert_called_once_with()
+                else:
+                    with self.assertRaises(check.Refusal):
+                        health_checks.read_omlx_status()
+
+    def test_omlx_redirect_or_http_error_is_unknown_and_does_not_forward_key(self):
+        for http_status in [302, 401, 500]:
+            with self.subTest(http_status=http_status), \
+                    patch.object(Path, 'read_text', return_value='{"auth":{"api_key":"SECRET"}}'), \
+                    patch.object(health_checks, 'HTTPConnection') as connection:
+                connection.return_value.getresponse.return_value.status = http_status
+                with self.assertRaisesRegex(check.Refusal, 'unknown') as error:
+                    health_checks.read_omlx_status()
+                self.assertNotIn('SECRET', str(error.exception))
+                self.assertEqual(connection.return_value.request.call_count, 1)
+                connection.return_value.close.assert_called_once_with()
+
+    def test_invalid_rss_or_threshold_refuses_and_absent_omlx_needs_no_status(self):
+        with patch.object(health_checks, 'read_omlx_status') as status:
+            self.assertEqual(health_checks.find_gpu_tenants('1 100 /usr/bin/python worker.py\n'), [])
+            status.assert_not_called()
+        for inventory in ['1 unknown /usr/bin/python worker.py', '1 /usr/bin/python worker.py']:
+            with self.subTest(inventory=inventory), self.assertRaises(check.Refusal):
+                health_checks.find_gpu_tenants(inventory)
+        for threshold in [0, -1, float('nan'), float('inf')]:
+            with self.subTest(threshold=threshold), self.assertRaises(check.Refusal):
+                health_checks.find_gpu_tenants('1 100 /usr/bin/python worker.py', python_rss_gb=threshold)
+
+    def test_mac_health_reads_rss_and_uses_configured_threshold(self):
+        for threshold, pids in [(4, {10}), (8, set())]:
+            with self.subTest(threshold=threshold), \
+                    patch.object(health_checks.sys, 'platform', 'darwin'), \
+                    patch.object(health_checks.subprocess, 'run', side_effect=[
+                        SimpleNamespace(stdout='System-wide memory free percentage: 20%\n'),
+                        SimpleNamespace(stdout='10 8388608 /usr/bin/python worker.py\n')]) as commands:
+                health = health_checks.mac_health(python_rss_gb=threshold)
+                self.assertEqual(health['free_percent'], 20)
+                self.assertEqual({t['pid'] for t in health['gpu_tenants']}, pids)
+                self.assertEqual(commands.call_args.args[0],
+                                 ['/bin/ps', '-ww', '-axo', 'pid=,rss=,command='])
+
+    def test_python_launch_options_cannot_hide_named_tenants(self):
+        for options in ['-W ignore -m ', '-X dev -m ',
+                        '--check-hash-based-pycs always -m ', '-I -u -m ', '-m']:
+            with self.subTest(options=options), \
+                    patch.object(health_checks, 'read_omlx_status',
+                                 return_value={'models_loaded': 1, 'models_loading': 0}) as status:
+                tenants = health_checks.find_gpu_tenants(
+                    f'1 100 /usr/bin/python {options}omlx.server\n'
+                    f'2 100 /usr/bin/python {options}mlx_lm.server\n')
+                self.assertEqual({t['pid'] for t in tenants}, {1, 2})
+                status.assert_called_once_with()
+
+    def test_unquoted_python_executable_path_with_spaces_obeys_rss_guard(self):
+        executable = Path(self.temp.name) / 'Application Support/tools/bin/python'
+        executable.parent.mkdir(parents=True)
+        executable.touch()
+        tenants = health_checks.find_gpu_tenants(f'3 10485760 {executable} worker.py\n')
+        self.assertEqual({t['pid'] for t in tenants}, {3})
 
     def test_missing_decision_overwrites_previous_pass_with_refusal(self):
         self.run_fake([1] * 438)

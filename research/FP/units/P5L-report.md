@@ -2,6 +2,9 @@
 
 Owner: P5L / coordinator. Started 2026-10-16 on `unit/fp-P5L`.
 
+The 2026-10-19 P5Lb addendum below supersedes the original conservative process
+guard. The original P5L implementation and verification record remains historical.
+
 ## Scope and acceptance
 
 Record Gary's choice-10 decision (warmed live `developer_knowledge` search median
@@ -128,3 +131,67 @@ window and may supply a canonical lease signal for future guard refinement.
 pending coordinator execution.** No live latency value or live acceptance
 receipt was produced by this unit. No timed benchmark, host resource probe,
 model inference, GPU operation, oMLX call or Qdrant access was performed here.
+
+## P5Lb addendum — narrower GPU tenant guard (2026-10-19)
+
+Owner: P5L / coordinator. Worktree `unit/fp-P5L`, starting commit `045bbe7`.
+The pre-existing untracked refusal receipt is preserved. The main checkout and
+wiki are untouched; this existing unit report remains the durable build record.
+
+### Key decisions and reproduction
+
+- Pattern: coordinator-direct for the bounded guard change, with independent
+  cold review of wrong-reason quiet results and credential handling.
+- Grounded: existing checker, tests, refusal receipt and Huy's machine rule in
+  the P5Lb brief. This is a host-specific operational policy, not a new ML or
+  retrieval decision; no live KB/model query was needed.
+- The unchanged suite passed 23 tests. An offline reproduction with oMLX,
+  subagent MCP, KB MCP, pyright and resource_tracker launch identities returned
+  all six as tenants, confirming the reported name-only false refusals.
+- oMLX now requires `models_loaded > 0` or `models_loading > 0` from authenticated
+  `GET http://127.0.0.1:8000/api/status`. The key is read from
+  `~/.omlx/settings.json` at `auth.api_key` and never returned or printed. One
+  status read serves every oMLX PID in a snapshot. Missing/invalid counters,
+  settings or HTTP results refuse with an explicit unknown-occupancy reason.
+  A fixed localhost HTTP connection refuses redirects and never uses a proxy.
+- Generic Python workers count only above `--python-rss-gb` (default 4 GiB),
+  excluding the documented MCP/tooling launch identities. `ps` RSS is KiB;
+  comparisons use `GiB * 1024**2`, strictly greater than the threshold. This
+  is the requested proxy for residency, not direct GPU device attribution.
+- Known LM Studio, MLX and training identities remain tenants at any RSS.
+  Python options with separate values and existing executable paths containing
+  spaces preserve classification. Arbitrary prompt/search arguments do not
+  influence matching. The threshold reaches the before, after-warmup and after
+  health snapshots. Memory-pressure parsing and the 20% refusal boundary remain
+  unchanged.
+
+### Verification and remaining acceptance
+
+- `PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 FP_PYTHON=/Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python /Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python -m pytest tests/test_fp_latency.py -q`
+  → **34 passed, 31 subtests passed**. Tests include all 20 receipt PIDs with
+  the process families identified by the brief and synthetic small RSS values;
+  the receipt contains no original argv/RSS, so those values are fixtures.
+  Cases cover idle 0/0 status, loaded/loading refusal, 10 GiB Python refusal,
+  tooling allowlisting, RSS boundaries/configuration, status failure and
+  authentication, invalid counters, HTTP errors/redirects and secret suppression.
+- `git diff --check` and read-only health CLI `--help` pass. AST comparisons
+  confirm `parse_memory_pressure` and `require_quiet` are unchanged.
+- Independent cold review found and reproduced Python option parsing, spaced
+  executable parsing and bearer redirect issues. All were fixed and re-probed;
+  final review reports no remaining material findings in scope.
+- The required read-only command was attempted from this Mac worktree:
+
+  ```text
+  $ python3 scripts/fp/latency_health.py
+  REFUSED: cannot read memory_pressure or GPU tenant process inventory
+  ```
+
+  Exit 2. A separate read-only probe confirmed `memory_pressure` exits 0 and
+  `/bin/ps` raises `PermissionError` (errno 1). A separate read-only
+  localhost probe also returned `PermissionError` (errno 1). No tenant list or
+  live quiet verdict could be obtained here. The coordinator must rerun this
+  read-only command outside the sandbox to complete host verification.
+- `check-latency.sh` was not run. No benchmark, model load, process termination,
+  main-checkout write, commit, merge or push was performed. Changes remain
+  uncommitted for the coordinator; live latency acceptance still needs its
+  booked quiet slot.
