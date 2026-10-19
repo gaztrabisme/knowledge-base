@@ -2,7 +2,7 @@
   "adapter_version": "M6C-cli_adapters.py@1343025ec6caaa3833cd1c573bbb2714df7a4dea667a1a9594bc72713c1f4b24",
   "budget_caveat": "Admission reserves a 1M input + 64k output single-turn envelope. CLI controls were inspected offline, not measured in this unit. Unknown or over-envelope usage stops and fails acceptance. The coordinator must verify the CLI/provider honors this bound before extraction.",
   "calibration_sha256": "d8bcce02db0122b27b92421f1542c674deac0a6c9f7da7af484daaa984e8d813",
-  "cli_sha256": "1f04c69e1c24e4d0a716a863af0aad8fc64d49a499334c29701f073700276b99",
+  "cli_sha256": "d2da3b003dc08b88b7230469014fe3e1dc6fe94bc8f648e89b34175d30269370",
   "files_sha256": {
     "__init__.py": "d6067f4fd3dc582e89ec924b39b383c71a37726ac540a7733e5f4646c9df2cf6",
     "accept.py": "e3a6072ba8d04c099da52f85026e029f7e07213f3c2b46ffe07ec4ab6e81b03d",
@@ -10,7 +10,7 @@
     "extract.py": "4d81847a9c615d8f417b578694e433261e44a2d63cefbc7c0f284eb2912945fc",
     "requirements.txt": "1f6882b8549ad33e8a7f69b5b0e7f7cec877093e0305b62e631d0555476485f4",
     "schema.sql": "a6aab5f90b8a533ebca83a7c84eec417dfa6c613aab9aee3f95f866695126909",
-    "scope.py": "9b19a0fd19047adec3ba1f74d5a2abb2b87e08d12d14eb6b9d99f1dd09f3bf02",
+    "scope.py": "36207372fd8a81b881653cc31f54809a0258f49301cb91dd6d4e13b60bf38a05",
     "store.py": "b6af65df3fd814a2c4a497544b99683d31f607c817df8de08f50053c209d2384",
     "tools.py": "b1dfffcc41dd06bd3ba85fc188a8de99021be1f605458efa38a3d85df266230d",
     "vendor/m3_validator.py": "c6d762d46ebf75b2450404307e8b53e72a05d4318984fc877407e75185d87e3e",

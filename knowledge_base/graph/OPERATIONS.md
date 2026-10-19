@@ -18,7 +18,8 @@ Provide a JSON selection with:
   "snapshot": "fp-P6g/v1",
   "context": {"owner_scope":"gary","project_scope":"fp","privacy_scope":"owner-private"},
   "sources": [
-    {"source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","role":"answer-benefit"}
+    {"source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","role":"answer-benefit"},
+    {"source_id":"book:EXACT-TRIAL-ID","source_revision":"sha256:EXACT-HASH","role":"figure-trial"}
   ],
   "units": [
     {"unit_id":"stable-unit-id","source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","medium":"book","locator":{"kind":"legacy-chunk","chunk_id":"EXACT-CHUNK","parent_id":"EXACT-PARENT","page_mapping":"not found"}}
@@ -36,6 +37,14 @@ Optional `omissions` on each unit must describe material unavailable to extracti
 Do not label inaccessible units absent. The freezer fills content hashes and
 source-token counts by opening original catalog evidence, then computes the cap.
 The complete selected membership, rather than only positive spans, defines absence.
+
+Offline freezing also permits a pending transport review: set
+`single_request_bound_verified` to `false` and `evidence_record` to
+`PENDING coordinator`, with the current profile hash. The freezer validates and
+hashes membership and computes the cap, while recording the pending review.
+Extraction still refuses that scope, even when its SHA-256 is supplied.
+After verification, freeze a new scope file with the evidence record and obtain
+approval of its new hash; never edit an approved frozen file in place.
 
 The profile contains byte pins for the unchanged M3 prompt and validator, copied
 M6C adapter, graph code, CLI binary and M3 source tokenizer. M6C has an unborn

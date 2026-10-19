@@ -187,3 +187,8 @@ Gary said "Promote" after seeing both numbers: the pre-set gate FAIL at 0.793 (2
   - Before publishing, the coordinator corrected one wrong sentence in the release notes: the review changes are 1 query rewritten, 2 labels fixed and 1 dropped.
   - `r_u9.sh` PASS. Release `data-v9` is published with 4 assets whose SHA-256 match `manifest.json`, and main is pushed.
   - `.mcp.json` sets no `KB_COLLECTION`, so the live server follows the alias. The new "320 books" instruction text appears when each MCP server restarts.
+
+
+## [2026-10-19] build | P6i bounded graph scope frozen offline
+
+Owner: coordinator / Gary. Exact AB1 curator order retained: 14 books, 48 sections mapped to 52 parents, plus 579 parents from the three requested figure-trial books. Frozen scope: 662,382 M3 source tokens; total cap 6,141,862 provider tokens. Profile and scope freezers exit 0; graph tests 24 passed. Reopened all 631 content hashes, checked exact rational cap, pending-admission rejection and byte-identical regeneration. No network model call, extraction, main-checkout write or commit. Transport verification remains false / PENDING coordinator. Evidence and reproducible commands: [P6i report](../research/FP/units/P6i-report.md); next actions: [handoff](../research/FP/units/P6i-left.md).

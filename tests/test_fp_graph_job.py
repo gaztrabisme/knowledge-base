@@ -6,13 +6,13 @@ import pytest
 
 from knowledge_base.graph.accept import audit_run
 from knowledge_base.graph.extract import run
-from knowledge_base.graph.scope import PACKAGE, load_scope, recommend_cap, sha, verify_profile
+from knowledge_base.graph.scope import PACKAGE, freeze, load_scope, recommend_cap, sha, verify_profile
 
 
 def write_scope(tmp_path, cap=None):
     profile = json.loads((PACKAGE / 'profile.json').read_text())
     sources = [dict(source_id=f'book:fake-{i}', source_revision='sha256:' + 'a' * 64,
-                    role='answer-benefit' if i < 14 else 'deep-learning-trial') for i in range(17)]
+                    role='answer-benefit' if i < 14 else 'figure-trial') for i in range(17)]
     units = [dict(unit_id=f'u{i}', source_id=s['source_id'], source_revision=s['source_revision'],
                   content_sha256=__import__('hashlib').sha256(b'source').hexdigest(), source_tokens=1,
                   medium='book', locator={}) for i, s in enumerate(sources)]
@@ -52,6 +52,53 @@ def test_approval_hash_and_pending_scope_precede_any_request(tmp_path):
     with pytest.raises(ValueError, match='pending'):
         run(path, sha(path), tmp_path / 'run', Reader(), executor=forbidden)
     assert calls == [] and not (tmp_path / 'run').exists()
+
+
+def test_offline_freeze_with_pending_bound_still_blocks_extraction(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import knowledge_base.evidence
+    import knowledge_base.graph.scope as scope_module
+    import tokenizers
+
+    path, profile = write_scope(tmp_path)
+    selection = load_scope(path)
+    selection['transport_bound_review'].update(
+        single_request_bound_verified=False, evidence_record='PENDING coordinator')
+    tokenizer_path = tmp_path / 'tokenizer.json'
+    real_sha = sha
+    monkeypatch.setattr(scope_module, 'sha', lambda p: profile['source_tokenizer_sha256']
+                        if Path(p) == tokenizer_path else real_sha(p))
+    monkeypatch.setattr(scope_module, 'verify_profile', lambda s: profile)
+    monkeypatch.setattr(tokenizers, 'Tokenizer', SimpleNamespace(
+        from_file=lambda p: SimpleNamespace(encode=lambda *a, **k: SimpleNamespace(ids=[1]))))
+
+    class OfflineReader(Reader):
+        registry = {s['source_id']: dict(source_revision=s['source_revision'], kind='book')
+                    for s in selection['sources']}
+
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def read(self, **kwargs):
+            return dict(super().read(**kwargs), locator=kwargs['locator'])
+
+    monkeypatch.setattr(knowledge_base.evidence, 'EvidenceReader', OfflineReader)
+    frozen_path = tmp_path / 'frozen.md'
+    digest = freeze(selection, frozen_path, tokenizer_path=tokenizer_path)
+    frozen = load_scope(frozen_path, digest, ready=False)
+    assert frozen['pending'] and frozen['token_cap'] > profile['per_request_reserve']
+    assert frozen['transport_bound_review']['single_request_bound_verified'] is False
+    calls = []
+    with pytest.raises(ValueError, match='pending'):
+        run(frozen_path, digest, tmp_path / 'run', Reader(),
+            executor=lambda *args: calls.append(args))
+    assert not calls and not (tmp_path / 'run').exists()
+    with pytest.raises(ValueError, match='overwrite'):
+        freeze(selection, frozen_path, tokenizer_path=tokenizer_path)
+    frozen['sources'][-1]['role'] = 'unknown-role'
+    frozen_path.write_text('```json\n' + json.dumps(frozen) + '\n```\n')
+    with pytest.raises(ValueError, match='14 distinct'):
+        load_scope(frozen_path, ready=False)
 
 
 def test_admission_stops_before_an_indivisible_request_exceeds_cap(tmp_path):

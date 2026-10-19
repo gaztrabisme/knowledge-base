@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P6i bounded graph freeze](../research/FP/units/P6i-report.md) — 17 books, 631 parents; scope/cap frozen offline, transport-bound evidence pending.
 - [Active Work](active-work.md) — Current work in progress.
 - [v8 Technical Shelf Intake](v8-technical-shelf.md) — Intake status, validation, and the hard-link blocker.
 - [v9 C2 Intake Report](../data/intake/v9-C2-report.md) — 29-book audit, repaired front matter, parent/child totals, and acceptance evidence.

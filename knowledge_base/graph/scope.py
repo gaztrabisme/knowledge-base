@@ -30,19 +30,21 @@ def load_scope(path, approved_scope=None, *, ready=True):
         raise ValueError('unsupported scope version')
     if ready and (scope['status'] != 'frozen-for-approval' or scope['pending']):
         raise ValueError('scope is pending: ' + '; '.join(scope['pending']))
-    if ready:
+    # A frozen membership can await transport review. Validate its structure even
+    # offline; only extraction readiness requires the coordinator's attestation.
+    if ready or scope['status'] == 'frozen-for-approval':
         context = scope.get('context', {})
         if set(context) != {'owner_scope','project_scope','privacy_scope'} or any(not isinstance(v,str) or not v for v in context.values()) or context['privacy_scope'] not in ('owner-private','project-private'):
             raise ValueError('scope needs exact owner/project/privacy context')
         if not scope.get('scope_id') or not scope.get('snapshot'):
             raise ValueError('named scope and snapshot required')
         review = scope.get('transport_bound_review', {})
-        if not review.get('reviewer') or not review.get('evidence_record') or review.get('profile_sha256') != scope['profile_sha256'] or review.get('single_request_bound_verified') is not True:
+        if ready and (not review.get('reviewer') or not review.get('evidence_record') or review.get('profile_sha256') != scope['profile_sha256'] or review.get('single_request_bound_verified') is not True):
             raise ValueError('coordinator transport-bound verification required before extraction')
         if type(scope['token_cap']) is not int or scope['token_cap'] <= 0:
             raise ValueError('positive integer token cap required')
         sources, units = scope['sources'], scope['units']
-        if len({s['source_id'] for s in sources}) != len(sources) or len([s for s in sources if s['role']=='answer-benefit']) != 14 or len([s for s in sources if s['role']=='deep-learning-trial']) != 3:
+        if len(sources) != 17 or len({s['source_id'] for s in sources}) != 17 or len([s for s in sources if s['role']=='answer-benefit']) != 14 or len([s for s in sources if s['role']=='figure-trial']) != 3:
             raise ValueError('scope needs 14 distinct answer works plus three distinct trial books')
         if not units or len({u['unit_id'] for u in units}) != len(units):
             raise ValueError('nonempty distinct frozen units required')
@@ -107,12 +109,15 @@ def freeze(selection, output, catalog=None, records=None, tokenizer_path=None):
     result = dict(selection)
     result.update(schema_version='fp-graph-scope/v1', status='frozen-for-approval', pending=[],
                   profile_sha256=sha(profile_path), calibration_sha256=sha(REPO / 'research/FP/units/P6g-calibration.json'))
+    review = result.get('transport_bound_review') or {}
+    if not review.get('reviewer') or not review.get('evidence_record') or review.get('profile_sha256') != result['profile_sha256'] or review.get('single_request_bound_verified') is not True:
+        result['pending'].append('Coordinator transport-bound verification for the exact frozen profile; extraction is blocked.')
     # Selection must name each original, revision and unit. No inferred curator choices.
     with EvidenceReader(catalog, records=records) as reader:
         for s in result['sources']:
             if reader.registry[s['source_id']]['source_revision'] != s['source_revision']:
                 raise ValueError('source revision differs from catalog')
-            if s['role'] == 'deep-learning-trial' and reader.registry[s['source_id']]['kind'] != 'book':
+            if s['role'] == 'figure-trial' and reader.registry[s['source_id']]['kind'] != 'book':
                 raise ValueError('trial source must be a book')
         for u in result['units']:
             ev = reader.read(source_id=u['source_id'], locator=u['locator'], revision=u['source_revision'])
@@ -124,6 +129,9 @@ def freeze(selection, output, catalog=None, records=None, tokenizer_path=None):
     result['budget'] = recommend_cap(result['units'], calibration, profile['per_request_reserve'])
     result['token_cap'] = result['budget']['recommendation']
     text = '# P6 — frozen bounded cloud extraction scope\n\n'
+    if result['pending']:
+        text += '**Status: frozen, extraction pending the transport-bound record.**\n\n'
+    text += f"Frozen M3 source tokens: {sum(u['source_tokens'] for u in result['units']):,}; total provider-token cap: {result['token_cap']:,}.\n\n"
     text += 'Coordinator: put this exact file before Gary before extraction. Approval is its SHA-256. Any edit invalidates approval.\n\n'
     text += 'Token cap counts all provider input (including cache reads/writes) and output. No retries, fallback or second-check requests are included. Stop before an indivisible request cannot be reserved; unknown usage stops the job.\n\n'
     text += '```json\n' + json.dumps(result, indent=2, ensure_ascii=False) + '\n```\n'
@@ -131,7 +139,7 @@ def freeze(selection, output, catalog=None, records=None, tokenizer_path=None):
     if output.exists():
         raise ValueError('refusing to overwrite scope; write a new file and submit its hash')
     output.write_text(text)
-    load_scope(output)
+    load_scope(output, ready=False)
     verify_profile(result)
     return sha(output)
 
