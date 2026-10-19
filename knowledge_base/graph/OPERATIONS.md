@@ -2,10 +2,10 @@
 
 This optional package never imports search, embedding or configuration code.
 DuckDB is authoritative; read handles use `read_only=True` and never create a
-database. Install `requirements.txt` in the coordinator's chosen Python environment.
-Set `FP_GRAPH_PYTHON` for the shell entry points. The current default Python lacks
-DuckDB; local tests used the already installed LitGraph Python environment in
-read-only fashion with bytecode writing disabled. Its files were not changed.
+database. Run `uv sync` in the knowledge-base worktree to install the project's
+dependencies, including DuckDB 1.5.4. Run the Python commands below with
+`uv run python -B` and set `FP_GRAPH_PYTHON="$PWD/.venv/bin/python"` for the shell
+entry points. The baseline checker uses its separately pinned Python runtime.
 
 ## Freeze an explicit curator selection
 

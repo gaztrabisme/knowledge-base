@@ -165,7 +165,7 @@ def main():
             load_scope(args.scope, args.approved_scope)
     except (ValueError, KeyError, OSError) as exc:
         failures.append(str(exc))
-    missing_deps = [name for name in ('duckdb','pytest') if importlib.util.find_spec(name) is None]
+    missing_deps = [name for name in ('pytest',) if importlib.util.find_spec(name) is None]
     if missing_deps:
         pending.append('Python dependencies in selected interpreter: ' + ', '.join(missing_deps))
         pending.append('offline software/schema/quarantine/C078 regression tests in prepared Python environment')
@@ -219,7 +219,7 @@ def main():
                     count = c078(args.c078_fixtures, GraphTools(store, reader), args.approved_scope)
                     print(f'PASS: {count} independently labeled C078 source fixtures')
                 print(f'PASS: {trusted} trusted exact quotes reopened through catalog')
-        except (ValueError, KeyError, OSError, ImportError) as exc:
+        except (ValueError, KeyError, OSError) as exc:
             failures.append(str(exc))
     if not args.c078_fixtures:
         pending.append('12 known-present + 12 independently checked no-support labels + 12 incomplete-scope source probes')

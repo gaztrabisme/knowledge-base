@@ -89,7 +89,7 @@ revision, profile, transport-bound or cap edit requires a new approval hash.
   "sources": [],
   "units": [],
   "token_cap": null,
-  "profile_sha256": "c1d794f62a882960da4bcd771e149504d09b64e00ca5b1875c0b06d7c8ff5542",
+  "profile_sha256": "1e100512f4ee472a16fe17fb558c846060929cd0e4356e087eb4187c32cd3d38",
   "calibration_sha256": "d8bcce02db0122b27b92421f1542c674deac0a6c9f7da7af484daaa984e8d813",
   "requested_composition": {
     "answer_benefit_works": 14,
