@@ -1,0 +1,539 @@
+```json
+{
+  "packet": "P5F deep-learning figure trial: fresh visually dependent questions",
+  "author": {
+    "role": "specified Fable 5.1 author (research/FP/units/P5F-trial.md, Frozen authoring and review)",
+    "model": "Claude Fable 5.1",
+    "model_id": "claude-fable-5-1",
+    "session": "claude -p non-interactive, 2026-10-16"
+  },
+  "method": {
+    "inputs": "Only the three original PDFs listed in research/FP/units/P5F/originals.json, read-only. SHA-256 of each file recomputed at the start of the session and matched originals.json.",
+    "not_consulted": "M2 queries, retrieval output, labels from other studies, wiki, Library, .cache, secrets. No retrieval or embeddings were run. No project files were modified.",
+    "tools": "PyMuPDF 1.27.2 (fitz) under python3 3.11 to render pages and crops to /private/tmp/p5f-render/ and to extract page text; images inspected visually. Rectangles are in PDF points, page coordinate origin top-left, as reported by page.get_image_info / get_drawings on the physical page.",
+    "page_numbering": "answer_pages and figures[].page are physical 1-based PDF page indices, not printed folios.",
+    "pages_inspected": {
+      "book:understanding-deep-learning": [42, 46, 58, 101, 144, 178, 190, 205, 210, 215, 227, 258, 326, 345, 365, 390, 393, 428],
+      "book:generative-deep-learning": [59, 69, 73, 90, 93, 99, 112, 130, 138, 146, 159, 161, 170, 197, 202, 235, 236, 274, 285, 298, 312],
+      "book:strengthening-deep-neural-networks": [29, 47, 56, 73, 74, 77, 79, 97, 98, 103, 109, 119, 125, 145, 152, 157, 158, 185, 192, 200, 211, 214, 232]
+    },
+    "pages_used_in_labels": {
+      "book:understanding-deep-learning": [42, 144, 178, 205, 210, 258, 390, 428],
+      "book:generative-deep-learning": [99, 130, 146, 159, 161, 197, 274, 298],
+      "book:strengthening-deep-neural-networks": [29, 56, 97, 125, 145, 192, 211, 232]
+    },
+    "validation": "Packet checked by script against the PDFs: 24 questions, 8 per book, unique ids, every original_sha256 matches the file, every page within page_count, every figure rectangle inside the page bounds, every printed_label and every supporting_spans text found verbatim in the extracted text of its page (whitespace-normalized). 0 errors."
+  },
+  "sources": [
+    {
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "page_count": 541,
+      "page_size_points": [612, 792]
+    },
+    {
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "page_count": 330,
+      "page_size_points": [504, 661.5]
+    },
+    {
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "page_count": 247,
+      "page_size_points": [504, 661.46]
+    }
+  ],
+  "questions": [
+    {
+      "id": "P5F-UDL-01",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning figure that builds a shallow network's output from three hidden units step by step (Figure 3.3), which of the three pre-activation lines in panels a-c has a negative slope, and at roughly what input value x does each of the three ReLU-clipped hidden units in panels d-f switch between zero and active?",
+      "answer_pages": [42],
+      "figures": [{"page": 42, "printed_label": "Figure 3.3", "rectangle": [134, 137, 515, 599]}],
+      "required_visual_facts": [
+        "Panel c (the dark gray line labelled theta_30 + theta_31 x) is the only one of a-c with a negative slope; panels a (orange) and b (cyan) slope upward.",
+        "Panel d: h1 (orange) is zero for x below about 0.5 and rises for larger x.",
+        "Panel e: h2 (cyan) is zero for x below about 1.0 and rises for larger x.",
+        "Panel f: h3 (dark gray) is positive for x below about 1.5 and zero above it."
+      ],
+      "gold_answer": "The third line (panel c, dark gray, theta_30 + theta_31 x) slopes downward; the other two slope upward. After the ReLU, h1 turns on at about x = 0.5 (zero to the left), h2 turns on at about x = 1.0 (zero to the left), and h3 is active to the left and clipped to zero for x above about 1.5. These three joints at about 0.5, 1.0 and 1.5 produce the four linear regions of the summed output in panel j.",
+      "supporting_spans": [
+        {"page": 42, "text": "a–c) The input x is passed through three linear functions, each with a different y-intercept θ•0 and slope θ•1."},
+        {"page": 42, "text": "d–f) Each line is passed through the ReLU activation function"},
+        {"page": 42, "text": "Each of the four linear regions corresponds to a different activation pattern in the hidden units. In the shaded region, h2 is inactive (clipped), but h1 and h3 are both active."}
+      ],
+      "visually_dependent_reason": "The caption never says which line slopes downward or where the joints fall; the slopes, the joint positions on the x-axis and which side of each joint is clipped can only be read from the plotted curves."
+    },
+    {
+      "id": "P5F-UDL-02",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning double-descent figure (Figure 8.10), for the MNIST-1D experiment with 15% label noise, roughly what peak test error is reached and at about what hidden layer size does the peak occur, and how does this differ from the no-label-noise panel beside it?",
+      "answer_pages": [144],
+      "figures": [{"page": 144, "printed_label": "Figure 8.10", "rectangle": [134, 137, 515, 478]}],
+      "required_visual_facts": [
+        "Panel b (MNIST-1D 15% label noise): the orange test curve rises to a peak of about 50% error at the vertical dashed line, which sits at a hidden layer size of roughly 70 on an axis that runs 0 to 400.",
+        "Panel b: after the peak the test error falls again to about 35% at a hidden layer size of 400.",
+        "Panel a (no label noise): the orange test curve has no peak; it falls monotonically from about 70% to about 25% as hidden layer size grows, and the dashed line again sits near 70."
+      ],
+      "gold_answer": "With 15% label noise (panel b) the test error climbs to a peak of roughly 50% at the dashed line, around a hidden layer size of 70, and then falls back to about 35% by size 400. Without label noise (panel a) there is no such bump: the test error only decreases, from about 70% down to about 25%, with the dashed interpolation line in the same place near 70 hidden units.",
+      "supporting_spans": [
+        {"page": 144, "text": "The training error decreases to zero as the number of parameters approaches the number of training examples (vertical dashed line)."},
+        {"page": 144, "text": "The test error shows the predicted bias/variance trade-off; it decreases as the capacity increases but then increases again as we near the point where the training data is exactly memorized. However, it subsequently decreases again and ultimately reaches a better performance level."}
+      ],
+      "visually_dependent_reason": "The caption describes the qualitative rise and fall but gives no error percentages or hidden-layer sizes; the peak value, its position relative to the dashed line and the end values must be read off the plotted axes."
+    },
+    {
+      "id": "P5F-UDL-03",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning figure on stride, kernel size and dilation in 1D convolution (Figure 10.3), which input positions are shaded as contributing to the highlighted output in the dilated-convolution panel, and what does the orange '0' at the top of the first panel represent?",
+      "answer_pages": [178],
+      "figures": [{"page": 178, "printed_label": "Figure 10.3", "rectangle": [134, 137, 515, 314]}],
+      "required_visual_facts": [
+        "Panel d (Size = 3, Stride = 1, Dilation = 2): inputs x3, x5 and x7 are shaded gray and feed weights omega_1, omega_2, omega_3 respectively; the shaded output is z5.",
+        "Panel a (Size = 3, Stride = 2, Dilation = 1): an orange '0' is drawn above x1 and multiplied by omega_1, while x1 and x2 feed omega_2 and omega_3, giving output z1; the zero is a padding value outside the input.",
+        "Panel c (Size = 5): inputs x2 through x6 are shaded and produce z4."
+      ],
+      "gold_answer": "In panel d (dilation 2) the highlighted output z5 is computed from every other input: x3, x5 and x7 (shaded), multiplied by the three weights omega_1, omega_2, omega_3, so the kernel skips x4 and x6. In panel a the orange '0' above x1 is a zero-padding value: output z1 is the weighted sum of the padded 0, x1 and x2, because there is no input before x1.",
+      "supporting_spans": [
+        {"page": 178, "text": "d) In dilated or atrous convolution (from the French “à trous” – with holes), we intersperse zeros in the weight vector to allow us to combine information over a large area using fewer weights."},
+        {"page": 178, "text": "Zero-padding assumes the input is zero outside its valid range"}
+      ],
+      "visually_dependent_reason": "The caption explains dilation in words but does not say which concrete input indices feed which output, nor that the first panel draws a padded zero; those index assignments and the orange zero are only in the diagram."
+    },
+    {
+      "id": "P5F-UDL-04",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning figure on the order of operations in residual blocks (Figure 11.5), how many layers are drawn inside the residual block of the third panel, in what order, and which color is used for the linear layers versus the ReLU layers?",
+      "answer_pages": [205],
+      "figures": [{"page": 205, "printed_label": "Figure 11.5", "rectangle": [92, 138, 278, 263]}],
+      "required_visual_facts": [
+        "Panel c contains four boxes in sequence: ReLU, Linear, ReLU, Linear, with the skip connection bypassing all four and joining at a circled plus.",
+        "Linear boxes are drawn in orange; ReLU boxes are drawn in cyan/teal, consistently across panels a-c.",
+        "Panel b starts with a Linear box outside the skip path, then ReLU and Linear inside it."
+      ],
+      "gold_answer": "Panel c shows four layers inside the skip connection, in the order ReLU, Linear, ReLU, Linear, ending with the addition. Linear layers are orange boxes and ReLU layers are cyan boxes throughout the figure. (Panel b, by contrast, has a Linear layer before the block and only ReLU then Linear inside it.)",
+      "supporting_spans": [
+        {"page": 205, "text": "c) In practice, it’s common for a residual block to contain several network layers."},
+        {"page": 205, "text": "Sometimes there may be several layers of processing within the residual block (figure 11.5c), but these usually terminate with a linear transformation."}
+      ],
+      "visually_dependent_reason": "The caption and text say only 'several network layers'; the count of four, their exact alternation, and the color coding are visible only in the drawing."
+    },
+    {
+      "id": "P5F-UDL-05",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning diagram of ResNet blocks (Figure 11.7), by what factor does the bottleneck block's first 1x1 convolution change the channel count according to the labels under the diagram, and how many batch-normalization/ReLU pairs precede convolutions in that bottleneck block?",
+      "answer_pages": [210],
+      "figures": [{"page": 210, "printed_label": "Figure 11.7", "rectangle": [133, 165, 515, 300]}],
+      "required_visual_facts": [
+        "Panel b carries the label 'Reduce channels by factor of four' under the first Conv 1x1 and 'Increase channels by factor of four' under the last Conv 1x1.",
+        "Panel b has three BN -> ReLU pairs (orange BN, cyan ReLU), one immediately before each of Conv 1x1, Conv 3x3 and Conv 1x1.",
+        "Panel a has two BN -> ReLU pairs, each followed by a Conv 3x3."
+      ],
+      "gold_answer": "The labels under panel b state that the first 1x1 convolution reduces the channels by a factor of four and the final 1x1 convolution increases them by a factor of four again. There are three BN-then-ReLU pairs in the bottleneck block, one before each of the three convolutions (1x1, 3x3, 1x1); the standard block in panel a has two such pairs, one before each 3x3 convolution.",
+      "supporting_spans": [
+        {"page": 210, "text": "It contains three convolutions. The first 1×1 convolution reduces the number of channels."},
+        {"page": 210, "text": "A final 1×1 convolution increases the number of channels again so that it can be added back to the input."},
+        {"page": 210, "text": "a batch normalization operation, followed by an activation function, and a 3×3 convolutional layer. Then, this sequence is repeated."}
+      ],
+      "visually_dependent_reason": "The factor of four appears only as text inside the figure, not in the caption or body; the count of BN/ReLU pairs in the bottleneck must be read from the sequence of boxes."
+    },
+    {
+      "id": "P5F-UDL-06",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning figure on properties of the adjacency matrix for an eight-node example graph (Figure 13.4), which node has the most edges, how many ones appear in its row of the adjacency matrix A, and what is its diagonal entry in the squared matrix A^2?",
+      "answer_pages": [258],
+      "figures": [{"page": 258, "printed_label": "Figure 13.4", "rectangle": [141, 138, 504, 295]}],
+      "required_visual_facts": [
+        "In panel a, node 5 is connected to nodes 2, 3, 4, 6 and 8 (five edges), more than any other node.",
+        "In panel b, row 5 of A reads 0 1 1 1 0 1 0 1, i.e. five ones.",
+        "In panel c, the diagonal entry at position (5,5) of A^2 is 5, the largest diagonal value; node 6 is highlighted in cyan in panel a and its A^2 x entry in panel f is 3."
+      ],
+      "gold_answer": "Node 5 has the highest degree: it is joined to nodes 2, 3, 4, 6 and 8. Its row of A (row 5) contains five ones, 0 1 1 1 0 1 0 1, and the corresponding diagonal entry of A^2 is 5 (the number of length-two walks from node 5 back to itself, one per neighbour).",
+      "supporting_spans": [
+        {"page": 258, "text": "Position (m, n) of the squared adjacency matrix A2 contains the number of walks of length two from node m to node n."},
+        {"page": 258, "text": "matrix where entry (m, n) is set to one if there is an edge between nodes m and n"}
+      ],
+      "visually_dependent_reason": "The caption discusses node six only; identifying the highest-degree node, counting its edges and reading its A and A^2 entries requires looking at the drawn graph and the printed matrices."
+    },
+    {
+      "id": "P5F-UDL-07",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning Markov decision process figure with the penguin on a 4x4 ice grid (Figure 19.3), when the agent is in state 6 and takes action 1 (up), which next state receives probability 0.5 and which states share the remaining probability, as printed in the transition vectors of panel c?",
+      "answer_pages": [390],
+      "figures": [{"page": 390, "printed_label": "Figure 19.3", "rectangle": [85, 405, 515, 540]}],
+      "required_visual_facts": [
+        "Panel b labels the four actions 1 (up), 2 (right), 3 (down), 4 (left) around a directional pad.",
+        "Panel c, first vector Pr(s_{t+1} | s_t = 6, a_t = 1): entry 2 is 0.5 and entries 5, 7 and 10 are each 0.17; all other entries are 0.",
+        "The other three vectors move the 0.5 to state 7 (action 2), state 10 (action 3) and state 5 (action 4), with 0.17 on the remaining three neighbours."
+      ],
+      "gold_answer": "For action 1 (up) from state 6, the printed vector puts 0.5 on state 2 (the square above 6) and 0.17 each on states 5, 7 and 10, the other three neighbours; every other state is 0. The same pattern shifts for the other actions: 0.5 goes to state 7 for action 2, state 10 for action 3 and state 5 for action 4.",
+      "supporting_spans": [
+        {"page": 390, "text": "b) Here, the four actions correspond to moving up, right, down, and left. c) For any state (here, state 6), the action changes the probability of moving to the next state. The penguin moves in the intended direction with 50% probability, but the ice is slippery, so it may slide to one of the other adjacent positions with equal probability."}
+      ],
+      "visually_dependent_reason": "The caption gives the 50% rule in words but not the state numbering, which neighbours are adjacent to state 6, or the printed 0.17 values; these must be read from the grid numbering and the column vectors in panel c."
+    },
+    {
+      "id": "P5F-UDL-08",
+      "source_id": "book:understanding-deep-learning",
+      "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+      "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+      "question": "In the Understanding Deep Learning grokking figure (Figure 20.13), how many initialization radii are plotted, and for the largest one roughly at what training step does the training error (dashed) collapse compared with the step at which the test error (solid) finally falls?",
+      "answer_pages": [428],
+      "figures": [{"page": 428, "printed_label": "Figure 20.13", "rectangle": [330, 280, 520, 400]}],
+      "required_visual_facts": [
+        "Five curve pairs are labelled 2 x r_he, 4 x r_he, 6 x r_he, 8 x r_he and 10 x r_he; the legend marks dashed = Train, solid = Test; the x-axis is logarithmic from 100 to 100000 training steps.",
+        "For 10 x r_he (cyan): the dashed training curve drops from about 90% error to near zero between roughly 1,000 and 5,000 steps.",
+        "For 10 x r_he: the solid test curve stays near 90% until roughly 20,000-30,000 steps and only approaches about 10% by 100,000 steps.",
+        "For 2 x r_he (dark): the solid test curve sits near 10% error for the whole run while its dashed training curve is near zero."
+      ],
+      "gold_answer": "Five radii are plotted: 2, 4, 6, 8 and 10 times r_he. For 10 x r_he the dashed training error collapses to near zero at a few thousand steps (roughly between 1,000 and 5,000), whereas the solid test error stays near 90% until roughly 20,000-30,000 steps and only comes down toward about 10% near 100,000 steps, a lag of more than an order of magnitude on the log axis. The smallest radius, 2 x r_he, shows no such lag and sits at roughly 10% test error throughout.",
+      "supporting_spans": [
+        {"page": 428, "text": "ℓ2 norm (radius) is considerably larger than is specified by He initialization, training takes longer (dashed lines), and generalization takes much longer (solid lines)."},
+        {"page": 428, "text": "the time taken for the norm of the weights to decrease back to the Goldilocks zone."}
+      ],
+      "visually_dependent_reason": "The caption states the qualitative lag but gives neither the number of radii nor any step counts; the labels 2x-10x r_he, the dashed/solid legend and the positions on the log axis are only in the plot."
+    },
+    {
+      "id": "P5F-GDL-01",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning sidebar figure of one-dimensional normal distributions (Figure 3-12), which curve is centred away from zero and with what mean and variance, and which curve has the tallest peak and roughly how high does it reach?",
+      "answer_pages": [99],
+      "figures": [{"page": 99, "printed_label": "Figure 3-12", "rectangle": [123, 265, 381, 427]}],
+      "required_visual_facts": [
+        "Four curves with legend entries: blue mu=0 sigma^2=0.2; red mu=0 sigma^2=1.0; orange mu=0 sigma^2=5.0; green mu=-2 sigma^2=0.5.",
+        "The green curve is the only one centred off zero, peaking at x = -2 with a height of about 0.55.",
+        "The blue curve (sigma^2 = 0.2) is the tallest, peaking at about 0.9 on the f(x) axis at x = 0; the red standard normal peaks at about 0.4 and the orange at about 0.18."
+      ],
+      "gold_answer": "The green curve is centred at x = -2 (mean -2, variance 0.5) and reaches about 0.55. The tallest curve is the blue one with mean 0 and variance 0.2, peaking at roughly 0.9 at x = 0; the red standard normal peaks near 0.4 and the flat orange curve (variance 5) near 0.18.",
+      "supporting_spans": [
+        {"page": 99, "text": "Figure 3-12 shows several normal distributions in one dimension, for different values of the mean and variance. The red curve is the standard normal—the normal distribution with mean equal to 0 and variance equal to 1."}
+      ],
+      "visually_dependent_reason": "The text names only the red curve; the other curves' colours, parameters, centres and peak heights come from the plotted legend and axes."
+    },
+    {
+      "id": "P5F-GDL-02",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning plot of GAN loss and accuracy during training (Figure 4-8), which curve rises over the 2000 batches in the loss panel and to roughly what value, and where does the generator's accuracy curve settle in the accuracy panel?",
+      "answer_pages": [130],
+      "figures": [{"page": 130, "printed_label": "Figure 4-8", "rectangle": [79, 348, 425, 505]}],
+      "required_visual_facts": [
+        "Legend: green = discriminator (real), red = discriminator (fake), black = discriminator (average of real & fake), orange = generator.",
+        "Loss panel: the orange generator curve rises from about 0.7 near batch 250 to roughly 1.25-1.5 by batch 2000, while the green, red and black discriminator curves drift down to about 0.5-0.6.",
+        "Accuracy panel: the orange generator curve falls to and stays around 0.1-0.2, while the discriminator curves settle around 0.7-0.8."
+      ],
+      "gold_answer": "Only the orange generator loss rises, climbing from about 0.7 to roughly 1.3-1.5 by batch 2000, while the three discriminator loss curves (green real, red fake, black average) drift down to about 0.5-0.6. In the accuracy panel the generator's orange curve drops to about 0.1-0.2 and stays there, whereas the discriminator accuracies settle around 0.7-0.8.",
+      "supporting_spans": [
+        {"page": 130, "text": "After a suitable number of epochs, the discriminator and generator will have found an equilibrium that allows the generator to learn meaningful information from the discriminator and the quality of the images will start to improve (Figure 4-8)."}
+      ],
+      "visually_dependent_reason": "Neither caption nor text gives any loss or accuracy values or says which curve rises; the direction, magnitude and colour assignment can only be read from the plots and their legend."
+    },
+    {
+      "id": "P5F-GDL-03",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning WGAN-GP loss figure (Figure 4-18), roughly what starting value does the gradient penalty loss have and how quickly does it fall, and in the Wasserstein loss panel which critic curve peaks above +100 and around which batch?",
+      "answer_pages": [146],
+      "figures": [{"page": 146, "printed_label": "Figure 4-18", "rectangle": [79, 320, 425, 497]}],
+      "required_visual_facts": [
+        "Right panel (gradient penalty loss, blue): starts near 11 at batch 0 and drops below about 1 within the first few hundred batches, then stays near 0.2 to batch 2500.",
+        "Left panel (wasserstein loss): the red critic (fake) curve rises to a peak of roughly +100-130 around batch 250-350 and then decays toward 0 by batch 2000.",
+        "Left panel: the green critic (real) curve dips to about -200 to -250 in the first ~100 batches and the orange generator curve follows a similar negative trajectory; the black average stays near 0."
+      ],
+      "gold_answer": "The gradient penalty (blue, right panel) starts at about 11 and collapses to under 1 within a few hundred batches, then holds near 0.2. In the Wasserstein-loss panel the red 'critic (fake)' curve is the one that climbs above +100, peaking around batch 300 before decaying toward 0; the green 'critic (real)' curve starts near -200 to -250 and recovers toward 0, with the black average near zero throughout.",
+      "supporting_spans": [
+        {"page": 146, "text": "the loss functions of both the discriminator and generator are highly stable and"},
+        {"page": 146, "text": "Figure 4-18. WGAN-GP loss"}
+      ],
+      "visually_dependent_reason": "The text says only that losses are stable and convergent; the starting values, peak values, batch positions and colour-to-curve mapping exist only in the plots."
+    },
+    {
+      "id": "P5F-GDL-04",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning U-Net architecture diagram for the CycleGAN generator (Figure 5-6), what is the tensor shape at the bottom of the U, how many skip connections are drawn, and how are the downsampling and upsampling layers colour-coded?",
+      "answer_pages": [159],
+      "figures": [{"page": 159, "printed_label": "Figure 5-6", "rectangle": [79, 111, 425, 392]}],
+      "required_visual_facts": [
+        "The bottom layer is labelled 8 x 8 x 256; the chain runs 128x128x3 -> 64x64x32 -> 32x32x64 -> 16x16x128 -> 8x8x256 and back up through 16x16x128, 32x32x64, 64x64x32 to 128x128x3.",
+        "Three dotted grey arrows labelled 'skip connections' link the 64x64x32, 32x32x64 and 16x16x128 downsampling layers to their same-shaped upsampling counterparts.",
+        "Downsampling layers are green bars (labelled DOWNSAMPLING); upsampling layers are orange/peach bars (labelled UPSAMPLING); the input is an oranges photo and the output an apples photo."
+      ],
+      "gold_answer": "The bottleneck at the bottom of the U is 8 x 8 x 256. Three skip connections are drawn, joining the 64x64x32, 32x32x64 and 16x16x128 layers on the way down to the same-shaped layers on the way up. Downsampling layers are green and upsampling layers are orange; the input image (128x128x3) is a crate of oranges and the output is apples.",
+      "supporting_spans": [
+        {"page": 159, "text": "In a similar manner to a variational autoencoder, a U-Net consists of two halves: the downsampling half, where input images are compressed spatially but expanded channel-wise, and an upsampling half, where representations are expanded spatially while the number of channels is reduced."},
+        {"page": 159, "text": "However, unlike in a VAE, there are also skip connections between equivalently shaped layers in the upsampling and downsampling parts of the network."}
+      ],
+      "visually_dependent_reason": "The text explains the U-Net in general terms; the concrete shapes, the number of skip connections and the colour coding are only in the diagram."
+    },
+    {
+      "id": "P5F-GDL-05",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning figure comparing four normalization methods as shaded cubes (Figure 5-7), which method's blue region spans the whole batch axis N for a single channel, and which method shades only a single column of the cube?",
+      "answer_pages": [161],
+      "figures": [{"page": 161, "printed_label": "Figure 5-7", "rectangle": [81, 200, 423, 294]}],
+      "required_visual_facts": [
+        "Each cube has axes labelled H,W (vertical), C (front-left) and N (front-right).",
+        "Batch Norm: the blue slab is one channel wide (one column along C) but extends across the full N axis and full H,W.",
+        "Layer Norm: the blue slab spans all of C and all of H,W for one position on N.",
+        "Instance Norm: blue is a single vertical column (one C, one N, all H,W).",
+        "Group Norm: blue covers a group of a few adjacent channels for one N."
+      ],
+      "gold_answer": "Batch Norm is the one whose blue region runs across the whole N (batch) axis for a single channel. Instance Norm shades only a single column: one channel, one batch element, all spatial positions. (Layer Norm shades all channels for one batch element; Group Norm shades a block of a few channels for one batch element.)",
+      "supporting_spans": [
+        {"page": 161, "text": "Here, N is the batch axis, C is the channel axis, and (H, W) represent the spatial axes. The cube therefore represents the input tensor to the normalization layer. Pixels colored blue are normalized by the same mean and variance (calculated over the values of these pixels)."}
+      ],
+      "visually_dependent_reason": "The text defines the axes but does not say which cube is shaded how; the extent of the blue region along N and C must be seen."
+    },
+    {
+      "id": "P5F-GDL-06",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning LSTM cell diagram (Figure 6-8), which numbered step sits on the cell-state line running from C_{t-1} to C_t, and which two products feed into it according to the wiring?",
+      "answer_pages": [197],
+      "figures": [{"page": 197, "printed_label": "Figure 6-8", "rectangle": [79, 59, 425, 395]}],
+      "required_visual_facts": [
+        "The box numbered 4 sits on the horizontal C_{t-1} -> C_t line.",
+        "To its left on that line is a circled multiplication where f_t (from box 1, under the 'forget' icon) multiplies C_{t-1}.",
+        "From above, a second circled multiplication combines i_t (box 2) and C-tilde_t (box 3) and feeds down into box 4.",
+        "Boxes 5 and 6 sit on the branch to the right: o_t from box 5 enters box 6, which also takes the cell state and outputs h_t."
+      ],
+      "gold_answer": "Step 4 (C_t = f_t * C_{t-1} + i_t * C-tilde_t) is the box on the cell-state line. It receives the product of the forget-gate output f_t (step 1) with C_{t-1}, drawn as a circled x on the line to its left, and the product of the input-gate output i_t (step 2) with the candidate C-tilde_t (step 3), drawn as a circled x above it. Steps 5 and 6 then form h_t from o_t and the new cell state on the right-hand branch.",
+      "supporting_spans": [
+        {"page": 197, "text": "The resulting vector, ft, has a length equal to the number of units in the cell and contains values between 0 and 1 that determine how much of the previous cell state, Ct–1, should be retained."},
+        {"page": 197, "text": "The hidden state is updated in six steps:"}
+      ],
+      "visually_dependent_reason": "The text lists the six equations but not where each box sits in the diagram or how the multiplications are wired; the placement on the cell-state line and the two incoming products are only visible in the drawing."
+    },
+    {
+      "id": "P5F-GDL-07",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning plot of mu and log_var across the 32 latent dimensions of a World Models VAE observation (Figure 8-10), at which dimension does the orange log_var line reach its minimum and roughly what value is it, and what is the blue mu line doing at that same dimension?",
+      "answer_pages": [274],
+      "figures": [{"page": 274, "printed_label": "Figure 8-10", "rectangle": [79, 59, 425, 307]}],
+      "required_visual_facts": [
+        "The orange log_var line dips to about -5.2 at dimension 4, the lowest point on the plot (y-axis runs from about -5 to 1).",
+        "At dimension 4 the blue mu line is near its maximum, about 1.0.",
+        "A second deep orange dip of about -3.9 occurs at dimension 24, where blue mu is about -1.7; most other dimensions have both lines near 0."
+      ],
+      "gold_answer": "log_var (orange) bottoms out at dimension 4, at about -5. At that same dimension mu (blue) is near its highest value, about 1. The next-deepest log_var dip is about -3.9 at dimension 24, where mu is about -1.7; elsewhere both lines hover near zero.",
+      "supporting_spans": [
+        {"page": 274, "text": "Figure 8-10. A plot of mu (blue line) and log_var (orange line) for each of the 32 dimensions of a particular observation"},
+        {"page": 274, "text": "for example, z[4] controls the immediate left/right direction of the track nearest the car and z[7] controls the sharpness of the approaching left turn."}
+      ],
+      "visually_dependent_reason": "The caption identifies the colours only; the location and depth of the minimum and the value of mu there must be read off the plotted lines and axes."
+    },
+    {
+      "id": "P5F-GDL-08",
+      "source_id": "book:generative-deep-learning",
+      "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+      "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+      "question": "In the Generative Deep Learning reproduction of the Transformer architecture diagram (Figure 9-2), into which decoder sub-layer does the encoder stack's output feed, how many arrows carry it, and which decoder attention block is labelled as masked?",
+      "answer_pages": [298],
+      "figures": [{"page": 298, "printed_label": "Figure 9-2", "rectangle": [85, 59, 419, 390]}],
+      "required_visual_facts": [
+        "The arrow leaving the top of the encoder box turns right and splits into two arrows entering the left side of the decoder's upper 'Multi-Head Attention' block (the unmasked one above 'Masked Multi-Head Attention').",
+        "That block also receives a third input from below (from the Add & Norm after the masked attention), so it has three incoming arrows in total.",
+        "The lower decoder attention block is labelled 'Masked Multi-Head Attention'; both encoder and decoder stacks are marked 'Nx'; the top of the decoder goes Linear (purple) then Softmax (green) to 'Output Probabilities'."
+      ],
+      "gold_answer": "The encoder output feeds the decoder's second attention sub-layer, the unmasked 'Multi-Head Attention' block, entering it as two arrows from the left (alongside the one arrow from the masked block below, three inputs in all). The lower decoder attention block is the one labelled 'Masked Multi-Head Attention'. Both stacks are tagged Nx, and the decoder ends in a Linear then Softmax layer producing output probabilities.",
+      "supporting_spans": [
+        {"page": 298, "text": "In the lefthand half of Figure 9-2, a set of N = 6 stacked attention layers encodes the input sentence"},
+        {"page": 298, "text": "The decoder in the righthand half of the diagram then uses this encoding to generate output words one at a time, using previous words as additional input into the model."}
+      ],
+      "visually_dependent_reason": "The text says the decoder 'uses this encoding' but not which sub-layer receives it, how many arrows, or which block is masked; this wiring is only in the diagram."
+    },
+    {
+      "id": "P5F-SDNN-01",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks adversarial-patch figure with the banana (Figure 1-5), which four class labels appear on the x-axis of each of the two classifier-output bar charts, and what colour is the dominant bar in each?",
+      "answer_pages": [29],
+      "figures": [{"page": 29, "printed_label": "Figure 1-5", "rectangle": [79, 218, 425, 436]}],
+      "required_visual_facts": [
+        "Top chart (banana alone): labels banana, slug, snail, orange; the banana bar is green and reaches almost 1.0; slug has a tiny blue bar.",
+        "Bottom chart (banana with the patch placed beside it): labels toaster, banana, piggy_bank, spaghetti_; the toaster bar is red and reaches almost 1.0; banana has a small green bar near 0.03.",
+        "The patch is a round psychedelic sticker shown at left with the caption 'place sticker on table', placed on the table to the left of the banana in the lower input image."
+      ],
+      "gold_answer": "Top chart: banana, slug, snail, orange, with a tall green banana bar near 1.0 (slug shows only a sliver). Bottom chart: toaster, banana, piggy_bank, spaghetti_, with a tall red toaster bar near 1.0 and a small green banana bar. The round sticker is placed on the table to the left of the banana.",
+      "supporting_spans": [
+        {"page": 29, "text": "An example of a digitally generated adversarial patch generated by Google researchers is shown in Figure 1-5. The sticker has been mathematically optimized to ensure that, from the DNN’s perspective, it is a more salient feature than an object that exists in the real world and therefore ensures a confident misclassification."},
+        {"page": 29, "text": "Figure 1-5. Digitally generated adversarial patch causing confident misclassification of a banana as a toaster"}
+      ],
+      "visually_dependent_reason": "The caption names only banana and toaster; the other candidate labels, the bar colours and heights, and the sticker's placement are only visible in the figure."
+    },
+    {
+      "id": "P5F-SDNN-02",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks diagram of the Fashion-MNIST classifier architecture (Figure 3-7), how many neurons are labelled for the input, hidden and output layers, how many hidden layers are drawn, and which output neuron is shaded lightest for the example image?",
+      "answer_pages": [56],
+      "figures": [{"page": 56, "printed_label": "Figure 3-7", "rectangle": [79, 59, 425, 317]}],
+      "required_visual_facts": [
+        "Labels read 'Input layer (784 neurons)', 'Hidden ReLU layers (56 neurons)' and 'Output softmax layer (10 neurons)'.",
+        "Two hidden layers are drawn (two columns of circles between input and output, both pointed to by the 'Hidden ReLU layers' arrows).",
+        "The example input image is a pair of trousers; of the four labelled output neurons (T-shirt/top, Trouser, Bag, Ankle boot) the 'Trouser' neuron is the lightest/near-white circle and its label is bold, while the others are dark grey."
+      ],
+      "gold_answer": "The input layer is labelled 784 neurons, the hidden ReLU layers 56 neurons, and the output softmax layer 10 neurons. Two hidden layers are drawn. The input example is a trouser image, and the 'Trouser' output neuron is the one shaded lightest (near white, with a bold label), the other labelled outputs (T-shirt/top, Bag, Ankle boot) being dark.",
+      "supporting_spans": [
+        {"page": 56, "text": "Figure 3-7. DNN architecture for image classification using Fashion-MNIST data"},
+        {"page": 56, "text": "The function f comprises many parameters depicting each of the weights and biases in the network. These must be adjusted correctly for it to give the expected output given any input."}
+      ],
+      "visually_dependent_reason": "The caption gives no sizes; the neuron counts, the number of hidden layers, the example image and the shading of the winning output neuron are only in the drawing."
+    },
+    {
+      "id": "P5F-SDNN-03",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks figure of per-class prediction landscapes for the ten Fashion-MNIST classes (Figure 5-2), which classes contain a dark-green confident (>0.5) region, which classes show no shaded region at all, and in which class's panel does the marked image position fall inside the dark region?",
+      "answer_pages": [97],
+      "figures": [{"page": 97, "printed_label": "Figure 5-2", "rectangle": [79, 59, 425, 247]}],
+      "required_visual_facts": [
+        "Ten small panels in two rows: T-shirt/top, Trouser, Pullover, Dress, Coat / Sandal, Shirt, Sneaker, Bag, Ankle boot.",
+        "Dark green (confident >0.5) regions appear only in Pullover (top-left), Coat (right side) and Sneaker (left side).",
+        "Sandal and Ankle boot panels are entirely white (no shaded region); the other panels have only light green.",
+        "The grey dot marking the coat image sits inside the dark-green region only in the Coat panel; in Pullover it sits in the light region below the dark area."
+      ],
+      "gold_answer": "Dark-green confident regions appear in three panels: Pullover, Coat and Sneaker. Two panels, Sandal and Ankle boot, have no shading at all. The grey dot for the coat image lies inside the dark-green region only in the Coat panel (in Pullover it falls in the light region just below the dark one).",
+      "supporting_spans": [
+        {"page": 97, "text": "For each classification, the darker shaded areas represent the areas in the input space where images are confidently predicted to be that classification. Images in lighter shaded areas are less confidently predicted to be that classification."},
+        {"page": 97, "text": "In the Figure 5-2 depiction, the image falls within the “Coat” boundary, and is therefore classified correctly."}
+      ],
+      "visually_dependent_reason": "The text explains the shading scheme and the Coat case only; which other panels have dark regions and which are empty must be seen in the ten panels."
+    },
+    {
+      "id": "P5F-SDNN-04",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks figure illustrating the Fast Gradient Sign Method on linear versus nonlinear shirt-prediction landscapes (Figure 6-5), in which direction does the red FGSM arrow point in each panel, and what marker does it end on in each case?",
+      "answer_pages": [125],
+      "figures": [{"page": 125, "printed_label": "Figure 6-5", "rectangle": [79, 59, 425, 278]}],
+      "required_visual_facts": [
+        "Left panel (linear gradients): the red arrow points left from the grey dot (original shirt image) and ends on a red triangle placed outside the dark 'Shirt classification area' boundary, i.e. an adversarial image.",
+        "Right panel (nonlinear gradients): the red arrow points straight down from the grey dot and ends on a grey triangle that is still inside the shirt classification area, i.e. a nonadversarial image.",
+        "Legend: red triangle = position of adversarial image; grey triangle = position of nonadversarial image; grey dot = original shirt image; red arrow = change due to FGSM; the right panel's dark region is an island around the dot."
+      ],
+      "gold_answer": "In the left (linear) panel the FGSM arrow points to the left and lands on a red triangle outside the shirt boundary, an adversarial example. In the right (nonlinear) panel the arrow points downward and lands on a grey triangle that remains inside the shirt classification area, so the step fails to produce an adversarial example; the nonlinear landscape has an enclosed dark island around the original point.",
+      "supporting_spans": [
+        {"page": 125, "text": "DNN models tend to have consistent gradients across the input space landscape, as shown in the figure on the left in Figure 6-5, rather than inconsistent gradients as shown on the right."},
+        {"page": 125, "text": "The whole premise of the success of FGSM assumes that the steepness of the slope in a particular direction will be maintained."}
+      ],
+      "visually_dependent_reason": "The text contrasts left and right but never states the arrow directions or which marker (red adversarial vs grey nonadversarial) each lands on; those are legend-coded in the figure."
+    },
+    {
+      "id": "P5F-SDNN-05",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks figure showing the progress of a boundary attack on a Fashion-MNIST image (Figure 6-13), how many images are shown and in what grid, what sandal score is printed under the first image versus the later ones, and what object do the later images resemble?",
+      "answer_pages": [145],
+      "figures": [{"page": 145, "printed_label": "Figure 6-13", "rectangle": [79, 90, 425, 328]}],
+      "required_visual_facts": [
+        "Twelve greyscale images arranged in 3 rows of 4.",
+        "The first (top-left) image is labelled 'Sandal,(0.98)' and looks like a strappy sandal on a white background.",
+        "The remaining images are labelled 'Sandal,(0.50)' except the fourth, which reads 'Sandal,(0.51)'.",
+        "From the second row on, the images clearly look like a sneaker/trainer (a solid shoe with laces) rather than a sandal, with faint speckled noise in the background."
+      ],
+      "gold_answer": "Twelve images in a 3 x 4 grid. The starting image is labelled Sandal with score 0.98; every later image is labelled Sandal with about 0.50 (one reads 0.51). The later images look like a sneaker, the original class the attack moves toward, while still being scored as a sandal at the 0.5 boundary.",
+      "supporting_spans": [
+        {"page": 145, "text": "Figure 6-13. The boundary attack begins with an image from the target class and gradually moves it closer to the original"},
+        {"page": 145, "text": "The boundary attack is a very powerful attack able to effectively create adversarial input. However, it is likely to take thousands of iterations, and each iteration may involve several queries to the DNN."}
+      ],
+      "visually_dependent_reason": "The caption describes the attack but not the number of frames, the printed scores or what the images depict; those come only from the image grid and its labels."
+    },
+    {
+      "id": "P5F-SDNN-06",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks confusion matrix for the Fashion-MNIST classifier (Figure 9-5), which true class has the lowest diagonal value and what is it, which has the highest and what is it, and what proportion of true Pullover images are predicted as Coat?",
+      "answer_pages": [192],
+      "figures": [{"page": 192, "printed_label": "Figure 9-5", "rectangle": [79, 125, 425, 380]}],
+      "required_visual_facts": [
+        "Diagonal values read: T-shirt/top 0.83, Trouser 0.97, Pullover 0.71, Dress 0.92, Coat 0.79, Sandal 0.93, Shirt 0.66, Sneaker 0.95, Bag 0.98, Ankle boot 0.96.",
+        "Lowest diagonal is Shirt at 0.66; highest is Bag at 0.98.",
+        "Row Pullover, column Coat reads 0.13 (and Pullover->Shirt reads 0.12); row Shirt, column T-shirt/top reads 0.15."
+      ],
+      "gold_answer": "Shirt has the lowest diagonal value, 0.66, and Bag the highest, 0.98. Of true Pullover images, 0.13 (13%) are predicted as Coat (a further 0.12 as Shirt). The matrix also shows 0.15 of true Shirts predicted as T-shirt/top.",
+      "supporting_spans": [
+        {"page": 192, "text": "Each row in the matrix corresponds to the test images with that row’s particular (true) label."},
+        {"page": 192, "text": "Figure 9-5 indicates that shirts are the most likely to be misclassified"}
+      ],
+      "visually_dependent_reason": "The body text quotes only the T-shirt row and a shirt figure; the Shirt and Bag diagonal values and the Pullover->Coat cell must be read from the printed matrix."
+    },
+    {
+      "id": "P5F-SDNN-07",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks figure contrasting training-data and test-data input spaces with one out-of-distribution point (Figure 10-6), what symbol and colour mark the OoD point, where does it sit relative to the three class clusters, and which marker shapes and colours are used for the three classes?",
+      "answer_pages": [211],
+      "figures": [{"page": 211, "printed_label": "Figure 10-6", "rectangle": [79, 59, 425, 306]}],
+      "required_visual_facts": [
+        "The OoD point is a red circle containing a white question mark, appearing only in the right-hand 'Input space: test data' panel.",
+        "It sits in the lower-left part of the test panel, below the orange triangle cluster, in empty space away from all three clusters.",
+        "The three classes are orange triangles (left), blue squares (top-centre) and green circles (right); the legend shows a green circle, an orange triangle and a blue square."
+      ],
+      "gold_answer": "The OoD point is a red circle with a white '?' inside, drawn only in the test-data panel. It lies in the lower-left area beneath the orange-triangle cluster, isolated from all three groups. The classes are drawn as orange triangles, blue squares and green circles.",
+      "supporting_spans": [
+        {"page": 211, "text": "Figure 10-6. The test data (right) has a similar distribution to the training data (left) except for one OoD point."},
+        {"page": 211, "text": "OoD input is not necessarily adversarial. It might be simply an edge case that was not represented by the training dataset."}
+      ],
+      "visually_dependent_reason": "The caption notes one OoD point but not its symbol, colour, position or the class marker scheme; these are only visible in the figure."
+    },
+    {
+      "id": "P5F-SDNN-08",
+      "source_id": "book:strengthening-deep-neural-networks",
+      "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+      "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+      "question": "In the Strengthening Deep Neural Networks figure reproducing the texture-versus-shape experiment with a cat and elephant skin (Figure 11-1), what classification percentages are printed under the three images, and which image is a cat silhouette filled with elephant-skin texture?",
+      "answer_pages": [232],
+      "figures": [{"page": 232, "printed_label": "Figure 11-1", "rectangle": [79, 235, 425, 371]}],
+      "required_visual_facts": [
+        "Under (a) Texture image: '81.4% Indian elephant'.",
+        "Under (b) Content image: '71.1% tabby cat'.",
+        "Under (c) Texture-shape cue conflict: '63.9% Indian elephant'.",
+        "Image (c), on the right, shows the outline of the same sitting ginger cat from (b) but rendered in grey wrinkled elephant-skin texture; (a) is pure elephant skin and (b) is the ginger tabby cat on white."
+      ],
+      "gold_answer": "The printed results are 81.4% Indian elephant for (a) the elephant-skin texture image, 71.1% tabby cat for (b) the content image of a ginger cat, and 63.9% Indian elephant for (c) the cue-conflict image. Image (c), on the right, is the cat's shape filled with the grey wrinkled elephant-skin texture, and ResNet50 still calls it an Indian elephant.",
+      "supporting_spans": [
+        {"page": 232, "text": "Figure 11-1 from the paper illustrates how ResNet50 makes a classification biased toward texture when presented with an image where the texture and shape conflict."},
+        {"page": 232, "text": "Figure 11-1. ResNet50 classification of elephant skin (a), a cat (b), and a cat with elephant skin texture cues (c) (from Geirhos et al. 2019)"}
+      ],
+      "visually_dependent_reason": "The percentages exist only as text inside the image and the appearance of panel (c) can only be verified by looking at it; neither caption nor body text gives the numbers."
+    }
+  ]
+}
+```

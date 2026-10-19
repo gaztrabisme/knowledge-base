@@ -1,0 +1,15 @@
+PENDING: text live gate: URLError: <urlopen error [Errno 1] Operation not permitted>
+PASS: 316 original asset hashes
+INFO: verified 25/165 mapped sources, 903 exact locators
+INFO: verified 50/165 mapped sources, 1861 exact locators
+INFO: verified 75/165 mapped sources, 2674 exact locators
+INFO: verified 100/165 mapped sources, 3714 exact locators
+INFO: verified 125/165 mapped sources, 4203 exact locators
+INFO: verified 150/165 mapped sources, 5169 exact locators
+PASS: every new locator opens the original and contains exact unique chunk text (5414 mapped)
+PENDING: original occurrence extraction and trial-subject page delivery (frozen labels missing)
+PENDING: generated database/blobs must be transferred and reverified in main data/fp
+PENDING: frozen trial and Gary approval: [Errno 2] No such file or directory: '/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/research/FP/units/P5F/packet.json'
+PENDING: M2-four CPU image proof: [Errno 2] No such file or directory: '/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/research/FP/units/P5F/cpu-proof-receipt.json'
+PENDING: booked GPU collection and blind answer trial: [Errno 2] No such file or directory: '/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/research/FP/units/P5F/packet.json'
+REPRESENTATION: PENDING; failed=[]; pending=['text live gate', 'occurrences', 'page delivery', 'permanent storage', 'frozen trial and Gary approval', 'M2-four CPU image proof', 'booked GPU collection and blind answer trial']

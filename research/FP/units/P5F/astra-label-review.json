@@ -1,0 +1,199 @@
+{
+  "model": "gpt-6-astra",
+  "reconciliation_rounds": 1,
+  "reviews": [
+    {
+      "id": "P5F-UDL-01",
+      "verdict": "agree",
+      "reason": "The page, Figure 3.3 label and crop match; panel c slopes downward and the three ReLU transitions are approximately 0.5, 1.0 and 1.5, supporting the required facts and gold answer. The supporting spans occur on page 42, while the slopes and numerical transition positions require the plots.",
+      "pages_inspected": [
+        42
+      ]
+    },
+    {
+      "id": "P5F-UDL-02",
+      "verdict": "agree",
+      "reason": "Figure 8.10 on physical page 144 and its rectangle match; the approximately 50% noisy-panel peak near 75 hidden units, endpoint values, and fluctuating downward trend without label noise support all revised visual facts and the gold answer. Both supporting spans occur on the page, while the numerical errors and hidden-layer sizes require the plots.",
+      "pages_inspected": [
+        144
+      ]
+    },
+    {
+      "id": "P5F-UDL-03",
+      "verdict": "agree",
+      "reason": "The page, Figure 10.3 label and crop match, including x3/x5/x7 feeding z5, the padded zero feeding z1, and x2 through x6 feeding z4. Both supporting spans occur on page 178, and the particular highlighted indices require the diagram, supporting the gold answer.",
+      "pages_inspected": [
+        178
+      ]
+    },
+    {
+      "id": "P5F-UDL-04",
+      "verdict": "agree",
+      "reason": "Figure 11.5 and its crop on page 205 show four layers in panel c, ReLU/Linear/ReLU/Linear, with cyan ReLUs, orange linear layers and the stated panel-b bypass arrangement. Both supporting spans occur on that page; the exact box count and colors require the figure and support the gold answer.",
+      "pages_inspected": [
+        205
+      ]
+    },
+    {
+      "id": "P5F-UDL-05",
+      "verdict": "agree",
+      "reason": "Figure 11.7 and its crop on page 210 show the factor-of-four channel reduction/restoration and three BN/ReLU pairs in the bottleneck, versus two pairs in the standard block. All supporting spans occur on that page, and the numerical channel factor and bottleneck pair count require the figure and support the gold answer.",
+      "pages_inspected": [
+        210
+      ]
+    },
+    {
+      "id": "P5F-UDL-06",
+      "verdict": "agree",
+      "reason": "Figure 13.4 and its crop on page 258 confirm node 5 has neighbors 2, 3, 4, 6 and 8, adjacency row 0 1 1 1 0 1 0 1, and squared-matrix diagonal 5; the additional node-6 observations also match. Both supporting spans occur on the page, and the particular graph and matrix entries require the figure and support the gold answer.",
+      "pages_inspected": [
+        258
+      ]
+    },
+    {
+      "id": "P5F-UDL-07",
+      "verdict": "agree",
+      "reason": "Figure 19.3 and its crop on page 390 show action 1 assigning 0.5 to state 2 and 0.17 to states 5, 7 and 10, with the stated action labels and other three transition vectors. The supporting span occurs on that page, but the concrete action-to-state assignments require the figure, supporting the gold answer.",
+      "pages_inspected": [
+        390
+      ]
+    },
+    {
+      "id": "P5F-UDL-08",
+      "verdict": "agree",
+      "reason": "Figure 20.13 on physical page 428 and its rectangle match; all five radii, the dashed/solid legend, the largest-radius training/test timings and approximately 25% test endpoint, and the smallest-radius behavior support the revised facts and gold answer. Both supporting spans occur on the page, but the curve count and numerical readings require the plot.",
+      "pages_inspected": [
+        428
+      ]
+    },
+    {
+      "id": "P5F-GDL-01",
+      "verdict": "agree",
+      "reason": "Figure 3-12 and its crop on page 99 confirm all four legend entries, the off-center green distribution at mean -2 and variance 0.5, and the stated approximate peak heights. The supporting span occurs there after joining a line-break hyphenation, and the curve-specific parameters and heights require the figure and support the gold answer.",
+      "pages_inspected": [
+        99
+      ]
+    },
+    {
+      "id": "P5F-GDL-02",
+      "verdict": "agree",
+      "reason": "Figure 4-8 and its crop on page 130 confirm the legend, rising orange generator loss to approximately 1.3-1.5, falling discriminator losses, and generator accuracy near 0.1-0.2. The supporting span occurs on that page, and the plotted values and curve identities require the figure and support the gold answer.",
+      "pages_inspected": [
+        130
+      ]
+    },
+    {
+      "id": "P5F-GDL-03",
+      "verdict": "agree",
+      "reason": "Figure 4-18 and its crop on page 146 confirm the gradient-penalty drop from about 11, the red fake-critic peak above 100 near batch 300, and the stated negative real-critic/generator trajectories and near-zero average. Both supporting spans occur on that page, and the curve values and timings require the figure and support the gold answer.",
+      "pages_inspected": [
+        146
+      ]
+    },
+    {
+      "id": "P5F-GDL-04",
+      "verdict": "agree",
+      "reason": "Figure 5-6 and its crop on page 159 confirm the 8 x 8 x 256 bottleneck, all listed tensor shapes, three skip connections, green downsampling, peach upsampling, and orange-to-apple images. Both supporting spans occur on the page, and the diagram-specific colors and layout require the figure and support the gold answer.",
+      "pages_inspected": [
+        159
+      ]
+    },
+    {
+      "id": "P5F-GDL-05",
+      "verdict": "agree",
+      "reason": "Figure 5-7 on physical page 161 and its rectangle match; the cube order, axis labels, three-channel full-height Group Norm block with one-cell N depth, and Instance/Batch Norm contrasts support all required facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the left-to-right order and three-column group size require the drawing.",
+      "pages_inspected": [
+        161
+      ]
+    },
+    {
+      "id": "P5F-GDL-06",
+      "verdict": "agree",
+      "reason": "Figure 6-8 on physical page 197 and its rectangle match; the 1/2/3/5 drop order, icons, input routing, box 4, both multiplication nodes and box 6 connections support all required facts and the gold answer. Both supporting spans occur on page 197, and the prose on pages 197-198 explains the operations without supplying the requested spatial arrangement.",
+      "pages_inspected": [
+        197,
+        198
+      ]
+    },
+    {
+      "id": "P5F-GDL-07",
+      "verdict": "agree",
+      "reason": "Figure 8-10 on physical page 274 and its rectangle match; the orange minimum near -5.2 at dimension 4 with blue near 1, the orange dip near -3.9 at dimension 25 with blue near -0.9, and the dimension-24 values support all revised facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the dimensions and values of the extrema require the plot.",
+      "pages_inspected": [
+        274
+      ]
+    },
+    {
+      "id": "P5F-GDL-08",
+      "verdict": "agree",
+      "reason": "Figure 9-2 and its crop on page 298 show two encoder-output arrows into the upper decoder attention block, a third input from below, the lower masked block, both Nx labels, and the Linear/Softmax output sequence. Both supporting spans occur on the page; the exact drawn arrow count and routing require the figure and support the gold answer.",
+      "pages_inspected": [
+        298
+      ]
+    },
+    {
+      "id": "P5F-SDNN-01",
+      "verdict": "agree",
+      "reason": "Figure 1-5 and its crop on page 29 confirm all eight bar labels, the dominant green banana and red toaster bars, the small secondary bars, and the sticker placement. Both supporting spans occur there after joining line-break hyphenation, while the complete label lists and colors require the figure and support the gold answer.",
+      "pages_inspected": [
+        29
+      ]
+    },
+    {
+      "id": "P5F-SDNN-02",
+      "verdict": "agree",
+      "reason": "Figure 3-7 and its crop on page 56 confirm 784 input neurons, two hidden columns labeled 56 neurons, 10 outputs, and the pale bold-labeled Trouser output for the trouser image. Both supporting spans occur on that page, and identifying the depicted lightest output requires the figure, supporting the gold answer.",
+      "pages_inspected": [
+        56
+      ]
+    },
+    {
+      "id": "P5F-SDNN-03",
+      "verdict": "agree",
+      "reason": "Figure 5-2 and its crop on page 97 show the stated ten-panel arrangement, dark regions only for Pullover/Coat/Sneaker, empty Sandal/Ankle boot panels, and the marked point inside only the Coat dark region. Both supporting spans occur there after joining line-break hyphenation, and identifying all shaded and empty panels requires the figure and supports the gold answer.",
+      "pages_inspected": [
+        97
+      ]
+    },
+    {
+      "id": "P5F-SDNN-04",
+      "verdict": "agree",
+      "reason": "Figure 6-5 on physical page 125 and its rectangle match; the leftward arrow to the red-outlined adversarial triangle, downward arrow to the grey nonadversarial triangle, legend, and right-hand regions reaching the frame edges support all revised facts and the gold answer. Both supporting spans occur on the page, while the arrow directions and marker placements require the figure.",
+      "pages_inspected": [
+        125
+      ]
+    },
+    {
+      "id": "P5F-SDNN-05",
+      "verdict": "agree",
+      "reason": "Figure 6-13 on physical page 145 and its rectangle match; the 3 x 4 grid, initial 0.98 score, fourth-image 0.51 score, remaining 0.50 scores, and transition from an open sandal to sneaker-shaped shoes with noisy backgrounds support all revised facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the frame count, printed scores and shoe appearance require the figure.",
+      "pages_inspected": [
+        145
+      ]
+    },
+    {
+      "id": "P5F-SDNN-06",
+      "verdict": "agree",
+      "reason": "Figure 9-5 and its crop on page 192 confirm every listed diagonal and off-diagonal value, including Shirt 0.66, Bag 0.98 and Pullover-to-Coat 0.13. Both supporting spans occur on the page, and the full numeric answer requires the matrix and supports the gold answer.",
+      "pages_inspected": [
+        192
+      ]
+    },
+    {
+      "id": "P5F-SDNN-07",
+      "verdict": "agree",
+      "reason": "Figure 10-6 and its crop on page 211 confirm the red circle with a white question mark below the orange triangles in the test panel, and the orange-triangle, blue-square and green-circle class markers. Both supporting spans occur on that page, and the marker colors, shapes and placement require the figure and support the gold answer.",
+      "pages_inspected": [
+        211
+      ]
+    },
+    {
+      "id": "P5F-SDNN-08",
+      "verdict": "agree",
+      "reason": "Figure 11-1 on physical page 232 and its rectangle match; the 81.4% Indian elephant, 71.1% tabby cat and 63.9% Indian elephant labels, reclining ginger cat facing left, and corresponding elephant-textured shape in panel c support all revised facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the percentages and depicted pose require the figure.",
+      "pages_inspected": [
+        232
+      ]
+    }
+  ]
+}

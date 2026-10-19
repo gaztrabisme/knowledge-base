@@ -7,6 +7,8 @@ import uuid
 import zlib
 from pathlib import Path
 
+from .figures import FigureReader, figure_read
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -25,7 +27,7 @@ class EvidenceReader:
     Source locator failures are separately disclosed in metadata; they never replace
     the payload with today's source text. No authorisation service is implemented here.
     """
-    def __init__(self, database=None, records=None):
+    def __init__(self, database=None, records=None, representation=None):
         path = Path(database) if database else default_data_dir() / 'catalog.sqlite'
         self.db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
         self.db.row_factory = sqlite3.Row
@@ -37,12 +39,18 @@ class EvidenceReader:
                 self.db.close()
                 raise ValueError('registry revision differs from frozen source manifest')
         self.redirects = {r['from_id']: r['to_id'] for r in json.loads((records / 'redirects.json').read_text())}
+        self.figures = None
+        pointer = ROOT / 'data/catalog-fp/representation.json'
+        if representation is not False and (representation or (database is None and pointer.exists())):
+            self.figures = FigureReader(representation or pointer)
 
     def __enter__(self):
         return self
 
     def __exit__(self, *args):
         self.db.close()
+        if self.figures:
+            self.figures.close()
 
     def resolve_source(self, name):
         if name in self.registry:
@@ -81,7 +89,12 @@ class EvidenceReader:
                     raise ValueError('locator is bound to different evidence')
             else:
                 key = json.dumps(locator,ensure_ascii=False,sort_keys=True,separators=(',', ':'))
-                rows = self.db.execute('SELECT * FROM chunks WHERE source_id=? AND locator=?', (source_id,key)).fetchall()
+                if self.figures and locator.get('kind') in ('pdf-page','epub-resource'):
+                    ids = self.figures.db.execute('SELECT chunk_id FROM locators WHERE source_id=? AND locator=? AND status=?',
+                                                  (source_id,key,'mapped')).fetchall()
+                    rows = [self.resolve_chunk(r[0]) for r in ids]
+                else:
+                    rows = self.db.execute('SELECT * FROM chunks WHERE source_id=? AND locator=?', (source_id,key)).fetchall()
                 if len(rows) != 1:
                     raise KeyError('locator not found or ambiguous; use a legacy chunk locator for an exact span')
                 row = rows[0]
@@ -103,7 +116,12 @@ class EvidenceReader:
         if sha != row['content_sha256']:
             raise ValueError('frozen evidence text hash differs')
         locator = json.loads(row['locator'])
-        if locator['kind'] != 'legacy-chunk' and self.db.execute(
+        mapped = self.figures.mapping(row['chunk_id']) if self.figures else None
+        if mapped and mapped['status'] == 'mapped':
+            if mapped['source_id'] != row['source_id'] or mapped['content_sha256'] != sha:
+                raise ValueError('original locator is bound to different frozen evidence')
+            locator = json.loads(mapped['locator'])
+        elif locator['kind'] != 'legacy-chunk' and self.db.execute(
                 'SELECT count(*) FROM chunks WHERE source_id=? AND locator=?',
                 (row['source_id'], row['locator'])).fetchone()[0] > 1:
             # v1 line/page locators lack character offsets. Return an unambiguous
@@ -112,7 +130,7 @@ class EvidenceReader:
                        'parent_id':row['parent_id'],'page_mapping':'not found'}
         snapshot = 'fp-P2:' + row['collection']
         producing = 'frozen-text-sha256:' + sha
-        error = [] if row['status'] == 'mapped' else [{
+        error = [] if (mapped and mapped['status'] == 'mapped') or row['status'] == 'mapped' else [{
             'code': 'not_found', 'message': row['status'] + ': ' + row['reason'],
             'retryable': False, 'retry_after_ms': None}]
         mapping = {k: source[k] for k in ['source_id','source_revision','source_hash','privacy_scope']}
@@ -122,11 +140,20 @@ class EvidenceReader:
             'index_snapshot':row['collection'],'graph_snapshot':None,'privacy_scope':source['privacy_scope'],
             'sources':[mapping],'legacy_character_truncation':False,'budget_truncation':False,
             'omitted_count':0,'cursor':None,'errors':error,'budget':None}
-        return {'schema_version':'mind/evidence-read@1','evidence_id':row['chunk_id'],
+        result = {'schema_version':'mind/evidence-read@1','evidence_id':row['chunk_id'],
             **{k: source[k] for k in ['source_id','source_revision','source_hash','privacy_scope']},
             'selected_snapshot':snapshot,'producing_revision':producing,'locator':locator,
             'content':content,'content_sha256':sha,'derivation':source['derivation'],
             'verification':'exact','annotations':[],'metadata':metadata}
+        if self.figures:
+            result['schema_version'] = 'mind/evidence-read@2'
+            result['figures'] = self.figures.on_page(row['source_id'], locator, source['privacy_scope'])
+        return result
+
+    def figure_read(self, figure_occurrence_id, source_revision, privacy_scope='owner-private'):
+        if not self.figures:
+            raise FileNotFoundError('figure generation is pending')
+        return self.figures.read(figure_occurrence_id, source_revision, privacy_scope)
 
 
 def read_evidence(**kwargs):

@@ -1,0 +1,20 @@
+[
+  {
+    "source_id": "book:understanding-deep-learning",
+    "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+    "path": "/Users/GaryT/Documents/Work/tools/knowledge-base/knowledge-base/advanced-ml/understanding-deep-learning.pdf",
+    "sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32"
+  },
+  {
+    "source_id": "book:generative-deep-learning",
+    "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+    "path": "/Users/GaryT/Documents/Work/tools/knowledge-base/knowledge-base/applied-ml/generative-deep-learning.pdf",
+    "sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74"
+  },
+  {
+    "source_id": "book:strengthening-deep-neural-networks",
+    "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+    "path": "/Users/GaryT/Documents/Work/tools/knowledge-base/knowledge-base/applied-ml/strengthening-deep-neural-networks.pdf",
+    "sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd"
+  }
+]

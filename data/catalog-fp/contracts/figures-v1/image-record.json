@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:organized-mind:image-record:1",
+  "title": "image-record",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "archive-image-record/v1"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "privacy_scope": {
+      "enum": [
+        "owner-private",
+        "project-private"
+      ]
+    },
+    "figure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "member_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blob_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "blob_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "occurrence": {
+      "$ref": "urn:organized-mind:figure-occurrence:1"
+    },
+    "producing_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        },
+        "elapsed_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpu_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "limit_kind": {
+          "enum": ["wall", "cpu"]
+        },
+        "limit_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "reason",
+        "stage",
+        "error_type",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_id",
+    "source_revision",
+    "privacy_scope",
+    "figure_id",
+    "member_id",
+    "blob_path",
+    "blob_sha256",
+    "occurrence",
+    "producing_revision"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "failure"
+        ]
+      },
+      "then": {
+        "properties": {
+          "blob_path": {
+            "type": "null"
+          },
+          "blob_sha256": {
+            "type": "null"
+          },
+          "occurrence": {
+            "properties": {
+              "image_asset_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "blob_path": {
+            "type": "string"
+          },
+          "blob_sha256": {
+            "type": "string"
+          },
+          "occurrence": {
+            "properties": {
+              "image_asset_id": {
+                "type": "string"
+              },
+              "locator": {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "epub-image"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "resource": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

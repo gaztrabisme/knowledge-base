@@ -1,0 +1,6 @@
+Vendored without modification from agent-workflow/skills/domestika-course-archive/contracts/v1, 2026-10-16.
+SHA-256:
+d6a736ba4c99cd0b3dc02380b50c33906590048785de75ad34f03fe5b11a5d28  archive-locator.json
+2a54831ca84a84e1db66eb11c3fc6397a57a633aaf1dd52b9760fed6556a72bd  figure-occurrence.json
+d9b790ab5a7403ed2d581d74cea37efae6d130e626a445eb39e8fcb038e48f43  image-record.json
+21c526ef87e6bf87bf051e3376f65b2d070e792e18a2fa7ba1e1616da801416a  locator.json
