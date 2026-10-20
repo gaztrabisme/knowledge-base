@@ -7,6 +7,7 @@ never shell programs. Default CLI envelopes are decoded separately. --dry-run
 only writes packets/prompts/commands; it never starts a reviewer subprocess.
 """
 import argparse
+from collections import defaultdict, deque
 from dataclasses import dataclass
 import json
 import math
@@ -21,7 +22,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from knowledge_base.evidence import EvidenceReader
-from knowledge_base.graph.scope import load_scope, sha
+from knowledge_base.graph.scope import load_scope, sha, verify_profile
 from knowledge_base.graph.store import GraphStore, digest, encoded
 
 FABLE = 'Claude Fable 5.1'
@@ -106,26 +107,117 @@ def original(store, reader, unit):
                 **{k:ev[k] for k in ('source_id','source_revision','locator','content_sha256','content','derivation')})
 
 
-def bind_scope(store, scope):
-    if (store.snapshot!=scope['snapshot'] or store.profile!=scope['profile_sha256'] or store.context!=scope['context']):
+def scope_hashes(approvals):
+    return sorted([approvals] if isinstance(approvals,str) else approvals or [])
+
+
+def scope_binding(approvals):
+    """Keep a single approval's identity; hash the canonical set for a merged graph."""
+    hashes=scope_hashes(approvals)
+    if not hashes: return None
+    return hashes[0] if len(hashes)==1 else digest(encoded(hashes))
+
+
+def load_scopes(paths, approvals):
+    if len(paths)!=len(approvals) or len(set(approvals))!=len(approvals):
+        raise ValueError('distinct matching scope/approved-scope pairs required')
+    scopes=[load_scope(p,h) for p,h in zip(paths,approvals)]
+    for scope in scopes:
+        verify_profile(scope,historical=scope.get('profile_file') in ('profile-v3.json','profile-v4.json'))
+    return scopes
+
+
+def named_scopes(scopes):
+    named=[]
+    for i,scope in enumerate(scopes):
+        # The builder retains the base membership if a retry reuses its scope ID.
+        if i==0 or scope['scope_id']!=scopes[0]['scope_id']:
+            named.append(dict(scope_id=scope['scope_id'],required_units=[u['unit_id'] for u in scope['units']]))
+        named.extend(scope.get('subscopes',[]))
+    return named
+
+
+def bind_scope(store, scope, approvals=None):
+    """Bind the exact build input set; metadata restores its original run order."""
+    scopes=[scope] if isinstance(scope,dict) else list(scope)
+    hashes=[approvals] if isinstance(approvals,str) else list(approvals or [])
+    recorded=store.rows("SELECT value FROM graph_meta WHERE key='build_runs'")
+    if recorded:
+        runs=json.loads(recorded[0]['value'])
+        expected={r['scope_sha256']:r['profile_sha256'] for r in runs}
+        if (not runs or len(expected)!=len(runs) or len(hashes)!=len(scopes)
+                or len(set(hashes))!=len(hashes) or set(hashes)!=set(expected)):
+            raise ValueError('graph build scope set differs from supplied frozen scopes')
+        by_hash=dict(zip(hashes,scopes))
+        if any(by_hash[h]['profile_sha256']!=profile for h,profile in expected.items()):
+            raise ValueError('graph build scope/profile binding differs')
+        scopes=[by_hash[r['scope_sha256']] for r in runs]
+    elif len(scopes)!=1 or len(store.profiles)!=1:
+        # Legacy, single-scope graphs predate recorded build receipts.
+        raise ValueError('multi-scope graph requires recorded build scopes/profiles')
+    latest=scopes[-1]
+    if (store.snapshot!=latest['snapshot'] or store.profile!=latest['profile_sha256']
+            or set(store.profiles)!={s['profile_sha256'] for s in scopes}
+            or any(store.context!=s['context'] for s in scopes)):
         raise ValueError('graph snapshot/profile/context differs from frozen scope')
     units={u['unit_id']:u for u in store.rows('SELECT * FROM units')}
-    if set(units)!={u['unit_id'] for u in scope['units']}:
+    frozen={}; profiles={}
+    for s in scopes:
+        for u in s['units']:
+            if u['unit_id'] in frozen and frozen[u['unit_id']]!=u:
+                raise ValueError('overlapping frozen units differ')
+            frozen[u['unit_id']]=u; profiles[u['unit_id']]=s['profile_sha256']
+    if set(units)!=set(frozen):
         raise ValueError('graph membership differs from frozen scope')
-    for u in scope['units']:
-        row=units[u['unit_id']]
-        if any(row[k]!=u[k] for k in ('source_id','source_revision','content_sha256')):
+    for uid,u in frozen.items():
+        row=units[uid]
+        if (any(row[k]!=u[k] for k in ('source_id','source_revision','content_sha256'))
+                or json.loads(row['locator'])!=u['locator'] or row['profile']!=profiles[uid]):
             raise ValueError('graph unit differs from frozen scope')
-    for named in [dict(scope_id=scope['scope_id'],required_units=list(units))]+scope.get('subscopes',[]):
-        rows=store.rows('SELECT required_units FROM scopes WHERE scope_id=?',[named['scope_id']])
-        if len(rows)!=1 or set(json.loads(rows[0]['required_units']))!=set(named['required_units']):
-            raise ValueError('graph required scope membership differs')
+    named=named_scopes(scopes)
+    expected_named={n['scope_id']:set(n['required_units']) for n in named}
+    actual_named={r['scope_id']:set(json.loads(r['required_units'])) for r in store.rows('SELECT * FROM scopes')}
+    if len(expected_named)!=len(named) or actual_named!=expected_named:
+        raise ValueError('graph required scope membership differs')
+    return scopes
 
 
-def assertion_packets(store, reader, scope_sha256=None, scope=None):
+def select_assertions(store, count=None, *, strategy='spread', seed=0):
+    """Cycle books, and within each book predicates; hash ranks break ties stably."""
+    if strategy!='spread' or type(seed) is not int or (count is not None and (type(count) is not int or count<0)):
+        raise ValueError('spread strategy, integer seed and nonnegative select count required')
+    rows=store.rows('''SELECT a.*, u.source_id AS selection_book FROM assertions a
+        JOIN extractions e ON a.extraction_id=e.extraction_id JOIN units u ON a.unit_id=u.unit_id
+        WHERE a.semantic_state='pending' AND a.verification='exact' AND e.status='ok'
+        AND e.superseded_by IS NULL AND a.profile=e.profile AND a.profile=u.profile
+        AND a.revision=? ORDER BY a.id''',[store.snapshot])
+    if count is not None and count>len(rows):
+        raise ValueError(f'select count {count} exceeds {len(rows)} eligible pending assertions')
+    groups=defaultdict(lambda: defaultdict(list))
+    for a in rows:
+        book=a.pop('selection_book')
+        groups[book][a['predicate']].append(a)
+    if count is None: return rows
+    rank=lambda value: digest(encoded([seed,value]))
+    books=deque(sorted(groups,key=rank)); predicates={}; buckets={}
+    for book,by_predicate in groups.items():
+        predicates[book]=deque(sorted(by_predicate,key=rank))
+        buckets[book]={p:deque(sorted(items,key=lambda a:rank(a['id']))) for p,items in by_predicate.items()}
+    selected=[]
+    while books and len(selected)<count:
+        book=books.popleft(); predicate=predicates[book].popleft()
+        selected.append(buckets[book][predicate].popleft())
+        if buckets[book][predicate]: predicates[book].append(predicate)
+        if predicates[book]: books.append(book)
+    return selected
+
+
+def assertion_packets(store, reader, scope_sha256=None, scope=None, *, select=None, strategy='spread', seed=0):
     cache={}
     packets=[]
-    for a in store.rows('SELECT * FROM assertions ORDER BY id'):
+    scopes=[scope] if isinstance(scope,dict) else scope or []
+    notes=[n for s in scopes for n in s.get('subscopes',[])]
+    for a in select_assertions(store,select,strategy=strategy,seed=seed):
         uid=a['unit_id']
         if uid not in cache:
             cache[uid]=original(store,reader,store.rows('SELECT * FROM units WHERE unit_id=?',[uid])[0])
@@ -134,9 +226,10 @@ def assertion_packets(store, reader, scope_sha256=None, scope=None):
                 or ev['content'][a['char_start']:a['char_end']]!=a['quote'] or a['verification']!='exact'):
             raise ValueError('assertion quote is not exact in original text')
         endpoints={s:store.rows('SELECT * FROM canonical_nodes WHERE node_id=?',[a[s]])[0] for s in ('subject','object')}
-        packets.append(dict(packet_id=a['id'],kind='assertion',scope_sha256=scope_sha256,snapshot=store.snapshot,
+        packets.append(dict(packet_id=a['id'],kind='assertion',scope_sha256=scope_binding(scope_sha256),
+                            scope_sha256s=scope_hashes(scope_sha256),snapshot=store.snapshot,
                             profile=store.profile,assertion=a,endpoints=endpoints,originals=[ev],
-                            scope_notes=[n for n in (scope or {}).get('subscopes',[]) if uid in n['required_units']]))
+                            scope_notes=[n for n in notes if uid in n['required_units']]))
     return packets
 
 
@@ -218,7 +311,7 @@ def estimate(packets, output_tokens=1000):
 
 
 def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_tokens=1_000_000,
-               call_token_reserve=64_000, timeout=600):
+               call_token_reserve=64_000, timeout=600, selection=None):
     if (len(reviewers)!=2 or len({r.name for r in reviewers})!=2 or
             any(not r.name.strip() or not r.command for r in reviewers)):
         raise ValueError('two distinct named reviewers required')
@@ -228,12 +321,16 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
     if len({p['packet_id'] for p in packets})!=len(packets): raise ValueError('distinct packet IDs required')
     output=Path(output).resolve()
     output.mkdir(parents=True,exist_ok=False)
+    selection=dict(selection or dict(strategy='all',seed=None,requested=None),
+                   packet_ids=[p['packet_id'] for p in packets],selected_count=len(packets))
+    write_json(output/'selection.json',selection)  # Frozen IDs precede every possible reviewer launch.
     write_json(output/'verdict-schema.json',VERDICT_SCHEMA)
     report=dict(schema_version='fp-graph-review-run/v1',state='dry-run' if dry_run else 'running',
                 reviewers=[dict(name=r.name,command=r.command,protocol=r.protocol) for r in reviewers],
                 max_calls=max_calls,max_tokens=max_tokens,call_token_reserve=call_token_reserve,
                 budget_basis='CLI invocations and reported tokens; reservation is not an enforced provider/transport envelope',
-                tokens_charged=0,calls=[],decisions=[],pending_packets=[p['packet_id'] for p in packets],estimate=estimate(packets))
+                tokens_charged=0,calls=[],decisions=[],pending_packets=[p['packet_id'] for p in packets],
+                selection=reference(output/'selection.json'),estimate=estimate(packets))
     commands=[]; manifest=[]
     for i,p in enumerate(packets):
         path=output/'packets'/f'{i:04}.json'; write_json(path,p)
@@ -362,16 +459,21 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database',required=True,type=Path)
     parser.add_argument('--catalog',type=Path)
-    parser.add_argument('--scope',required=True,type=Path)
-    parser.add_argument('--approved-scope',required=True)
+    parser.add_argument('--scope',required=True,type=Path,action='append',help='repeat for every build input scope')
+    parser.add_argument('--approved-scope',required=True,action='append',help='repeat hashes in the same order as --scope')
     parser.add_argument('--output',required=True,type=Path,help='new private run directory; never overwritten/resumed')
+    parser.add_argument('--select',type=int,help='exact number of eligible pending assertions; refuses a shortfall')
+    parser.add_argument('--strategy',choices=['spread'],default='spread',help='round-robin books, then each book\'s predicates')
+    parser.add_argument('--seed',type=int,default=0,help='recorded deterministic selection seed (default: 0)')
     add_runner_arguments(parser)
     args=parser.parse_args()
-    scope=load_scope(args.scope,args.approved_scope)
+    scopes=load_scopes(args.scope,args.approved_scope)
     with GraphStore(args.database) as store,EvidenceReader(args.catalog) as reader:
-        bind_scope(store,scope)
-        packets=assertion_packets(store,reader,args.approved_scope,scope)
-    result=run_review(packets,args.output,reviewers_from(args),**runner_options(args))
+        scopes=bind_scope(store,scopes,args.approved_scope)
+        packets=assertion_packets(store,reader,args.approved_scope,scopes,select=args.select,strategy=args.strategy,seed=args.seed)
+    selection=dict(strategy=args.strategy if args.select is not None else 'all',seed=args.seed,requested=args.select,
+                   scope_sha256s=scope_hashes(args.approved_scope),scope_sha256=scope_binding(args.approved_scope))
+    result=run_review(packets,args.output,reviewers_from(args),selection=selection,**runner_options(args))
     print(json.dumps(dict(state=result['state'],estimate=result['estimate'],tokens_charged=result['tokens_charged'],
                           pending_packets_count=len(result['pending_packets'])),sort_keys=True))
     return 0 if result['state'] in ('complete','dry-run') else 2

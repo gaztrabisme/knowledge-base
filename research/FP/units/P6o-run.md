@@ -1,5 +1,122 @@
 # P6o — semantic review and C078 harness handoff
 
+## P6r update — merged graph and bounded spread selection (2026-10-20)
+
+Owner: coordinator / Gary. Worktree: `unit/fp-P6g`, base commit `df48733`.
+This update supersedes the single-run review commands and estimates below.
+**No model call was made. All changes are uncommitted; the main checkout was
+not written.** Both harnesses opened the merged graph read-only.
+
+Grounding: repository-wide KB/wiki search for multi-scope binding, merged graph,
+round-robin selection, semantic review and C078; local contract found in
+`knowledge_base/graph/OPERATIONS.md` and the actual `build_runs` implementation;
+general-book citation: null for this exact local protocol. Pattern:
+intrinsic-artifact gate, coordinator-direct. Independent model code review is
+**DEFERRED** under the explicit no-model-call constraint; offline tests and
+coordinator inspection do not claim to satisfy that independent judgment gate.
+
+The original failure was reproduced by running `graph_review.py --dry-run`
+against `data/fp/graph/P6q-v5/graph.duckdb` with only the attested v3 pair: exit 1,
+`graph snapshot/profile/context differs from frozen scope`, before creating an
+output directory. The corrected tools accept repeated `--scope` and
+`--approved-scope` arguments, paired by position. Supplied hashes must match
+exactly the graph's recorded `build_runs` set, with no missing, extra or duplicate
+scope. Recorded build order restores the latest snapshot and unit profile
+overlays, so reversing complete input pairs is harmless. Each scope's profile
+must match its recorded build profile; registered profiles, graph context,
+unit identities/locators, membership and all named scope memberships are checked.
+The CLI verifies the approved file bytes and pinned profiles, including historical
+archives. The pre-receipt single-scope fixture/legacy path remains supported.
+
+Packets record sorted `scope_sha256s`. A single scope retains its original
+`scope_sha256`; multiple scopes use SHA-256 of the canonical compact JSON array
+of sorted approval hashes. C078 uses that same binding throughout candidates,
+review packets and final fixture checking. These changes stay outside the
+pinned `knowledge_base/graph` package.
+
+`--select N --strategy spread --seed 0` selects exactly N eligible assertions:
+exact quotes, pending semantic review, active `ok` extractions, matching unit and
+extraction profiles, and the current graph revision. Quarantined, superseded,
+accepted and rejected assertions are excluded. Selection cycles books, then
+predicates within each book. SHA-256 ranks of `[seed, value]` order books,
+predicates and assertion IDs deterministically. Exhausted groups drop out;
+requesting more than the eligible population fails before writing a run.
+`selection.json` records seed, strategy, requested count and ordered IDs; it is
+durably written before any reviewer launch and hashed in `run.json`. Existing
+call/token admission and crash-stop rules still apply to selected runs.
+
+The merged graph contains **631 units / 819 extractions / 629 assertions /
+0 reviews / 0 trusted assertions**. Graph SHA-256:
+`27d13dd4588225a4abe0a02ad83155fe6c3cc31a75d7b3b74472a70f925d99ae`.
+The real offline results are:
+
+- `data/fp/graph/P6r/review-spread-60/`: **60 packets**, covering all **16 books**
+  with **3–4 assertions per book**, and **7 predicates** (including 18
+  `APPLIED_TO`). Estimated **120 initial / 240 maximum calls** and
+  **599,778 initial / 1,439,556 maximum-scenario tokens**. The byte-based method
+  is unchanged; it excludes hidden CLI context/reasoning and is not a bound.
+- `data/fp/graph/P6r/c078-dry-run/`: **24 provisional packets**, 0 supported,
+  12 no-support proposals and 12 incomplete probes; **11 case blockers** remain.
+  Estimated **48 initial / 96 maximum calls**, **245,886 / 587,772 tokens**.
+  Supported-case shortfall remains 12 because no assertion has semantic review.
+  No independent labels or `fixtures.json` were produced.
+
+Both commands exited **0**, with `state: dry-run`, `calls: []` and
+`tokens_charged: 0`. All 60 packets were reproduced by reopening their original
+texts, including their packet/manifest file hashes. Reversing the scope-pair
+order reproduced identical packets. Both real CLI entrypoints refused missing
+or extra pairs before writing output. The graph hash was unchanged across
+verification. Sanitized evidence: [P6r-dry-run.json](P6r-dry-run.json).
+
+Exact commands executed from this worktree root (offline UV cache):
+
+```sh
+UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run python -B scripts/fp/graph_review.py \
+  --database data/fp/graph/P6q-v5/graph.duckdb \
+  --scope research/FP/units/P6-scope-v3-attested.md \
+  --approved-scope bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf \
+  --scope research/FP/units/P6q-scope-v5.md \
+  --approved-scope fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed \
+  --catalog /Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite \
+  --output data/fp/graph/P6r/review-spread-60 \
+  --select 60 --strategy spread --seed 0 \
+  --dry-run --max-calls 240 --max-tokens 1700000
+
+UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run python -B scripts/fp/graph_c078.py \
+  --database data/fp/graph/P6q-v5/graph.duckdb \
+  --scope research/FP/units/P6-scope-v3-attested.md \
+  --approved-scope bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf \
+  --scope research/FP/units/P6q-scope-v5.md \
+  --approved-scope fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed \
+  --catalog /Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite \
+  --output data/fp/graph/P6r/c078-dry-run \
+  --dry-run --max-calls 144 --max-tokens 1700000
+```
+
+Validation command (result recorded in [P6r-graph-tests.txt](P6r-graph-tests.txt)):
+
+```sh
+UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run pytest -q tests -k graph
+```
+
+Result: **101 passed / 236 deselected / 8 setup errors**, exit **1**, in
+121.71 seconds. All **16 new P6r cases passed**. The eight errors are in the
+unchanged `tests/test_fp_graph_relay.py` fixture, before test execution:
+`ThreadingHTTPServer(('127.0.0.1', 0), Handler)` raises
+`PermissionError: [Errno 1] Operation not permitted`. This is the same loopback
+restriction recorded in the historical P6o baseline below. No test was weakened,
+skipped or replaced. **The requested all-green graph gate remains blocked by
+the execution sandbox**; rerun the exact command in a loopback-capable environment.
+This session cannot request a sandbox override. `git diff --check` passes.
+
+The new regressions exercise the actual two-run builder with local fake receipts:
+exact/reversed sets, missing/extra/duplicate/wrong hashes, profile/snapshot/context/
+locator/membership drift, deterministic book/predicate spread, exact counts and
+shortfalls, ineligible extractions/reviews, and IDs saved before a budget-limited
+fake reviewer invocation. No actual reviewer/model was invoked by these tests.
+
+## Historical P6o record
+
 Owner: coordinator / Gary. Date: 2026-10-20. Worktree: `unit/fp-P6g`.
 Implementation and offline dry runs are complete; **no model call was made in
 P6o**. Changes are uncommitted. Neither the production graph nor the

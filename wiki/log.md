@@ -410,3 +410,25 @@ review was not run under the no-cloud constraint. Changes remain uncommitted in
 [sizing](../research/FP/units/P6q-sizing.json),
 [final checks](../research/FP/units/P6q-final-checks.json),
 [tests](../research/FP/units/P6q-graph-tests.txt).
+
+## 2026-10-20 — FP P6r: merged scope binding and spread selection
+
+Implemented repeated scope/approval pairs in review and C078 harnesses, checking
+the exact recorded build scope/profile set, latest generation and unit/scope
+membership. Added deterministic seeded round-robin books/predicates selection
+over active exact pending assertions; frozen selected IDs precede reviewer calls.
+The actual merged-graph dry run produced 60 packets across 16 books / 7 predicates,
+estimated 120/240 calls and 599,778/1,439,556 tokens. Both review and C078 dry runs
+had calls=[] and tokens_charged=0. All 60 packets reproduced from reopened source
+texts and reversed input order; missing/extra CLI pairs refused before outputs.
+
+Required graph suite: 101 passed / 236 deselected / 8 setup errors (exit 1),
+including all 16 new P6r cases passing. Unchanged relay fixtures fail at loopback
+bind with PermissionError under this sandbox; the all-green acceptance gate is
+blocked, with no tests weakened or skipped. Independent model review deferred
+under the explicit no-model-call instruction. Graph and main checkout were not
+written; changes remain uncommitted in unit/fp-P6g.
+
+[Handoff and exact commands](../research/FP/units/P6o-run.md),
+[dry-run checks](../research/FP/units/P6r-dry-run.json),
+[test output](../research/FP/units/P6r-graph-tests.txt).

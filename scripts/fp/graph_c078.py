@@ -16,21 +16,20 @@ if __package__ in (None,''):
 
 from knowledge_base.evidence import EvidenceReader
 from knowledge_base.graph.accept import c078, c078_result
-from knowledge_base.graph.scope import load_scope
 from knowledge_base.graph.store import GraphStore
 from knowledge_base.graph.tools import GraphTools
 from scripts.fp.graph_review import (add_runner_arguments, bind_scope, original, reference,
-    reviewers_from, runner_options, run_review, write_json)
+    reviewers_from, runner_options, run_review, write_json, load_scopes, named_scopes, scope_binding, scope_hashes)
 
 STATES=('missing','locked','failed','skipped','truncated','pending')
 
 
 def propose(store,reader,scope,scope_sha256):
-    bind_scope(store,scope)
+    scopes=bind_scope(store,scope,scope_sha256)
     tools=GraphTools(store,reader)
     members={u['unit_id']:u for u in store.rows('SELECT * FROM units')}
     # Only registered frozen scopes; never invent a small, convenient required set.
-    named=[dict(scope_id=scope['scope_id'],required_units=list(members))]+scope.get('subscopes',[])
+    named=named_scopes(scopes)
     named=sorted(named,key=lambda n:(len(n['required_units']),n['scope_id']))
     originals={}; units_by_scope={}
     def read_scope(n):
@@ -64,7 +63,8 @@ def propose(store,reader,scope,scope_sha256):
                               reason='current processing/review certificate cannot establish proposed label',
                               certificate=data['certificate'] if data else None,errors=response['metadata']['errors']))
             blockers.extend(local)
-        packet=dict(packet_id=case['case_id'],kind='c078',scope_sha256=scope_sha256,snapshot=store.snapshot,
+        packet=dict(packet_id=case['case_id'],kind='c078',scope_sha256=scope_binding(scope_sha256),
+                    scope_sha256s=scope_hashes(scope_sha256),snapshot=store.snapshot,
                     profile=store.profile,case=copy.deepcopy(case),topic=by_node[req['arguments']['topic']],
                     originals=read_scope(n),scope_notes=n,processing_certificate=data['certificate'] if data else None,
                     blockers=local)
@@ -106,7 +106,8 @@ def propose(store,reader,scope,scope_sha256):
     counts={k:sum(c['kind']==k for c in cases) for k in ('known-present','no-support','incomplete')}
     shortfalls={k:12-v for k,v in counts.items() if v!=12}
     proposal=dict(schema_version='fp-c078-candidates/v1',status='candidate-only; not independent labels',
-                  scope_sha256=scope_sha256,label_author='',independent_checker='',cases=cases,
+                  scope_sha256=scope_binding(scope_sha256),scope_sha256s=scope_hashes(scope_sha256),
+                  label_author='',independent_checker='',cases=cases,
                   counts=counts,shortfalls=shortfalls,blockers=blockers,ready=not shortfalls and not blockers,
                   selection_method='supported: accepted exact non-negated assertions; absence: all aliases absent in all required original texts (proposal only), then full original-text dual review; incomplete: identical no-support request with ledger-only overrides')
     return proposal,packets
@@ -135,13 +136,14 @@ def run_fixtures(proposal,packets,output,reviewers,store,reader,scope_sha256,**o
     by_id={d['packet_id']:d for d in result['decisions']}
     for case in fixture['cases']:
         path=output/'case-reviews'/(case['case_id']+'.json')
-        write_json(path,dict(scope_sha256=scope_sha256,case_id=case['case_id'],decision=by_id[case['case_id']],
+        write_json(path,dict(scope_sha256=scope_binding(scope_sha256),scope_sha256s=scope_hashes(scope_sha256),
+                             case_id=case['case_id'],decision=by_id[case['case_id']],
                              call_records=[c for c in result['calls'] if c['packet_id']==case['case_id']]))
         case['independent_review_record']=reference(path)
         for check in case['original_text_checks'].values(): check['review_record']=reference(path)
     # Verify the authoritative C078 text-review gate BEFORE publishing the final name.
     staged=output/'fixtures.checking.json'; write_json(staged,fixture)
-    try: c078(staged,GraphTools(store,reader),scope_sha256)
+    try: c078(staged,GraphTools(store,reader),scope_binding(scope_sha256))
     except (ValueError,KeyError,TypeError) as exc:
         result.update(state='fixture-gate-stop',fixture_error=str(exc))
         write_json(output/'run.json',result)
@@ -156,12 +158,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database',required=True,type=Path)
     parser.add_argument('--catalog',type=Path)
-    parser.add_argument('--scope',required=True,type=Path)
-    parser.add_argument('--approved-scope',required=True)
+    parser.add_argument('--scope',required=True,type=Path,action='append',help='repeat for every build input scope')
+    parser.add_argument('--approved-scope',required=True,action='append',help='repeat hashes in the same order as --scope')
     parser.add_argument('--output',required=True,type=Path)
     add_runner_arguments(parser)
     args=parser.parse_args()
-    scope=load_scope(args.scope,args.approved_scope)
+    scope=load_scopes(args.scope,args.approved_scope)
     with GraphStore(args.database) as store,EvidenceReader(args.catalog) as reader:
         proposal,packets=propose(store,reader,scope,args.approved_scope)
         result=run_fixtures(proposal,packets,args.output,reviewers_from(args),store,reader,args.approved_scope,**runner_options(args))

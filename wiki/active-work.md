@@ -1,5 +1,29 @@
 # Active Work
 
+## FP P6r: merged review binding and spread selection
+
+**Status (2026-10-20): implemented; dry runs verified; full graph test gate
+blocked by sandbox loopback binding.** Owner: coordinator / Gary.
+The [P6r update in P6o-run.md](../research/FP/units/P6o-run.md) records the exact
+two-scope commands against `data/fp/graph/P6q-v5/graph.duckdb` and replaces the
+historical single-run review instructions. Both harnesses bind exactly the
+recorded build scope/profile set. `--select 60 --strategy spread --seed 0`
+produced 60 packets across 16 books / 7 predicates, with IDs saved before calls.
+Estimated 120 initial / 240 maximum calls, 599,778 / 1,439,556 tokens.
+
+Both real dry runs made **zero model calls** and charged **zero tokens**.
+All 60 packet hashes reproduced from reopened originals and reversed scope-pair
+order. C078 accepts the merged graph but has 0 supported cases until semantic
+review. Graph remains read-only, with 629 assertions / 0 reviews / 0 trusted.
+[Evidence](../research/FP/units/P6r-dry-run.json).
+
+Required suite: **101 passed / 236 deselected / 8 setup errors**, exit 1;
+all 16 P6r regressions passed. Unchanged relay fixtures cannot bind loopback
+(`PermissionError: [Errno 1] Operation not permitted`). No tests were skipped or
+weakened. Rerun in a loopback-capable environment to clear acceptance.
+Independent model review remains deferred under the no-model instruction.
+Changes are uncommitted in `unit/fp-P6g`; no main-checkout writes.
+
 ## FP P6q: per-unit v5 reservation and approved C078 absence rule
 
 **Status (2026-10-20): implemented and locally verified; production retry/build

@@ -12,6 +12,7 @@ from knowledge_base.graph.store import digest, encoded
 from knowledge_base.graph.tools import GraphTools
 from scripts.fp.graph_review import assertion_packets, run_review, Reviewer
 from scripts.fp.graph_c078 import propose, run_fixtures
+from test_fp_graph_retry import retry_job
 
 
 def fake(tmp_path, name, mode='accepted', invalid=False, unknown=False):
@@ -283,3 +284,112 @@ def test_graph_review_packet_hash_excludes_ephemeral_evidence_read_id(tmp_path):
         second=assertion_packets(store,reader)
         assert digest(encoded(first))==digest(encoded(second))
     finally: store.db.close()
+
+
+@pytest.fixture
+def merged_review_graph(retry_job, tmp_path):
+    from knowledge_base.graph.build import build_runs
+    from knowledge_base.graph.scope import load_scope, sha
+    from knowledge_base.graph.store import GraphStore
+    old, new, old_run, new_run, _, reader = retry_job
+    database = tmp_path/'merged-review.duckdb'
+    hashes = [sha(old), sha(new)]
+    build_runs([old,new], hashes, [old_run,new_run], database, reader=reader)
+    with GraphStore(database) as store:
+        yield store, reader, [load_scope(old),load_scope(new)], hashes
+
+
+def test_graph_review_and_c078_bind_exact_build_scope_set(merged_review_graph):
+    from scripts.fp.graph_review import bind_scope
+    store, reader, scopes, hashes = merged_review_graph
+    assert bind_scope(store,scopes,hashes) == scopes
+    # CLI pair order does not change the graph's build order or binding.
+    assert bind_scope(store,scopes[::-1],hashes[::-1]) == scopes
+    proposal, ps = propose(store,reader,scopes,hashes)
+    assert proposal['scope_sha256s'] == sorted(hashes)
+    assert all(p['scope_sha256s']==sorted(hashes) for p in ps)
+    assert proposal['counts']['known-present'] == 0
+
+
+@pytest.mark.parametrize('fault', ['missing','extra','duplicate','wrong-hash','profile','snapshot','context','unit','membership'])
+def test_graph_review_and_c078_refuse_other_scope_sets(merged_review_graph, fault):
+    from scripts.fp.graph_review import bind_scope
+    store, reader, scopes, hashes = merged_review_graph
+    scopes, hashes = copy.deepcopy(scopes), hashes.copy()
+    if fault == 'missing': scopes, hashes = scopes[:1], hashes[:1]
+    elif fault == 'extra': scopes.append(copy.deepcopy(scopes[0])); hashes.append('c'*64)
+    elif fault == 'duplicate': scopes.append(scopes[0]); hashes.append(hashes[0])
+    elif fault == 'wrong-hash': hashes[0] = 'c'*64
+    elif fault == 'profile': scopes[0]['profile_sha256'] = '0'*64
+    elif fault == 'snapshot': scopes[-1]['snapshot'] += '-other'
+    elif fault == 'context': scopes[0]['context']['project_scope'] = 'other'
+    elif fault == 'unit': scopes[0]['units'][0]['locator'] = {'other':1}
+    elif fault == 'membership': scopes[0].setdefault('subscopes',[]).append(dict(scope_id='extra',required_units=['u0']))
+    for operation in (lambda: bind_scope(store,scopes,hashes),lambda: propose(store,reader,scopes,hashes)):
+        with pytest.raises(ValueError): operation()
+
+
+def spread_graph(tmp_path):
+    store, reader = setup_store(tmp_path,18)
+    # Three books, three predicates per book, two assertions in every cell.
+    for i in range(18):
+        book = f'book:spread-{i//6}'
+        reader.texts[book] = reader.texts['book:fixture-0']
+        store.db.execute('UPDATE units SET source_id=?,content_sha256=? WHERE unit_id=?',
+                         [book,digest(reader.texts[book]),f'u{i}'])
+        store.ingest(f'u{i}',extraction(edge=('APPLIED_TO','USES','EXPLAINS')[(i%6)//2]),reader)
+    return store, reader
+
+
+def test_graph_review_spread_deterministic_books_predicates_and_count(tmp_path):
+    store, reader = spread_graph(tmp_path)
+    try:
+        first = assertion_packets(store,reader,select=9,strategy='spread',seed=78)
+        again = assertion_packets(store,reader,select=9,strategy='spread',seed=78)
+        assert first == again and len(first) == 9
+        assert len({p['packet_id'] for p in first}) == 9
+        books = [p['originals'][0]['source_id'] for p in first]
+        assert all(len(set(books[i:i+3]))==3 for i in range(0,9,3))
+        for book in set(books):
+            assert {p['assertion']['predicate'] for p in first if p['originals'][0]['source_id']==book} == {'APPLIED_TO','USES','EXPLAINS'}
+        assert first != assertion_packets(store,reader,select=9,seed=79)
+        for count in (0,1,17,18):
+            assert len(assertion_packets(store,reader,select=count,seed=78)) == count
+        for count in (-1,19):
+            with pytest.raises(ValueError): assertion_packets(store,reader,select=count)
+    finally: store.db.close()
+
+
+@pytest.mark.parametrize('excluded', ['quarantined','superseded','accepted','rejected'])
+def test_graph_review_selection_excludes_ineligible_assertions(tmp_path, excluded):
+    store, reader = setup_store(tmp_path,2)
+    try:
+        for i in range(2): store.ingest(f'u{i}',extraction(i),reader)
+        excluded_id = store.rows("SELECT id FROM assertions WHERE unit_id='u0'")[0]['id']
+        if excluded == 'quarantined':
+            store.db.execute("UPDATE extractions SET status='quarantined' WHERE unit_id='u0'")
+        elif excluded == 'superseded':
+            store.db.execute("UPDATE extractions SET superseded_by='replacement' WHERE unit_id='u0'")
+        else: store.db.execute("UPDATE assertions SET semantic_state=? WHERE unit_id='u0'",[excluded])
+        ps = assertion_packets(store,reader,select=1)
+        assert len(ps)==1 and ps[0]['packet_id'] != excluded_id
+        with pytest.raises(ValueError): assertion_packets(store,reader,select=2)
+    finally: store.db.close()
+
+
+def test_graph_review_selected_ids_durable_before_call_and_budget_applies(tmp_path, monkeypatch):
+    store, reader = spread_graph(tmp_path)
+    try: ps = assertion_packets(store,reader,select=4,seed=78)
+    finally: store.db.close()
+    out = tmp_path/'selected'
+    real_run = __import__('subprocess').run
+    def check_selection(*args,**kwargs):
+        selection = json.loads((out/'selection.json').read_text())
+        assert selection['packet_ids'] == [p['packet_id'] for p in ps]
+        assert selection['seed']==78 and selection['requested']==4 and selection['strategy']=='spread'
+        return real_run(*args,**kwargs)
+    monkeypatch.setattr('scripts.fp.graph_review.subprocess.run',check_selection)
+    result = run_review(ps,out,[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')],max_calls=1,
+                        selection=dict(strategy='spread',seed=78,requested=4))
+    assert result['state']=='budget-stop' and len(result['calls'])==1
+    assert len(result['pending_packets'])==4
