@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P6p frozen quote-strict retry](../research/FP/units/P6p-run.md) — delegated 188-unit v4 approval, remaining 2,155,532 cap, two-run generation build; prepared only, 83 graph tests pass.
 - [P6n attested v3 run handoff](../research/FP/units/P6n-run.md) — new frozen scope and delegated exact-hash approval; extraction prepared only; graph tests blocked by sandbox loopback binding.
 - [P6m hard dispatch relay](../research/FP/units/P6m-dispatch.md) — subscription routing and hard loopback enforcement; eleven cases pass, max two upstream requests, original total retained.
 - [P6l graph transport v2](../research/FP/units/P6-transport-bound-v2.md) — byte admission and doubled durable reservation; repeated output limits disprove the hard two-request claim; extraction blocked.

@@ -129,7 +129,7 @@ def run(scope_path, approved_scope, output, reader, *, executor=None):
                            profile_sha256=scope['profile_sha256'], token_cap=scope['token_cap'], tokens_charged=0, units=[])
             persist(receipt_path, receipt)
         finished = {r['unit_id'] for r in receipt['units']}
-        prompt = (PACKAGE / 'vendor/prompt.txt').read_text()
+        prompt = (PACKAGE / profile['prompt_file']).read_text()
         reserve = profile['per_invocation_reserve']
         for u in scope['units']:
             if u['unit_id'] in finished:

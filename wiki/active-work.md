@@ -1,5 +1,24 @@
 # Active Work
 
+## FP P6p: frozen quote-strict retry (prepared only)
+
+**Status (2026-10-20): preparation complete; no cloud request or production
+retry/build.** [P6p-run.md](../research/FP/units/P6p-run.md) records exact commands,
+outputs and stop rules. Coordinator approval on Gary's delegation binds scope
+SHA-256 `c4b5db225a96b6eca1c3b0d53daf59b4680d171689c60e9662ac5620a39fa8c5`
+to exactly 188 quote-only failures / 10 books / 215,505 source tokens, capped at
+2,155,532 remaining provider tokens. The eight endpoint failures remain excluded,
+including four mixed-error cases. V4 appends a strict quoting rule and preserves
+every v3 transport setting; the offline freezer exited 0 with no pending items.
+
+Two audited runs can now build a new graph generation with all 631 units / 819
+extraction records; superseded raw outputs remain recorded. V3 artifacts and the
+P6n graph/run are preserved. With a 2,128,000 reservation, the next invocation
+cannot start after charged usage exceeds 27,532, so this job likely stops before
+all 188 units return; an incomplete run cannot be built. Graph suite: **83 passed,
+236 deselected**, exit 0, including loopback wire tests and 12 new retry cases.
+Owner: coordinator / Gary. Changes uncommitted in `unit/fp-P6g`.
+
 ## FP P6o: semantic review and C078 harnesses
 
 **Status (2026-10-20): implementation and real dry runs complete; full graph

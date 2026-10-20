@@ -95,9 +95,9 @@ class GraphTools:
         if unverified:
             omissions.append(f'{unverified} assertions lack an exact quote')
         for u in units:
-            if u['profile'] != self.store.profile:
+            if u['profile'] not in self.store.profiles:
                 omissions.append('profile mismatch: ' + u['unit_id'])
-        complete = sum(u['state'] in ('completed', 'valid-empty') and u['profile'] == self.store.profile for u in units)
+        complete = sum(u['state'] in ('completed', 'valid-empty') and u['profile'] in self.store.profiles for u in units)
         missing = [u for u in units if u['state'] not in ('completed', 'valid-empty')]
         state = missing[0]['state'] if missing else 'completed'
         num = lambda n: dict(value=n, reason=None)

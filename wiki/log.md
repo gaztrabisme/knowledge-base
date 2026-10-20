@@ -328,3 +328,40 @@ production graph write or commit. [Handoff](../research/FP/units/P6o-run.md),
 [remaining work](../research/FP/units/P6o-left.md),
 [tests](../research/FP/units/P6o-graph-tests.txt),
 [dry-run hashes](../research/FP/units/P6o-dry-run.json).
+
+
+## 2026-10-20 — dev/P6p: frozen quote-only retry and two-run build
+
+Owner: coordinator / Gary. Prepared exactly 188 units whose sole quarantine
+error is non-exact quotation; eight endpoint failures stay excluded (four carry
+both error classes). Selection comes from the read-only P6n graph, checked
+against the audited 631-unit run and original frozen membership.
+
+The v4 prompt preserves every M3 byte and appends the quote-strict rule; 3,005
+bytes, SHA-256 `6d3c43e7ca301bea819d095b590d84fbe4022169ae998b1f2c7873fe5a1a31b7`.
+Every v3 transport setting is retained. Historical v3 source assets are archived
+and individually checked against the original manifest for offline audits.
+The scope freezer exited 0 with no pending prerequisites: 10 books / 188 units /
+215,505 source tokens, fixed provider-token cap 2,155,532. Delegated approval
+binds SHA-256 `c4b5db225a96b6eca1c3b0d53daf59b4680d171689c60e9662ac5620a39fa8c5`.
+
+The build CLI accepts ordered scope/approval/run triples. It audits both runs,
+recomputes quote-only membership and verifies unchanged source/unit identity,
+parent provenance and remaining cap before creating a new staged generation.
+All original raw extractions remain; the 188 replacements supersede their old
+records, including retries that fail validation. Profiles remain explicit and
+all assertions start pending review. Existing single-run offline builds remain
+available. The original P6n database/run are unchanged.
+
+Full graph suite: **83 passed / 236 deselected / 5 deprecation warnings**, exit 0
+in 64.93 seconds. Includes 12 new retry cases with fake providers/receipts and
+existing real loopback relay tests. The 2,128,000 reservation leaves only 27,532
+charged tokens before another invocation cannot be admitted; likely early stop
+is explicitly recorded and incomplete builds are refused.
+
+[P6p-run.md](../research/FP/units/P6p-run.md),
+[P6p-approval.json](../research/FP/units/P6p-approval.json),
+[P6p-graph-tests.txt](../research/FP/units/P6p-graph-tests.txt).
+No cloud model request, production P6p extraction/build, main-checkout write or
+commit. Preparation complete; future extraction uses the exact frozen command
+and unchanged cap/guard.

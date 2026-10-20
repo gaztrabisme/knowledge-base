@@ -10,7 +10,7 @@ from knowledge_base.graph.scope import PACKAGE, freeze, load_scope, recommend_ca
 
 
 def write_scope(tmp_path, cap=None):
-    profile = json.loads((PACKAGE / 'profile-v3.json').read_text())
+    profile = json.loads((PACKAGE / 'profile-v4.json').read_text())
     sources = [dict(source_id=f'book:fake-{i}', source_revision='sha256:' + 'a' * 64,
                     role='answer-benefit' if i < 14 else 'figure-trial') for i in range(17)]
     units = [dict(unit_id=f'u{i}', source_id=s['source_id'], source_revision=s['source_revision'],
@@ -18,10 +18,10 @@ def write_scope(tmp_path, cap=None):
                   medium='book', locator={}) for i, s in enumerate(sources)]
     value = dict(schema_version='fp-graph-scope/v1', status='frozen-for-approval', pending=[],
                  sources=sources, units=units, token_cap=cap or profile['per_invocation_reserve'] * 18,
-                 profile_file='profile-v3.json', profile_sha256=sha(PACKAGE / 'profile-v3.json'), scope_id='fake-scope', snapshot='fake-snapshot',
+                 profile_file='profile-v4.json', profile_sha256=sha(PACKAGE / 'profile-v4.json'), scope_id='fake-scope', snapshot='fake-snapshot',
                  context=dict(owner_scope='gary',project_scope='fp',privacy_scope='owner-private'),
                  transport_bound_review=dict(reviewer='synthetic test',evidence_record='synthetic bound fixture only',
-                                             profile_sha256=sha(PACKAGE / 'profile-v3.json'),invocation_bound_verified=True,
+                                             profile_sha256=sha(PACKAGE / 'profile-v4.json'),invocation_bound_verified=True,
                                              max_dispatches_per_invocation=2))
     path = tmp_path / 'scope.md'
     path.write_text('# Offline synthetic scope only\n```json\n' + json.dumps(value) + '\n```\n')
@@ -92,7 +92,7 @@ def test_offline_freeze_with_pending_bound_still_blocks_extraction(tmp_path, mon
 
     monkeypatch.setattr(knowledge_base.evidence, 'EvidenceReader', OfflineReader)
     frozen_path = tmp_path / 'frozen.md'
-    digest = freeze(selection, frozen_path, tokenizer_path=tokenizer_path)
+    digest = freeze(selection, frozen_path, tokenizer_path=tokenizer_path, profile_file='profile-v4.json')
     frozen = load_scope(frozen_path, digest, ready=False)
     assert frozen['pending'] and frozen['token_cap'] > profile['per_invocation_reserve']
     assert frozen['transport_bound_review']['invocation_bound_verified'] is False
@@ -102,7 +102,7 @@ def test_offline_freeze_with_pending_bound_still_blocks_extraction(tmp_path, mon
             executor=lambda *args: calls.append(args))
     assert not calls and not (tmp_path / 'run').exists()
     with pytest.raises(ValueError, match='overwrite'):
-        freeze(selection, frozen_path, tokenizer_path=tokenizer_path)
+        freeze(selection, frozen_path, tokenizer_path=tokenizer_path, profile_file='profile-v4.json')
     frozen['sources'][-1]['role'] = 'unknown-role'
     frozen_path.write_text('```json\n' + json.dumps(frozen) + '\n```\n')
     with pytest.raises(ValueError, match='14 distinct'):
@@ -257,7 +257,7 @@ def test_graph_v3_freeze_preserves_membership_and_approved_cap():
     assert new['token_cap'] == old['token_cap'] == 6_141_862
     assert new['budget']['recommendation'] == 7_205_862
     assert new['budget']['approved_total_cap'] == 6_141_862
-    verify_profile(new)
+    verify_profile(new, historical=True)
 
 
 def test_graph_live_dispatch_receipt_is_durable_before_effect_and_survives_crash(tmp_path, monkeypatch):

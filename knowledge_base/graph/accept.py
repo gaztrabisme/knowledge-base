@@ -11,7 +11,7 @@ import tempfile
 from .scope import DEFAULT_SCOPE, REPO, load_scope, sha, verify_profile
 
 
-def audit_run(directory, scope, approved_scope, *, allow_incomplete=False):
+def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, historical=False):
     directory = Path(directory)
     receipt = json.loads((directory / 'run.json').read_text())
     if receipt['schema_version'] != 'fp-graph-run/v1' or receipt['approved_scope_sha256'] != approved_scope or receipt['profile_sha256'] != scope['profile_sha256'] or receipt['token_cap'] != scope['token_cap']:
@@ -21,7 +21,7 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False):
     if len({r['unit_id'] for r in rows}) != len(rows) or not {r['unit_id'] for r in rows} <= expected:
         raise ValueError('run has duplicate or out-of-scope units')
     total = 0
-    profile = verify_profile(scope)
+    profile = verify_profile(scope, historical=historical) if historical else verify_profile(scope)
     for row in rows:
         if row['status'] != 'returned' or row['usage_unknown']:
             raise ValueError('run contains unknown usage or unresolved reservation')

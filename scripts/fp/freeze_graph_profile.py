@@ -1,4 +1,4 @@
-"""Freeze v3 to a new file; historical profiles are never overwritten."""
+"""Freeze the quote-strict v4 profile; preserve every v3 transport control."""
 import argparse
 import hashlib
 import json
@@ -16,30 +16,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cli', type=Path, required=True)
     parser.add_argument('--tokenizer', type=Path, required=True)
-    parser.add_argument('--output', type=Path, default=PACKAGE / 'profile-v3.json')
+    parser.add_argument('--output', type=Path, default=PACKAGE / 'profile-v4.json')
     args = parser.parse_args()
     files = [p for p in PACKAGE.rglob('*') if p.suffix in ('.py','.sql','.txt')]
-    if args.output.exists() or args.output.name != 'profile-v3.json':
-        raise ValueError('new profile-v3.json output required; refusing overwrite')
-    profile = dict(schema_version='fp-graph-profile/v3', model_id='claude-haiku-5-5',
-                   lane='haiku', adapter_version='graph-transport/v3@' + sha(PACKAGE / 'transport.py'),
-                   upstream_adapter_version='M6C-cli_adapters.py@1343025ec6caaa3833cd1c573bbb2714df7a4dea667a1a9594bc72713c1f4b24',
-                   prompt_version='m3_mixed_v1', cli_sha256=sha(args.cli.resolve()),
-                   source_tokenizer_sha256=sha(args.tokenizer), source_token_basis='M3 frozen Qwen tokenizer, add_special_tokens=False',
-                   timeout_seconds=300, per_request_input_limit=1000000, per_request_output_limit=64000,
-                   max_dispatches_per_invocation=2, per_invocation_reserve=2128000,
-                   cli_overhead_allowance_bytes=50000,
-                   dispatch_bound_caveat='Per-invocation loopback relay reserves at most two upstream POST /v1/messages slots before forwarding, checks every full wire body, and latches HTTP 400 refusal. Subscription routing verified locally for this CLI pin; no tokenization claim.',
-                   input_admission='canonical UTF-8 system/messages bytes + 50,000 CLI overhead bytes; reject above 1,000,000 before CLI launch',
-                   transport_environment={'CLAUDE_CODE_MAX_CONTEXT_TOKENS':'1000000',
-                                          'CLAUDE_CODE_MAX_OUTPUT_TOKENS':'64000',
-                                          'CLAUDE_CODE_MAX_TURNS':'1', 'CLAUDE_CODE_MAX_RETRIES':'0',
-                                          'CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES':'0',
-                                          'DISABLE_AUTO_COMPACT':'1', 'DISABLE_COMPACT':'1',
-                                          'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC':'1',
-                                          'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK':'1'},
-                   budget_caveat='Reserve 2 x (1M input + 64k output) per invocation from the approved 6,141,862 total, never added to it. Known usage releases unused reserve; unknown usage or any transport/guard error retains it and stops. Relay wire-byte bound is not an Anthropic tokenizer measurement.',
-                   calibration_sha256=sha(ROOT / 'research/FP/units/P6g-calibration.json'),
+    if args.output.exists() or args.output.name != 'profile-v4.json':
+        raise ValueError('new profile-v4.json output required; refusing overwrite')
+    parent_path = PACKAGE / 'profile-v3.json'
+    profile = json.loads(parent_path.read_text())
+    if (sha(args.cli.resolve()) != profile['cli_sha256']
+            or sha(args.tokenizer) != profile['source_tokenizer_sha256']
+            or 'graph-transport/v3@' + sha(PACKAGE / 'transport.py') != profile['adapter_version']):
+        raise ValueError('v4 must retain the v3 CLI, tokenizer and transport pins')
+    prompt = PACKAGE / 'vendor/prompt-quote-strict.txt'
+    profile.update(schema_version='fp-graph-profile/v4', prompt_version='m3_mixed_v1_quote_strict',
+                   prompt_file='vendor/prompt-quote-strict.txt', prompt_sha256=sha(prompt),
+                   prompt_bytes=len(prompt.read_bytes()), parent_profile_sha256=sha(parent_path),
+                   historical_v3_assets_sha256=sha(PACKAGE / 'profile-v3-assets.zip'),
                    files_sha256={str(p.relative_to(PACKAGE)):sha(p) for p in sorted(files)})
     path = args.output
     path.write_text(json.dumps(profile, indent=2, sort_keys=True) + '\n')

@@ -10,7 +10,8 @@ CREATE TABLE scopes (scope_id TEXT PRIMARY KEY, required_units JSON NOT NULL);
 CREATE TABLE extractions (
  extraction_id TEXT PRIMARY KEY, unit_id TEXT NOT NULL REFERENCES units(unit_id),
  profile TEXT NOT NULL, raw_output TEXT NOT NULL, status TEXT NOT NULL,
- errors JSON NOT NULL, created_at TIMESTAMP DEFAULT current_timestamp
+ errors JSON NOT NULL, created_at TIMESTAMP DEFAULT current_timestamp,
+ superseded_by TEXT
 );
 CREATE TABLE canonical_nodes (
  node_id TEXT PRIMARY KEY, node_type TEXT NOT NULL CHECK(node_type IN
@@ -52,4 +53,5 @@ CREATE TABLE requirements (
 );
 CREATE VIEW trusted_assertions AS SELECT a.* FROM assertions a
  JOIN extractions e ON a.extraction_id=e.extraction_id
- WHERE a.verification='exact' AND a.semantic_state='accepted' AND e.status='ok';
+ WHERE a.verification='exact' AND a.semantic_state='accepted' AND e.status='ok'
+ AND e.superseded_by IS NULL;

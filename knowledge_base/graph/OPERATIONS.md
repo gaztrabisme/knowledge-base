@@ -1,5 +1,16 @@
 # FP graph handoff
 
+Current preparation: [P6p-run.md](../../research/FP/units/P6p-run.md) freezes
+exactly 188 quote-only retries under v4 and the remaining 2,155,532-token cap.
+V4 appends a strict quoting rule to the byte-preserved M3 prompt and retains
+every v3 transport control. The freezer now emits v4. Historical v3 receipts
+are audited explicitly against archived v3 assets; new extraction with v3 is
+refused by the updated runtime. The handoff includes both exact approval hashes
+and a two-run build command using repeated `--scope`, `--approved-scope`, and
+`--run` flags in original-then-retry order. It writes a new graph generation,
+keeps superseded raw extractions, and refuses incomplete retry runs. See that
+handoff for the reservation-driven early-stop limit and preparation evidence.
+
 This optional package never imports search, embedding or configuration code.
 DuckDB is authoritative; read handles use `read_only=True` and never create a
 database. Run `uv sync` in the knowledge-base worktree to install the project's
@@ -83,11 +94,11 @@ versioned profile rather than replacing either frozen file.
 ## Coordinator execution, build and semantic review
 
 Gary, or the coordinator acting on his recorded delegation, approves the final
-scope's exact SHA-256 before **any** extraction. The current v3 approval and exact
+scope's exact SHA-256 before **any** extraction. The historical v3 approval and exact
 commands are in [P6n-run.md](../../research/FP/units/P6n-run.md), with a separate
-attested scope that preserves the previous pending scope. P6n prepared these
-commands only; it has not started extraction. Its graph test gate is blocked by
-the sandbox's refusal to bind loopback sockets; see the recorded test output.
+attested scope that preserves the previous pending scope. The first job has
+since completed at 3,986,330 charged tokens. Its graph is read-only input to the
+P6p selection; P6p extraction and the new graph build remain prepared only.
 
 ```sh
 bash scripts/fp/extract-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --output /path/to/private-run

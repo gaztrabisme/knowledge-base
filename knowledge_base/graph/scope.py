@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import zipfile
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
@@ -13,13 +14,13 @@ APPROVED_TOKEN_CAP = 6_141_862
 
 def profile_path(scope):
     name = scope.get('profile_file', 'profile.json')
-    if name not in ('profile.json', 'profile-v2.json', 'profile-v3.json'):
+    if name not in ('profile.json', 'profile-v2.json', 'profile-v3.json', 'profile-v4.json'):
         raise ValueError('unsupported versioned profile path')
     return PACKAGE / name
 
 
 def review_verified(review, scope):
-    v2 = scope.get('profile_file') in ('profile-v2.json', 'profile-v3.json')
+    v2 = scope.get('profile_file') in ('profile-v2.json', 'profile-v3.json', 'profile-v4.json')
     flag = 'invocation_bound_verified' if v2 else 'single_request_bound_verified'
     return bool(review.get('reviewer') and review.get('evidence_record')
                 and review.get('profile_sha256') == scope['profile_sha256']
@@ -61,7 +62,16 @@ def load_scope(path, approved_scope=None, *, ready=True):
         if type(scope['token_cap']) is not int or scope['token_cap'] <= 0:
             raise ValueError('positive integer token cap required')
         sources, units = scope['sources'], scope['units']
-        if len(sources) != 17 or len({s['source_id'] for s in sources}) != 17 or len([s for s in sources if s['role']=='answer-benefit']) != 14 or len([s for s in sources if s['role']=='figure-trial']) != 3:
+        retry = scope.get('reextraction')
+        if retry:
+            if (scope.get('profile_file') != 'profile-v4.json' or len(units) != 188
+                    or scope['token_cap'] != 2_155_532
+                    or retry.get('reason') != ['non-exact quotation']):
+                raise ValueError('quote retry requires v4, exactly 188 units and 2,155,532 cap')
+            if (not sources or len({s['source_id'] for s in sources}) != len(sources)
+                    or any(s['role'] not in ('answer-benefit', 'figure-trial') for s in sources)):
+                raise ValueError('retry sources must be distinct original source roles')
+        elif len(sources) != 17 or len({s['source_id'] for s in sources}) != 17 or len([s for s in sources if s['role']=='answer-benefit']) != 14 or len([s for s in sources if s['role']=='figure-trial']) != 3:
             raise ValueError('scope needs 14 distinct answer works plus three distinct trial books')
         if not units or len({u['unit_id'] for u in units}) != len(units):
             raise ValueError('nonempty distinct frozen units required')
@@ -77,20 +87,37 @@ def load_scope(path, approved_scope=None, *, ready=True):
     return scope
 
 
-def verify_profile(scope):
+def verify_profile(scope, *, historical=False):
     from .transport import CLI_OVERHEAD_ALLOWANCE, DISPATCH_LIMIT, INPUT_LIMIT, INVOCATION_RESERVE, OUTPUT_LIMIT
     path = profile_path(scope)
     profile = json.loads(path.read_text())
     if sha(path) != scope['profile_sha256']:
         raise ValueError('extraction profile hash differs')
-    actual_files = {str(p.relative_to(PACKAGE)) for p in PACKAGE.rglob('*') if p.suffix in ('.py','.sql','.txt')}
-    if actual_files != set(profile['files_sha256']):
-        raise ValueError('profile package membership differs')
-    for name, expected in profile['files_sha256'].items():
-        target = (PACKAGE / name).resolve()
-        if not target.is_relative_to(PACKAGE) or sha(target) != expected:
-            raise ValueError('profile asset changed: ' + name)
-    if profile['schema_version'] != 'fp-graph-profile/v3' or path.name != 'profile-v3.json' or profile['model_id'] != 'claude-haiku-5-5':
+    v3 = path.name == 'profile-v3.json'
+    if v3:
+        if not historical:
+            raise ValueError('v3 is historical audit only; freeze v4 before new extraction')
+        # Audit old receipts against the exact old assets, never relabel them v4.
+        current = json.loads((PACKAGE / 'profile-v4.json').read_text())
+        archive = PACKAGE / 'profile-v3-assets.zip'
+        if (sha(path) != current['parent_profile_sha256']
+                or sha(archive) != current['historical_v3_assets_sha256']):
+            raise ValueError('historical v3 profile/archive differs')
+        with zipfile.ZipFile(archive) as assets:
+            if sorted(assets.namelist()) != sorted(profile['files_sha256']):
+                raise ValueError('historical profile package membership differs')
+            for name, expected in profile['files_sha256'].items():
+                if hashlib.sha256(assets.read(name)).hexdigest() != expected:
+                    raise ValueError('historical profile asset changed: ' + name)
+    else:
+        actual_files = {str(p.relative_to(PACKAGE)) for p in PACKAGE.rglob('*') if p.suffix in ('.py','.sql','.txt')}
+        if actual_files != set(profile['files_sha256']):
+            raise ValueError('profile package membership differs')
+        for name, expected in profile['files_sha256'].items():
+            target = (PACKAGE / name).resolve()
+            if not target.is_relative_to(PACKAGE) or sha(target) != expected:
+                raise ValueError('profile asset changed: ' + name)
+    if profile['schema_version'] != ('fp-graph-profile/v3' if v3 else 'fp-graph-profile/v4') or path.name not in ('profile-v3.json','profile-v4.json') or profile['model_id'] != 'claude-haiku-5-5':
         raise ValueError('unmeasured lane/envelope profile')
     expected = dict(per_request_input_limit=INPUT_LIMIT, per_request_output_limit=OUTPUT_LIMIT,
                     max_dispatches_per_invocation=DISPATCH_LIMIT, per_invocation_reserve=INVOCATION_RESERVE,
@@ -112,6 +139,14 @@ def verify_profile(scope):
     for name, expected in pins.items():
         if sha(PACKAGE / name) != expected:
             raise ValueError('frozen M3/M6C provenance pin differs: ' + name)
+    if not v3:
+        prompt = PACKAGE / 'vendor/prompt-quote-strict.txt'
+        if (profile['prompt_file'] != 'vendor/prompt-quote-strict.txt'
+                or sha(prompt) != profile['prompt_sha256']
+                or len(prompt.read_bytes()) != profile['prompt_bytes']
+                or not prompt.read_bytes().startswith((PACKAGE / 'vendor/prompt.txt').read_bytes())):
+            raise ValueError('quote-strict prompt pin differs')
+        verify_profile(dict(profile_file='profile-v3.json', profile_sha256=profile['parent_profile_sha256']), historical=True)
     return profile
 
 
@@ -127,7 +162,7 @@ def recommend_cap(units, calibration, reserve):
                 formula='ceil(1.25 * sum(unit_source_tokens * medium_provider_tokens / medium_source_tokens)) + per_invocation_reserve')
 
 
-def freeze(selection, output, catalog=None, records=None, tokenizer_path=None, *, profile_file='profile-v3.json'):
+def freeze(selection, output, catalog=None, records=None, tokenizer_path=None, *, profile_file='profile-v4.json'):
     from knowledge_base.evidence import EvidenceReader
     from tokenizers import Tokenizer
     selected_profile = profile_path({'profile_file': profile_file})
@@ -185,7 +220,7 @@ def main():
     parser.add_argument('--catalog', type=Path)
     parser.add_argument('--records', type=Path)
     parser.add_argument('--tokenizer', type=Path, required=True)
-    parser.add_argument('--profile', choices=['profile-v3.json'], default='profile-v3.json')
+    parser.add_argument('--profile', choices=['profile-v4.json'], default='profile-v4.json')
     args = parser.parse_args()
     print(freeze(json.loads(args.selection.read_text()), args.output, args.catalog, args.records, args.tokenizer, profile_file=args.profile))
 
