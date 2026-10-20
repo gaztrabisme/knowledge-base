@@ -796,3 +796,32 @@ Reusable infra: `scripts/gpu_sweep.sh` (unattended index→eval driver for candi
 **Decision:** Keep downloads on the standard library and use `httpx` only for the multipart snapshot upload. Its iterator request body streams the snapshot; the common `requests` `files=` path buffers the whole file.
 **Dependency exception:** Declare `opencc-python-reimplemented` because full philosophy search imports `OpenCC` and raises without it. Keep pytest in uv's dev dependency group so the documented project test command uses the project environment.
 **Evidence:** `tests/test_editions.py`, and live dry-run point counts.
+
+
+## [2026-10-20] FP P6k: environment controls are partial mitigation only
+
+**Owner:** coordinator / Gary. **Status:** offline measurement complete;
+profile proposal awaits coordinator decision, no extraction approval.
+
+**Context:** P6j disproved the pinned single-request claim. P6k measured eight
+environment sets across its same ten local scenarios. Every set retains an
+admitted double-dispatch witness, and every oversized fixture reaches the
+provider. The 3072 call is a notification classifier; stream replacement and
+output/thinking continuations have distinct owners.
+
+**Decision:** Retain false / PENDING coordinator and the frozen bytes. Propose
+only partial profile controls (essential traffic + disable nonstream fallback)
+for review; require a separately versioned shared dispatch budget and adapter
+input pre-check before claiming bounded transport. The proposed
+2.5× combined M3 Qwen / serialized-byte floor + 50k reserve is a conservative
+policy, not certified Anthropic token counting.
+
+**Rejected approaches:** A turn/retry flag alone, nonessential/telemetry flags
+alone, or their fallback/disable-thinking combinations as proof of one request;
+the provider logs contain counterexamples. A 1M M3-source threshold alone also
+fails the fixture's measured byte-token basis. No generic absence proof is
+claimed for arbitrary environment changes.
+
+**Evidence:** [P6k report](../research/FP/units/P6k-dispatch.md), eight reconciled
+provider logs and checks, 80 cases / 114 dispatches; graph tests 24 passed. No
+cloud model request. All unit changes remain uncommitted.

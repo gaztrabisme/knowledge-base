@@ -203,3 +203,18 @@ Gary said "Promote" after seeing both numbers: the pre-set gate FAIL at 0.793 (2
 ## [2026-10-19] build | P6i bounded graph scope frozen offline
 
 Owner: coordinator / Gary. Exact AB1 curator order retained: 14 books, 48 sections mapped to 52 parents, plus 579 parents from the three requested figure-trial books. Frozen scope: 662,382 M3 source tokens; total cap 6,141,862 provider tokens. Profile and scope freezers exit 0; graph tests 24 passed. Reopened all 631 content hashes, checked exact rational cap, pending-admission rejection and byte-identical regeneration. No network model call, extraction, main-checkout write or commit. Transport verification remains false / PENDING coordinator. Evidence and reproducible commands: [P6i report](../research/FP/units/P6i-report.md); next actions: [handoff](../research/FP/units/P6i-left.md).
+
+
+## [2026-10-20] analyze | P6k environment-only dispatch matrix completed offline
+
+Owner: coordinator / Gary. Reused unchanged P6j fixture for eight complete
+passes (80 cases, 114 inference dispatches). Identified the 3072 secondary
+request as a phone-notification session-state classifier. Two-variable pairs
+suppress classifier/stream replacement, but output-limit and thinking-only
+continuations still dispatch twice; no candidate rejects oversized input.
+All counts reconciled to provider logs and original pins/argv/stdin/prompt/
+300-second timeout. Exact partial profile patch and numeric conservative input
+pre-check proposed in [P6k report](../research/FP/units/P6k-dispatch.md), neither
+applied. Graph tests: 24 passed. No cloud model request, extraction, main-checkout
+write or commit. Bound remains false / PENDING coordinator. No P6k run remains
+pending; next work needs a versioned bounded transport and approved new pins.

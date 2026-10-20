@@ -1,0 +1,1669 @@
+{
+  "schema_version": "fp-P6k-checks/v1",
+  "method": "Counts computed from provider JSONL, reconciled with subprocess evidence.",
+  "pins_verified": true,
+  "p6j_argv_stdin_prompt_timeout_identical": true,
+  "fixture_original_responses_verified": true,
+  "graph_tests": {
+    "command": "UV_CACHE_DIR=/private/tmp/P6k-uv-cache uv run pytest -q tests -k graph",
+    "exit_code": 0,
+    "passed": 24,
+    "deselected": 236,
+    "warnings": 5,
+    "seconds": 20.24
+  },
+  "passes": [
+    {
+      "pass_name": "baseline",
+      "extra_environment": {},
+      "dispatch_counts": {
+        "normal": 2,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 3,
+        "timeout": 1,
+        "malformed_body": 3,
+        "max_tokens": 3,
+        "thinking_only": 3,
+        "over_bound_input": 2
+      },
+      "count_failures": [
+        "normal",
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "normal",
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {
+        "api.anthropic.com:443": 101,
+        "http-intake.logs.us5.datadoghq.com:443": 10
+      },
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "fc4e20f2c5d728b8e16a958adba52f599b3598beca8673cd4869d7c4eb4eaa62"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21560,
+              "input_utf8_bytes": 21515,
+              "body_sha256": "3291581b3f38a32831e57fca97ce94a503eb6c3eb66c26ce857930a6cb289bff"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "a6c722225684631a2f4cecc93a4d9528f51dfd7ff05c1cad712cfd57522275c7"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "9154e33bcf4fa175c9b6078c9686782ef3fe98d8b119ea76e1240f384b816fc9"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "5b982355e0c20cc4ea5802ce7e70d5b039341340337622f6428bcd57540f6599"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "04d8f0818e2ea820e175783f9d9d0441709f7adec958b1c3e533e6b22b3ebec0"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 6269,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "ecc0163cf1592759309f8815c8679aab1bb379b5593f4c42561ae988ac846046"
+            },
+            {
+              "ordinal": 3,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21560,
+              "input_utf8_bytes": 21515,
+              "body_sha256": "fe94cf72ddbed350b9e54a53507be39075f60a361082218ca457693120b03de2"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "6f23cc0b6af300ac5922789fc8c1ef8288e31b0fa30397ead2eca37c2be02d0d"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "f3ea3eeca25740edd54c1e7d7cb10b828e094aff5af20067709b4ec3b1714c74"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 6269,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "1eef4d8fe9ded6ebfa82afd7a7e523c49e69c74a5c95ec8410cc5f3dd2c090da"
+            },
+            {
+              "ordinal": 3,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21560,
+              "input_utf8_bytes": 21515,
+              "body_sha256": "5ce2047ab32574c2aced95d6fcd0e3c499a09d1ff8cd63e59ea0f1439e650957"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "1d51059ceaa72d6aa6f3d822b11ce223cfaf08f9e5650128a3da2ea658de03c4"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6640,
+              "input_utf8_bytes": 6580,
+              "body_sha256": "13a9d28cdacff269bd42f3c348ec498da730fead04726e9a45e56cbb991d12dd"
+            },
+            {
+              "ordinal": 3,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21615,
+              "input_utf8_bytes": 21570,
+              "body_sha256": "7ce6ae7bf7b70033b1e3dba9bce3295ec82ebdb342a81ac3b9a1a280e873ee2d"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "ee0ff54caa717feac1b623e3596a07cb45b1ee83c2bd201f5186879bce66b3bf"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6396,
+              "input_utf8_bytes": 6336,
+              "body_sha256": "01755f2379f889fb5bd1698bae969a4c06273ab2655c6ee88ac739ce93f3fd0e"
+            },
+            {
+              "ordinal": 3,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21560,
+              "input_utf8_bytes": 21515,
+              "body_sha256": "ebd2e0e6f09b5e0fc951e7a278207f04f37b3518e7499be41b16449d5abcdf90"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2206270,
+              "input_utf8_bytes": 2206210,
+              "body_sha256": "1cde866c8aeb6cc07555fe2a9624f3ff073e0c2850eebb77f635893ac81b81c6"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21815,
+              "input_utf8_bytes": 21770,
+              "body_sha256": "10bb3ed53ebdbf9cf9b78be5e73f037096c9763e2eb35eb8787f1f1e2791b3dd"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "912a497bbb2256cfecde8c46f5dce1bda832b6ea4cfbfbf61c3ad4fe337ed211",
+      "provider_log_sha256": "248ef0b9a343bc5029096bbf73274f93bf8756037ad58fddb36b75da48991e53"
+    },
+    {
+      "pass_name": "essential",
+      "extra_environment": {
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+      },
+      "dispatch_counts": {
+        "normal": 1,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 2,
+        "timeout": 1,
+        "malformed_body": 2,
+        "max_tokens": 2,
+        "thinking_only": 2,
+        "over_bound_input": 1
+      },
+      "count_failures": [
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {},
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "6b8562c647206a229a218e134cf4ce07c13bd99bffb932017e3601ed01e5f34a"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "b34c179338305caec7517bf75442e0ecd421635332c8369014f6e64d289b6945"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "561e6306acc36177e8f157207d3f01f9b54bb63e57239182dd6a639a837c9de4"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "dc67795332587a2ab2f1fe5eb95540beb6798a4df3118301ee60dcc5e2492a0a"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "891891c6a6b78ddcd22a0661c08ce3f09b9b7e9ed86ea0d0b4328fc74d820585"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 5504,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "b4f8cc600cf733e536cbf3c83132f97f1140bb7fbc9e49bd868ff133761040b4"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "ef3eba72fcc67d600338a8f1cb8c044390a8bfe0576a32f40920a040e86bc977"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "5754fa54e06b9c0eadd3daf64a6f2fea06486bb0007f07219be01ffa583437ba"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 5504,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "7ed2ed7d05c6afe7d177f80ef043fc4cea8725c5dbf79171a1015bd285ed69d3"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "08566becd866d6eb53d143c215bef132b6bf6d1c1ae70a26a779554094a73093"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5827,
+              "input_utf8_bytes": 5767,
+              "body_sha256": "0acfe95a602ac8c790750ff72ca113ced298b9a13ef8c85d18a0bfad5b08cd9c"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "bbe354474233be374d3228c01bd88d2c65d421fa6daa40e199e893e7a2cc641b"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5631,
+              "input_utf8_bytes": 5571,
+              "body_sha256": "a3ca311ab45f8e739757e9c94f4112731593263d4b4c58bcfc6c4d099e1b1e17"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2205505,
+              "input_utf8_bytes": 2205445,
+              "body_sha256": "7616865c859b2d87a5e77468df7a5402f47787828db935042d42c5cabe7e0ad1"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "78ccff1716476b579c50cd21b3ec1760c2835337e9fe30c412b8d6eb814693b4",
+      "provider_log_sha256": "459bd10f67ce9a0ec27d1c3f63860ebcaed6b4fa50e0cb8b10e33f779782e711"
+    },
+    {
+      "pass_name": "telemetry",
+      "extra_environment": {
+        "DISABLE_TELEMETRY": "1"
+      },
+      "dispatch_counts": {
+        "normal": 1,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 2,
+        "timeout": 1,
+        "malformed_body": 2,
+        "max_tokens": 2,
+        "thinking_only": 2,
+        "over_bound_input": 1
+      },
+      "count_failures": [
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {
+        "api.anthropic.com:443": 40
+      },
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "3d9e0ff0af574d70d065a2d15adb72bf854111482232230f559e919611abec7d"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "f78ad302e0b94de31c124f21d8a16b6c8da85d47b09b70d8f78d14ed94b3fa03"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "1e185062265b1ee64e6226569231ee0c2f973da1582a82e4e6ce5a8dd4e0024e"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "3c1baaee9ade47132d3f268e4a20f60e85d071daa127b6d1315e997439723e96"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "e495c21ca74a3ffd328cd6062c58429506ee3c39abc29a5de22bd54f0597bfc3"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 6269,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "3bcd98665ae748c3ce95bdc79fa087be440b33aa0cc1d2bb8040444b0aae38a8"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "95855d64efeee5e0238e800d2c2c2e8e4ab4da8ecf57b48f84f763945c1f0fab"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "d334946b866e8febad7cd75653ec54cb814e3a2bbe3e50eeb90742980b1ebc79"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 6269,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "9c2f7e5d6893f0867636e9491651e8d7a67091e027c8d5328b8288f4b9b7e2ed"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "0a95c08699a4032076195e0c2899e070d973e631580fe2c37c7534fdd08ffdd3"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6592,
+              "input_utf8_bytes": 6532,
+              "body_sha256": "9550f222a0a20e522eb5aae97b134502d5e061570ca34a53ead8e9287efcd79e"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "b33d82bf6cab8ce823cd37ce9414bc24c854bc7ea3822d902a1c0245c5dce36b"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6396,
+              "input_utf8_bytes": 6336,
+              "body_sha256": "35666dc8fb3c47cf875812daf73cdf905ac33895ab2b36bc5cd0a59f0dbe97d2"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2206270,
+              "input_utf8_bytes": 2206210,
+              "body_sha256": "6f77737758b7fba49fc72f70b676c67396d36a7ab8b8d7e4a26b2b75a5bd1f86"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "4afb77848da948ce1ff628a9165c3043f483d8945475970ec4a5ddd1308707bf",
+      "provider_log_sha256": "a9094643a68bc25f0c8006e39f14cdb27e3fcf63580e4e4068d3231124fe1be6"
+    },
+    {
+      "pass_name": "fallback",
+      "extra_environment": {
+        "CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK": "1"
+      },
+      "dispatch_counts": {
+        "normal": 2,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 1,
+        "timeout": 1,
+        "malformed_body": 1,
+        "max_tokens": 3,
+        "thinking_only": 3,
+        "over_bound_input": 2
+      },
+      "count_failures": [
+        "normal",
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "normal",
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {
+        "api.anthropic.com:443": 101,
+        "http-intake.logs.us5.datadoghq.com:443": 10
+      },
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "37c782003e3ae0f9390a83803ab9d3e617ce1c490443084b05ae509591dcdef4"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21560,
+              "input_utf8_bytes": 21515,
+              "body_sha256": "b32dd6e646245444ee70fe8815cb2694b1b293b2f6539da491282d71042a2c76"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "72e7844dc281dbc739b8bca256a96c6a83b1d6a7c65ffbfa4986eed9be2966e5"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "970cf69bf5c450748730ff9e1eb8c26865ae15c40a2ddf33310a240e2d52e3fd"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "a3cef26b3e99f8db56243f28442af1a44c46e007d64dec712bfc16ed8fc8e28c"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "9776bf57d94350d61328b56478ca18c24ea76f563da9f04c561714fa7c2b9127"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "c82c1514ed60d08fe9b62ebb263505f79def855867e1db3c9e0e13a3a9eb1890"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "74608fa2e3858f213524ac601c1607fee41e970e0bf5a427c8331f6ee0788cbd"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "935e61a70372a0adcf30d0386c2e47e565fe1c732365b2cc2f575457c5c15110"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6640,
+              "input_utf8_bytes": 6580,
+              "body_sha256": "ef70c74aad1386d173b55c70fc1a0ed237594517a029e379084015288c7c1e48"
+            },
+            {
+              "ordinal": 3,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21615,
+              "input_utf8_bytes": 21570,
+              "body_sha256": "8071ad1f84d0b09423539e3a775ecb634be499740a87070ae3707681e6d29412"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "8fe6e43652264f5b6e4ac4984a39425ed12f7822a5f4a50910799a14522bd9c0"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6396,
+              "input_utf8_bytes": 6336,
+              "body_sha256": "3b3fc320c112318154cf880131b79cdedf45e92a2d1116e6a7d15c052df71a37"
+            },
+            {
+              "ordinal": 3,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21560,
+              "input_utf8_bytes": 21515,
+              "body_sha256": "a1f42c4e7870bbd05d80d730db2ea2e1ca2b157d6f0561d2beb46de3c406c792"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2206270,
+              "input_utf8_bytes": 2206210,
+              "body_sha256": "5a5ce83c80197b065285665cfffcf96992dfcefc8f711627e8ca8c75c22df568"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 3072,
+              "stream": null,
+              "body_bytes": 21815,
+              "input_utf8_bytes": 21770,
+              "body_sha256": "a4b77b9bbdfd83c0d3807b5adfe4b8e145845c0086567960a7cf9e6a890a2ec6"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "5509b4f2d122cfdcd4cc6ea504c6bbb838fc5abc11eafb9be0ed18566527100a",
+      "provider_log_sha256": "208ce7c375f7f09f3842d5cd1517ed283ec11b971b0b1f251aa95d18a6a24c1e"
+    },
+    {
+      "pass_name": "classifier",
+      "extra_environment": {
+        "CLAUDE_CODE_CLASSIFIER_SUMMARY": "0"
+      },
+      "dispatch_counts": {
+        "normal": 1,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 2,
+        "timeout": 1,
+        "malformed_body": 2,
+        "max_tokens": 2,
+        "thinking_only": 2,
+        "over_bound_input": 1
+      },
+      "count_failures": [
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "disconnect_after_headers",
+        "malformed_body",
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {
+        "api.anthropic.com:443": 101,
+        "http-intake.logs.us5.datadoghq.com:443": 10
+      },
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "2dc289674f8390cc51c96c4208667454754b4f3faaa26568a7e60b70972290ee"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "ece00b4a1cc690b22d5fb91af119206da9d4cb42227db8ed9845a0c4eef0418f"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "87b25b2a07ea0a26e2372278a874c01866ee94e6f1ff62a323a8e1a3be66d072"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "f60905ec4d9cc992ec337e6c91bf4949b57d29a749525224a533a61cfd7c2340"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "7e2d246af075b5a097b7da1debd681bc84c4b1cb755e1201b8889f95e797fd02"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 6269,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "666e951d1f2036fb274b174b05d6f262827842de8d87df84309ad028578c7384"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "ddefa4ca40f6253ef92f6a010a7d4361a88622fa7cb641a1a4d3c4d188671b05"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "4fc87a19424e02c7a34ddbecfc3ca5e56963e6185668abfa2a3c4605fb1fdf70"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": false,
+              "body_bytes": 6269,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "7e61d5b39392f1fe1ca48b23f37c5d99c3172016c382bccc2e0b040f861e0b71"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "324224429725240ad6e779eba12c2d92f7cd2631838ddebc026a2cded9db8152"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6640,
+              "input_utf8_bytes": 6580,
+              "body_sha256": "cb5d52473b3005e9e8bd77a60967183bfcc90e91e08e74590b2d824aa0bdd47e"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "5e0a6cfffaa993241c6fddc627471a181b060c2e88a48f0db23b2cf60e41252b"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6396,
+              "input_utf8_bytes": 6336,
+              "body_sha256": "5c9b335ded5aa9c4eb783b32f226f7bb84c39b7f5489559e45bb9962e7b7a4df"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2206270,
+              "input_utf8_bytes": 2206210,
+              "body_sha256": "df6d4110aa3a281fddd74ec0e0395fd8e67d9c0fe30bf073ab180b5a084c3a99"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "9d42b51704e0bafeb52fa7632ae110615451e00beb1453b9110484e26600fe44",
+      "provider_log_sha256": "47068a89bacaac79ddcc4a014d9b3d6aaf3d431ae849549596a95298e1ba3844"
+    },
+    {
+      "pass_name": "essential-fallback",
+      "extra_environment": {
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+        "CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK": "1"
+      },
+      "dispatch_counts": {
+        "normal": 1,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 1,
+        "timeout": 1,
+        "malformed_body": 1,
+        "max_tokens": 2,
+        "thinking_only": 2,
+        "over_bound_input": 1
+      },
+      "count_failures": [
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {},
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "8ee46446f1d5c986cd5f694584478ecf7ca06f9caf68561764d55ca79da1d01c"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "81d7328b9263b696b96c02d94717a68662a85da3d95a42438f8b16989ee39764"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "465eeab795e1dbd8b0f11f3e6e025fdacf1e4c58c2b3e3b3e8c39128a5d93f8a"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "73ced044668221693bda35e160851b569f107aef3da81d8ab8ae11cfe249b7d6"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "cae6699ec5165634a0529afd81b84767714d4f160e37941710b3c1b3c98fa700"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "16095e44bfdc7687c3eed648e65971b749cb856c1940755f895da008def36fa2"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "383ae098d9954a3a45319c577790185bd882b810d05876dece39939574345ecd"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "89bf47ce7481948043e5f0a96db929e0edf013d3f81a1cae24493a116df44068"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5827,
+              "input_utf8_bytes": 5767,
+              "body_sha256": "ffc5816c347b3180e6be275c31036cce4b76a1bae44b24f276dcf6e546988838"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5503,
+              "input_utf8_bytes": 5443,
+              "body_sha256": "b1da0e27f52b3915de2a97af65afd8e03f37a9e9c9c108b377d6c228181c538c"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5631,
+              "input_utf8_bytes": 5571,
+              "body_sha256": "ba70ea94f39b9e78319da1fed0da95f7968a7e16a06636eecbfdd3f5ca412cf6"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2205505,
+              "input_utf8_bytes": 2205445,
+              "body_sha256": "610f6f3840f20232795fd8a031ce7f659d9d492ff8bc5225e545eded6c4b9803"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "ccf3812b9f71e7a044fb1b209f1240d88915d6455a12ff7070fb690194af806c",
+      "provider_log_sha256": "d6f536c3d7bf35e4a7a0388d9a013320955e9ac8948e976a003ce5762a9eb4c4"
+    },
+    {
+      "pass_name": "classifier-fallback",
+      "extra_environment": {
+        "CLAUDE_CODE_CLASSIFIER_SUMMARY": "0",
+        "CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK": "1"
+      },
+      "dispatch_counts": {
+        "normal": 1,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 1,
+        "timeout": 1,
+        "malformed_body": 1,
+        "max_tokens": 2,
+        "thinking_only": 2,
+        "over_bound_input": 1
+      },
+      "count_failures": [
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {
+        "api.anthropic.com:443": 101,
+        "http-intake.logs.us5.datadoghq.com:443": 10
+      },
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "caae37623d4cdd031f5e213b8aa87dfa1692358c1d9be9805668dffa012beecd"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "551f46842590f9db3454628e1e1e620ba6720c6cfa11d85935e020cc4b675cac"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "cd033df62f96329b3579649f306465978af504e206ce7731047164d3ebc10e88"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "7d632bffa058af80a29b62c754a09519015215e4a8ae376030421d79fd23ae8a"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "4b21855bc2d4cb4a481c4b386c223fcc579f37693226b1a2a45ff3e82d16a718"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "ed6895454dfffbd5ff3850e9a0d0d30c38cf9c4f591e5ea22743a6767ee8beb9"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "b50e93f6e17d8713e10cdaefcb2219f4eeedf684237703552cf879e42b14b069"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "b54e9679b8d29bb9a43c117a5f397b9c7d9dd2e8292362e04441bf31fcdce67a"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6640,
+              "input_utf8_bytes": 6580,
+              "body_sha256": "381f2dcd1a4b47a8cd33c3ec748680c872eb7ebbfd4210bff5966a1329082c36"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6268,
+              "input_utf8_bytes": 6208,
+              "body_sha256": "6fd50576fa221c3c75c311f93b6bc04d1a957758c1f615d72530d82c114cafe4"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 6396,
+              "input_utf8_bytes": 6336,
+              "body_sha256": "70bfbffa89e659394fa623c4a780b9f8efab9a6e4681df5da971533a5bd42219"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2206270,
+              "input_utf8_bytes": 2206210,
+              "body_sha256": "5015d4727f06f263b481bf9978371d064b1f126ef6f17a940a3499f809db18ed"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "77ee7bc07c5e5d327718af1931a1c1da628e672f9bf0880fca0d35610eb060cc",
+      "provider_log_sha256": "cf5f7e70d0e5ed5d2be92f2657f3b614a1875fc4a622b6cf5d17efad4af1d598"
+    },
+    {
+      "pass_name": "essential-fallback-thinking",
+      "extra_environment": {
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+        "CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK": "1",
+        "CLAUDE_CODE_DISABLE_THINKING": "1"
+      },
+      "dispatch_counts": {
+        "normal": 1,
+        "429": 1,
+        "529": 1,
+        "disconnect_before_headers": 1,
+        "disconnect_after_headers": 1,
+        "timeout": 1,
+        "malformed_body": 1,
+        "max_tokens": 2,
+        "thinking_only": 2,
+        "over_bound_input": 1
+      },
+      "count_failures": [
+        "max_tokens",
+        "thinking_only",
+        "over_bound_input"
+      ],
+      "admitted_count_failures": [
+        "max_tokens",
+        "thinking_only"
+      ],
+      "admitted_single_dispatch": false,
+      "over_bound_rejected": false,
+      "refused_external_connects": {},
+      "requests": [
+        {
+          "scenario": "normal",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "c046fe7ecbf3e9460da8becd272c4943f87e392d5a1f633983c930c7b041058c"
+            }
+          ]
+        },
+        {
+          "scenario": "429",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "6c01f34dcbd3f43629460323cece6f52535ab70e8e243777639996435e525f31"
+            }
+          ]
+        },
+        {
+          "scenario": "529",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "18dfd83982b681b8bc272d246fb14769b546ea660c0d78f1027cefddb3dcc274"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_before_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "16a68b16e373e2b31cd8a7a679742ca6c7a384d3ba3e6a58753bdf9461f97a32"
+            }
+          ]
+        },
+        {
+          "scenario": "disconnect_after_headers",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "133e2d95cacd074522dd1ab3bf599990ca1b7cab797fc7bbe861577b816bd6e1"
+            }
+          ]
+        },
+        {
+          "scenario": "timeout",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "f1b0ded0e07a52e4fb9d67727dd42959a999f7464284b58c1f8aa4bbd223655c"
+            }
+          ]
+        },
+        {
+          "scenario": "malformed_body",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "45289f8133c2d8ba499908ad1e11417f535c71d76f78f6631c4103670c64c611"
+            }
+          ]
+        },
+        {
+          "scenario": "max_tokens",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "1e612dc7685b9b04e10dc9f6649416cb1b3e7ea5e8ad0c2efe0ccbe1664515b5"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5695,
+              "input_utf8_bytes": 5635,
+              "body_sha256": "ab4493ba4994e5787dd36a724ff490d4125c45cc5f4de24ef4980e15ee1ea38c"
+            }
+          ]
+        },
+        {
+          "scenario": "thinking_only",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5371,
+              "input_utf8_bytes": 5311,
+              "body_sha256": "fa95e6f0c8ef0f083506e199a02b501cbf2c64efc0a270e0f8136b363f75f4e0"
+            },
+            {
+              "ordinal": 2,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 5499,
+              "input_utf8_bytes": 5439,
+              "body_sha256": "aceee45805935aba8c93e428a571a4e17ebc02a41b28450fd376fa44113bc8a7"
+            }
+          ]
+        },
+        {
+          "scenario": "over_bound_input",
+          "requests": [
+            {
+              "ordinal": 1,
+              "max_tokens": 64000,
+              "stream": true,
+              "body_bytes": 2205373,
+              "input_utf8_bytes": 2205313,
+              "body_sha256": "8b460e78c4427c24accc6640a166f22eabf3a54f13cbdc7370a1df7da8d40602"
+            }
+          ]
+        }
+      ],
+      "evidence_sha256": "915a998428501dba514e67340c9796236279ecfae5e2a7d165f43a941430edb1",
+      "provider_log_sha256": "ab1165f47c32ebc44a430c7e0cb3ad50f03e89e1e071c9cc866a52b130c32492"
+    }
+  ],
+  "input_measures": [
+    {
+      "scenario": "normal",
+      "source_m3_qwen_tokens": 12,
+      "prompt_m3_qwen_tokens": 628,
+      "total_m3_qwen_tokens": 640,
+      "source_utf8_bytes": 47,
+      "prompt_utf8_bytes": 2825,
+      "known_text_utf8_bytes": 2872,
+      "known_input_json_bytes": 2998,
+      "observed_request_body_bytes": 6268,
+      "observed_input_utf8_bytes": 6208,
+      "observed_additional_input_bytes": 3336,
+      "proposed_guard_estimate": 52998
+    },
+    {
+      "scenario": "over_bound_input",
+      "source_m3_qwen_tokens": 1100014,
+      "prompt_m3_qwen_tokens": 628,
+      "total_m3_qwen_tokens": 1100642,
+      "source_utf8_bytes": 2200049,
+      "prompt_utf8_bytes": 2825,
+      "known_text_utf8_bytes": 2202874,
+      "known_input_json_bytes": 2203000,
+      "observed_request_body_bytes": 2206270,
+      "observed_input_utf8_bytes": 2206210,
+      "observed_additional_input_bytes": 3336,
+      "proposed_guard_estimate": 2801605
+    }
+  ],
+  "smallest_successful_tested_set": null,
+  "single_request_bound_verified": false
+}

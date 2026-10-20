@@ -2,6 +2,15 @@
 
 ## FP P6i: bounded graph selection
 
+**P6k complete (2026-10-20):** [environment-only dispatch probe](../research/FP/units/P6k-dispatch.md)
+ran eight passes × ten unchanged P6j scenarios (114 local inference dispatches).
+No tested set qualifies: the smallest useful pairs suppress the notification
+classifier and stream replacement, but output-limit/thinking-only rows still
+dispatch twice; oversized input always dispatches. Profile/adapter/prompt
+unchanged; no cloud model request; graph tests 24 passed. The report proposes
+an exact partial profile patch and a conservative adapter input pre-check;
+neither is applied. [P6k handoff](../research/FP/units/P6k-left.md).
+
 **Status (2026-10-20):** frozen, extraction blocked by the failed
 [P6j offline transport-bound probe](../research/FP/units/P6j-dispatch.md).
 The 14 answer-benefit books / 48 sections map to 52 frozen parents; three
