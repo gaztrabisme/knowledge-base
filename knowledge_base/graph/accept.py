@@ -46,8 +46,20 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False):
         if not provider_path.is_relative_to(directory.resolve()) or sha(provider_path) != row['provider_sha256']:
             raise ValueError('provider accounting path/hash differs')
         provider = json.loads(provider_path.read_text())
-        if provider.get('dispatches_observed') != count or provider.get('cli_num_turns') != count or provider.get('dispatch_count_basis') != row.get('dispatch_count_basis'):
-            raise ValueError('CLI dispatch accounting differs from per-invocation record')
+        from .transport import DISPATCH_BASIS
+        if provider.get('dispatches_observed') != count or provider.get('cli_num_turns') != count or provider.get('dispatch_count_basis') != DISPATCH_BASIS or row.get('dispatch_count_basis') != DISPATCH_BASIS:
+            raise ValueError('relay dispatch accounting differs from per-invocation record')
+        records = provider.get('dispatches')
+        if not isinstance(records, list) or records != row.get('dispatches') or len(records) != count:
+            raise ValueError('missing or inconsistent relay dispatch receipt')
+        for ordinal, dispatch in enumerate(records, 1):
+            if (dispatch.get('ordinal') != ordinal or not dispatch.get('at')
+                    or dispatch.get('forwarded') is not True or dispatch.get('status') != 200
+                    or type(dispatch.get('body_bytes')) is not int
+                    or not 0 < dispatch['body_bytes'] <= profile['per_request_input_limit']
+                    or type(dispatch.get('max_tokens')) is not int
+                    or not 0 < dispatch['max_tokens'] <= profile['per_request_output_limit']):
+                raise ValueError('relay dispatch receipt violates the wire envelope')
         admission = provider.get('input_admission', {})
         if admission.get('admitted') is not True or type(admission.get('input_upper_bound')) is not int or admission['input_upper_bound'] > profile['per_request_input_limit']:
             raise ValueError('missing or over-bound input admission')
@@ -184,7 +196,7 @@ def main():
     else:
         result = subprocess.run([sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
                                  'tests/test_fp_graph.py', 'tests/test_fp_graph_job.py',
-                                 'tests/test_fp_graph_transport.py'], cwd=REPO)
+                                 'tests/test_fp_graph_transport.py', 'tests/test_fp_graph_relay.py'], cwd=REPO)
         if result.returncode:
             failures.append('offline graph regression/contract tests failed (see output)')
         else:

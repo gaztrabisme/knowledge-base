@@ -7,18 +7,19 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parents[1]
-DEFAULT_SCOPE = REPO / 'research/FP/units/P6-scope-v2.md'
+DEFAULT_SCOPE = REPO / 'research/FP/units/P6-scope-v3.md'
+APPROVED_TOKEN_CAP = 6_141_862
 
 
 def profile_path(scope):
     name = scope.get('profile_file', 'profile.json')
-    if name not in ('profile.json', 'profile-v2.json'):
+    if name not in ('profile.json', 'profile-v2.json', 'profile-v3.json'):
         raise ValueError('unsupported versioned profile path')
     return PACKAGE / name
 
 
 def review_verified(review, scope):
-    v2 = scope.get('profile_file') == 'profile-v2.json'
+    v2 = scope.get('profile_file') in ('profile-v2.json', 'profile-v3.json')
     flag = 'invocation_bound_verified' if v2 else 'single_request_bound_verified'
     return bool(review.get('reviewer') and review.get('evidence_record')
                 and review.get('profile_sha256') == scope['profile_sha256']
@@ -89,19 +90,19 @@ def verify_profile(scope):
         target = (PACKAGE / name).resolve()
         if not target.is_relative_to(PACKAGE) or sha(target) != expected:
             raise ValueError('profile asset changed: ' + name)
-    if profile['schema_version'] != 'fp-graph-profile/v2' or path.name != 'profile-v2.json' or profile['model_id'] != 'claude-haiku-5-5':
+    if profile['schema_version'] != 'fp-graph-profile/v3' or path.name != 'profile-v3.json' or profile['model_id'] != 'claude-haiku-5-5':
         raise ValueError('unmeasured lane/envelope profile')
     expected = dict(per_request_input_limit=INPUT_LIMIT, per_request_output_limit=OUTPUT_LIMIT,
                     max_dispatches_per_invocation=DISPATCH_LIMIT, per_invocation_reserve=INVOCATION_RESERVE,
                     cli_overhead_allowance_bytes=CLI_OVERHEAD_ALLOWANCE)
     if any(type(profile.get(k)) is not int or profile[k] != v for k, v in expected.items()):
-        raise ValueError('v2 invocation/input envelope differs')
+        raise ValueError('v3 invocation/input envelope differs')
     if profile['transport_environment'] != {
             'CLAUDE_CODE_MAX_CONTEXT_TOKENS':'1000000', 'CLAUDE_CODE_MAX_OUTPUT_TOKENS':'64000',
             'CLAUDE_CODE_MAX_TURNS':'1', 'CLAUDE_CODE_MAX_RETRIES':'0',
             'CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES':'0', 'DISABLE_AUTO_COMPACT':'1', 'DISABLE_COMPACT':'1',
             'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC':'1', 'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK':'1'}:
-        raise ValueError('v2 pinned transport controls differ')
+        raise ValueError('v3 pinned transport controls differ')
     calibration = REPO / 'research/FP/units/P6g-calibration.json'
     if sha(calibration) != profile['calibration_sha256']:
         raise ValueError('M6C calibration bytes changed')
@@ -126,7 +127,7 @@ def recommend_cap(units, calibration, reserve):
                 formula='ceil(1.25 * sum(unit_source_tokens * medium_provider_tokens / medium_source_tokens)) + per_invocation_reserve')
 
 
-def freeze(selection, output, catalog=None, records=None, tokenizer_path=None, *, profile_file='profile-v2.json'):
+def freeze(selection, output, catalog=None, records=None, tokenizer_path=None, *, profile_file='profile-v3.json'):
     from knowledge_base.evidence import EvidenceReader
     from tokenizers import Tokenizer
     selected_profile = profile_path({'profile_file': profile_file})
@@ -155,7 +156,12 @@ def freeze(selection, output, catalog=None, records=None, tokenizer_path=None, *
             u.setdefault('omissions', [])
     calibration = json.loads((REPO / 'research/FP/units/P6g-calibration.json').read_text())
     result['budget'] = recommend_cap(result['units'], calibration, profile['per_invocation_reserve'])
-    result['token_cap'] = result['budget']['recommendation']
+    approved_cap = selection.get('approved_token_cap', APPROVED_TOKEN_CAP)
+    if type(approved_cap) is not int or not 0 < approved_cap <= APPROVED_TOKEN_CAP:
+        raise ValueError('approved total cap must not exceed 6,141,862 tokens')
+    result['token_cap'] = approved_cap
+    result['budget']['approved_total_cap'] = approved_cap
+    result['budget']['reservation_policy'] = '2,128,000 reservation drawn from the approved total; never added to it'
     text = '# P6 — frozen bounded cloud extraction scope\n\n'
     if result['pending']:
         text += '**Status: frozen, extraction pending the transport-bound record.**\n\n'
@@ -179,7 +185,7 @@ def main():
     parser.add_argument('--catalog', type=Path)
     parser.add_argument('--records', type=Path)
     parser.add_argument('--tokenizer', type=Path, required=True)
-    parser.add_argument('--profile', choices=['profile-v2.json'], default='profile-v2.json')
+    parser.add_argument('--profile', choices=['profile-v3.json'], default='profile-v3.json')
     args = parser.parse_args()
     print(freeze(json.loads(args.selection.read_text()), args.output, args.catalog, args.records, args.tokenizer, profile_file=args.profile))
 

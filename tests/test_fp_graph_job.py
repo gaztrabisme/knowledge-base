@@ -10,7 +10,7 @@ from knowledge_base.graph.scope import PACKAGE, freeze, load_scope, recommend_ca
 
 
 def write_scope(tmp_path, cap=None):
-    profile = json.loads((PACKAGE / 'profile-v2.json').read_text())
+    profile = json.loads((PACKAGE / 'profile-v3.json').read_text())
     sources = [dict(source_id=f'book:fake-{i}', source_revision='sha256:' + 'a' * 64,
                     role='answer-benefit' if i < 14 else 'figure-trial') for i in range(17)]
     units = [dict(unit_id=f'u{i}', source_id=s['source_id'], source_revision=s['source_revision'],
@@ -18,10 +18,10 @@ def write_scope(tmp_path, cap=None):
                   medium='book', locator={}) for i, s in enumerate(sources)]
     value = dict(schema_version='fp-graph-scope/v1', status='frozen-for-approval', pending=[],
                  sources=sources, units=units, token_cap=cap or profile['per_invocation_reserve'] * 18,
-                 profile_file='profile-v2.json', profile_sha256=sha(PACKAGE / 'profile-v2.json'), scope_id='fake-scope', snapshot='fake-snapshot',
+                 profile_file='profile-v3.json', profile_sha256=sha(PACKAGE / 'profile-v3.json'), scope_id='fake-scope', snapshot='fake-snapshot',
                  context=dict(owner_scope='gary',project_scope='fp',privacy_scope='owner-private'),
                  transport_bound_review=dict(reviewer='synthetic test',evidence_record='synthetic bound fixture only',
-                                             profile_sha256=sha(PACKAGE / 'profile-v2.json'),invocation_bound_verified=True,
+                                             profile_sha256=sha(PACKAGE / 'profile-v3.json'),invocation_bound_verified=True,
                                              max_dispatches_per_invocation=2))
     path = tmp_path / 'scope.md'
     path.write_text('# Offline synthetic scope only\n```json\n' + json.dumps(value) + '\n```\n')
@@ -42,6 +42,8 @@ def success(prompt, text, profile):
                 provider_record=dict(model=profile['model_id'], dispatches_observed=1,
                     cli_num_turns=1, dispatch_count_basis=DISPATCH_BASIS,
                     input_admission=input_admission(prompt, text),
+                    dispatches=[dict(at='2026-10-20T00:00:00Z', body_bytes=100, max_tokens=64000,
+                                     status=200, forwarded=True, ordinal=1)],
                     usage=dict(input_tokens=7,cache_creation_input_tokens=0,cache_read_input_tokens=0,output_tokens=3)))
 
 
@@ -237,19 +239,59 @@ def test_graph_two_dispatches_are_admitted_and_reconciled(tmp_path):
         result = success(*args)
         result.update(dispatches_observed=2)
         result['provider_record'].update(dispatches_observed=2, cli_num_turns=2)
+        result['provider_record']['dispatches'].append(
+            dict(result['provider_record']['dispatches'][0], ordinal=2))
         return result
     result = run(path, sha(path), tmp_path / 'run', Reader(), executor=two)
     assert result['state'] == 'complete'
     audit_run(tmp_path / 'run', load_scope(path), sha(path))
 
 
-def test_graph_v2_freeze_preserves_v1_membership_and_reports_formula_cap():
+def test_graph_v3_freeze_preserves_membership_and_approved_cap():
     from knowledge_base.graph.scope import DEFAULT_SCOPE, REPO
     old = load_scope(REPO / 'research/FP/units/P6-scope.md', ready=False)
     new = load_scope(DEFAULT_SCOPE, ready=False)
     assert new['sources'] == old['sources'] and len(new['sources']) == 17
     assert new['units'] == old['units'] and len(new['units']) == 631
     assert new['subscopes'] == old['subscopes']
-    assert new['token_cap'] - old['token_cap'] == 1_064_000
-    assert new['token_cap'] == 7_205_862
+    assert new['token_cap'] == old['token_cap'] == 6_141_862
+    assert new['budget']['recommendation'] == 7_205_862
+    assert new['budget']['approved_total_cap'] == 6_141_862
     verify_profile(new)
+
+
+def test_graph_live_dispatch_receipt_is_durable_before_effect_and_survives_crash(tmp_path, monkeypatch):
+    from knowledge_base.graph import extract
+    path, profile = write_scope(tmp_path)
+    directory = tmp_path / 'run'
+    pending = dict(at='2026-10-20T00:00:00Z', body_bytes=100, max_tokens=64000,
+                   status='dispatching', forwarded=True, ordinal=1)
+
+    def interrupted(prompt, text, profile, *, record_dispatches):
+        record_dispatches([pending])
+        durable = json.loads((directory / 'run.json').read_text())
+        assert durable['tokens_charged'] == 2_128_000
+        assert durable['units'][0]['dispatches'] == [pending]
+        raise RuntimeError('injected crash at external effect')
+
+    monkeypatch.setattr(extract, 'execute', interrupted)
+    with pytest.raises(RuntimeError, match='external effect'):
+        run(path, sha(path), directory, Reader())
+    durable = json.loads((directory / 'run.json').read_text())
+    assert durable['units'][0]['dispatches'] == [pending]
+    with pytest.raises(ValueError, match='unresolved'):
+        run(path, sha(path), directory, Reader(), executor=success)
+
+
+def test_graph_audit_rejects_tampered_relay_metadata_even_with_matching_file_hash(tmp_path):
+    path, profile = write_scope(tmp_path)
+    directory = tmp_path / 'run'
+    result = run(path, sha(path), directory, Reader(), executor=success)
+    usage = directory / 'usage-1.json'
+    value = json.loads(usage.read_text())
+    value['dispatches'][0]['body_bytes'] = 1_000_001
+    usage.write_text(json.dumps(value))
+    result['units'][0].update(provider_sha256=sha(usage), dispatches=value['dispatches'])
+    (directory / 'run.json').write_text(json.dumps(result))
+    with pytest.raises(ValueError, match='wire envelope'):
+        audit_run(directory, load_scope(path), sha(path))

@@ -244,3 +244,28 @@ formula gives 7,205,862 (v1 6,141,862 plus 1,064,000). Membership remains exactl
 [remaining work](../research/FP/units/P6l-left.md),
 [code review](../research/FP/units/P6l-review.md). No cloud model request,
 selected-source extraction, accept-graph.sh, main-checkout write or commit.
+
+
+## 2026-10-20 — dev/P6m: hard counting relay, local acceptance PASS
+
+Owner: coordinator / Gary. Verified subscription-login routing to loopback first
+(one Bearer request, no API key), then implemented one relay per claude -p
+invocation. The relay durably reserves at most two upstream Messages dispatches,
+checks every full HTTP body at 1,000,000 bytes and max_tokens at 64,000, preserves
+body/auth values, and latches HTTP 400 refusal. Receipts record time, bytes,
+max_tokens, ordinal and status before/after dispatch. Unknown/error usage retains
+the full doubled reservation; shutdown joins receipt writers. Independent review
+fixed late receipt writes and incomplete-evidence false passes, plus cancellation,
+fixture assertion and auth attribution details.
+
+The final pinned eleven-case probe passes: 13 provider POSTs total, every
+invocation ≤2, oversized 0. Repeated output limits reach the provider twice;
+relay attempt three receives 400, CLI exits 1, no further attempt. Real
+300-second timeout retained. Graph tests: 52 passed, 236 deselected, five existing
+warnings. V3 profile/scope preserve all 17 sources / 631 units / 662,382 M3 tokens;
+the approved total remains 6,141,862 and the 2,128,000 reservation comes from it.
+Historical v1/v2 profiles and scopes are unchanged. No cloud model request,
+selected-source extraction, accept-graph.sh, main-checkout write or commit.
+Coordinator attestation and Gary's exact new scope-hash approval remain pending
+before extraction. [Report and hashes](../research/FP/units/P6m-dispatch.md),
+[review](../research/FP/units/P6m-review.md), [remaining work](../research/FP/units/P6m-left.md).

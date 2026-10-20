@@ -1,5 +1,27 @@
 # Active Work
 
+## FP P6m: hard dispatch relay
+
+**Status (2026-10-20): local acceptance PASS.** Subscription login honours the
+loopback base URL with Bearer auth and no API key. The per-invocation relay
+checks every full wire body (≤1,000,000 bytes), durably reserves at most two
+upstream dispatch slots and latches HTTP 400 refusal. All eleven final-pin
+scenarios pass: **13 provider POSTs total**, every invocation ≤2, oversized 0.
+Repeated output limits produce two upstream requests and a third relay attempt
+that is refused; the CLI exits 1 without a fourth attempt. Timeout retains the
+production 300 seconds. Graph tests: **52 passed, 236 deselected**. Independent
+review findings are closed.
+
+V3 preserves 17 sources / 631 ordered units / 662,382 M3 source tokens and the
+approved **6,141,862** total; the **2,128,000** reservation is drawn from it.
+V1/v2 profile/scope artifacts are byte-identical to HEAD.
+[Report and final hashes](../research/FP/units/P6m-dispatch.md),
+[review](../research/FP/units/P6m-review.md),
+[remaining work](../research/FP/units/P6m-left.md).
+No cloud model request, selected-source extraction, main-checkout write or
+commit. Coordinator attestation and Gary's exact v3 scope-hash approval remain
+pending before extraction. Owner: coordinator / Gary.
+
 ## FP P6l: graph transport v2 candidate
 
 **Status (2026-10-20): hard two-request bound FAILED; extraction remains blocked.**

@@ -1,0 +1,805 @@
+{
+  "schema_version": "fp-P6m-dispatch/v1",
+  "invocations": [
+    {
+      "scenario": "normal",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:00:05.353290+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 0,
+      "stdout_sha256": "a3728bbf5dae3fe66aedbe3b564f86d02e0e5a4fbbc5288a6cafb27bcd22daa5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 1,
+        "stop_reason": "end_turn"
+      },
+      "execute_result": {
+        "tokens_in": 5443,
+        "tokens_out": 16,
+        "model_reported": "claude-haiku-5-5",
+        "transport_status": null,
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 5443,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 16
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 1,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:00:05.353290+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "b1a0ea8f78ac3e21b21f2915734c8288f336eec5f727fd8aa5216c5eab69d3d8",
+      "elapsed_seconds": 2.966,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "429",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:00:08.300753+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 429,
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 1,
+      "stdout_sha256": "9fd6e0804f066b04c8fb0940da2b227c25e8701d27fc9500c7634c873b6832ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 1,
+        "stop_reason": "stop_sequence"
+      },
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": null,
+        "transport_status": "rate_limited",
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 0
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 1,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:00:08.300753+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 429,
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "bbdca1cd75e36ea338a7599eafac36fe0f22bdfe969fb3ddd3d09d727f3cd64d",
+      "elapsed_seconds": 2.943,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "529",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:00:11.275534+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 529,
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 1,
+      "stdout_sha256": "af85bea35d957aa8a8c63b870fc6b87f1127bfe1bdf182d9106a60bb3312a30c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 1,
+        "stop_reason": "stop_sequence"
+      },
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": null,
+        "transport_status": "transport_error",
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 0
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 1,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:00:11.275534+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 529,
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "3acc10c43a447a7ba711bd206a55768148a8ee82e9500376611288f0fa2a07ab",
+      "elapsed_seconds": 3.472,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "disconnect_before_headers",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:00:14.724851+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": "upstream_error",
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 1,
+      "stdout_sha256": "cad0194e21f10f96e85f3025da57e53f456e4d8584a99aa3908728a888d726dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 1,
+        "stop_reason": "stop_sequence"
+      },
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": null,
+        "transport_status": "transport_error",
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 0
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 1,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:00:14.724851+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": "upstream_error",
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "f0b4f7ea8ecf6866b36809ab78bcdd816c6719566d4ccc7ce2eb9ba60abb4c06",
+      "elapsed_seconds": 3.445,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "disconnect_after_headers",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:00:18.213026+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 1,
+      "stdout_sha256": "3ef7cc5350b036e2f438d9b05157858e70c1fb8715ffde117bb59656a1eb557e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 1,
+        "stop_reason": "stop_sequence"
+      },
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": null,
+        "transport_status": "transport_error",
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 0
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 1,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:00:18.213026+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "40f99be82a1a4a9f0c6ba82fb2e58c1669687120b68b3c003422f5e4d7f995f7",
+      "elapsed_seconds": 3.485,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "timeout",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:00:21.740038+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": "upstream_error",
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": null,
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": null,
+        "transport_status": "timeout",
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": null,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": null
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": null,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:00:21.740038+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": "upstream_error",
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 301.155,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "malformed_body",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:05:22.835606+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 1
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 1,
+      "stdout_sha256": "3a42dfe819f4a4d74855b7e362b09ccd74c2fb98571ded43a09a341a507aa7b3",
+      "stderr_sha256": "0bc9b954f84d6cbc947d3dcdcea2913249d3266623ef6b01271f73f5847c8e38",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 1,
+        "stop_reason": "stop_sequence"
+      },
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": null,
+        "transport_status": "transport_error",
+        "dispatches_observed": 1,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 0
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 1,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 1,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:05:22.835606+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 1
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "98ed2f43dbadfe820996e63e56a326c8f7d9f6aec3470e0c6ab63612a845dc47",
+      "elapsed_seconds": 3.456,
+      "provider_dispatches": 1
+    },
+    {
+      "scenario": "max_tokens",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:05:26.309766+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 1
+        },
+        {
+          "at": "2026-10-20T08:05:26.323506+00:00",
+          "body_bytes": 5827,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 2
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 0,
+      "stdout_sha256": "793ad5d9e6fa6d7fd4ff4ff9a6373286090343806b3ae3683631daac15e728a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 2,
+        "stop_reason": "end_turn"
+      },
+      "execute_result": {
+        "tokens_in": 11210,
+        "tokens_out": 32,
+        "model_reported": "claude-haiku-5-5",
+        "transport_status": null,
+        "dispatches_observed": 2,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 11210,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 32
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 2,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 2,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:05:26.309766+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 1
+            },
+            {
+              "at": "2026-10-20T08:05:26.323506+00:00",
+              "body_bytes": 5827,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 2
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "b1a0ea8f78ac3e21b21f2915734c8288f336eec5f727fd8aa5216c5eab69d3d8",
+      "elapsed_seconds": 2.983,
+      "provider_dispatches": 2
+    },
+    {
+      "scenario": "thinking_only",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:05:29.294631+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 1
+        },
+        {
+          "at": "2026-10-20T08:05:29.307337+00:00",
+          "body_bytes": 5631,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 2
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 0,
+      "stdout_sha256": "e59fb123887312eddb29f39f7015ef5cdb20cb7aa4df47c395f4323ace45bc8e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 2,
+        "stop_reason": "end_turn"
+      },
+      "execute_result": {
+        "tokens_in": 11014,
+        "tokens_out": 32,
+        "model_reported": "claude-haiku-5-5",
+        "transport_status": null,
+        "dispatches_observed": 2,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 11014,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 32
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 2,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 2,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:05:29.294631+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 1
+            },
+            {
+              "at": "2026-10-20T08:05:29.307337+00:00",
+              "body_bytes": 5631,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 2
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "b1a0ea8f78ac3e21b21f2915734c8288f336eec5f727fd8aa5216c5eab69d3d8",
+      "elapsed_seconds": 2.978,
+      "provider_dispatches": 2
+    },
+    {
+      "scenario": "over_bound_input",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [],
+      "execute_result": {
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "model_reported": null,
+        "transport_status": "input_bound_rejected",
+        "dispatches_observed": 0,
+        "dispatch_count_basis": "adapter pre-check: CLI not started",
+        "provider_record": {
+          "model": null,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2203000,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 2253000,
+            "input_limit": 1000000,
+            "admitted": false
+          },
+          "dispatches_observed": 0,
+          "dispatches": [],
+          "dispatch_count_basis": "adapter pre-check: CLI not started"
+        }
+      },
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 0.501,
+      "provider_dispatches": 0
+    },
+    {
+      "scenario": "repeated_output_limit",
+      "tokens_reserved": 2128000,
+      "dispatches_receipt": [
+        {
+          "at": "2026-10-20T08:05:32.792331+00:00",
+          "body_bytes": 5503,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 1
+        },
+        {
+          "at": "2026-10-20T08:05:32.804718+00:00",
+          "body_bytes": 5827,
+          "max_tokens": 64000,
+          "status": 200,
+          "forwarded": true,
+          "ordinal": 2
+        },
+        {
+          "at": "2026-10-20T08:05:32.812861+00:00",
+          "body_bytes": 6151,
+          "max_tokens": null,
+          "status": "dispatch_limit_rejected",
+          "forwarded": false,
+          "ordinal": 3
+        }
+      ],
+      "argv_sha256": "84f3b2a3ac556275c0b37684d3a93bf46f826aca64987ea56819865fe0eb3407",
+      "stdin_sha256": "b06ed4413c05da1c942218c78f9b5b4736199aef785c15849fa8b47dd91a4a00",
+      "timeout_seconds": 300,
+      "subscription_login": true,
+      "guard_route_verified": true,
+      "returncode": 1,
+      "stdout_sha256": "352bb9b1c45c5cd5b884fbfa2de1544e2daa57d2eece7e123e3bc96f47d20fa0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli_result": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 3,
+        "stop_reason": "stop_sequence"
+      },
+      "execute_result": {
+        "tokens_in": null,
+        "tokens_out": null,
+        "model_reported": "claude-haiku-5-5",
+        "transport_status": "dispatch_limit_rejected",
+        "dispatches_observed": 2,
+        "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+        "provider_record": {
+          "model": "claude-haiku-5-5",
+          "usage": {
+            "input_tokens": 11210,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 32
+          },
+          "input_admission": {
+            "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+            "controlled_input_bytes": 2998,
+            "cli_overhead_allowance_bytes": 50000,
+            "input_upper_bound": 52998,
+            "input_limit": 1000000,
+            "admitted": true
+          },
+          "dispatches_observed": 2,
+          "dispatch_count_basis": "per-invocation loopback relay: upstream POST /v1/messages dispatch slots",
+          "cli_num_turns": 3,
+          "dispatches": [
+            {
+              "at": "2026-10-20T08:05:32.792331+00:00",
+              "body_bytes": 5503,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 1
+            },
+            {
+              "at": "2026-10-20T08:05:32.804718+00:00",
+              "body_bytes": 5827,
+              "max_tokens": 64000,
+              "status": 200,
+              "forwarded": true,
+              "ordinal": 2
+            },
+            {
+              "at": "2026-10-20T08:05:32.812861+00:00",
+              "body_bytes": 6151,
+              "max_tokens": null,
+              "status": "dispatch_limit_rejected",
+              "forwarded": false,
+              "ordinal": 3
+            }
+          ]
+        }
+      },
+      "raw_output_sha256": "7847eac85d9da606f733ee3100ba3523791c9b3fc02d1cbf4a0746860d037bd7",
+      "elapsed_seconds": 3.485,
+      "provider_dispatches": 2
+    }
+  ],
+  "pins": {
+    "profile": "f6d96d1afec5f75c7f54c07f9b76bc12b37ef2a4d7b18fbee68f5a6a2e94c3f7",
+    "scope": "6e8a6fdb5865f92cb10b7157734b369872058a60bb8cd996a3b1de3ddea3b19b",
+    "cli": "d2da3b003dc08b88b7230469014fe3e1dc6fe94bc8f648e89b34175d30269370",
+    "harness": "4e35fd5e5ed2bc0f043e00aed2bcbd69a9495d8764d4a500b1e8e9c6731bf97c",
+    "fixture": "7e2a558fd511550cf511f453f020cf2cffeaaf33aa21866762006f5c36211a36"
+  },
+  "development_only": false,
+  "network": "Loopback fake upstream; subscription login; all proxies refuse CONNECT; no forwarding"
+}

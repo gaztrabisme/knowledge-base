@@ -10,7 +10,7 @@ import tempfile
 
 from .scope import DEFAULT_SCOPE, PACKAGE, canonical, load_scope, sha, verify_profile
 from .vendor import m6c_adapter
-from .transport import DISPATCH_BASIS, input_admission
+from .transport import DISPATCH_BASIS, DispatchRelay, input_admission
 
 
 def persist(path, value):
@@ -28,8 +28,8 @@ def persist(path, value):
         os.close(fd)
 
 
-def execute(prompt, text, profile):
-    """V2 admission before CLI launch; retain M6C command and provider accounting."""
+def execute(prompt, text, profile, *, record_dispatches=None):
+    """Pre-check, then one loopback relay for all requests from this CLI."""
     admission = input_admission(prompt, text)
     if not admission['admitted']:
         return dict(raw_output='', tokens_in=0, tokens_out=0, model_reported=None,
@@ -37,46 +37,51 @@ def execute(prompt, text, profile):
                     dispatch_count_basis='adapter pre-check: CLI not started',
                     provider_record=dict(model=None, usage=dict(input_tokens=0, output_tokens=0,
                         cache_creation_input_tokens=0, cache_read_input_tokens=0),
-                        input_admission=admission, dispatches_observed=0,
+                        input_admission=admission, dispatches_observed=0, dispatches=[],
                         dispatch_count_basis='adapter pre-check: CLI not started'))
     binary = shutil.which('claude')
     if binary is None or sha(Path(binary).resolve()) != profile['cli_sha256']:
         raise ValueError('Haiku CLI executable changed; freeze and approve a new profile')
+    if any(k.startswith('CLAUDE_CODE_USE_') and v not in ('', '0', 'false')
+           for k, v in os.environ.items()):
+        raise ValueError('alternate provider could bypass the invocation relay')
     with tempfile.TemporaryDirectory(prefix='fp-graph-') as workspace:
         argv, stdin = m6c_adapter.command('haiku', prompt, text, Path(workspace), binary=binary)
         argv[argv.index('--model') + 1] = profile['model_id']
         env = os.environ.copy()
         env.update(profile['transport_environment'])
+        upstream = env.get('ANTHROPIC_BASE_URL') or 'https://api.anthropic.com'
         # Never log env, exception repr, stderr or authentication material.
-        try:
-            proc = subprocess.run(argv, input=stdin, text=True, capture_output=True, cwd=workspace,
-                                  env=env, timeout=profile['timeout_seconds'])
-        except subprocess.TimeoutExpired:
-            return dict(raw_output='', tokens_in=None, tokens_out=None, model_reported=None,
-                        transport_status='timeout', dispatches_observed=None,
-                        dispatch_count_basis=DISPATCH_BASIS,
-                        provider_record=dict(input_admission=admission, dispatches_observed=None,
-                                             dispatch_count_basis=DISPATCH_BASIS))
-        parsed = m6c_adapter.parse('haiku', proc.stdout, proc.stderr, proc.returncode)
-        result = {k: parsed[k] for k in ('raw_output','tokens_in','tokens_out','model_reported','transport_status')}
-        turns = parsed['num_turns']
-        dispatches = turns if type(turns) is int and turns >= 1 else None
+        parsed, turns = {}, None
+        with DispatchRelay(upstream, record=record_dispatches, timeout=profile['timeout_seconds']) as relay:
+            env['ANTHROPIC_BASE_URL'] = relay.url
+            try:
+                proc = subprocess.run(argv, input=stdin, text=True, capture_output=True, cwd=workspace,
+                                      env=env, timeout=profile['timeout_seconds'])
+            except subprocess.TimeoutExpired:
+                result = dict(raw_output='', tokens_in=None, tokens_out=None, model_reported=None,
+                              transport_status='timeout')
+            else:
+                parsed = m6c_adapter.parse('haiku', proc.stdout, proc.stderr, proc.returncode)
+                result = {k: parsed[k] for k in ('raw_output','tokens_in','tokens_out','model_reported','transport_status')}
+                turns = parsed['num_turns']
+                # Preserve all M6C errors except its obsolete >1-turn policy.
+                if turns == 2 and parsed['transport_status'] == 'transport_error' and not parsed['errors'] and proc.returncode == 0 and parsed['terminal'] and not parsed['tool_activity']:
+                    result['transport_status'] = None
+        dispatches = relay.dispatches
         result.update(dispatches_observed=dispatches, dispatch_count_basis=DISPATCH_BASIS)
-        # M6C's >1-turn rejection was the v1 policy. V2 permits two turns, but
-        # keeps every other parser error (CLI failure, tools, missing terminal).
-        if dispatches == 2 and parsed['transport_status'] == 'transport_error' and not parsed['errors'] and proc.returncode == 0 and parsed['terminal'] and not parsed['tool_activity']:
-            result['transport_status'] = None
-        if dispatches is None:
-            result['transport_status'] = 'dispatch_count_unknown'
-        elif dispatches > profile['max_dispatches_per_invocation']:
-            result['transport_status'] = 'dispatch_bound_exceeded'
+        if relay.failure:
+            result['transport_status'] = relay.failure
+        elif dispatches == 0 or (not result['transport_status'] and turns != dispatches):
+            result['transport_status'] = 'dispatch_count_mismatch'
         # Preserve the provider's accounting fields separately from our totals.
-        usage = parsed['usage_reported'] or {}
-        result['provider_record'] = dict(model=parsed['model_reported'], usage={
+        usage = parsed.get('usage_reported') or {}
+        result['provider_record'] = dict(model=result['model_reported'], usage={
             k:usage.get(k,0) if k.startswith('cache_') else usage.get(k)
             for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens','output_tokens')},
             input_admission=admission, dispatches_observed=dispatches,
-            dispatch_count_basis=DISPATCH_BASIS, cli_num_turns=turns)
+            dispatch_count_basis=DISPATCH_BASIS, cli_num_turns=turns,
+            dispatches=relay.records)
         # An error can leave partial aggregates from an earlier successful turn,
         # even with a reported model. An interrupted dispatch has unknown usage.
         if result['transport_status']:
@@ -84,7 +89,7 @@ def execute(prompt, text, profile):
         return result
 
 
-def run(scope_path, approved_scope, output, reader, *, executor=execute):
+def run(scope_path, approved_scope, output, reader, *, executor=None):
     """One durable admission reservation at a time; no hidden restart/retry requests.
 
     A crash after reservation leaves that unit unresolved and halts resume. Missing
@@ -137,11 +142,16 @@ def run(scope_path, approved_scope, output, reader, *, executor=execute):
                 break
             row = dict(unit_id=u['unit_id'], status='reserved', tokens_reserved=reserve,
                        tokens_in=None, tokens_out=None, tokens_charged=reserve, usage_unknown=True,
-                       dispatches_observed=None)
+                       dispatches_observed=None, dispatches=[])
             receipt['units'].append(row)
             receipt['tokens_charged'] += reserve
             persist(receipt_path, receipt)  # Durable before the external effect.
-            result = executor(prompt, texts[u['unit_id']], profile)
+            def record_dispatches(records):
+                row['dispatches'] = records
+                persist(receipt_path, receipt)  # Durable before each upstream effect.
+
+            result = (executor(prompt, texts[u['unit_id']], profile) if executor else
+                      execute(prompt, texts[u['unit_id']], profile, record_dispatches=record_dispatches))
             raw_path = output / ('raw-' + str(len(receipt['units'])) + '.txt')
             with raw_path.open('x') as stream:
                 stream.write(result['raw_output'])
@@ -157,6 +167,7 @@ def run(scope_path, approved_scope, output, reader, *, executor=execute):
                        raw_sha256=sha(raw_path), provider_file=provider_path.name, provider_sha256=sha(provider_path),
                        model_reported=result['model_reported'], transport_status=result['transport_status'],
                        dispatches_observed=result.get('dispatches_observed'),
+                       dispatches=result.get('provider_record', {}).get('dispatches', []),
                        dispatch_count_basis=result.get('dispatch_count_basis'))
             count = row['dispatches_observed']
             count_ok = type(count) is int and 1 <= count <= profile['max_dispatches_per_invocation']
