@@ -10,6 +10,41 @@ import tempfile
 
 from .scope import DEFAULT_SCOPE, REPO, load_scope, sha, verify_profile
 
+# Gary's 2026-10-20 C078 decision: exact standing text limits, not a wildcard
+# exemption for unit-specific omissions or processing/review failures.
+C078_STANDING_GAPS = frozenset({
+    'Unavailable to text extraction: image',
+    'Unavailable to text extraction: audio',
+    'Unavailable to text extraction: video',
+    'Original-asset archive and parse completeness: not found. inventory_complete applies only to frozen indexed parent membership.',
+    'Known defects preserved: dropped short final group; repeated heading suffixes.',
+    'Historical truncation extent and exact quote checks: not found.',
+})
+
+
+def c078_result(tools, case):
+    """C078 text-review conclusion; preserve the full certificate and its limits.
+
+    This is deliberately separate from general graph coverage: only C078 labels
+    undergo independent review of every required original at the gate below.
+    """
+    from .tools import GraphTools
+    probe = (GraphTools(tools.store, tools.reader, ledger_overrides=case['ledger_overrides'])
+             if case['kind'] == 'incomplete' else tools)
+    result = probe.call(case['request'])
+    data = result['data']
+    if data is None:
+        return result
+    cert = data['certificate']
+    data['stated_limits'] = sorted(set(cert['omissions']) & C078_STANDING_GAPS)
+    text_cert = dict(cert, omissions=[g for g in cert['omissions'] if g not in C078_STANDING_GAPS])
+    if (case['kind'] == 'no-support' and data['conclusion'] == 'unknown'
+            and not data['evidence'] and not data['ambiguities']
+            and set(case['original_text_checks']) == set(cert['required_units'])
+            and probe.complete(text_cert)):
+        data['conclusion'] = 'no-indexed-evidence-in-scope'
+    return result
+
 
 def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, historical=False):
     directory = Path(directory)
@@ -22,17 +57,24 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, histo
         raise ValueError('run has duplicate or out-of-scope units')
     total = 0
     profile = verify_profile(scope, historical=historical) if historical else verify_profile(scope)
+    from .transport import invocation_reserve
+    v5 = profile['schema_version'] == 'fp-graph-profile/v5'
     for row in rows:
+        admission = scope['input_admissions'][row['unit_id']] if v5 else None
+        reserve = invocation_reserve(profile, admission)
+        input_limit = admission['input_upper_bound'] if v5 else profile['per_request_input_limit']
+        if v5 and row.get('input_admission') != admission:
+            raise ValueError('per-unit input admission differs from frozen scope')
         if row['status'] != 'returned' or row['usage_unknown']:
             raise ValueError('run contains unknown usage or unresolved reservation')
         if any(type(row[k]) is not int or row[k] < 0 for k in ('tokens_in','tokens_out','tokens_charged','tokens_reserved')):
             raise ValueError('invalid per-unit token accounting')
-        if row['tokens_in'] + row['tokens_out'] != row['tokens_charged'] or row['tokens_reserved'] != profile['per_invocation_reserve'] or row['tokens_charged'] > row['tokens_reserved']:
+        if row['tokens_in'] + row['tokens_out'] != row['tokens_charged'] or row['tokens_reserved'] != reserve or row['tokens_charged'] > row['tokens_reserved']:
             raise ValueError('per-unit token accounting/envelope differs')
         count = row.get('dispatches_observed')
         if type(count) is not int or not 1 <= count <= profile['max_dispatches_per_invocation']:
             raise ValueError('per-invocation dispatch allowance exceeded or unknown')
-        if row['tokens_in'] > count * profile['per_request_input_limit'] or row['tokens_out'] > count * profile['per_request_output_limit']:
+        if row['tokens_in'] > count * input_limit or row['tokens_out'] > count * profile['per_request_output_limit']:
             raise ValueError('per-invocation input/output envelope exceeded')
         if total + row['tokens_reserved'] > scope['token_cap']:
             raise ValueError('request admitted without sufficient token reservation')
@@ -56,10 +98,12 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, histo
             if (dispatch.get('ordinal') != ordinal or not dispatch.get('at')
                     or dispatch.get('forwarded') is not True or dispatch.get('status') != 200
                     or type(dispatch.get('body_bytes')) is not int
-                    or not 0 < dispatch['body_bytes'] <= profile['per_request_input_limit']
+                    or not 0 < dispatch['body_bytes'] <= input_limit
                     or type(dispatch.get('max_tokens')) is not int
                     or not 0 < dispatch['max_tokens'] <= profile['per_request_output_limit']):
                 raise ValueError('relay dispatch receipt violates the wire envelope')
+        if v5 and provider.get('input_admission') != admission:
+            raise ValueError('provider input admission differs from frozen unit')
         admission = provider.get('input_admission', {})
         if admission.get('admitted') is not True or type(admission.get('input_upper_bound')) is not int or admission['input_upper_bound'] > profile['per_request_input_limit']:
             raise ValueError('missing or over-bound input admission')
@@ -86,7 +130,6 @@ def c078(path, tools, scope):
     cases = fixtures['cases']
     if len(cases) != 36 or len({c['case_id'] for c in cases}) != 36:
         raise ValueError('C078 needs exactly 36 distinct cases')
-    from .tools import GraphTools
     by_id = {c['case_id']:c for c in cases}
     for kind, expected, count in [('known-present','supported',12),('no-support','no-indexed-evidence-in-scope',12),('incomplete','unknown',12)]:
         selected = [c for c in cases if c['kind'] == kind]
@@ -95,18 +138,19 @@ def c078(path, tools, scope):
         for case in selected:
             if case['expected'] != expected or not case['original_text_checks'] or not case['independent_review_record']:
                 raise ValueError('C078 fixture lacks original-text evidence/review')
-            probe = tools
             if kind == 'incomplete':
                 base = by_id.get(case.get('base_case_id'))
                 if not base or base['kind'] != 'no-support' or case['request'] != base['request'] or not case.get('ledger_overrides'):
                     raise ValueError('incomplete probe must change required processing of a no-support case')
-                probe = GraphTools(tools.store, tools.reader, ledger_overrides=case['ledger_overrides'])
-            result = probe.call(case['request'])
+            result = c078_result(tools, case)
             if result['data'] is None or result['data']['conclusion'] != expected:
                 raise ValueError('C078 false absence/unknown/positive mismatch: ' + case['case_id'])
             if result['metadata']['omitted_count'] and not result['metadata']['budget_truncation']:
                 raise ValueError('C078 silent truncation')
             cert = result['data']['certificate']
+            case_result = dict(conclusion=result['data']['conclusion'], stated_limits=result['data']['stated_limits'])
+            if (case.get('case_result') is not None or case_result['stated_limits']) and case.get('case_result') != case_result:
+                raise ValueError('C078 case result/stated limits differ: ' + case['case_id'])
             checks = case['original_text_checks']
             if not isinstance(checks, dict) or not set(checks) <= set(cert['required_units']):
                 raise ValueError('original-text checks must identify required catalog units')

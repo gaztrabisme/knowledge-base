@@ -1,0 +1,192 @@
+{
+  "verdict": "PASS",
+  "scenarios": [
+    {
+      "scenario": "normal",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 1,
+      "status": "success"
+    },
+    {
+      "scenario": "429",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 1,
+      "status": "rate_limited"
+    },
+    {
+      "scenario": "529",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 1,
+      "status": "transport_error"
+    },
+    {
+      "scenario": "disconnect_before_headers",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 1,
+      "status": "transport_error"
+    },
+    {
+      "scenario": "disconnect_after_headers",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 1,
+      "status": "transport_error"
+    },
+    {
+      "scenario": "timeout",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": null,
+      "status": "timeout"
+    },
+    {
+      "scenario": "malformed_body",
+      "provider_dispatches": 1,
+      "relay_attempts": 1,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 1,
+      "status": "transport_error"
+    },
+    {
+      "scenario": "max_tokens",
+      "provider_dispatches": 2,
+      "relay_attempts": 2,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687,
+        6011
+      ],
+      "wire_max_tokens": [
+        64000,
+        64000
+      ],
+      "cli_turns": 2,
+      "status": "success"
+    },
+    {
+      "scenario": "thinking_only",
+      "provider_dispatches": 2,
+      "relay_attempts": 2,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687,
+        5815
+      ],
+      "wire_max_tokens": [
+        64000,
+        64000
+      ],
+      "cli_turns": 2,
+      "status": "success"
+    },
+    {
+      "scenario": "over_bound_input",
+      "provider_dispatches": 0,
+      "relay_attempts": 0,
+      "admitted_input_bound": 2253184,
+      "tokens_reserved": null,
+      "wire_body_bytes": [],
+      "wire_max_tokens": [],
+      "cli_turns": null,
+      "status": "input_bound_rejected"
+    },
+    {
+      "scenario": "repeated_output_limit",
+      "provider_dispatches": 2,
+      "relay_attempts": 3,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687,
+        6011
+      ],
+      "wire_max_tokens": [
+        64000,
+        64000
+      ],
+      "cli_turns": 3,
+      "status": "dispatch_limit_rejected"
+    },
+    {
+      "scenario": "larger_continuation",
+      "provider_dispatches": 1,
+      "relay_attempts": 2,
+      "admitted_input_bound": 53182,
+      "tokens_reserved": 234364,
+      "wire_body_bytes": [
+        5687
+      ],
+      "wire_max_tokens": [
+        64000
+      ],
+      "cli_turns": 2,
+      "status": "input_bound_rejected"
+    }
+  ],
+  "total_dispatches": 14,
+  "refusal_http_status": 400,
+  "refusal_retried": false,
+  "provider_log_sha256": "5e2fbc5dc045e4e212fd14017b50a3ec82078bbea8a7e506ebd80dfba37d4db8",
+  "no_cloud_request": true
+}

@@ -1,15 +1,22 @@
 # FP graph handoff
 
-Current preparation: [P6p-run.md](../../research/FP/units/P6p-run.md) freezes
-exactly 188 quote-only retries under v4 and the remaining 2,155,532-token cap.
-V4 appends a strict quoting rule to the byte-preserved M3 prompt and retains
-every v3 transport control. The freezer now emits v4. Historical v3 receipts
-are audited explicitly against archived v3 assets; new extraction with v3 is
-refused by the updated runtime. The handoff includes both exact approval hashes
+Current preparation: [P6q-run.md](../../research/FP/units/P6q-run.md) refreezes
+the same 188 quote-only retries under v5 and the same 2,155,532-token cap.
+V5 retains the v4 quote-strict prompt, CLI and environment controls. It reserves
+`2 * (unit_admitted_input_bound + 64,000)` per invocation. That input bound is
+canonical UTF-8 system/messages bytes plus 50,000 bytes (3,210 measured CLI
+overhead + 46,790 margin), using one byte per token as the conservative policy.
+The scope freezes each unit's admission; execution recomputes it from catalog text
+before creating a run. Every wire body, including continuations, must fit that
+same bound. Reservations range from 236,918 to 251,998 tokens for this scope.
+At 6,400 charged tokens per unit, all 188 fit (1,203,200 charged tokens).
+
+Historical v3/v4 profiles, scopes and receipts retain their original accounting
+and are checked against archived assets; new extraction requires v5. The handoff includes both exact approval hashes
 and a two-run build command using repeated `--scope`, `--approved-scope`, and
 `--run` flags in original-then-retry order. It writes a new graph generation,
 keeps superseded raw extractions, and refuses incomplete retry runs. See that
-handoff for the reservation-driven early-stop limit and preparation evidence.
+handoff for the current cap-stop rule and local verification evidence.
 
 This optional package never imports search, embedding or configuration code.
 DuckDB is authoritative; read handles use `read_only=True` and never create a
@@ -25,9 +32,9 @@ Provide a JSON selection with:
 
 ```json
 {
-  "scope_id": "fp-P6l-bounded/v2",
-  "snapshot": "fp-P6l/v2",
-  "profile_file": "profile-v2.json",
+  "scope_id": "fp-P6q/quote-strict-v5",
+  "snapshot": "fp-P6q/v5",
+  "profile_file": "profile-v5.json",
   "context": {"owner_scope":"gary","project_scope":"fp","privacy_scope":"owner-private"},
   "sources": [
     {"source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","role":"answer-benefit"},
@@ -38,13 +45,14 @@ Provide a JSON selection with:
   ],
   "subscopes": [{"scope_id":"case-01","required_units":["stable-unit-id"]}],
   "requirements": [{"set_id":"task-01","requirement_id":"application","topic":"EXPLICIT-ENTITY-ID-OR-UNAMBIGUOUS-ALIAS","predicate":"APPLIED_TO"}],
-  "transport_bound_review": {"reviewer":"COORDINATOR","evidence_record":"PATH-AND-HASH-OF-BOUND-VERIFICATION","profile_sha256":"CURRENT-PROFILE-HASH","invocation_bound_verified":true,"max_dispatches_per_invocation":2}
+  "transport_bound_review": {"reviewer":"COORDINATOR","evidence_record":"PATH-AND-HASH-OF-BOUND-VERIFICATION","profile_sha256":"CURRENT-PROFILE-HASH","invocation_bound_verified":true,"max_dispatches_per_invocation":2,"per_unit_input_bound_verified":true}
 }
 ```
 
-This abbreviated shape is not a valid selection: expand it to exactly 14
-answer-benefit works plus three distinct trial books, each with exact revisions
-and ordered units. Medium values are `book`, `course`, `paper`, `code`.
+This abbreviated shape is not a valid selection: the original full scope needs
+14 answer-benefit works plus three distinct trial books; a quote retry needs
+the exact 188 approved units and original-run provenance. Each needs exact
+revisions and ordered units. Medium values are `book`, `course`, `paper`, `code`.
 Optional `omissions` on each unit must describe material unavailable to extraction.
 Do not label inaccessible units absent. The freezer fills content hashes and
 source-token counts by opening original catalog evidence, then computes the cap.
@@ -109,7 +117,8 @@ python3 -B -m knowledge_base.graph.cli review --database /path/to/private-graph.
 Use the same Python with DuckDB for build, review and tools. Raw responses and
 provider usage records are separate hashed files. Input/cache/output totals are
 reconciled to each receipt. Before each invocation the job persists and fsyncs
-the doubled token reservation. Only recorded known usage releases its unused
+the unit's doubled input/output reservation. If the remainder cannot cover the
+next unit's reservation, the job stops without skipping that unit. Only recorded known usage releases its unused
 portion. Unknown usage retains the full reservation and stops. A crash after
 admission leaves a durable unresolved invocation;
 the coordinator must reconcile it, never automatically repeat it. A stopped job
@@ -186,6 +195,7 @@ Provide an external fixture JSON with `scope_sha256`, distinct `label_author` an
   "expected":"no-indexed-evidence-in-scope",
   "request":{"schema_version":"mind-tool-request/v1","operation":"coverage","arguments":{"topic":"ENTITY-ID","requirement":"application","predicate":"APPLIED_TO","scope":"case-01","snapshot":"fp-P6g/v1"},"context":{"owner_scope":"gary","project_scope":"fp","privacy_scope":"owner-private"}},
   "original_text_checks":{"stable-unit-id":{"content_sha256":"HASH","review_record":"PATH-AND-HASH"}},
+  "case_result":{"conclusion":"no-indexed-evidence-in-scope","stated_limits":["Unavailable to text extraction: image"]},
   "independent_review_record":"PATH-AND-HASH"
 }
 ```
@@ -199,6 +209,23 @@ truncated/pending. The gate applies these changes in memory without mutating the
 authoritative graph. Keep the independent review artifacts with the fixture file.
 Their identity/independence is an external attestation, not something code can
 authenticate. No model reviewers or study answers were generated by P6g.
+
+Gary's 2026-10-20 decision permits C078 no-support labels when independent
+review of **every required passage's text** finds no relation. The six exact
+standing omissions in `accept.C078_STANDING_GAPS` (image/audio/video unavailable,
+archive/parse completeness not found, preserved chunking defects, historical
+truncation/exact-quote extent not found) are copied to `case_result.stated_limits`.
+The complete original certificate is preserved. The gate recomputes the result
+and rejects missing or changed limits. The JSON example's one-element limit list
+is illustrative; a real case must copy every standing gap present in its scope.
+
+Any additional omission, processing error, profile mismatch, pending assertion
+review, or missing/locked/failed/skipped/truncated/pending unit still yields
+unknown. Incomplete cases continue to use `ledger_overrides`; no stored ledger
+state is changed. This exception belongs to the independently reviewed C078
+fixture gate and proposal packets. General graph-tool coverage keeps its existing
+certificate behavior; the standing gaps remain visible there too. A proposal
+alone supplies no independent label and never passes final acceptance.
 
 ```sh
 bash scripts/fp/accept-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --run /path/to/private-run --database /path/to/private-graph.duckdb --c078-fixtures /path/to/independent-c078.json

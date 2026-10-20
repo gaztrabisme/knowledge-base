@@ -1,4 +1,4 @@
-"""Offline generation builder: one run, or v3 followed by the frozen v4 retry."""
+"""Offline generation builder: one run, or v3 followed by a frozen quote retry."""
 from contextlib import nullcontext
 import json
 import os
@@ -33,15 +33,15 @@ def build_runs(scope_paths, approvals, runs, database, *, catalog=None, reader=N
     runs = [Path(p) for p in runs]
     scopes = [load_scope(p, h) for p, h in zip(scope_paths, approvals)]
     # Verify the current builder first, then the historical code archive for v3.
-    verify_profile(scopes[-1], historical=scopes[-1]['profile_file'] == 'profile-v3.json')
-    receipts = [audit_run(p, s, h, historical=s['profile_file'] == 'profile-v3.json')
+    verify_profile(scopes[-1], historical=scopes[-1]['profile_file'] in ('profile-v3.json', 'profile-v4.json'))
+    receipts = [audit_run(p, s, h, historical=s['profile_file'] in ('profile-v3.json', 'profile-v4.json'))
                 for p, s, h in zip(runs, scopes, approvals)]
     base, latest = scopes[0], scopes[-1]
     if len(scopes) == 1 and latest.get('reextraction'):
         raise ValueError('retry graph requires both original and replacement runs')
     if len(scopes) == 2:
         retry = latest.get('reextraction', {})
-        if (base['profile_file'] != 'profile-v3.json' or latest['profile_file'] != 'profile-v4.json'
+        if (base['profile_file'] != 'profile-v3.json' or latest['profile_file'] not in ('profile-v4.json', 'profile-v5.json')
                 or retry.get('base_scope_sha256') != approvals[0]
                 or retry.get('base_run_sha256') != sha(runs[0] / 'run.json')
                 or retry.get('base_tokens_charged') != receipts[0]['tokens_charged']

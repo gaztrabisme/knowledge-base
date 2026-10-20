@@ -10,7 +10,7 @@ import tempfile
 
 from .scope import DEFAULT_SCOPE, PACKAGE, canonical, load_scope, sha, verify_profile
 from .vendor import m6c_adapter
-from .transport import DISPATCH_BASIS, DispatchRelay, input_admission
+from .transport import DISPATCH_BASIS, DispatchRelay, input_admission, invocation_reserve
 
 
 def persist(path, value):
@@ -53,7 +53,8 @@ def execute(prompt, text, profile, *, record_dispatches=None):
         upstream = env.get('ANTHROPIC_BASE_URL') or 'https://api.anthropic.com'
         # Never log env, exception repr, stderr or authentication material.
         parsed, turns = {}, None
-        with DispatchRelay(upstream, record=record_dispatches, timeout=profile['timeout_seconds']) as relay:
+        with DispatchRelay(upstream, record=record_dispatches,
+                           input_limit=admission['input_upper_bound'], timeout=profile['timeout_seconds']) as relay:
             env['ANTHROPIC_BASE_URL'] = relay.url
             try:
                 proc = subprocess.run(argv, input=stdin, text=True, capture_output=True, cwd=workspace,
@@ -100,6 +101,7 @@ def run(scope_path, approved_scope, output, reader, *, executor=None):
         raise ValueError('--approved-scope is required')
     scope = load_scope(scope_path, approved_scope)
     profile = verify_profile(scope)
+    prompt = (PACKAGE / profile['prompt_file']).read_text()
     # Reopen every original before creating a job or sending even the first unit.
     texts = {}
     for u in scope['units']:
@@ -107,6 +109,8 @@ def run(scope_path, approved_scope, output, reader, *, executor=None):
         if ev['source_id'] != u['source_id'] or ev['content_sha256'] != u['content_sha256']:
             raise ValueError('scope/catalog evidence differs')
         texts[u['unit_id']] = ev['content']
+        if input_admission(prompt, ev['content']) != scope['input_admissions'][u['unit_id']]:
+            raise ValueError('frozen per-unit input admission differs from original')
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     with (output / '.lock').open('a') as lock:
@@ -129,18 +133,19 @@ def run(scope_path, approved_scope, output, reader, *, executor=None):
                            profile_sha256=scope['profile_sha256'], token_cap=scope['token_cap'], tokens_charged=0, units=[])
             persist(receipt_path, receipt)
         finished = {r['unit_id'] for r in receipt['units']}
-        prompt = (PACKAGE / profile['prompt_file']).read_text()
-        reserve = profile['per_invocation_reserve']
         for u in scope['units']:
             if u['unit_id'] in finished:
                 continue
             if sha(scope_path) != approved_scope:
                 raise ValueError('scope changed during job')
             verify_profile(scope)
+            admission = scope['input_admissions'][u['unit_id']]
+            reserve = invocation_reserve(profile, admission)
             if receipt['tokens_charged'] + reserve > scope['token_cap']:
                 receipt['state'] = 'token-cap-stop'
                 break
             row = dict(unit_id=u['unit_id'], status='reserved', tokens_reserved=reserve,
+                       input_admission=admission,
                        tokens_in=None, tokens_out=None, tokens_charged=reserve, usage_unknown=True,
                        dispatches_observed=None, dispatches=[])
             receipt['units'].append(row)
@@ -171,7 +176,7 @@ def run(scope_path, approved_scope, output, reader, *, executor=None):
                        dispatch_count_basis=result.get('dispatch_count_basis'))
             count = row['dispatches_observed']
             count_ok = type(count) is int and 1 <= count <= profile['max_dispatches_per_invocation']
-            envelope_ok = known and count_ok and result['tokens_in'] <= count * profile['per_request_input_limit'] and result['tokens_out'] <= count * profile['per_request_output_limit']
+            envelope_ok = known and count_ok and result['tokens_in'] <= count * admission['input_upper_bound'] and result['tokens_out'] <= count * profile['per_request_output_limit']
             if not known or not count_ok or not envelope_ok or charged > reserve or receipt['tokens_charged'] > scope['token_cap'] or result['transport_status'] or result['model_reported'] != profile['model_id']:
                 receipt['state'] = 'usage-or-transport-stop'
                 persist(receipt_path, receipt)

@@ -7,22 +7,28 @@ import pytest
 from knowledge_base.graph.accept import audit_run
 from knowledge_base.graph.extract import run
 from knowledge_base.graph.scope import PACKAGE, freeze, load_scope, recommend_cap, sha, verify_profile
+from knowledge_base.graph.transport import input_admission, invocation_reserve
+
+
+def reserve_for(profile):
+    return invocation_reserve(profile, input_admission((PACKAGE / profile['prompt_file']).read_text(), 'source'))
 
 
 def write_scope(tmp_path, cap=None):
-    profile = json.loads((PACKAGE / 'profile-v4.json').read_text())
+    profile = json.loads((PACKAGE / 'profile-v5.json').read_text())
     sources = [dict(source_id=f'book:fake-{i}', source_revision='sha256:' + 'a' * 64,
                     role='answer-benefit' if i < 14 else 'figure-trial') for i in range(17)]
     units = [dict(unit_id=f'u{i}', source_id=s['source_id'], source_revision=s['source_revision'],
                   content_sha256=__import__('hashlib').sha256(b'source').hexdigest(), source_tokens=1,
                   medium='book', locator={}) for i, s in enumerate(sources)]
     value = dict(schema_version='fp-graph-scope/v1', status='frozen-for-approval', pending=[],
-                 sources=sources, units=units, token_cap=cap or profile['per_invocation_reserve'] * 18,
-                 profile_file='profile-v4.json', profile_sha256=sha(PACKAGE / 'profile-v4.json'), scope_id='fake-scope', snapshot='fake-snapshot',
+                 sources=sources, units=units, token_cap=cap or reserve_for(profile) * 18,
+                 input_admissions={u['unit_id']: input_admission((PACKAGE / profile['prompt_file']).read_text(), 'source') for u in units},
+                 profile_file='profile-v5.json', profile_sha256=sha(PACKAGE / 'profile-v5.json'), scope_id='fake-scope', snapshot='fake-snapshot',
                  context=dict(owner_scope='gary',project_scope='fp',privacy_scope='owner-private'),
                  transport_bound_review=dict(reviewer='synthetic test',evidence_record='synthetic bound fixture only',
-                                             profile_sha256=sha(PACKAGE / 'profile-v4.json'),invocation_bound_verified=True,
-                                             max_dispatches_per_invocation=2))
+                                             profile_sha256=sha(PACKAGE / 'profile-v5.json'),invocation_bound_verified=True,
+                                             max_dispatches_per_invocation=2,per_unit_input_bound_verified=True))
     path = tmp_path / 'scope.md'
     path.write_text('# Offline synthetic scope only\n```json\n' + json.dumps(value) + '\n```\n')
     return path, profile
@@ -92,9 +98,9 @@ def test_offline_freeze_with_pending_bound_still_blocks_extraction(tmp_path, mon
 
     monkeypatch.setattr(knowledge_base.evidence, 'EvidenceReader', OfflineReader)
     frozen_path = tmp_path / 'frozen.md'
-    digest = freeze(selection, frozen_path, tokenizer_path=tokenizer_path, profile_file='profile-v4.json')
+    digest = freeze(selection, frozen_path, tokenizer_path=tokenizer_path, profile_file='profile-v5.json')
     frozen = load_scope(frozen_path, digest, ready=False)
-    assert frozen['pending'] and frozen['token_cap'] > profile['per_invocation_reserve']
+    assert frozen['pending'] and frozen['token_cap'] > reserve_for(profile)
     assert frozen['transport_bound_review']['invocation_bound_verified'] is False
     calls = []
     with pytest.raises(ValueError, match='pending'):
@@ -102,7 +108,7 @@ def test_offline_freeze_with_pending_bound_still_blocks_extraction(tmp_path, mon
             executor=lambda *args: calls.append(args))
     assert not calls and not (tmp_path / 'run').exists()
     with pytest.raises(ValueError, match='overwrite'):
-        freeze(selection, frozen_path, tokenizer_path=tokenizer_path, profile_file='profile-v4.json')
+        freeze(selection, frozen_path, tokenizer_path=tokenizer_path, profile_file='profile-v5.json')
     frozen['sources'][-1]['role'] = 'unknown-role'
     frozen_path.write_text('```json\n' + json.dumps(frozen) + '\n```\n')
     with pytest.raises(ValueError, match='14 distinct'):
@@ -112,7 +118,7 @@ def test_offline_freeze_with_pending_bound_still_blocks_extraction(tmp_path, mon
 def test_admission_stops_before_an_indivisible_request_exceeds_cap(tmp_path):
     path, profile = write_scope(tmp_path)
     value = load_scope(path)
-    value['token_cap'] = profile['per_invocation_reserve'] + 5
+    value['token_cap'] = reserve_for(profile) + 5
     path.write_text('```json\n' + json.dumps(value) + '\n```\n')
     result = run(path, sha(path), tmp_path / 'run', Reader(), executor=success)
     assert result['state'] == 'token-cap-stop'
@@ -132,7 +138,7 @@ def test_usage_or_transport_fault_stops_after_one_request(tmp_path, failure):
         if failure == 'bool': result['tokens_out'] = True
         if failure == 'model': result['model_reported'] = 'different'
         if failure == 'transport': result['transport_status'] = 'rate_limited'
-        if failure == 'envelope': result['tokens_in'] = profile['per_invocation_reserve'] + 1
+        if failure == 'envelope': result['tokens_in'] = reserve_for(profile) + 1
         return result
     result = run(path, sha(path), tmp_path / 'run', Reader(), executor=faulty)
     assert len(result['units']) == 1 and result['state'] == 'usage-or-transport-stop'
@@ -148,7 +154,7 @@ def test_crash_reservation_survives_and_blocks_automatic_retry(tmp_path):
         run(path, sha(path), tmp_path / 'run', Reader(), executor=interrupted)
     receipt = json.loads((tmp_path / 'run/run.json').read_text())
     assert receipt['units'][0]['status'] == 'reserved'
-    assert receipt['tokens_charged'] == profile['per_invocation_reserve']
+    assert receipt['tokens_charged'] == reserve_for(profile)
     with pytest.raises(ValueError, match='unresolved'):
         run(path, sha(path), tmp_path / 'run', Reader(), executor=success)
 
@@ -203,14 +209,14 @@ def test_graph_doubled_reservation_precedes_effect_and_release_follows_usage(tmp
     def observed(*args):
         durable = json.loads((directory / 'run.json').read_text())
         row = durable['units'][-1]
-        assert row['status'] == 'reserved' and row['tokens_reserved'] == 2_128_000
-        assert durable['tokens_charged'] == 10 * (len(durable['units']) - 1) + 2_128_000
+        assert row['status'] == 'reserved' and row['tokens_reserved'] == reserve_for(profile)
+        assert durable['tokens_charged'] == 10 * (len(durable['units']) - 1) + reserve_for(profile)
         reserves.append(row['tokens_reserved'])
         return success(*args)
 
     monkeypatch.setattr(extract, 'persist', persist_checked)
     result = run(path, sha(path), directory, Reader(), executor=observed)
-    assert result['state'] == 'complete' and reserves == [2_128_000] * 17
+    assert result['state'] == 'complete' and reserves == [reserve_for(profile)] * 17
     assert releases and set(releases) == {10}
 
 
@@ -219,7 +225,7 @@ def test_graph_unknown_usage_retains_entire_doubled_reservation(tmp_path):
     def unknown(*args):
         return dict(success(*args), tokens_in=None, tokens_out=None, dispatches_observed=None)
     result = run(path, sha(path), tmp_path / 'run', Reader(), executor=unknown)
-    assert result['tokens_charged'] == 2_128_000 and len(result['units']) == 1
+    assert result['tokens_charged'] == reserve_for(profile) and len(result['units']) == 1
     assert result['state'] == 'usage-or-transport-stop'
 
 
@@ -270,7 +276,7 @@ def test_graph_live_dispatch_receipt_is_durable_before_effect_and_survives_crash
     def interrupted(prompt, text, profile, *, record_dispatches):
         record_dispatches([pending])
         durable = json.loads((directory / 'run.json').read_text())
-        assert durable['tokens_charged'] == 2_128_000
+        assert durable['tokens_charged'] == reserve_for(profile)
         assert durable['units'][0]['dispatches'] == [pending]
         raise RuntimeError('injected crash at external effect')
 

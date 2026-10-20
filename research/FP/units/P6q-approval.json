@@ -1,0 +1,21 @@
+{
+  "schema_version": "fp/graph-scope-approval@1",
+  "date": "2026-10-20",
+  "approver": "coordinator on Gary's delegation",
+  "scope_file": "research/FP/units/P6q-scope-v5.md",
+  "approved_scope": "fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed",
+  "profile_sha256": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+  "selection_sha256": "0d57c80c7f9d7ed6f57329e9e43356d788a48e041f906f6e8decbf7c7e562117",
+  "token_cap": 2155532,
+  "source_count": 10,
+  "unit_count": 188,
+  "prompt_file": "knowledge_base/graph/vendor/prompt-quote-strict.txt",
+  "prompt_bytes": 3005,
+  "prompt_sha256": "6d3c43e7ca301bea819d095b590d84fbe4022169ae998b1f2c7873fe5a1a31b7",
+  "evidence_record": "research/FP/units/P6q-dispatch-checks.json sha256:4c935b5b3534d37ed8d310cf2886e9408e68e25ca273b2118ffc6b1f09ba7051",
+  "authority": "Gary's Unit P6q instruction; refreeze and delegated exact-scope approval as in P6p; pi-mind/wiki/decisions.md 2026-10-20 Graph review, absence rule, re-extraction",
+  "scope_of_approval": "Exactly the same 188 quote-only retries and 2,155,532 remaining total; v5 per-unit reservation and continuation guard. Preparation and local fake verification only in P6q.",
+  "supersedes_scope_sha256": "c4b5db225a96b6eca1c3b0d53daf59b4680d171689c60e9662ac5620a39fa8c5",
+  "base_scope_sha256": "bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf",
+  "base_tokens_charged": 3986330
+}

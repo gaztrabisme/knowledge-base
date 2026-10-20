@@ -1,6 +1,32 @@
 # Active Work
 
-## FP P6p: frozen quote-strict retry (prepared only)
+## FP P6q: per-unit v5 reservation and approved C078 absence rule
+
+**Status (2026-10-20): implemented and locally verified; production retry/build
+remain prepared only.** The [P6q handoff](../research/FP/units/P6q-run.md)
+records the frozen 188-unit v5 scope, new hashes and coordinator approval on
+Gary's delegation for scope SHA-256
+`fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed`.
+The same 2,155,532-token cap applies. Reservations are
+236,918–251,998 tokens, each derived from its unit's admitted byte-token upper
+bound including CLI overhead/margin. Every continuation must fit that same bound.
+At 6,400 charged tokens per unit, all 188 fit (1,203,200 total); this forecast
+is verified with the real job loop and offline fake executor.
+
+C078 copies the six exact standing gaps into `case_result.stated_limits` and can
+pass after independent review of every required text. Additional omissions or
+incomplete processing/review still give unknown; incomplete probes still apply
+`ledger_overrides` in memory. General graph-tool coverage remains conservative.
+No actual source reviews or production labels were created.
+
+Graph suite: **93 passed / 236 deselected**, exit 0. The pinned-CLI ten-scenario
+fake-provider table plus repeated and oversized continuation probes are in
+[P6q dispatch checks](../research/FP/units/P6q-dispatch-checks.json). Historical
+v3/v4 bytes and accounting remain auditable through exact source archives.
+No cloud model request, production extraction/build, main-checkout write or
+commit. Owner: coordinator / Gary. Changes remain in `unit/fp-P6g`.
+
+## FP P6p: frozen quote-strict retry (historical; superseded by P6q)
 
 **Status (2026-10-20): preparation complete; no cloud request or production
 retry/build.** [P6p-run.md](../research/FP/units/P6p-run.md) records exact commands,
@@ -36,9 +62,10 @@ estimates exclude hidden context and reasoning; recorded actual calls/tokens
 are zero. Packet hash stability and the unchanged extraction profile passed.
 
 C078's dry run honestly reports 0 supported candidates and 12 provisional
-absence + 12 incomplete packets. All real units carry preserved source
-omissions, so no absence probe can pass the existing coverage contract; no final
-fixture was manufactured. A clean synthetic 36-case fixture passes the actual
+absence + 12 incomplete packets. At the P6o dry run, all real units carried source
+omissions that blocked absence under its then-current contract; no final fixture
+was manufactured. P6q now applies Gary's approved standing-limit rule in C078;
+actual source reviews and a complete fixture remain outstanding. A clean synthetic 36-case fixture passes the actual
 C078 gate with fake reviewer processes. Full graph suite: **63 passed, 236
 deselected, 8 setup errors** (loopback binding denied); all 19 new harness cases
 passed. [Test output](../research/FP/units/P6o-graph-tests.txt),

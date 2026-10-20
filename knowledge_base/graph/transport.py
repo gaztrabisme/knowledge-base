@@ -21,6 +21,7 @@ OUTPUT_LIMIT = 64_000
 DISPATCH_LIMIT = 2
 INVOCATION_RESERVE = DISPATCH_LIMIT * (INPUT_LIMIT + OUTPUT_LIMIT)
 CLI_OVERHEAD_ALLOWANCE = 50_000
+RESERVATION_POLICY = 'per-unit-admitted-input/v1'
 DISPATCH_BASIS = 'per-invocation loopback relay: upstream POST /v1/messages dispatch slots'
 
 
@@ -32,6 +33,20 @@ def input_admission(prompt, source):
                 controlled_input_bytes=controlled,
                 cli_overhead_allowance_bytes=CLI_OVERHEAD_ALLOWANCE,
                 input_upper_bound=upper, input_limit=INPUT_LIMIT, admitted=upper <= INPUT_LIMIT)
+
+
+def invocation_reserve(profile, admission):
+    """V5 charges the byte-token upper bound for both allowed dispatches."""
+    if profile['schema_version'] != 'fp-graph-profile/v5':
+        return profile['per_invocation_reserve']  # Historical accounting only.
+    controlled, upper = admission.get('controlled_input_bytes'), admission.get('input_upper_bound')
+    if (type(controlled) is not int or controlled <= 0 or type(upper) is not int
+            or upper != controlled + CLI_OVERHEAD_ALLOWANCE
+            or admission.get('cli_overhead_allowance_bytes') != CLI_OVERHEAD_ALLOWANCE
+            or admission.get('input_limit') != INPUT_LIMIT
+            or admission.get('admitted') is not True or upper > INPUT_LIMIT):
+        raise ValueError('invalid per-unit input admission')
+    return DISPATCH_LIMIT * (upper + OUTPUT_LIMIT)
 
 
 class DispatchRelay:

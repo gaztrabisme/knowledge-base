@@ -365,3 +365,48 @@ is explicitly recorded and incomplete builds are refused.
 No cloud model request, production P6p extraction/build, main-checkout write or
 commit. Preparation complete; future extraction uses the exact frozen command
 and unchanged cap/guard.
+
+
+## 2026-10-20 — dev/P6q: per-unit v5 reservations and C078 stated limits
+
+Owner: coordinator / Gary. V5 reserves `2 * (unit_admitted_input_bound + 64,000)`
+using the existing conservative UTF-8 pre-check plus measured CLI overhead/margin.
+The relay enforces that same unit bound on every body, including continuations.
+Durable-before-effect reservation, recorded-usage-only release, unknown/crash
+stopping, two-dispatch cap and next-unit cap stopping remain enforced. Receipt
+audits bind frozen admissions, per-unit reserves, wire bodies and input usage.
+
+The same 188 units / 10 books / 215,505 source tokens and 2,155,532-token cap are
+refrozen; delegated approval is recorded for scope SHA-256
+`fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed`.
+Profile SHA-256 `c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b`.
+Reservations are 236,918–251,998. A full real-loop/offline-fake usage simulation
+and receipt audit fit 188/188 at 6,400 each: 1,203,200 charged, 952,332 remaining.
+Historical v3/v4 bytes remain unchanged; v4 source assets are archived exactly.
+The original 631-unit v3 run re-audits at 3,986,330, and its graph/run hashes match.
+
+C078 now copies six exact standing gaps into `case_result.stated_limits` while
+preserving the original certificate. After independent review of every required
+text, standing-only omissions can pass; extra omissions or incomplete processing
+remain unknown. Incomplete probes still use in-memory `ledger_overrides`.
+Final gates reject omitted/changed limits. General graph coverage is unchanged.
+
+Verification: original ten pinned-CLI/fake-provider scenarios plus two guard
+probes PASS (14 provider dispatches total). Every admitted invocation <=2;
+oversized input 0. A 65,960-byte continuation exceeds its 53,182-byte unit bound
+and is refused before a second provider dispatch. Repeated output limits stop
+at two. Production timeout remains 300 seconds (300.906 observed). No cloud
+request; routing uses loopback and refusal-only local proxies.
+
+Required suite: **93 passed / 236 deselected / 5 warnings**, exit 0, 70.19 seconds.
+Final scope/profile/approval, membership, exact historical bytes, original ledger,
+command syntax and no-production-output checks pass. Independent model-based
+review was not run under the no-cloud constraint. Changes remain uncommitted in
+`unit/fp-P6g`; no production retry/build or main-checkout write.
+
+[Handoff](../research/FP/units/P6q-run.md),
+[approval](../research/FP/units/P6q-approval.json),
+[dispatch checks](../research/FP/units/P6q-dispatch-checks.json),
+[sizing](../research/FP/units/P6q-sizing.json),
+[final checks](../research/FP/units/P6q-final-checks.json),
+[tests](../research/FP/units/P6q-graph-tests.txt).

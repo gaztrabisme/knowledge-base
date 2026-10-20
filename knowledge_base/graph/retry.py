@@ -49,9 +49,9 @@ def prepare_selection(database, base_scope, approved_scope, base_run):
     if len(units) != RETRY_COUNT:
         raise ValueError('expected exactly 188 quote-only quarantined units')
     source_ids = {u['source_id'] for u in units}
-    profile_hash = sha(PACKAGE / 'profile-v4.json')
-    return dict(scope_id='fp-P6p/quote-strict-v4', snapshot='fp-P6p/v4', context=base['context'],
-                profile_file='profile-v4.json', approved_token_cap=RETRY_CAP,
+    profile_hash = sha(PACKAGE / 'profile-v5.json')
+    return dict(scope_id='fp-P6q/quote-strict-v5', snapshot='fp-P6q/v5', context=base['context'],
+                profile_file='profile-v5.json', approved_token_cap=RETRY_CAP,
                 sources=[s for s in base['sources'] if s['source_id'] in source_ids], units=units,
                 subscopes=[], requirements=[],
                 reextraction=dict(reason=REASON, selection_rule='status == quarantined AND errors == [non-exact quotation]',
@@ -62,7 +62,8 @@ def prepare_selection(database, base_scope, approved_scope, base_run):
                 transport_bound_review=dict(reviewer="coordinator on Gary's delegation",
                     evidence_record=base['transport_bound_review']['evidence_record'],
                     profile_sha256=profile_hash, invocation_bound_verified=True,
-                    max_dispatches_per_invocation=2, single_request_bound_verified=False))
+                    max_dispatches_per_invocation=2, single_request_bound_verified=False,
+                    per_unit_input_bound_verified=False))
 
 
 def main():

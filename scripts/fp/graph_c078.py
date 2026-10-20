@@ -15,7 +15,7 @@ if __package__ in (None,''):
     sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 
 from knowledge_base.evidence import EvidenceReader
-from knowledge_base.graph.accept import c078
+from knowledge_base.graph.accept import c078, c078_result
 from knowledge_base.graph.scope import load_scope
 from knowledge_base.graph.store import GraphStore
 from knowledge_base.graph.tools import GraphTools
@@ -54,10 +54,10 @@ def propose(store,reader,scope,scope_sha256):
                   original_text_checks={u['unit_id']:dict(content_sha256=u['content_sha256'],review_record='') for u in read_scope(n)},
                   independent_review_record='')
         if base is not None: case.update(base_case_id=base,ledger_overrides=overrides)
-        probe=GraphTools(store,reader,ledger_overrides=overrides)
-        response=probe.call(req)
+        response=c078_result(tools,case)
         data=response['data']
         actual=data['conclusion'] if data else None
+        case['case_result']=dict(conclusion=actual,stated_limits=data['stated_limits'] if data else [])
         local=[]
         if actual!=expected:
             local.append(dict(case_id=case['case_id'],expected=expected,observed=actual,
@@ -139,7 +139,7 @@ def run_fixtures(proposal,packets,output,reviewers,store,reader,scope_sha256,**o
                              call_records=[c for c in result['calls'] if c['packet_id']==case['case_id']]))
         case['independent_review_record']=reference(path)
         for check in case['original_text_checks'].values(): check['review_record']=reference(path)
-    # Verify through the unchanged authoritative gate BEFORE publishing the final name.
+    # Verify the authoritative C078 text-review gate BEFORE publishing the final name.
     staged=output/'fixtures.checking.json'; write_json(staged,fixture)
     try: c078(staged,GraphTools(store,reader),scope_sha256)
     except (ValueError,KeyError,TypeError) as exc:
