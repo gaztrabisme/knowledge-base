@@ -1,30 +1,35 @@
 # Active Work
 
-## FP P6i: bounded graph selection
+## FP P6l: graph transport v2 candidate
 
-**P6k complete (2026-10-20):** [environment-only dispatch probe](../research/FP/units/P6k-dispatch.md)
-ran eight passes × ten unchanged P6j scenarios (114 local inference dispatches).
-No tested set qualifies: the smallest useful pairs suppress the notification
-classifier and stream replacement, but output-limit/thinking-only rows still
-dispatch twice; oversized input always dispatches. Profile/adapter/prompt
-unchanged; no cloud model request; graph tests 24 passed. The report proposes
-an exact partial profile patch and a conservative adapter input pre-check;
-neither is applied. [P6k handoff](../research/FP/units/P6k-left.md).
+**Status (2026-10-20): hard two-request bound FAILED; extraction remains blocked.**
+The v2 candidate adds P6k's nonessential-traffic/nonstreaming-fallback controls,
+a canonical UTF-8 input pre-check with 50,000-byte CLI allowance, and a durable
+2,128,000-token invocation reservation. All transport errors now retain that
+entire reservation, including partial usage with a reported model. The receipt
+records CLI turns with their explicit counting limitation and fails counts above
+two. Repeated output-limit replies still cause **four provider requests**, even
+with explicit `--max-turns 1`; detection is retrospective and does not enforce
+the target. [Report](../research/FP/units/P6-transport-bound-v2.md),
+[remaining work](../research/FP/units/P6l-left.md).
 
-**Status (2026-10-20):** frozen, extraction blocked by the failed
-[P6j offline transport-bound probe](../research/FP/units/P6j-dispatch.md).
-The 14 answer-benefit books / 48 sections map to 52 frozen parents; three
-figure-trial books add 579 parents. Total: 662,382 M3 source tokens and a
-6,141,862 provider-token cap. Both offline freezers exit 0; graph tests pass
-24/24. No cloud model request, extraction or main-checkout write was made.
-Owner: coordinator / Gary. [Report](../research/FP/units/P6i-report.md),
-[frozen scope](../research/FP/units/P6-scope.md),
-[transport verification procedure](../research/FP/units/P6-transport-bound.md).
-P6j observed two requests on normal success and three on multiple recovery/
-continuation paths despite the pinned seven controls. Actual Anthropic input
-token counting remains unproved. No cloud model request was made; graph tests
-still pass 24/24. Next: a separately versioned bounded transport/profile and
-verification, then a new scope hash and Gary's approval before extraction.
+V1 profile/scope are unchanged. The candidate
+[v2 scope](../research/FP/units/P6-scope-v2.md) preserves all 17 books / 631 units
+and 662,382 M3 source tokens. Its unchanged forecast-plus-headroom formula gives
+**7,205,862 tokens**, up 1,064,000 from v1's 6,141,862 due to the doubled reserve.
+Coordinator attestation stays false; no extraction approval or running job is
+transferred. Graph tests: **41 passed, 236 deselected**. The final-pin original
+ten-scenario harness passes its count checks: 11 provider requests total, every
+admitted case ≤2, oversized input 0. Repeated-limit counterexamples still fail
+the universal bound (four requests each).
+
+No cloud model request, selected-source extraction, `accept-graph.sh`,
+main-checkout write or commit. Owner: coordinator / Gary. Next: a shared hard
+dispatch guard and a bound on every continuation's input, then version/refreeze,
+retest, coordinator attestation and Gary's exact scope-hash approval.
+Historical evidence: [P6i](../research/FP/units/P6i-report.md),
+[P6j](../research/FP/units/P6j-dispatch.md),
+[P6k](../research/FP/units/P6k-dispatch.md).
 
 ## Philosophy phase B: rest of the Falun Dafa archive
 **Status:** Built and gated 2026-10-01. **Not promoted:** the gate failed conditions (b), (c) and (f) ([gate report](../data/bench/gate-philosophy-b.md)). The decision is Gary's. Goal file: [2026-09-30-philosophy-phase-b](goals/2026-09-30-philosophy-phase-b.md).

@@ -14,8 +14,9 @@ Provide a JSON selection with:
 
 ```json
 {
-  "scope_id": "fp-P6g-bounded/v1",
-  "snapshot": "fp-P6g/v1",
+  "scope_id": "fp-P6l-bounded/v2",
+  "snapshot": "fp-P6l/v2",
+  "profile_file": "profile-v2.json",
   "context": {"owner_scope":"gary","project_scope":"fp","privacy_scope":"owner-private"},
   "sources": [
     {"source_id":"book:EXACT-CATALOG-ID","source_revision":"sha256:EXACT-HASH","role":"answer-benefit"},
@@ -26,7 +27,7 @@ Provide a JSON selection with:
   ],
   "subscopes": [{"scope_id":"case-01","required_units":["stable-unit-id"]}],
   "requirements": [{"set_id":"task-01","requirement_id":"application","topic":"EXPLICIT-ENTITY-ID-OR-UNAMBIGUOUS-ALIAS","predicate":"APPLIED_TO"}],
-  "transport_bound_review": {"reviewer":"COORDINATOR","evidence_record":"PATH-AND-HASH-OF-BOUND-VERIFICATION","profile_sha256":"CURRENT-PROFILE-HASH","single_request_bound_verified":true}
+  "transport_bound_review": {"reviewer":"COORDINATOR","evidence_record":"PATH-AND-HASH-OF-BOUND-VERIFICATION","profile_sha256":"CURRENT-PROFILE-HASH","invocation_bound_verified":true,"max_dispatches_per_invocation":2}
 }
 ```
 
@@ -39,7 +40,7 @@ source-token counts by opening original catalog evidence, then computes the cap.
 The complete selected membership, rather than only positive spans, defines absence.
 
 Offline freezing also permits a pending transport review: set
-`single_request_bound_verified` to `false` and `evidence_record` to
+`invocation_bound_verified` to `false` and `evidence_record` to
 `PENDING coordinator`, with the current profile hash. The freezer validates and
 hashes membership and computes the cap, while recording the pending review.
 Extraction still refuses that scope, even when its SHA-256 is supplied.
@@ -59,14 +60,25 @@ python3 -B -m knowledge_base.graph.scope --selection /path/to/selection.json --o
 shasum -a 256 /path/to/frozen-P6-scope.md
 ```
 
-The CLI token controls have only been inspected offline. The original M6C JSON
-adapter delivers token usage after completion. Before authorizing extraction,
-verify that the exact pinned CLI/provider enforces a single request, at most 1M
-input and 64k output tokens, zero retries and zero compaction. Record the evidence
-in the selection. If no hard bound can be proved, the job must remain pending;
-replace the transport through a versioned, approved change. The run audit also
-rejects unknown usage or an envelope breach; that retrospective check is not a
-substitute for the transport bound.
+V2 preserves the original `profile.json` and adds `profile-v2.json`. It disables
+nonessential traffic and nonstreaming fallback, checks an allowance of two
+CLI turns after completion, and durably reserves 2,128,000 tokens before launch.
+Repeated output-limit replies still produce four provider requests; v2 remains
+blocked pending a hard dispatch guard. The allowance check detects that breach
+and cannot prevent it.
+The adapter rejects canonical UTF-8 system/messages bytes + 50,000 bytes of CLI
+overhead above 1,000,000 before starting the CLI. See the measurements, margin,
+ten-scenario local fixture results and token-count caveat in
+[P6-transport-bound-v2.md](../../research/FP/units/P6-transport-bound-v2.md).
+
+CLI `num_turns` is retained with usage in each receipt, and values above two or
+unknown fail acceptance. It is turn accounting, not an HTTP request counter;
+the local fixture log independently counts actual dispatches. The CLI controls
+and measured overhead premise are pinned, and the offline byte bound is not a
+measurement of Anthropic tokens. The new frozen scope still awaits coordinator
+transport attestation and Gary's approval; offline tests do not authorize an
+extraction. The profile freezer refuses overwrite; later changes need another
+versioned profile rather than replacing either frozen file.
 
 ## Coordinator execution, build and semantic review
 
@@ -81,8 +93,10 @@ python3 -B -m knowledge_base.graph.cli review --database /path/to/private-graph.
 
 Use the same Python with DuckDB for build, review and tools. Raw responses and
 provider usage records are separate hashed files. Input/cache/output totals are
-reconciled to each receipt. Before each request the job persists and fsyncs a full
-token reservation. A crash after admission leaves a durable unresolved request;
+reconciled to each receipt. Before each invocation the job persists and fsyncs
+the doubled token reservation. Only recorded known usage releases its unused
+portion. Unknown usage retains the full reservation and stops. A crash after
+admission leaves a durable unresolved invocation;
 the coordinator must reconcile it, never automatically repeat it. A stopped job
 cannot silently resume with more budget. Every required unattempted unit remains
 pending. Complete jobs are idempotent on re-entry and re-audited before reuse.

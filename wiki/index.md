@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P6l graph transport v2](../research/FP/units/P6-transport-bound-v2.md) — byte admission and doubled durable reservation; repeated output limits disprove the hard two-request claim; extraction blocked.
 - [P6k environment dispatch probe](../research/FP/units/P6k-dispatch.md) — eight offline passes; controls suppress classifier/stream replacement, but continuations and oversized input still violate the bound.
 - [P6j offline dispatch verification](../research/FP/units/P6j-dispatch.md) — bound fails in six of ten local scenarios; extraction remains pending.
 - [P6i bounded graph freeze](../research/FP/units/P6i-report.md) — 17 books, 631 parents; scope/cap frozen offline, transport-bound evidence pending.

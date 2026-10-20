@@ -7,7 +7,23 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parents[1]
-DEFAULT_SCOPE = REPO / 'research/FP/units/P6-scope.md'
+DEFAULT_SCOPE = REPO / 'research/FP/units/P6-scope-v2.md'
+
+
+def profile_path(scope):
+    name = scope.get('profile_file', 'profile.json')
+    if name not in ('profile.json', 'profile-v2.json'):
+        raise ValueError('unsupported versioned profile path')
+    return PACKAGE / name
+
+
+def review_verified(review, scope):
+    v2 = scope.get('profile_file') == 'profile-v2.json'
+    flag = 'invocation_bound_verified' if v2 else 'single_request_bound_verified'
+    return bool(review.get('reviewer') and review.get('evidence_record')
+                and review.get('profile_sha256') == scope['profile_sha256']
+                and review.get(flag) is True
+                and (not v2 or review.get('max_dispatches_per_invocation') == 2))
 
 
 def sha(path):
@@ -39,7 +55,7 @@ def load_scope(path, approved_scope=None, *, ready=True):
         if not scope.get('scope_id') or not scope.get('snapshot'):
             raise ValueError('named scope and snapshot required')
         review = scope.get('transport_bound_review', {})
-        if ready and (not review.get('reviewer') or not review.get('evidence_record') or review.get('profile_sha256') != scope['profile_sha256'] or review.get('single_request_bound_verified') is not True):
+        if ready and not review_verified(review, scope):
             raise ValueError('coordinator transport-bound verification required before extraction')
         if type(scope['token_cap']) is not int or scope['token_cap'] <= 0:
             raise ValueError('positive integer token cap required')
@@ -61,7 +77,8 @@ def load_scope(path, approved_scope=None, *, ready=True):
 
 
 def verify_profile(scope):
-    path = PACKAGE / 'profile.json'
+    from .transport import CLI_OVERHEAD_ALLOWANCE, DISPATCH_LIMIT, INPUT_LIMIT, INVOCATION_RESERVE, OUTPUT_LIMIT
+    path = profile_path(scope)
     profile = json.loads(path.read_text())
     if sha(path) != scope['profile_sha256']:
         raise ValueError('extraction profile hash differs')
@@ -72,8 +89,19 @@ def verify_profile(scope):
         target = (PACKAGE / name).resolve()
         if not target.is_relative_to(PACKAGE) or sha(target) != expected:
             raise ValueError('profile asset changed: ' + name)
-    if profile['model_id'] != 'claude-haiku-5-5' or profile['per_request_reserve'] != 1064000:
+    if profile['schema_version'] != 'fp-graph-profile/v2' or path.name != 'profile-v2.json' or profile['model_id'] != 'claude-haiku-5-5':
         raise ValueError('unmeasured lane/envelope profile')
+    expected = dict(per_request_input_limit=INPUT_LIMIT, per_request_output_limit=OUTPUT_LIMIT,
+                    max_dispatches_per_invocation=DISPATCH_LIMIT, per_invocation_reserve=INVOCATION_RESERVE,
+                    cli_overhead_allowance_bytes=CLI_OVERHEAD_ALLOWANCE)
+    if any(type(profile.get(k)) is not int or profile[k] != v for k, v in expected.items()):
+        raise ValueError('v2 invocation/input envelope differs')
+    if profile['transport_environment'] != {
+            'CLAUDE_CODE_MAX_CONTEXT_TOKENS':'1000000', 'CLAUDE_CODE_MAX_OUTPUT_TOKENS':'64000',
+            'CLAUDE_CODE_MAX_TURNS':'1', 'CLAUDE_CODE_MAX_RETRIES':'0',
+            'CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES':'0', 'DISABLE_AUTO_COMPACT':'1', 'DISABLE_COMPACT':'1',
+            'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC':'1', 'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK':'1'}:
+        raise ValueError('v2 pinned transport controls differ')
     calibration = REPO / 'research/FP/units/P6g-calibration.json'
     if sha(calibration) != profile['calibration_sha256']:
         raise ValueError('M6C calibration bytes changed')
@@ -95,22 +123,22 @@ def recommend_cap(units, calibration, reserve):
     # Reserve headroom for the last indivisible request; estimates are not a hard bound.
     return dict(estimated_tokens_in=math.ceil(estimate_in), estimated_tokens_out=math.ceil(estimate_out),
                 recommendation=math.ceil((estimate_in + estimate_out) * 1.25) + reserve,
-                formula='ceil(1.25 * sum(unit_source_tokens * medium_provider_tokens / medium_source_tokens)) + per_request_reserve')
+                formula='ceil(1.25 * sum(unit_source_tokens * medium_provider_tokens / medium_source_tokens)) + per_invocation_reserve')
 
 
-def freeze(selection, output, catalog=None, records=None, tokenizer_path=None):
+def freeze(selection, output, catalog=None, records=None, tokenizer_path=None, *, profile_file='profile-v2.json'):
     from knowledge_base.evidence import EvidenceReader
     from tokenizers import Tokenizer
-    profile_path = PACKAGE / 'profile.json'
-    profile = json.loads(profile_path.read_text())
+    selected_profile = profile_path({'profile_file': profile_file})
+    profile = json.loads(selected_profile.read_text())
     if sha(tokenizer_path) != profile['source_tokenizer_sha256']:
         raise ValueError('source tokenizer differs from frozen M3 tokenizer')
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
-    result = dict(selection)
+    result = json.loads(json.dumps(selection))
     result.update(schema_version='fp-graph-scope/v1', status='frozen-for-approval', pending=[],
-                  profile_sha256=sha(profile_path), calibration_sha256=sha(REPO / 'research/FP/units/P6g-calibration.json'))
+                  profile_file=profile_file, profile_sha256=sha(selected_profile), calibration_sha256=sha(REPO / 'research/FP/units/P6g-calibration.json'))
     review = result.get('transport_bound_review') or {}
-    if not review.get('reviewer') or not review.get('evidence_record') or review.get('profile_sha256') != result['profile_sha256'] or review.get('single_request_bound_verified') is not True:
+    if not review_verified(review, result):
         result['pending'].append('Coordinator transport-bound verification for the exact frozen profile; extraction is blocked.')
     # Selection must name each original, revision and unit. No inferred curator choices.
     with EvidenceReader(catalog, records=records) as reader:
@@ -126,14 +154,14 @@ def freeze(selection, output, catalog=None, records=None, tokenizer_path=None):
             u.update(locator=ev['locator'], content_sha256=ev['content_sha256'], source_tokens=len(tokenizer.encode(ev['content'], add_special_tokens=False).ids))
             u.setdefault('omissions', [])
     calibration = json.loads((REPO / 'research/FP/units/P6g-calibration.json').read_text())
-    result['budget'] = recommend_cap(result['units'], calibration, profile['per_request_reserve'])
+    result['budget'] = recommend_cap(result['units'], calibration, profile['per_invocation_reserve'])
     result['token_cap'] = result['budget']['recommendation']
     text = '# P6 — frozen bounded cloud extraction scope\n\n'
     if result['pending']:
         text += '**Status: frozen, extraction pending the transport-bound record.**\n\n'
     text += f"Frozen M3 source tokens: {sum(u['source_tokens'] for u in result['units']):,}; total provider-token cap: {result['token_cap']:,}.\n\n"
     text += 'Coordinator: put this exact file before Gary before extraction. Approval is its SHA-256. Any edit invalidates approval.\n\n'
-    text += 'Token cap counts all provider input (including cache reads/writes) and output. No retries, fallback or second-check requests are included. Stop before an indivisible request cannot be reserved; unknown usage stops the job.\n\n'
+    text += 'Token cap counts all provider input (including cache reads/writes) and output. Each invocation reserves two requests of 1,000,000 input + 64,000 output tokens (2,128,000 total). Stop before a full invocation cannot be reserved; unknown usage retains the whole reservation and stops the job.\n\n'
     text += '```json\n' + json.dumps(result, indent=2, ensure_ascii=False) + '\n```\n'
     output = Path(output)
     if output.exists():
@@ -151,8 +179,9 @@ def main():
     parser.add_argument('--catalog', type=Path)
     parser.add_argument('--records', type=Path)
     parser.add_argument('--tokenizer', type=Path, required=True)
+    parser.add_argument('--profile', choices=['profile-v2.json'], default='profile-v2.json')
     args = parser.parse_args()
-    print(freeze(json.loads(args.selection.read_text()), args.output, args.catalog, args.records, args.tokenizer))
+    print(freeze(json.loads(args.selection.read_text()), args.output, args.catalog, args.records, args.tokenizer, profile_file=args.profile))
 
 
 if __name__ == '__main__':

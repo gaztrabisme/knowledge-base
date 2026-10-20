@@ -27,8 +27,13 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False):
             raise ValueError('run contains unknown usage or unresolved reservation')
         if any(type(row[k]) is not int or row[k] < 0 for k in ('tokens_in','tokens_out','tokens_charged','tokens_reserved')):
             raise ValueError('invalid per-unit token accounting')
-        if row['tokens_in'] + row['tokens_out'] != row['tokens_charged'] or row['tokens_reserved'] != profile['per_request_reserve'] or row['tokens_charged'] > row['tokens_reserved']:
+        if row['tokens_in'] + row['tokens_out'] != row['tokens_charged'] or row['tokens_reserved'] != profile['per_invocation_reserve'] or row['tokens_charged'] > row['tokens_reserved']:
             raise ValueError('per-unit token accounting/envelope differs')
+        count = row.get('dispatches_observed')
+        if type(count) is not int or not 1 <= count <= profile['max_dispatches_per_invocation']:
+            raise ValueError('per-invocation dispatch allowance exceeded or unknown')
+        if row['tokens_in'] > count * profile['per_request_input_limit'] or row['tokens_out'] > count * profile['per_request_output_limit']:
+            raise ValueError('per-invocation input/output envelope exceeded')
         if total + row['tokens_reserved'] > scope['token_cap']:
             raise ValueError('request admitted without sufficient token reservation')
         total += row['tokens_charged']
@@ -41,6 +46,11 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False):
         if not provider_path.is_relative_to(directory.resolve()) or sha(provider_path) != row['provider_sha256']:
             raise ValueError('provider accounting path/hash differs')
         provider = json.loads(provider_path.read_text())
+        if provider.get('dispatches_observed') != count or provider.get('cli_num_turns') != count or provider.get('dispatch_count_basis') != row.get('dispatch_count_basis'):
+            raise ValueError('CLI dispatch accounting differs from per-invocation record')
+        admission = provider.get('input_admission', {})
+        if admission.get('admitted') is not True or type(admission.get('input_upper_bound')) is not int or admission['input_upper_bound'] > profile['per_request_input_limit']:
+            raise ValueError('missing or over-bound input admission')
         usage = provider['usage']
         values = [usage.get(k,0) for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens')]
         if any(type(v) is not int or v < 0 for v in values) or sum(values) != row['tokens_in'] or type(usage.get('output_tokens')) is not int or usage['output_tokens'] != row['tokens_out'] or provider['model'] != row['model_reported']:
@@ -160,7 +170,7 @@ def main():
         else:
             scope = load_scope(args.scope)
         if not args.approved_scope:
-            pending.append('Gary approval SHA-256 of exact frozen P6-scope.md')
+            pending.append('Gary approval SHA-256 of exact frozen scope file')
         else:
             load_scope(args.scope, args.approved_scope)
     except (ValueError, KeyError, OSError) as exc:
@@ -173,7 +183,8 @@ def main():
         pending.append('offline software/schema/quarantine/C078 regression tests')
     else:
         result = subprocess.run([sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
-                                 'tests/test_fp_graph.py', 'tests/test_fp_graph_job.py'], cwd=REPO)
+                                 'tests/test_fp_graph.py', 'tests/test_fp_graph_job.py',
+                                 'tests/test_fp_graph_transport.py'], cwd=REPO)
         if result.returncode:
             failures.append('offline graph regression/contract tests failed (see output)')
         else:

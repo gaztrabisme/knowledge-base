@@ -218,3 +218,29 @@ pre-check proposed in [P6k report](../research/FP/units/P6k-dispatch.md), neithe
 applied. Graph tests: 24 passed. No cloud model request, extraction, main-checkout
 write or commit. Bound remains false / PENDING coordinator. No P6k run remains
 pending; next work needs a versioned bounded transport and approved new pins.
+
+
+## 2026-10-20 — dev/P6l: v2 candidate, hard bound disproved
+
+Owner: coordinator / Gary. Added a separate v2 profile and scope; v1 bytes stay
+unchanged. The canonical UTF-8 input guard adds 50,000 bytes for CLI overhead,
+refuses oversized input before starting the CLI, and records the decision. The
+runner durably reserves 2,128,000 tokens per invocation, releases only after
+recorded known usage, and keeps the full reserve on every CLI error, including
+partial usage with a model. Receipts retain separately qualified CLI turn counts;
+acceptance rejects counts above two or unknown. Review fixed partial-error
+release, omitted transport tests and accidental rate-limit clearing.
+
+The final ten unchanged P6j scenarios pass their count checks: 11 fake-provider
+requests, admitted ≤2, over-bound 0. A retained adversarial probe repeats output
+limit responses and produces four requests; explicit --max-turns 1 also produces
+four. Thus the requested universal two-request bound is FAILED; extraction stays
+blocked pending a hard shared dispatch guard and a proved continuation input
+bound. The scope review remains false. The unchanged forecast-plus-headroom
+formula gives 7,205,862 (v1 6,141,862 plus 1,064,000). Membership remains exactly
+17 books / 631 units / 662,382 source tokens. Graph tests: 41 passed, 236 deselected.
+
+[Report and final hashes](../research/FP/units/P6-transport-bound-v2.md),
+[remaining work](../research/FP/units/P6l-left.md),
+[code review](../research/FP/units/P6l-review.md). No cloud model request,
+selected-source extraction, accept-graph.sh, main-checkout write or commit.

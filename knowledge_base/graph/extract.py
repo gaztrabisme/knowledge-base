@@ -10,6 +10,7 @@ import tempfile
 
 from .scope import DEFAULT_SCOPE, PACKAGE, canonical, load_scope, sha, verify_profile
 from .vendor import m6c_adapter
+from .transport import DISPATCH_BASIS, input_admission
 
 
 def persist(path, value):
@@ -28,7 +29,16 @@ def persist(path, value):
 
 
 def execute(prompt, text, profile):
-    """M6C command/parser, pinned executable/model and bounded single-turn envelope."""
+    """V2 admission before CLI launch; retain M6C command and provider accounting."""
+    admission = input_admission(prompt, text)
+    if not admission['admitted']:
+        return dict(raw_output='', tokens_in=0, tokens_out=0, model_reported=None,
+                    transport_status='input_bound_rejected', dispatches_observed=0,
+                    dispatch_count_basis='adapter pre-check: CLI not started',
+                    provider_record=dict(model=None, usage=dict(input_tokens=0, output_tokens=0,
+                        cache_creation_input_tokens=0, cache_read_input_tokens=0),
+                        input_admission=admission, dispatches_observed=0,
+                        dispatch_count_basis='adapter pre-check: CLI not started'))
     binary = shutil.which('claude')
     if binary is None or sha(Path(binary).resolve()) != profile['cli_sha256']:
         raise ValueError('Haiku CLI executable changed; freeze and approve a new profile')
@@ -42,14 +52,35 @@ def execute(prompt, text, profile):
             proc = subprocess.run(argv, input=stdin, text=True, capture_output=True, cwd=workspace,
                                   env=env, timeout=profile['timeout_seconds'])
         except subprocess.TimeoutExpired:
-            return dict(raw_output='', tokens_in=None, tokens_out=None, model_reported=None, transport_status='timeout')
+            return dict(raw_output='', tokens_in=None, tokens_out=None, model_reported=None,
+                        transport_status='timeout', dispatches_observed=None,
+                        dispatch_count_basis=DISPATCH_BASIS,
+                        provider_record=dict(input_admission=admission, dispatches_observed=None,
+                                             dispatch_count_basis=DISPATCH_BASIS))
         parsed = m6c_adapter.parse('haiku', proc.stdout, proc.stderr, proc.returncode)
         result = {k: parsed[k] for k in ('raw_output','tokens_in','tokens_out','model_reported','transport_status')}
+        turns = parsed['num_turns']
+        dispatches = turns if type(turns) is int and turns >= 1 else None
+        result.update(dispatches_observed=dispatches, dispatch_count_basis=DISPATCH_BASIS)
+        # M6C's >1-turn rejection was the v1 policy. V2 permits two turns, but
+        # keeps every other parser error (CLI failure, tools, missing terminal).
+        if dispatches == 2 and parsed['transport_status'] == 'transport_error' and not parsed['errors'] and proc.returncode == 0 and parsed['terminal'] and not parsed['tool_activity']:
+            result['transport_status'] = None
+        if dispatches is None:
+            result['transport_status'] = 'dispatch_count_unknown'
+        elif dispatches > profile['max_dispatches_per_invocation']:
+            result['transport_status'] = 'dispatch_bound_exceeded'
         # Preserve the provider's accounting fields separately from our totals.
         usage = parsed['usage_reported'] or {}
         result['provider_record'] = dict(model=parsed['model_reported'], usage={
             k:usage.get(k,0) if k.startswith('cache_') else usage.get(k)
-            for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens','output_tokens')})
+            for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens','output_tokens')},
+            input_admission=admission, dispatches_observed=dispatches,
+            dispatch_count_basis=DISPATCH_BASIS, cli_num_turns=turns)
+        # An error can leave partial aggregates from an earlier successful turn,
+        # even with a reported model. An interrupted dispatch has unknown usage.
+        if result['transport_status']:
+            result['tokens_in'] = result['tokens_out'] = None
         return result
 
 
@@ -94,7 +125,7 @@ def run(scope_path, approved_scope, output, reader, *, executor=execute):
             persist(receipt_path, receipt)
         finished = {r['unit_id'] for r in receipt['units']}
         prompt = (PACKAGE / 'vendor/prompt.txt').read_text()
-        reserve = profile['per_request_reserve']
+        reserve = profile['per_invocation_reserve']
         for u in scope['units']:
             if u['unit_id'] in finished:
                 continue
@@ -105,7 +136,8 @@ def run(scope_path, approved_scope, output, reader, *, executor=execute):
                 receipt['state'] = 'token-cap-stop'
                 break
             row = dict(unit_id=u['unit_id'], status='reserved', tokens_reserved=reserve,
-                       tokens_in=None, tokens_out=None, tokens_charged=reserve, usage_unknown=True)
+                       tokens_in=None, tokens_out=None, tokens_charged=reserve, usage_unknown=True,
+                       dispatches_observed=None)
             receipt['units'].append(row)
             receipt['tokens_charged'] += reserve
             persist(receipt_path, receipt)  # Durable before the external effect.
@@ -123,8 +155,13 @@ def run(scope_path, approved_scope, output, reader, *, executor=execute):
             row.update(status='returned', tokens_in=result['tokens_in'], tokens_out=result['tokens_out'],
                        tokens_charged=charged, usage_unknown=not known, raw_file=raw_path.name,
                        raw_sha256=sha(raw_path), provider_file=provider_path.name, provider_sha256=sha(provider_path),
-                       model_reported=result['model_reported'], transport_status=result['transport_status'])
-            if not known or charged > reserve or receipt['tokens_charged'] > scope['token_cap'] or result['transport_status'] or result['model_reported'] != profile['model_id']:
+                       model_reported=result['model_reported'], transport_status=result['transport_status'],
+                       dispatches_observed=result.get('dispatches_observed'),
+                       dispatch_count_basis=result.get('dispatch_count_basis'))
+            count = row['dispatches_observed']
+            count_ok = type(count) is int and 1 <= count <= profile['max_dispatches_per_invocation']
+            envelope_ok = known and count_ok and result['tokens_in'] <= count * profile['per_request_input_limit'] and result['tokens_out'] <= count * profile['per_request_output_limit']
+            if not known or not count_ok or not envelope_ok or charged > reserve or receipt['tokens_charged'] > scope['token_cap'] or result['transport_status'] or result['model_reported'] != profile['model_id']:
                 receipt['state'] = 'usage-or-transport-stop'
                 persist(receipt_path, receipt)
                 break

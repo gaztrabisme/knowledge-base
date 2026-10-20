@@ -1,0 +1,23 @@
+{
+  "prescribed_scenarios": "PASS",
+  "universal_two_request_bound": "FAIL",
+  "counterexamples": [
+    {
+      "explicit_max_turns": false,
+      "provider_dispatches": 4,
+      "cli_turns": 4,
+      "status": "dispatch_bound_exceeded"
+    },
+    {
+      "explicit_max_turns": true,
+      "provider_dispatches": 4,
+      "cli_turns": 4,
+      "status": "dispatch_bound_exceeded"
+    }
+  ],
+  "profile_verified": true,
+  "immutable_v1_verified": true,
+  "ordered_membership_equal": true,
+  "token_cap": 7205862,
+  "original_token_cap": 6141862
+}
