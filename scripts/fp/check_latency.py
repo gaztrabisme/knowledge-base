@@ -1,6 +1,6 @@
 """Choice-10 gate. Only the coordinator runs main in a quiet Mac window.
 
-Exit 0: median <= Gary's limit; 1: slower; 2: refused/invalid run.
+Exit 0: median <= Gary's limit; 1: slower; 2: incomplete/refused/invalid run.
 Tests inject timings and metadata; importing this module loads no ML libraries.
 """
 import argparse
@@ -9,8 +9,11 @@ import json
 import math
 import os
 import platform
+import signal
 import statistics
 import sys
+import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path
@@ -24,6 +27,44 @@ from scripts.fp.latency_health import DEFAULT_PYTHON_RSS_GB, Refusal, mac_health
 
 LIMIT_PATH = ROOT / 'data/bench/latency-limit-2026-10-16.json'
 RECEIPT_PATH = ROOT / 'data/bench/latency-receipt-P5L.json'
+TIMING_FIELDS = {'totals_ms': 'total_ms', 'embeds_ms': 'embed_ms',
+                 'retrievals_ms': 'retrieval_ms', 'reranks_ms': 'rerank_ms',
+                 'result_counts': 'result_count'}
+
+
+class BudgetExpired(BaseException):
+    """Bypass library Exception handlers so a deadline cannot become a retry."""
+
+
+@contextmanager
+def time_budget(seconds, *, defer_expiry=lambda: False):
+    """Mac/POSIX main-thread deadline, including setup and model warmup.
+
+    The monotonic check also catches expiry between calls; SIGALRM interrupts
+    an active query. Native code may defer Python signals until it returns.
+    """
+    started = time.monotonic()
+    expired = False
+    def check_budget(*_):
+        if expired or time.monotonic() - started >= seconds:
+            raise BudgetExpired()
+    def on_alarm(*_):
+        nonlocal expired
+        expired = True
+        if not defer_expiry():
+            raise BudgetExpired()
+    previous_handler = signal.signal(signal.SIGALRM, on_alarm)
+    previous_timer = signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield check_budget
+        check_budget()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+        delay, interval = previous_timer
+        if delay:
+            signal.setitimer(signal.ITIMER_REAL,
+                             max(.000001, delay - (time.monotonic() - started)), interval)
 
 
 def sha256(path):
@@ -42,14 +83,35 @@ def load_workload(decision):
 
 
 def validate_samples(samples, n):
-    for key in ('totals_ms', 'embeds_ms'):
+    for key in TIMING_FIELDS.keys() - {'result_counts'}:
         values = samples[key]
         if len(values) != n or any(isinstance(x, bool) or not isinstance(x, (int, float))
                                    or not math.isfinite(x) or x < 0 for x in values):
             raise Refusal('timing source returned incomplete or invalid samples')
     counts = samples['result_counts']
-    if len(counts) != n or any(not isinstance(c, int) or c <= 0 for c in counts):
+    if len(counts) != n or any(isinstance(c, bool) or not isinstance(c, int) or c <= 0 for c in counts):
         raise Refusal('live search returned empty results; a fast empty search cannot pass')
+
+
+def timing_summary(samples):
+    summary = {'n': len(samples['totals_ms'])}
+    for key, field in TIMING_FIELDS.items():
+        if key == 'result_counts':
+            continue
+        values = sorted(samples[key])
+        prefix = '' if field == 'total_ms' else field.removesuffix('_ms') + '_'
+        summary[prefix + 'median_ms'] = statistics.median(values) if values else None
+        summary[prefix + 'p95_ms'] = values[math.ceil(.95 * len(values)) - 1] if values else None
+    return summary
+
+
+def format_timings(summary):
+    def value(x):
+        return f'{x:.6f}' if x is not None else 'n/a'
+    return ' '.join(f"{step} median={value(summary[prefix + 'median_ms'])} ms "
+                    f"p95={value(summary[prefix + 'p95_ms'])} ms"
+                    for step, prefix in [('total', ''), ('embed', 'embed_'),
+                                         ('retrieval', 'retrieval_'), ('rerank', 'rerank_')])
 
 
 def write_receipt(path, receipt):
@@ -60,54 +122,96 @@ def write_receipt(path, receipt):
     temporary.replace(path)
 
 
-def run_check(receipt_path, *, timing_source, health_source, metadata_source):
+def run_check(receipt_path, *, timing_source, health_source, metadata_source, max_seconds=2400):
+    receipt_path = Path(receipt_path)
+    timings_path = receipt_path.with_suffix('.timings.jsonl')
     receipt = {'schema_version': 1, 'started_at': datetime.now(timezone.utc).isoformat(),
                'host': platform.node(), 'status': 'REFUSED', 'warmed': False,
-               'limit_file': str(LIMIT_PATH.relative_to(ROOT))}
+               'limit_file': str(LIMIT_PATH.relative_to(ROOT)),
+               'timings_file': str(timings_path)}
     # Invalidate any earlier PASS before work begins. Even SIGKILL or a failed
     # final write must not leave a prior run looking like this run's acceptance.
     write_receipt(receipt_path, {**receipt, 'reason': 'measurement incomplete; no accepted timings'})
+    recorded = {key: [] for key in TIMING_FIELDS}
+    writing_sample = False
     code = 2
     try:
-        receipt['limit_sha256'] = sha256(LIMIT_PATH)
-        receipt['instrument_sha256'] = sha256(ROOT / 'scripts/bench_latency.py')
-        decision = json.loads(LIMIT_PATH.read_text())
-        limit = decision['limit']['median_ms']
-        if (decision['approved_by'] != 'Gary' or decision['choice'] != 10
-                or isinstance(limit, bool) or not isinstance(limit, (int, float))
-                or not math.isfinite(limit) or limit < 0):
-            raise Refusal('choice-10 decision is invalid')
-        receipt['limit_median_ms'] = limit
-        receipt['query_set'] = decision['measurement_plan']
-        queries = load_workload(decision)
-        receipt['health_before'] = health_source()
-        require_quiet(receipt['health_before'])
-        metadata = metadata_source()
-        if metadata['alias'] != 'developer_knowledge' or metadata['device'] != 'cpu':
-            raise Refusal('gate requires the live developer_knowledge alias and explicit CPU')
-        if not metadata['collection'] or not metadata['embedder_id']:
-            raise Refusal('live collection or embedder identity missing')
-        receipt.update(metadata)
-        print(f"Inputs: alias={metadata['alias']} collection={metadata['collection']} "
-              f"embedder={metadata['embedder_id']} device={metadata['device']} n={len(queries)} "
-              f"warmed limit={limit} ms", flush=True)
-        samples = timing_source(queries)
-        receipt['warmed'] = True
-        receipt['health_after'] = health_source()
-        require_quiet(receipt['health_after'])
-        if metadata_source() != metadata:
-            raise Refusal('live alias or runtime identity changed during measurement')
-        validate_samples(samples, len(queries))
-        totals = sorted(samples['totals_ms'])
-        median = statistics.median(totals)
+        if (isinstance(max_seconds, bool) or not isinstance(max_seconds, (int, float))
+                or not math.isfinite(max_seconds) or max_seconds <= 0):
+            raise Refusal('max-seconds must be finite and greater than zero')
+        receipt['max_seconds'] = max_seconds
+        with timings_path.open('w') as journal, \
+                time_budget(max_seconds, defer_expiry=lambda: writing_sample) as check_budget:
+            receipt['limit_sha256'] = sha256(LIMIT_PATH)
+            receipt['instrument_sha256'] = sha256(ROOT / 'scripts/bench_latency.py')
+            receipt['search_sha256'] = sha256(ROOT / 'knowledge_base/search.py')
+            receipt['checker_sha256'] = sha256(Path(__file__))
+            decision = json.loads(LIMIT_PATH.read_text())
+            limit = decision['limit']['median_ms']
+            if (decision['approved_by'] != 'Gary' or decision['choice'] != 10
+                    or isinstance(limit, bool) or not isinstance(limit, (int, float))
+                    or not math.isfinite(limit) or limit < 0):
+                raise Refusal('choice-10 decision is invalid')
+            receipt['limit_median_ms'] = limit
+            receipt['query_set'] = decision['measurement_plan']
+            queries = load_workload(decision)
+            receipt['health_before'] = health_source()
+            require_quiet(receipt['health_before'])
+            metadata = metadata_source()
+            if metadata['alias'] != 'developer_knowledge' or metadata['device'] != 'cpu':
+                raise Refusal('gate requires the live developer_knowledge alias and explicit CPU')
+            if not metadata['collection'] or not metadata['embedder_id']:
+                raise Refusal('live collection or embedder identity missing')
+            receipt.update(metadata)
+            print(f"Inputs: alias={metadata['alias']} collection={metadata['collection']} "
+                  f"embedder={metadata['embedder_id']} device={metadata['device']} n={len(queries)} "
+                  f"warmed limit={limit} ms max-seconds={max_seconds} timings={timings_path}", flush=True)
+
+            def on_sample(row):
+                nonlocal writing_sample
+                sample = {key: [row[field]] for key, field in TIMING_FIELDS.items()}
+                i = len(recorded['totals_ms']) + 1
+                if i > len(queries) or row['query_index'] != i or row['query'] != queries[i - 1]:
+                    raise Refusal('timing source returned an unexpected query')
+                # Defer the exception in Python: an OS thread mask would not
+                # protect us if a model worker thread received SIGALRM instead.
+                writing_sample = True
+                try:
+                    journal.write(json.dumps(row, allow_nan=False) + '\n')
+                    journal.flush()  # a cut-off run retains every completed query
+                    validate_samples(sample, 1)
+                    for key in TIMING_FIELDS:
+                        recorded[key].extend(sample[key])
+                    receipt['warmed'] = True
+                finally:
+                    writing_sample = False
+                check_budget()
+                if i % 25 == 0:
+                    print(f'Progress: n={i}/{len(queries)} {format_timings(timing_summary(recorded))}',
+                          flush=True)
+
+            samples = timing_source(queries, on_sample=on_sample, check_budget=check_budget)
+            receipt['warmed'] = True
+            check_budget()
+            receipt['health_after'] = health_source()
+            require_quiet(receipt['health_after'])
+            if metadata_source() != metadata:
+                raise Refusal('live alias or runtime identity changed during measurement')
+            validate_samples(samples, len(queries))
+            if any(samples[key] != recorded[key] for key in TIMING_FIELDS):
+                raise Refusal('timing source samples do not match incremental records')
         receipt.update(samples)
-        receipt.update(median_ms=median, p95_ms=totals[math.ceil(.95 * len(totals)) - 1],
-                       n=len(totals), embed_median_ms=statistics.median(samples['embeds_ms']),
-                       status='PASS' if median <= limit else 'FAIL')
+        receipt.update(timing_summary(recorded))
+        receipt['status'] = 'PASS' if receipt['median_ms'] <= limit else 'FAIL'
         code = 0 if receipt['status'] == 'PASS' else 1
-        print(f"{receipt['status']}: median={median:.6f} ms p95={receipt['p95_ms']:.6f} ms "
-              f"n={len(totals)} device={metadata['device']} collection={metadata['collection']} "
-              f"embedder={metadata['embedder_id']}")
+        print(f"{receipt['status']}: n={receipt['n']} {format_timings(receipt)} "
+              f"device={metadata['device']} collection={metadata['collection']} "
+              f"embedder={metadata['embedder_id']}", flush=True)
+    except BudgetExpired:
+        receipt.update(recorded)
+        receipt.update(timing_summary(recorded))
+        receipt.update(status='INCOMPLETE', reason=f'{max_seconds:g} second budget reached')
+        print(f"INCOMPLETE: {receipt['reason']} n={receipt['n']} {format_timings(receipt)}", flush=True)
     except Refusal as error:
         receipt['reason'] = str(error)
     except KeyboardInterrupt:
@@ -115,7 +219,7 @@ def run_check(receipt_path, *, timing_source, health_source, metadata_source):
     except Exception as error:
         # Library errors may contain URLs or credentials: do not echo their text.
         receipt['reason'] = f'check unavailable ({type(error).__name__}); no accepted timing receipt'
-    if code == 2:
+    if code == 2 and receipt['status'] != 'INCOMPLETE':
         print(f"REFUSED: {receipt['reason']}", file=sys.stderr)
     receipt['finished_at'] = datetime.now(timezone.utc).isoformat()
     write_receipt(receipt_path, receipt)
@@ -160,22 +264,23 @@ class LiveTimingSource:
         return {'alias': COLLECTION_NAME, 'collection': targets[0],
                 'embedder_id': EMBEDDING_MODEL, 'device': 'cpu', 'embedding_dim': EMBEDDING_DIM}
 
-    def measure(self, queries):
+    def measure(self, queries, *, on_sample=None, check_budget=None):
         from knowledge_base.index import embed_texts, get_model
-        from knowledge_base.search import hybrid_search, get_ranker
+        import knowledge_base.search as search
         import torch
         warmup = {}
 
         def check_warmup():
-            devices = {'embedder': str(get_model().device), 'reranker': str(get_ranker().device)}
+            devices = {'embedder': str(get_model().device), 'reranker': str(search.get_ranker().device)}
             if any(device.split(':')[0] != 'cpu' for device in devices.values()):
                 raise Refusal('loaded embedder and reranker must both be on CPU')
             warmup['model_devices'] = devices
             warmup['health_after_warmup'] = self.health_source()
             require_quiet(warmup['health_after_warmup'])
 
-        samples = measure_queries(queries, self.client, hybrid_search=hybrid_search,
-                                  embed_texts=embed_texts, after_warmup=check_warmup)
+        samples = measure_queries(queries, self.client, hybrid_search=search.hybrid_search,
+                                  embed_texts=embed_texts, after_warmup=check_warmup,
+                                  search_module=search, on_sample=on_sample, check_budget=check_budget)
         return {**samples, **warmup, 'cpu_threads': torch.get_num_threads(),
                 'python': platform.python_version()}
 
@@ -187,6 +292,8 @@ class LiveTimingSource:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--receipt', type=Path, default=RECEIPT_PATH)
+    parser.add_argument('--max-seconds', type=float, default=2400,
+                        help='wall-clock budget including setup/warmup (default: 2400); expiry exits 2')
     parser.add_argument('--python-rss-gb', type=float, default=DEFAULT_PYTHON_RSS_GB,
                         help='generic Python tenant RSS threshold in GiB (default: 4)')
     args = parser.parse_args()
@@ -194,7 +301,8 @@ def main():
     live = LiveTimingSource(health_source=health_source)
     try:
         return run_check(args.receipt, timing_source=live.measure,
-                         health_source=health_source, metadata_source=live.metadata)
+                         health_source=health_source, metadata_source=live.metadata,
+                         max_seconds=args.max_seconds)
     finally:
         live.close()
 

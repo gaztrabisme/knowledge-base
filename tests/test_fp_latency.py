@@ -1,8 +1,12 @@
 """Offline P5L contracts: no model loads, live searches, or host probes."""
 import contextlib
 import io
+import importlib.util
 import json
 import tempfile
+import time
+import signal
+import threading
 import unittest
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
@@ -15,12 +19,50 @@ from scripts.fp import latency_health as health_checks
 
 
 class LatencyTests(unittest.TestCase):
+    def fake_searcher(self, *, before_search=None, results=None, scale_steps=False):
+        search = ModuleType('knowledge_base.search')
+        search.now = 0.0
+        search.calls = 0
+
+        def advance(seconds, value):
+            factor = max(1, search.calls - 1) if scale_steps else 1
+            search.now += seconds * factor
+            return value
+
+        search.embed_texts = Mock(side_effect=lambda *a, **k: advance(.001, [[1]]))
+        search.text_to_sparse_vector = Mock(side_effect=lambda q: advance(.001, [1]))
+        search._rerank = Mock(side_effect=lambda q, rows, k: advance(.003, rows))
+        search.client = SimpleNamespace(query_points=Mock(
+            side_effect=lambda **kw: advance(.001, ['hit'] if results is None else results)))
+
+        def hybrid_search(query, client, *, top_k, rerank):
+            search.calls += 1
+            if before_search is not None:
+                before_search(query, search.calls - 1)  # zero is warmup
+            search.embed_texts([query], task='retrieval.query')
+            search.text_to_sparse_vector(query)
+            rows = client.query_points(query=query)
+            if rerank and rows:
+                rows = search._rerank(query, rows, top_k)
+            return rows
+
+        search.hybrid_search = Mock(side_effect=hybrid_search)
+        return search
+
     def run_fake(self, timings, *, health=None, result_counts=None, metadata_source=None):
         receipt = Path(self.temp.name) / 'receipt.json'
-        timing_source = Mock(return_value={
+        samples = {
             'totals_ms': timings, 'embeds_ms': [1.0] * len(timings),
+            'retrievals_ms': [2.0] * len(timings), 'reranks_ms': [3.0] * len(timings),
             'result_counts': result_counts if result_counts is not None else [10] * len(timings),
-        })
+        }
+        def measure(queries, *, on_sample, check_budget):
+            for i, query in enumerate(queries[:len(timings)]):
+                check_budget()
+                on_sample(dict(query_index=i + 1, query=query,
+                               **{field: samples[key][i] for key, field in check.TIMING_FIELDS.items()}))
+            return samples
+        timing_source = Mock(side_effect=measure)
         metadata = {'alias': 'developer_knowledge', 'collection': 'developer_knowledge_v11',
                     'embedder_id': 'google/embeddinggemma-2', 'device': 'cpu'}
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -361,11 +403,10 @@ class LatencyTests(unittest.TestCase):
             client.close.assert_called_once()
 
     def test_live_adapter_checks_device_and_memory_after_warmup_before_timing(self):
+        search = self.fake_searcher()
         index = ModuleType('knowledge_base.index')
-        index.embed_texts = Mock()
+        index.embed_texts = search.embed_texts
         index.get_model = Mock(return_value=SimpleNamespace(device='cpu'))
-        search = ModuleType('knowledge_base.search')
-        search.hybrid_search = Mock(return_value=['hit'])
         search.get_ranker = Mock(return_value=SimpleNamespace(device='cpu'))
         torch = ModuleType('torch')
         torch.get_num_threads = Mock(return_value=8)
@@ -374,21 +415,26 @@ class LatencyTests(unittest.TestCase):
                                               ('cpu', 19, 'below 20'), ('cpu', 20, None)]:
             with self.subTest(device=device, free=free), patch.dict('sys.modules', modules), \
                     patch.object(check, 'mac_health', return_value={'free_percent': free, 'gpu_tenants': []}), \
-                    patch.object(bench.time, 'perf_counter', side_effect=[0, .001, 1, 1.15]) as clock:
+                    patch.object(bench.time, 'perf_counter', side_effect=lambda: search.now) as clock:
                 index.get_model.return_value.device = device
                 index.embed_texts.reset_mock()
                 search.hybrid_search.reset_mock()
+                live = check.LiveTimingSource()
+                live.client = search.client
                 if expected_error:
                     with self.assertRaisesRegex(check.Refusal, expected_error):
-                        check.LiveTimingSource().measure(['a'])
+                        live.measure(['a'])
                     clock.assert_not_called()
-                    self.assertEqual(index.embed_texts.call_count, 1)
+                    self.assertEqual(index.embed_texts.call_count, 2)
                     self.assertEqual(search.hybrid_search.call_count, 1)
                 else:
-                    samples = check.LiveTimingSource().measure(['a'])
+                    samples = live.measure(['a'])
                     self.assertEqual(samples['model_devices'], {'embedder': 'cpu', 'reranker': 'cpu'})
                     self.assertEqual(samples['cpu_threads'], 8)
-                    self.assertEqual(clock.call_count, 4)
+                    self.assertEqual(clock.call_count, 10)
+                    self.assertAlmostEqual(samples['embeds_ms'][0], 1)
+                    self.assertAlmostEqual(samples['retrievals_ms'][0], 2)
+                    self.assertAlmostEqual(samples['reranks_ms'][0], 3)
 
     def test_benchmark_preserves_warmup_and_existing_timing_order(self):
         events = []
@@ -407,6 +453,268 @@ class LatencyTests(unittest.TestCase):
         self.assertAlmostEqual(result['totals_ms'][0], 150)
         self.assertAlmostEqual(result['totals_ms'][1], 160)
         self.assertEqual(result['result_counts'], [1, 1])
+
+    def test_profiled_samples_reset_each_query_and_restore_hooks(self):
+        search = self.fake_searcher(scale_steps=True)
+        originals = {name: getattr(search, name)
+                     for name in ('embed_texts', 'text_to_sparse_vector', '_rerank')}
+        query_points = search.client.query_points
+        with patch.object(bench.time, 'perf_counter', side_effect=lambda: search.now):
+            samples = bench.measure_queries(['a', 'b'], search.client,
+                hybrid_search=search.hybrid_search, embed_texts=search.embed_texts, search_module=search)
+        for key, expected in [('totals_ms', [6, 12]), ('embeds_ms', [1, 2]),
+                              ('retrievals_ms', [2, 4]), ('reranks_ms', [3, 6])]:
+            for actual, value in zip(samples[key], expected, strict=True):
+                self.assertAlmostEqual(actual, value)
+        for name, original in originals.items():
+            self.assertIs(getattr(search, name), original)
+        self.assertIs(search.client.query_points, query_points)
+        self.assertEqual(search.embed_texts.call_count, 4)  # two warmups + two queries
+
+    def test_profile_hooks_restore_after_stage_or_sample_exception(self):
+        for failure in ('embed_texts', 'text_to_sparse_vector', 'query_points', '_rerank', 'on_sample'):
+            with self.subTest(failure=failure):
+                search = self.fake_searcher()
+                originals = {name: getattr(search, name)
+                             for name in ('embed_texts', 'text_to_sparse_vector', '_rerank')}
+                query_points = search.client.query_points
+
+                def raise_error(*args, **kwargs):
+                    raise RuntimeError('test failure')
+
+                def after_warmup():
+                    if failure != 'on_sample':
+                        target = search.client if failure == 'query_points' else search
+                        getattr(target, failure).side_effect = raise_error
+
+                with patch.object(bench.time, 'perf_counter', side_effect=lambda: search.now), \
+                        self.assertRaisesRegex(RuntimeError, 'test failure'):
+                    bench.measure_queries(['q'], search.client, hybrid_search=search.hybrid_search,
+                        embed_texts=search.embed_texts, search_module=search, after_warmup=after_warmup,
+                        on_sample=raise_error if failure == 'on_sample' else None)
+                for name, original in originals.items():
+                    self.assertIs(getattr(search, name), original)
+                self.assertIs(search.client.query_points, query_points)
+
+    def test_profiling_restores_inherited_client_method_without_override(self):
+        search = self.fake_searcher()
+        class Client:
+            def query_points(self, **kwargs):
+                return search.client.query_points(**kwargs)
+        client = Client()
+        with patch.object(bench.time, 'perf_counter', side_effect=lambda: search.now):
+            samples = bench.measure_queries(['q'], client, hybrid_search=search.hybrid_search,
+                embed_texts=search.embed_texts, search_module=search)
+        self.assertAlmostEqual(samples['retrievals_ms'][0], 2)
+        self.assertNotIn('query_points', vars(client))
+        self.assertIs(client.query_points.__func__, Client.query_points)
+
+    def run_profiled(self, search=None, *, n=51, max_seconds=2400):
+        search = search if search is not None else self.fake_searcher()
+        receipt_path = Path(self.temp.name) / 'profile.json'
+        metadata = {'alias': 'developer_knowledge', 'collection': 'live',
+                    'embedder_id': 'test', 'device': 'cpu'}
+        output = io.StringIO()
+        def timing_source(queries, **kwargs):
+            return bench.measure_queries(queries, search.client, hybrid_search=search.hybrid_search,
+                                         embed_texts=search.embed_texts, search_module=search, **kwargs)
+        with patch.object(check, 'load_workload', return_value=[f'q{i}' for i in range(n)]), \
+                patch.object(bench.time, 'perf_counter', side_effect=lambda: search.now), \
+                contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+            code = check.run_check(receipt_path, timing_source=timing_source,
+                                   health_source=lambda: {'free_percent': 80, 'gpu_tenants': []},
+                                   metadata_source=lambda: metadata, max_seconds=max_seconds)
+        return code, json.loads(receipt_path.read_text()), output.getvalue()
+
+    def test_profiled_search_writes_each_line_before_next_query_and_reports_progress(self):
+        journal = Path(self.temp.name) / 'profile.timings.jsonl'
+        def before_search(query, index):
+            if index:
+                self.assertEqual(len(journal.read_text().splitlines()), index - 1)
+        code, receipt, output = self.run_profiled(self.fake_searcher(before_search=before_search))
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt['status'], 'PASS')
+        rows = [json.loads(line) for line in journal.read_text().splitlines()]
+        self.assertEqual(len(rows), 51)
+        self.assertEqual(rows[0]['query'], 'q0')
+        self.assertEqual(rows[-1]['query_index'], 51)
+        self.assertEqual(rows[0]['result_count'], 1)
+        for step, expected in [('embed', 1), ('retrieval', 2), ('rerank', 3)]:
+            self.assertAlmostEqual(rows[0][f'{step}_ms'], expected)
+            self.assertAlmostEqual(receipt[f'{step}_median_ms'], expected)
+            self.assertAlmostEqual(receipt[f'{step}_p95_ms'], expected)
+        progress = [line for line in output.splitlines() if line.startswith('Progress:')]
+        self.assertEqual(len(progress), 2)
+        self.assertIn('n=25/51', progress[0])
+        self.assertIn('n=50/51', progress[1])
+        for step in ['total', 'embed', 'retrieval', 'rerank']:
+            self.assertIn(f'{step} median=', progress[0])
+        self.assertIn('p95=', progress[0])
+
+    def test_budget_interrupts_active_query_and_keeps_partial_stats(self):
+        def before_search(query, index):
+            if index == 3:
+                time.sleep(1)
+        search = self.fake_searcher(before_search=before_search, scale_steps=True)
+        originals = {name: getattr(search, name)
+                     for name in ('embed_texts', 'text_to_sparse_vector', '_rerank')}
+        query_points = search.client.query_points
+        code, receipt, output = self.run_profiled(search, max_seconds=.05)
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt['status'], 'INCOMPLETE')
+        self.assertEqual(receipt['n'], 2)
+        self.assertIn('budget', receipt['reason'])
+        self.assertAlmostEqual(receipt['embed_median_ms'], 1.5)
+        self.assertAlmostEqual(receipt['embed_p95_ms'], 2)
+        self.assertAlmostEqual(receipt['retrieval_median_ms'], 3)
+        self.assertAlmostEqual(receipt['rerank_p95_ms'], 6)
+        self.assertEqual(len(Path(receipt['timings_file']).read_text().splitlines()), 2)
+        self.assertIn('INCOMPLETE:', output)
+        for name, original in originals.items():
+            self.assertIs(getattr(search, name), original)
+        self.assertIs(search.client.query_points, query_points)
+
+    def test_budget_during_warmup_has_zero_samples_and_null_stats(self):
+        def before_search(*args):
+            time.sleep(1)
+        code, receipt, _ = self.run_profiled(self.fake_searcher(before_search=before_search), max_seconds=.02)
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt['status'], 'INCOMPLETE')
+        self.assertEqual(receipt['n'], 0)
+        self.assertIsNone(receipt['median_ms'])
+        self.assertIsNone(receipt['retrieval_p95_ms'])
+        self.assertEqual(Path(receipt['timings_file']).read_text(), '')
+
+    def test_invalid_budgets_refuse_before_search(self):
+        for budget in [0, -1, float('nan'), float('inf'), True]:
+            with self.subTest(budget=budget):
+                search = self.fake_searcher()
+                code, receipt, _ = self.run_profiled(search, max_seconds=budget)
+                self.assertEqual(code, 2)
+                self.assertEqual(receipt['status'], 'REFUSED')
+                self.assertIn('max-seconds', receipt['reason'])
+                search.hybrid_search.assert_not_called()
+
+    def test_deadline_restores_signal_handler_and_timer(self):
+        previous_handler = signal.getsignal(signal.SIGALRM)
+        self.assertEqual(signal.getitimer(signal.ITIMER_REAL), (0, 0))
+        with self.assertRaises(check.BudgetExpired), check.time_budget(.01):
+            time.sleep(1)
+        self.assertEqual(signal.getsignal(signal.SIGALRM), previous_handler)
+        self.assertEqual(signal.getitimer(signal.ITIMER_REAL), (0, 0))
+
+    def test_alarm_during_journal_write_keeps_receipt_columns_consistent(self):
+        self.assert_alarm_commit(lambda: signal.raise_signal(signal.SIGALRM))
+
+    def test_alarm_from_existing_worker_during_journal_write_keeps_columns_consistent(self):
+        requested, delivered, cancelled = threading.Event(), threading.Event(), threading.Event()
+        def send_alarm():
+            if requested.wait(2) and not cancelled.is_set():
+                signal.raise_signal(signal.SIGALRM)
+            delivered.set()
+        worker = threading.Thread(target=send_alarm)
+        worker.start()
+        def trigger():
+            requested.set()
+            self.assertTrue(delivered.wait(2))
+        try:
+            self.assert_alarm_commit(trigger)
+        finally:
+            cancelled.set()
+            requested.set()
+            worker.join(timeout=2)
+        self.assertFalse(worker.is_alive())
+
+    def assert_alarm_commit(self, trigger):
+        original_dumps = json.dumps
+        def dump(value, **kwargs):
+            encoded = original_dumps(value, **kwargs)
+            if 'query_index' in value:
+                trigger()
+            return encoded
+        with patch.object(check.json, 'dumps', side_effect=dump):
+            code, receipt, _ = self.run_profiled()
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt['status'], 'INCOMPLETE')
+        self.assertEqual(receipt['n'], 1)
+        for key in check.TIMING_FIELDS:
+            self.assertEqual(len(receipt[key]), 1)
+        self.assertEqual(len(Path(receipt['timings_file']).read_text().splitlines()), 1)
+
+    def test_budget_on_final_query_still_cannot_pass(self):
+        now = 0
+        def before_search(query, index):
+            nonlocal now
+            if index:
+                now = 2400
+        with patch.object(check.time, 'monotonic', side_effect=lambda: now):
+            code, receipt, _ = self.run_profiled(self.fake_searcher(before_search=before_search), n=1)
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt['status'], 'INCOMPLETE')
+        self.assertEqual(receipt['n'], 1)
+
+    def test_empty_query_results_still_leave_a_diagnostic_line(self):
+        code, receipt, _ = self.run_profiled(self.fake_searcher(results=[]), n=1)
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt['status'], 'REFUSED')
+        rows = [json.loads(line) for line in Path(receipt['timings_file']).read_text().splitlines()]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['result_count'], 0)
+
+    def test_real_search_stage_boundaries_with_fake_models_and_client(self):
+        # Load the actual search implementation with fake dependencies: no model
+        # imports, inference, Qdrant connection or host probe is needed.
+        name = 'knowledge_base._latency_test_search'
+        spec = importlib.util.spec_from_file_location(name, check.ROOT / 'knowledge_base/search.py')
+        search = importlib.util.module_from_spec(spec)
+        config = ModuleType('knowledge_base.config')
+        for key in ['COLLECTION_NAME', 'QDRANT_DIR', 'RERANKER_MODEL',
+                    'RERANKER_MIN_RESULTS', 'RERANKER_SCORE_FLOOR']:
+            setattr(config, key, 'fake')
+        index = ModuleType('knowledge_base.index')
+        now = 0
+        def advance(seconds, value):
+            nonlocal now
+            now += seconds
+            return value
+        index.embed_texts = Mock(side_effect=lambda texts, **k: advance(.001, [[1] for _ in texts]))
+        index.text_to_sparse_vector = Mock(side_effect=lambda *a: advance(
+            .002, SimpleNamespace(indices=[1], values=[1])))
+        qdrant = ModuleType('qdrant_client')
+        qdrant.QdrantClient = type('FakeQdrantClient', (), {})
+        qdrant.models = SimpleNamespace(Prefetch=Mock(), SparseVector=Mock(),
+                                        FusionQuery=Mock(), Fusion=SimpleNamespace(DBSF='dbsf'))
+        transformers = ModuleType('sentence_transformers')
+        transformers.CrossEncoder = type('FakeCrossEncoder', (), {})
+        modules = {name: search, 'knowledge_base.config': config, 'knowledge_base.index': index,
+                   'qdrant_client': qdrant, 'sentence_transformers': transformers}
+        with patch.dict('sys.modules', modules), \
+                patch.object(bench.time, 'perf_counter', side_effect=lambda: now):
+            spec.loader.exec_module(search)
+            client = SimpleNamespace(query_points=Mock(side_effect=lambda **kw: advance(
+                .003, SimpleNamespace(points=[SimpleNamespace(id=1, score=1, payload={})]))))
+            search._rerank = Mock(side_effect=lambda q, rows, k: advance(.004, rows))
+            search._deduplicate_parents = Mock(side_effect=lambda rows: advance(.005, ['hit']))
+            samples = bench.measure_queries(['q'], client, hybrid_search=search.hybrid_search,
+                                            embed_texts=index.embed_texts, search_module=search)
+            # Full search is timed once; its embed is not measured a second time.
+            for key, expected in [('totals_ms', 15), ('embeds_ms', 1),
+                                  ('retrievals_ms', 5), ('reranks_ms', 4)]:
+                self.assertAlmostEqual(samples[key][0], expected)
+            self.assertEqual(index.embed_texts.call_count, 3)  # search warmup + embed warmup + query
+            self.assertEqual(client.query_points.call_args.kwargs['limit'], 50)
+            self.assertEqual(len(client.query_points.call_args.kwargs['prefetch']), 2)
+            self.assertEqual(search._rerank.call_count, 2)
+            with bench.profile_search_steps(search, client) as steps:
+                search.hybrid_search('q', client, extra_queries=['alternate'])
+            self.assertAlmostEqual(steps['embed_ms'], 1)
+            self.assertAlmostEqual(steps['retrieval_ms'], 7)  # two sparse encodes + Qdrant
+            self.assertAlmostEqual(steps['rerank_ms'], 4)
+            self.assertEqual(len(client.query_points.call_args.kwargs['prefetch']), 4)
+            client.query_points.side_effect = lambda **kw: SimpleNamespace(points=[])
+            empty = bench.measure_queries(['q'], client, hybrid_search=search.hybrid_search,
+                                          embed_texts=index.embed_texts, search_module=search)
+            self.assertEqual(empty['reranks_ms'], [0])
 
 
 if __name__ == '__main__':

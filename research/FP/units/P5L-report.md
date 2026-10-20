@@ -3,7 +3,9 @@
 Owner: P5L / coordinator. Started 2026-10-16 on `unit/fp-P5L`.
 
 The 2026-10-19 P5Lb addendum below supersedes the original conservative process
-guard. The original P5L implementation and verification record remains historical.
+guard. The 2026-10-20 P5Lc addendum supersedes the original timing and receipt
+behavior. The P5Ld addendum supersedes P5Lc's search instrumentation and timing
+boundaries. The earlier implementation and verification records remain historical.
 
 ## Scope and acceptance
 
@@ -195,3 +197,146 @@ wiki are untouched; this existing unit report remains the durable build record.
   main-checkout write, commit, merge or push was performed. Changes remain
   uncommitted for the coordinator; live latency acceptance still needs its
   booked quiet slot.
+
+## P5Lc addendum — incremental stage timings and run budget (2026-10-20)
+
+Owner: P5L / coordinator. Worktree `unit/fp-P5L`, starting commit `ba02d68`.
+The existing untracked `data/bench/latency-receipt-P5L.json` is preserved. This
+report remains the unit's durable build record; no main-checkout or wiki edits.
+
+### Key decisions and behavior
+
+- Pattern: coordinator-direct implementation with offline fake-searcher tests
+  and independent cold review. Grounded: the existing benchmark, search path,
+  decision file, unit report and tests. This is operational instrumentation of
+  the existing pipeline, with no new ML decision or live KB search.
+- Invariant: a completed query's JSONL row is flushed before the next search;
+  `test_profiled_search_writes_each_line_before_next_query_and_reports_progress`
+  reads the file from inside the next fake search. An expired budget never
+  returns PASS, including expiry on the final query, proved by
+  `test_budget_on_final_query_still_cannot_pass`.
+- `hybrid_search` accepts an optional `timings_ms` output dictionary. Its embed
+  time measures its actual query embedding. Retrieval includes sparse encoding,
+  dense/sparse prefetch, Qdrant fusion and result assembly. Rerank measures the
+  cross-encoder path and cutoff. The caller still times the complete search,
+  including parent deduplication and small instrumentation overhead. All raw
+  values use `time.perf_counter` in milliseconds, without rounding.
+- The FP gate opts into stage profiling through the shared `measure_queries`
+  instrument. It no longer runs a second isolated embed for every measured
+  query. The existing standalone benchmark CLI retains its isolated-embed
+  behavior. Both paths retain warmup and the normal full search with
+  `top_k=10, rerank=True`; no retrieval or ranking policy changed.
+- A receipt at `example.json` gets a sibling `example.timings.jsonl`. Each row
+  has `query_index` (one-based), `query`, `embed_ms`, `retrieval_ms`, `rerank_ms`,
+  `total_ms` and `result_count`. The receipt names it as `timings_file`. Rows are
+  flushed immediately, outside timed intervals, and include an empty-result
+  diagnostic before that run refuses. A new valid run truncates its sidecar.
+- Every 25 completed queries stdout reports `n/measured workload`, running
+  median and nearest-rank p95 for total, embed, retrieval and rerank, with flush.
+  Final stdout and JSON receipt report the same statistics. Existing
+  `median_ms`, `p95_ms`, `embed_median_ms` and raw-array fields are retained;
+  added summaries are `embed_p95_ms`, `retrieval_median_ms`, `retrieval_p95_ms`,
+  `rerank_median_ms` and `rerank_p95_ms`. The receipt also hashes the checker
+  and instrumented search implementation.
+- `--max-seconds` defaults to **2400** (40 minutes), including setup, warmup,
+  measurement and post-run validation. Finite positive budgets are required.
+  A monotonic deadline and POSIX timer stop active Python work on expiry,
+  returning **2** with status **INCOMPLETE**, the measured `n`, raw samples and
+  per-step median/p95. With no completed queries, `n=0` and summaries are null.
+  The active unfinished query is excluded. Normal full runs still PASS only
+  when the unrounded total median is `<=150 ms`; FAIL remains exit **1**.
+- Python can defer signal handling while a native extension is running until
+  it returns. The 2400-second default leaves five minutes in the stated
+  45-minute slot, but this is not an external hard process watchdog. No live
+  timing or native-call interruption claim is made by these offline tests.
+- Cold review reproduced a worker-thread signal race in an initial OS-mask
+  approach. The final Python handler records expiry and defers its exception
+  only during the brief journal/column commit; it checks the deadline
+  immediately afterward. The worker-thread and same-thread regression tests
+  require a complete row and equally sized partial arrays.
+
+### Verification and handoff
+
+- Baseline: **34 passed, 31 subtests passed**. Added fake-searcher tests cover
+  incremental visibility, progress, stage summaries, active-query and warmup
+  expiry, zero-sample statistics, invalid budgets, final-query expiry, signal
+  restoration and row consistency with an existing worker thread. A separate
+  test loads the actual search implementation with fake model/client modules
+  and a controlled clock to verify embed/retrieval/rerank timing boundaries.
+- Verification command:
+
+  ```sh
+  PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+    FP_PYTHON=/Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python \
+    /Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python \
+    -m pytest tests/test_fp_latency.py -q
+  ```
+
+  Result: **44 passed, 36 subtests passed**.
+- Independent cold review reran the threaded reproduction after the fix:
+  INCOMPLETE/exit 2, one journal row, all five arrays length one and correct
+  stage statistics. Review reports no remaining material findings and
+  independently reproduced the 44-test result.
+- `git diff --check`, Python checker `--help`, existing benchmark CLI `--help`
+  and `bash -n scripts/fp/check-latency.sh` pass. The shell entry point itself
+  was not executed. All test receipts and sidecars were written in temporary
+  directories; no live receipt was generated or replaced.
+- Changes remain uncommitted. No live search, benchmark, model load, Qdrant
+  access, host probe, oMLX call, process termination, merge or push was run.
+  The coordinator still owns the booked quiet slot and live acceptance.
+
+## P5Ld addendum — benchmark-local stage timings (2026-10-20)
+
+Owner: P5L / coordinator. Worktree `unit/fp-P5L`; P5Lc changes were already
+uncommitted at entry. This report remains the durable build record.
+
+### Decisions and implementation
+
+- Pattern: coordinator-direct with deterministic fake-clock tests and a
+  mechanical protected-file gate. The shared timing loop is one bounded change;
+  parallel implementation would overlap the same files. Grounded: the existing
+  benchmark, search implementation, unit report and tests; no additional KB
+  theory or ML decision is involved.
+- Restored `knowledge_base/search.py` byte-for-byte from HEAD, removing every
+  P5Lc timing addition. The production search API has no timing parameter.
+- `scripts/bench_latency.py:profile_search_steps` temporarily wraps the search
+  module's `embed_texts`, `text_to_sparse_vector` and `_rerank`, plus the supplied
+  client's `query_points`, inside the checker process. Each wrapper records
+  `time.perf_counter` deltas in milliseconds, accumulating repeated calls and
+  resetting stage counters for each measured query. The FP live adapter supplies
+  its actual search module to this shared benchmark instrument.
+- Retrieval now sums sparse encoding and Qdrant's dense/sparse fused query.
+  Python prefetch construction, result assembly, parent deduplication and wrapper
+  overhead remain in total latency. No residual subtraction is used. The real
+  search test proves 1 ms embed, 5 ms retrieval, 4 ms rerank and 15 ms total with
+  a 5 ms parent-deduplication fixture; an extra query adds a second sparse encode
+  for 7 ms retrieval. An empty result records zero rerank time.
+- Hooks are installed after warmup and restored on normal completion, stage or
+  journal-callback errors, and budget interruption. Inherited client methods
+  return to being inherited, with no instance override left behind. The ordinary
+  benchmark CLI retains its isolated-embed measurements and existing arguments.
+- Preserved P5Lc's flushed per-query JSONL, progress every 25 queries, per-step
+  summaries, `--max-seconds`, INCOMPLETE receipts and deadline/journal regression
+  coverage. The pre-existing untracked receipt is unchanged.
+
+### Verification and handoff
+
+- Baseline: **44 passed, 36 subtests passed**. Final P5L suite:
+
+  ```sh
+  PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+    FP_PYTHON=/Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python \
+    /Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python \
+    -m pytest tests/test_fp_latency.py -q
+  ```
+
+  Result: **47 passed, 41 subtests passed**. Tests use fake search modules or
+  load the unchanged search implementation with fake dependencies; no test
+  passes a timing-output argument. Added checks cover per-query counter reset,
+  repeated sparse encoding, hook identity restoration after errors and budget
+  expiry, and inherited client-method restoration.
+- `git diff --quiet knowledge_base/search.py knowledge_base/config.py
+  knowledge_base/embedder.py knowledge_base/index.py` exits **0**. All four
+  protected files are byte-identical to HEAD. `git diff --check` passes.
+- Changes remain uncommitted. `check-latency.sh` was not run. No live benchmark,
+  model load, Qdrant access, host probe or receipt replacement was performed.
