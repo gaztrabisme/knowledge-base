@@ -269,3 +269,32 @@ selected-source extraction, accept-graph.sh, main-checkout write or commit.
 Coordinator attestation and Gary's exact new scope-hash approval remain pending
 before extraction. [Report and hashes](../research/FP/units/P6m-dispatch.md),
 [review](../research/FP/units/P6m-review.md), [remaining work](../research/FP/units/P6m-left.md).
+
+
+## 2026-10-20 — dev/P6n: attested v3 freeze, graph gate blocked by sandbox
+
+Recorded the coordinator's live transport attestation (SHA-256
+`969cb92763acdee19ca6a064543a1117e78b15e878f4d4b0e5d27cb7f460e175`) in the
+v3 selection. The active field is `invocation_bound_verified: true`; the legacy
+`single_request_bound_verified` remains false because the attested bound is two
+provider dispatches per invocation. Corrected the selection's stale v2 profile
+filename to v3 without changing any profile bytes.
+
+The real offline scope freezer exited 0, writing a new attested file and
+preserving the original pending v3 scope. Approved scope SHA-256:
+`bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf`.
+Approver: **coordinator on Gary's delegation**. Ready-scope/profile validation
+passes, pending is empty, and exact sources/units/subscopes/budget comparison
+preserves 17 books / 631 units / 662,382 M3 source tokens and the 6,141,862 cap.
+The reservation remains 2,128,000 drawn from that cap.
+
+[P6n-run.md](../research/FP/units/P6n-run.md) records the exact extract/build
+commands, receipts and DuckDB paths, interruption recovery and observable stop
+rules. [P6n-approval.json](../research/FP/units/P6n-approval.json) binds the approver
+to the exact hash supplied in both prepared `--approved-scope` arguments.
+`UV_CACHE_DIR=/private/tmp/p6n-uv-cache UV_OFFLINE=1 uv run pytest -q tests -k graph`
+exited 1: **44 passed, 236 deselected, 8 setup errors**. All eight relay fixture
+errors are `PermissionError: [Errno 1] Operation not permitted` binding loopback;
+no test assertion failed. [Full test output](../research/FP/units/P6n-graph-tests.txt).
+The test acceptance criterion remains blocked pending a loopback-capable runner.
+No P6n cloud request, extraction, production DuckDB, main-checkout write or commit.

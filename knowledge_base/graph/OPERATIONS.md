@@ -82,8 +82,12 @@ versioned profile rather than replacing either frozen file.
 
 ## Coordinator execution, build and semantic review
 
-Gary approves the final scope's exact SHA-256 before **any** extraction. These
-commands are handed off only; P6g has not run the extraction command.
+Gary, or the coordinator acting on his recorded delegation, approves the final
+scope's exact SHA-256 before **any** extraction. The current v3 approval and exact
+commands are in [P6n-run.md](../../research/FP/units/P6n-run.md), with a separate
+attested scope that preserves the previous pending scope. P6n prepared these
+commands only; it has not started extraction. Its graph test gate is blocked by
+the sandbox's refusal to bind loopback sockets; see the recorded test output.
 
 ```sh
 bash scripts/fp/extract-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --output /path/to/private-run

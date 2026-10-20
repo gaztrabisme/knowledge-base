@@ -14502,11 +14502,12 @@
   ],
   "requirements": [],
   "transport_bound_review": {
-    "reviewer": "",
-    "evidence_record": "P6m-dispatch.md: local counting relay; pending coordinator attestation for exact v3 profile",
-    "profile_sha256": "",
-    "invocation_bound_verified": false,
-    "max_dispatches_per_invocation": 2
+    "reviewer": "COORDINATOR (on Gary's delegation, 2026-10-20)",
+    "evidence_record": "research/FP/units/P6m-live-attestation.json sha256:969cb92763acdee19ca6a064543a1117e78b15e878f4d4b0e5d27cb7f460e175",
+    "profile_sha256": "f6d96d1afec5f75c7f54c07f9b76bc12b37ef2a4d7b18fbee68f5a6a2e94c3f7",
+    "invocation_bound_verified": true,
+    "max_dispatches_per_invocation": 2,
+    "single_request_bound_verified": false
   },
   "notes": {
     "curator_input": {
@@ -14542,7 +14543,7 @@
     },
     "transport_v2": "Gary decision 2026-10-20: two requests per invocation, 2,128,000 reservation, canonical UTF-8 byte admission; unchanged ordered source/unit membership."
   },
-  "profile_file": "profile-v2.json",
+  "profile_file": "profile-v3.json",
   "approved_token_cap": 6141862,
   "selection_notes": {
     "transport_v3": "Gary decision 2026-10-20: subscription claude -p through per-invocation counting relay, two upstream requests, full wire-body byte gate; 2,128,000 reservation drawn from unchanged 6,141,862 total."

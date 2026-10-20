@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P6n attested v3 run handoff](../research/FP/units/P6n-run.md) — new frozen scope and delegated exact-hash approval; extraction prepared only; graph tests blocked by sandbox loopback binding.
 - [P6m hard dispatch relay](../research/FP/units/P6m-dispatch.md) — subscription routing and hard loopback enforcement; eleven cases pass, max two upstream requests, original total retained.
 - [P6l graph transport v2](../research/FP/units/P6-transport-bound-v2.md) — byte admission and doubled durable reservation; repeated output limits disprove the hard two-request claim; extraction blocked.
 - [P6k environment dispatch probe](../research/FP/units/P6k-dispatch.md) — eight offline passes; controls suppress classifier/stream replacement, but continuations and oversized input still violate the bound.

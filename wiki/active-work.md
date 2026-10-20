@@ -1,30 +1,38 @@
 # Active Work
 
-## FP P6m: hard dispatch relay
+## FP P6n: attested v3 scope and extraction handoff
 
-**Status (2026-10-20): local acceptance PASS.** Subscription login honours the
-loopback base URL with Bearer auth and no API key. The per-invocation relay
-checks every full wire body (≤1,000,000 bytes), durably reserves at most two
-upstream dispatch slots and latches HTTP 400 refusal. All eleven final-pin
-scenarios pass: **13 provider POSTs total**, every invocation ≤2, oversized 0.
-Repeated output limits produce two upstream requests and a third relay attempt
-that is refused; the CLI exits 1 without a fourth attempt. Timeout retains the
-production 300 seconds. Graph tests: **52 passed, 236 deselected**. Independent
-review findings are closed.
+**Status (2026-10-20): offline freeze and command preparation complete; graph
+suite blocked by sandbox loopback permission.** Coordinator approval on Gary's
+delegation is recorded for the new exact scope SHA-256
+`bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf` in
+[P6n-approval.json](../research/FP/units/P6n-approval.json). The
+[run handoff](../research/FP/units/P6n-run.md) supplies the exact extraction/build
+commands, private output paths, stop states and safe-resume limits.
 
-V3 preserves 17 sources / 631 ordered units / 662,382 M3 source tokens and the
-approved **6,141,862** total; the **2,128,000** reservation is drawn from it.
-V1/v2 profile/scope artifacts are byte-identical to HEAD.
-[Report and final hashes](../research/FP/units/P6m-dispatch.md),
-[review](../research/FP/units/P6m-review.md),
-[remaining work](../research/FP/units/P6m-left.md).
-No cloud model request, selected-source extraction, main-checkout write or
-commit. Coordinator attestation and Gary's exact v3 scope-hash approval remain
-pending before extraction. Owner: coordinator / Gary.
+The coordinator's [live attestation](../research/FP/units/P6m-live-attestation.json)
+reports one synthetic Haiku request / one relay dispatch. V3 verifies the
+approved **two-dispatch per-invocation bound**, retaining the legacy
+single-request flag as false. All **17 sources / 631 units / 662,382 M3 source
+tokens / 6,141,862 total cap** are unchanged; the **2,128,000** reservation is
+drawn from that total. The previous pending v3 scope and all pinned graph code
+and profiles are preserved. New scope readiness/profile verification passes.
+
+Graph suite: **44 passed, 236 deselected, 8 setup errors**, exit 1; all eight are
+`PermissionError` binding `127.0.0.1` under this sandbox. The required graph test
+gate remains unmet; rerun in an environment permitting loopback listening.
+[P6n test output](../research/FP/units/P6n-graph-tests.txt).
+No P6n cloud model request, extraction, production DuckDB build, main-checkout
+write or commit. Owner: coordinator / Gary. Next: clear the test gate before
+executing the prepared command. Semantic review and C078 acceptance remain later
+work. Historical relay implementation evidence:
+[P6m report](../research/FP/units/P6m-dispatch.md),
+[review](../research/FP/units/P6m-review.md).
 
 ## FP P6l: graph transport v2 candidate
 
-**Status (2026-10-20): hard two-request bound FAILED; extraction remains blocked.**
+**Historical P6l status (2026-10-20): v2 hard two-request bound FAILED.**
+Current v3 attestation and remaining P6n test gate are recorded above.
 The v2 candidate adds P6k's nonessential-traffic/nonstreaming-fallback controls,
 a canonical UTF-8 input pre-check with 50,000-byte CLI allowance, and a durable
 2,128,000-token invocation reservation. All transport errors now retain that
