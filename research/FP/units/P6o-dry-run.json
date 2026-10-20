@@ -1,0 +1,46 @@
+{
+  "database_sha256": "97a906dde118473d9c9d4650c6e84c1ce7d269b83a7104089bb87b6d0ba9d4b8",
+  "dry_runs": {
+    "c078": {
+      "calls_observed": 0,
+      "commands_sha256": "254f913a957c5084e8b83e298290e7127c39b990fa8574eafffe585071c6bce0",
+      "directory": "data/fp/graph/P6o/c078-dry-run-v2",
+      "estimate": {
+        "estimated_initial_tokens": 237684,
+        "estimated_maximum_tokens": 571368,
+        "initial_calls": 48,
+        "maximum_calls": 96,
+        "method": "ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; excludes CLI hidden context/reasoning and is not a bound",
+        "packets": 24
+      },
+      "manifest_sha256": "b83f8ee8566dc3e929060731f6bca8ecfd61313db54167a0ee963481d7ec3725",
+      "run_sha256": "b27c849642c7cb2922b7e7c82a1febf66f7cc38412900748912a2352b8989b07",
+      "tokens_charged": 0
+    },
+    "semantic": {
+      "calls_observed": 0,
+      "commands_sha256": "0bb7821553486ae8fcec9950855f248081677d4eee3e0f32a6da71a1f08017bc",
+      "directory": "data/fp/graph/P6o/review-dry-run-v2",
+      "estimate": {
+        "estimated_initial_tokens": 6180542,
+        "estimated_maximum_tokens": 14353084,
+        "initial_calls": 996,
+        "maximum_calls": 1992,
+        "method": "ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; excludes CLI hidden context/reasoning and is not a bound",
+        "packets": 498
+      },
+      "manifest_sha256": "67dfc8380f82510e59b5138f24e9e6f4dc068855898846d5df9c0481ca57e6f5",
+      "run_sha256": "39f7d04a4c3ad540402c6c4caeedc0b39223f87eb8db8f6446abf6a53e297dd5",
+      "tokens_charged": 0
+    }
+  },
+  "graph_counts": {
+    "assertions": 498,
+    "canonical_nodes": 1672,
+    "reviews": 0,
+    "trusted_assertions": 0,
+    "units": 631
+  },
+  "profile_verified": true,
+  "scope_sha256": "bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf"
+}

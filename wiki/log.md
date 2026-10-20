@@ -298,3 +298,33 @@ errors are `PermissionError: [Errno 1] Operation not permitted` binding loopback
 no test assertion failed. [Full test output](../research/FP/units/P6n-graph-tests.txt).
 The test acceptance criterion remains blocked pending a loopback-capable runner.
 No P6n cloud request, extraction, production DuckDB, main-checkout write or commit.
+
+
+## 2026-10-20 — dev/P6o: offline semantic review and C078 harnesses
+
+Owner: coordinator / Gary. Added hashed original-text semantic review packets,
+blind Fable/Astra command adapters, fixed verdict/evidence schema, one
+reconciliation, unresolved rejection/0, durable call/token admission and explicit
+stop receipts. `reviews.json` uses the existing append-only graph writer shape.
+C078 proposals require accepted positive assertions and every required original
+for absence checks; final fixtures require 36 accepted dual judgments plus the
+unchanged source-label gate. Fake reviewers verify the protocol, not source
+truth or model identity.
+
+Real dry-run: 498 semantic packets, 996 initial / at most 1,992 reviewer CLI
+invocations, estimated 6,180,542 / 14,353,084 tokens (prompt UTF-8 bytes/4 plus
+1,000 output tokens per call; excludes hidden context/reasoning). Actual calls
+and tokens are zero. C078 writes 24 drafts and explicitly reports 12 missing
+supported cases; preserved omissions on every unit block every absence label.
+All 498 packet hashes reproduce despite fresh EvidenceReader read IDs. Scope
+and extraction profile are unchanged; graph remains 631 units / 1,672 nodes /
+498 assertions / 0 trusted / 0 reviews.
+
+Required suite: **63 passed / 236 deselected / 8 setup errors**, exit 1;
+all 19 new harness cases passed. Existing relay fixtures cannot bind loopback in
+this sandbox. No weakening/skipping or assertion failure. Actual source reviews,
+C078 labels and acceptance remain deferred; no model call, main-checkout write,
+production graph write or commit. [Handoff](../research/FP/units/P6o-run.md),
+[remaining work](../research/FP/units/P6o-left.md),
+[tests](../research/FP/units/P6o-graph-tests.txt),
+[dry-run hashes](../research/FP/units/P6o-dry-run.json).

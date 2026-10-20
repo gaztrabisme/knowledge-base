@@ -1,8 +1,34 @@
 # Active Work
 
-## FP P6n: attested v3 scope and extraction handoff
+## FP P6o: semantic review and C078 harnesses
 
-**Status (2026-10-20): offline freeze and command preparation complete; graph
+**Status (2026-10-20): implementation and real dry runs complete; full graph
+acceptance remains blocked.** The [run handoff](../research/FP/units/P6o-run.md)
+records exact future coordinator commands and the
+[remaining prerequisites](../research/FP/units/P6o-left.md). No model call, graph
+review application, main-checkout write or commit occurred in P6o.
+
+The built P6n graph has 631 units / 1,672 nodes / 498 assertions, with 0 trusted
+and 0 reviews. New harnesses prepare hashed full-original review packets for
+Fable 5.1 and Codex GPT-6 Astra, with one reconciliation and unresolved
+rejection/0. The semantic dry run wrote 498 packets: 996 initial / at most
+1,992 CLI invocations, estimated 6,180,542 / 14,353,084 tokens. These byte-based
+estimates exclude hidden context and reasoning; recorded actual calls/tokens
+are zero. Packet hash stability and the unchanged extraction profile passed.
+
+C078's dry run honestly reports 0 supported candidates and 12 provisional
+absence + 12 incomplete packets. All real units carry preserved source
+omissions, so no absence probe can pass the existing coverage contract; no final
+fixture was manufactured. A clean synthetic 36-case fixture passes the actual
+C078 gate with fake reviewer processes. Full graph suite: **63 passed, 236
+deselected, 8 setup errors** (loopback binding denied); all 19 new harness cases
+passed. [Test output](../research/FP/units/P6o-graph-tests.txt),
+[sanitized dry-run evidence](../research/FP/units/P6o-dry-run.json).
+Owner: coordinator / Gary. Changes remain uncommitted in `unit/fp-P6g`.
+
+## FP P6n: attested v3 scope and extraction handoff (historical)
+
+**Historical P6n status (2026-10-20): offline freeze and command preparation complete; graph
 suite blocked by sandbox loopback permission.** Coordinator approval on Gary's
 delegation is recorded for the new exact scope SHA-256
 `bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf` in
