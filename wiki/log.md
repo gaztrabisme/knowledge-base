@@ -1,5 +1,16 @@
 # Wiki Log
 
+## [2026-10-20] P6j | Offline single-request bound fails
+
+Pinned production `extract.execute`/M6C command, seven controls and 300-second
+timeout tested against a local fake Messages provider. Ten scenarios completed:
+normal success and oversized input each made two requests; post-header
+disconnect, malformed body, output-limit stop and thinking-only reply each made
+three. All serialized max_tokens values were at most 64,000. Actual Anthropic
+input-token counting remains unproved. No cloud model request was made; external
+proxy tunnels were refused. Graph tests: 24 passed. No production code/profile
+change or extraction; work left uncommitted. [Verdict and evidence](../research/FP/units/P6j-dispatch.md).
+
 ## [2026-10-01] run | Philosophy phase B: rest of the Falun Dafa archive (gate failed, not promoted)
 Goal file: [2026-09-30-philosophy-phase-b](goals/2026-09-30-philosophy-phase-b.md). Gate: [gate-philosophy-b.md](../data/bench/gate-philosophy-b.md) — DO NOT PROMOTE (b, c, f fail).
 

@@ -2,7 +2,8 @@
 
 ## FP P6i: bounded graph selection
 
-**Status (2026-10-19):** frozen, extraction pending the transport-bound record.
+**Status (2026-10-20):** frozen, extraction blocked by the failed
+[P6j offline transport-bound probe](../research/FP/units/P6j-dispatch.md).
 The 14 answer-benefit books / 48 sections map to 52 frozen parents; three
 figure-trial books add 579 parents. Total: 662,382 M3 source tokens and a
 6,141,862 provider-token cap. Both offline freezers exit 0; graph tests pass
@@ -10,7 +11,11 @@ figure-trial books add 579 parents. Total: 662,382 M3 source tokens and a
 Owner: coordinator / Gary. [Report](../research/FP/units/P6i-report.md),
 [frozen scope](../research/FP/units/P6-scope.md),
 [transport verification procedure](../research/FP/units/P6-transport-bound.md).
-Next: coordinator evidence, a new scope hash and Gary's approval before extraction.
+P6j observed two requests on normal success and three on multiple recovery/
+continuation paths despite the pinned seven controls. Actual Anthropic input
+token counting remains unproved. No cloud model request was made; graph tests
+still pass 24/24. Next: a separately versioned bounded transport/profile and
+verification, then a new scope hash and Gary's approval before extraction.
 
 ## Philosophy phase B: rest of the Falun Dafa archive
 **Status:** Built and gated 2026-10-01. **Not promoted:** the gate failed conditions (b), (c) and (f) ([gate report](../data/bench/gate-philosophy-b.md)). The decision is Gary's. Goal file: [2026-09-30-philosophy-phase-b](goals/2026-09-30-philosophy-phase-b.md).
