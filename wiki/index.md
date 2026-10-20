@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P6s repair and read-only resume](../research/FP/units/P6o-run.md) — one budgeted schema repair, rejected/0 continuation, exact applicability, and all five calls reused; 115 graph tests pass, eight relay setups blocked by sandbox loopback permissions.
 - [P6r merged review and spread selection](../research/FP/units/P6o-run.md) — exact two-scope binding, reproducible 60-packet dry run, zero model calls; 101 graph tests pass, eight relay setups blocked by sandbox loopback permissions.
 
 - [P6q per-unit v5 preparation](../research/FP/units/P6q-run.md) — same 188 units/cap, unit-bound reservations and continuation guard, approved C078 standing limits, local fake-provider evidence and delegated exact-hash approval.

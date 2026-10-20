@@ -15,7 +15,7 @@ from scripts.fp.graph_c078 import propose, run_fixtures
 from test_fp_graph_retry import retry_job
 
 
-def fake(tmp_path, name, mode='accepted', invalid=False, unknown=False):
+def fake(tmp_path, name, mode='accepted', invalid=False, unknown=False, invalid_packet=None, invalid_round=None):
     script = tmp_path / (name + '.py')
     script.write_text('''import json,sys
 p=json.load(sys.stdin)
@@ -23,14 +23,16 @@ packet=p['packet']
 verdict=MODE
 if MODE=='reconcile': verdict='rejected' if p['round']=='initial' else 'accepted'
 review=dict(packet_id=packet['packet_id'],packet_sha256=p['packet_sha256'],verdict=verdict,
- rationale='Checked the complete original text.',conditions='',negated=False,applicability='frozen scope only',
+ rationale='Checked the complete original text.',conditions='',negated=False,applicability=packet['originals'][0]['source_revision'],
  evidence=[dict(unit_id=u['unit_id'],content_sha256=u['content_sha256'],char_start=0,
  char_end=len(u['content']),quote=u['content'],assessment='checked') for u in packet['originals']])
-if INVALID: review['negated']='false'
+if INVALID and (INVALID not in ('once','schema-once') or 'validation_error' not in p) and (not BAD_PACKET or packet['packet_id']==BAD_PACKET) and (not BAD_ROUND or p['round']==BAD_ROUND):
+ if INVALID=='schema-once': review['negated']='false'
+ else: review['applicability']='unreviewed; source revision '+review['applicability']
 result=dict(review=review)
 if not UNKNOWN: result['usage']=dict(input_tokens=100,output_tokens=50)
 print(json.dumps(result))
-'''.replace('MODE', repr(mode)).replace('INVALID', repr(invalid)).replace('UNKNOWN', repr(unknown)))
+'''.replace('MODE', repr(mode)).replace('INVALID', repr(invalid)).replace('UNKNOWN', repr(unknown)).replace('BAD_PACKET', repr(invalid_packet)).replace('BAD_ROUND', repr(invalid_round)))
     return Reviewer(name, [sys.executable, str(script)])
 
 
@@ -89,14 +91,158 @@ def test_graph_review_budget_stop_keeps_partial_untrusted(tmp_path,kwargs):
     assert result['pending_packets']
 
 
-@pytest.mark.parametrize('invalid,unknown,state', [(True,False,'invalid-review-stop'),(False,True,'usage-stop')])
-def test_graph_review_schema_invalid_and_unknown_usage_stop(tmp_path,invalid,unknown,state):
+def test_graph_review_unknown_usage_stops_without_repair(tmp_path):
     out=tmp_path/'out'
-    result=run_review(packets(tmp_path),out,[fake(tmp_path,'Fable',invalid=invalid,unknown=unknown),fake(tmp_path,'Astra')])
-    assert result['state'] == state and len(result['calls']) == 1
+    result=run_review(packets(tmp_path),out,[fake(tmp_path,'Fable',invalid=True,unknown=True),fake(tmp_path,'Astra')])
+    assert result['state'] == 'usage-stop' and len(result['calls']) == 1
     assert json.loads((out/'reviews.json').read_text()) == []
     assert (out/result['calls'][0]['stdout_file']).is_file()
-    if unknown: assert result['calls'][0]['tokens_charged'] == result['call_token_reserve']
+    assert result['calls'][0]['tokens_charged'] == result['call_token_reserve']
+
+
+@pytest.mark.parametrize('invalid', ['once','schema-once'])
+def test_graph_review_invalid_then_valid_one_blind_repair(tmp_path,invalid):
+    ps=packets(tmp_path)
+    out=tmp_path/'out'
+    result=run_review(ps,out,[fake(tmp_path,'Fable',invalid=invalid),fake(tmp_path,'Astra')])
+    assert result['state']=='complete' and len(result['calls'])==3
+    assert result['tokens_charged']==450
+    assert result['decisions'][0]['verdict']=='accepted'
+    first,repair,peer=result['calls']
+    assert first['status']=='invalid-review' and repair['repair_of']==first['ordinal']
+    assert repair['reviewer']==first['reviewer']
+    original=json.loads((out/first['prompt_file']).read_text())
+    fixed=json.loads((out/repair['prompt_file']).read_text())
+    assert fixed.pop('validation_error')==first['error']
+    assert fixed==original and 'prior_reviews' not in fixed
+    assert json.loads((out/peer['prompt_file']).read_text())==original
+    assert all((out/c['stdout_file']).is_file() for c in result['calls'])
+
+
+def test_graph_review_invalid_reconciliation_repairs_once_then_continues(tmp_path):
+    ps=packets(tmp_path,2)
+    out=tmp_path/'out'
+    result=run_review(ps,out,[fake(tmp_path,'Fable'),fake(tmp_path,'Astra','reconcile',invalid=True,
+                      invalid_packet=ps[0]['packet_id'],invalid_round='reconciliation')])
+    assert result['state']=='complete' and len(result['calls'])==9
+    assert result['decisions'][0]['status']=='invalid-review'
+    assert result['decisions'][1]['verdict']=='accepted'
+    first,repair=result['calls'][3:5]
+    assert first['round']=='reconciliation' and repair['repair_of']==first['ordinal']
+    original=json.loads((out/first['prompt_file']).read_text())
+    repaired=json.loads((out/repair['prompt_file']).read_text())
+    assert repaired.pop('validation_error')==first['error'] and repaired==original
+
+
+def test_graph_review_transport_failure_stops_without_repair(tmp_path):
+    reviewers=[Reviewer('Fable',[sys.executable,'-c','import sys;sys.exit(7)']),fake(tmp_path,'Astra')]
+    result=run_review(packets(tmp_path),tmp_path/'out',reviewers)
+    assert result['state']=='reviewer-error-stop' and len(result['calls'])==1
+    assert result['decisions']==[]
+    assert result['calls'][0]['tokens_charged']==result['call_token_reserve']
+
+
+def test_graph_review_invalid_twice_rejects_and_continues(tmp_path):
+    ps=packets(tmp_path,2)
+    out=tmp_path/'out'
+    result=run_review(ps,out,[fake(tmp_path,'Fable',invalid=True,invalid_packet=ps[0]['packet_id']),fake(tmp_path,'Astra')])
+    assert result['state']=='complete' and len(result['calls'])==4
+    bad,good=result['decisions']
+    assert bad['status']=='invalid-review' and bad['verdict']=='rejected'
+    assert bad['invalid_calls']==[1,2] and good['verdict']=='accepted'
+    assert result['pending_packets']==[] and result['tokens_charged']==600
+    rows=json.loads((out/'reviews.json').read_text())
+    assert [r['verdict'] for r in rows]==['rejected','accepted']
+    path=tmp_path/'applied'; path.mkdir()
+    store,reader=setup_store(path,2)
+    try:
+        for i in range(2): store.ingest(f'u{i}',extraction(i),reader)
+        for row in rows: store.review(**row)
+        assert store.rows('SELECT id FROM trusted_assertions')==[{'id':good['packet_id']}]
+    finally: store.db.close()
+    assert all((out/c['stdout_file']).is_file() for c in result['calls'])
+
+
+@pytest.mark.parametrize('kwargs,expected_calls', [(dict(max_calls=1),1),
+    (dict(max_tokens=1000,call_token_reserve=1000),1),(dict(max_calls=2),2)])
+def test_graph_review_repair_obeys_budget_and_leaves_undecided(tmp_path,kwargs,expected_calls):
+    out=tmp_path/'out'
+    result=run_review(packets(tmp_path),out,[fake(tmp_path,'Fable',invalid='once'),fake(tmp_path,'Astra')],**kwargs)
+    assert result['state']=='budget-stop' and len(result['calls'])==expected_calls
+    assert result['decisions']==[] and result['pending_packets']
+    assert json.loads((out/'reviews.json').read_text())==[]
+
+
+def test_graph_review_resume_skips_decided_and_preserves_previous_run(tmp_path):
+    ps=packets(tmp_path,2)
+    reviewers=[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')]
+    previous=tmp_path/'previous'
+    old=run_review(ps,previous,reviewers,max_calls=2)
+    assert len(old['decisions'])==1 and old['state']=='budget-stop'
+    before={str(p.relative_to(previous)):p.read_bytes() for p in previous.rglob('*') if p.is_file()}
+    out=tmp_path/'resumed'
+    result=run_review(ps,out,reviewers,resume_from=previous)
+    assert result['state']=='complete' and len(result['calls'])==4
+    assert len(result['decisions'])==2 and result['decisions'][0]==old['decisions'][0]
+    assert {c['packet_id'] for c in result['calls'][2:]}=={ps[1]['packet_id']}
+    assert result['tokens_charged']==600 and result['resume']['calls_carried']==2
+    assert len(json.loads((out/'reviews.json').read_text()))==2
+    assert result['resume']['skipped_packets']==[ps[0]['packet_id']]
+    assert before=={str(p.relative_to(previous)):p.read_bytes() for p in previous.rglob('*') if p.is_file()}
+    # A chain of new directories also skips all inherited decisions.
+    complete=run_review(ps,tmp_path/'again',reviewers,resume_from=out)
+    assert complete['state']=='complete' and len(complete['calls'])==4
+    assert complete['decisions']==result['decisions']
+
+
+def test_graph_review_resume_refuses_changed_decided_packet(tmp_path):
+    ps=packets(tmp_path)
+    reviewers=[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')]
+    previous=tmp_path/'previous'
+    run_review(ps,previous,reviewers)
+    changed=copy.deepcopy(ps); changed[0]['originals'][0]['content']+='changed'
+    with pytest.raises(ValueError,match='resume.*packet'):
+        run_review(changed,tmp_path/'changed',reviewers,resume_from=previous)
+    assert not (tmp_path/'changed').exists()
+
+
+def test_graph_review_resume_reuses_fifth_invalid_answer_and_preserves_budget(tmp_path):
+    ps=packets(tmp_path,2)
+    reviewers=[fake(tmp_path,'Fable',invalid='once',invalid_packet=ps[1]['packet_id']),fake(tmp_path,'Astra','rejected')]
+    previous=tmp_path/'previous'
+    old=run_review(ps,previous,reviewers,max_calls=5)
+    assert len(old['calls'])==5 and len(old['decisions'])==1
+    assert old['calls'][-1]['status']=='invalid-review'
+    # Legacy runs stopped immediately on this fifth call rather than trying repair admission.
+    old['state']='invalid-review-stop'
+    (previous/'run.json').write_text(json.dumps(old))
+    before={str(p.relative_to(previous)):p.read_bytes() for p in previous.rglob('*') if p.is_file()}
+    stopped=run_review(ps,tmp_path/'stopped',reviewers,resume_from=previous,max_calls=5)
+    assert stopped['state']=='budget-stop' and len(stopped['calls'])==5
+    out=tmp_path/'resumed'
+    result=run_review(ps,out,reviewers,resume_from=previous,max_calls=10)
+    assert result['state']=='complete' and len(result['calls'])==10
+    assert len(result['decisions'])==2 and result['tokens_charged']==1500
+    assert result['calls'][5]['repair_of']==5
+    assert len(json.loads((out/'disagreements.json').read_text()))==2
+    repair=json.loads((out/result['calls'][5]['prompt_file']).read_text())
+    assert repair.pop('validation_error')==old['calls'][4]['error']
+    assert repair==json.loads((previous/old['calls'][4]['prompt_file']).read_text())
+    assert before=={str(p.relative_to(previous)):p.read_bytes() for p in previous.rglob('*') if p.is_file()}
+
+
+@pytest.mark.parametrize('unknown', [False,True])
+def test_graph_review_resume_refuses_uncertain_call(tmp_path,unknown):
+    ps=packets(tmp_path)
+    reviewers=[fake(tmp_path,'Fable',unknown=unknown),fake(tmp_path,'Astra')]
+    previous=tmp_path/'previous'
+    old=run_review(ps,previous,reviewers,max_calls=1)
+    if not unknown:
+        old['calls'][0]['status']='reserved'
+        (previous/'run.json').write_text(json.dumps(old))
+    with pytest.raises(ValueError,match='unknown usage|uncertain'):
+        run_review(ps,tmp_path/'resumed',reviewers,resume_from=previous)
+    assert not (tmp_path/'resumed').exists()
 
 
 def test_graph_review_dry_run_never_launches(tmp_path,monkeypatch):
@@ -106,7 +252,7 @@ def test_graph_review_dry_run_never_launches(tmp_path,monkeypatch):
     out=tmp_path/'out'
     result=run_review(ps,out,[Reviewer('Fable',['missing-claude']),Reviewer('Astra',['missing-codex'])],dry_run=True)
     assert result['state']=='dry-run' and not result['calls']
-    assert result['estimate']['initial_calls']==4 and result['estimate']['maximum_calls']==8
+    assert result['estimate']['initial_calls']==4 and result['estimate']['maximum_calls']==16
     assert len(list((out/'packets').glob('*.json')))==2
     assert len(json.loads((out/'commands.json').read_text()))==4
 
@@ -182,6 +328,21 @@ def test_graph_c078_rejected_label_never_published(tmp_path):
     finally: store.db.close()
 
 
+def test_graph_c078_invalid_review_rejects_label_and_continues(tmp_path):
+    store,reader,scope=fixture_graph(tmp_path)
+    try:
+        proposal,ps=propose(store,reader,scope,'a'*64)
+        out=tmp_path/'out'
+        result=run_fixtures(proposal,ps,out,[fake(tmp_path,'Fable',invalid=True,invalid_packet=ps[0]['packet_id']),
+                            fake(tmp_path,'Astra')],store,reader,'a'*64,max_calls=144)
+        assert result['state']=='labels-rejected' and not (out/'fixtures.json').exists()
+        assert len(result['decisions'])==36 and not result['pending_packets']
+        assert result['decisions'][0]['status']=='invalid-review'
+        assert result['decisions'][0]['verdict']=='rejected'
+        assert all(d['verdict']=='accepted' for d in result['decisions'][1:])
+    finally: store.db.close()
+
+
 def test_graph_review_cli_envelopes_and_cache_accounting(tmp_path):
     from scripts.fp.graph_review import decode_output, token_usage, prompt
     packet=packets(tmp_path)[0]
@@ -200,6 +361,13 @@ def test_graph_review_cli_envelopes_and_cache_accounting(tmp_path):
         dict(type='turn.completed',usage=dict(input_tokens=100,cached_input_tokens=30,output_tokens=20))])
     v,u=decode_output(codex,'codex')
     assert v==verdict and token_usage(u,'codex')==120
+    # Broken verdict JSON inside a valid usage envelope is repairable too.
+    v,u=decode_output(json.dumps(dict(result='{broken',usage=dict(input_tokens=1,output_tokens=2))),'claude')
+    assert v=='{broken' and token_usage(u,'claude')==3
+    bad_codex='\n'.join(json.dumps(e) for e in [dict(type='item.completed',item=dict(type='agent_message',text='{broken')),
+        dict(type='turn.completed',usage=dict(input_tokens=1,output_tokens=2))])
+    v,u=decode_output(bad_codex,'codex')
+    assert v=='{broken' and token_usage(u,'codex')==3
     with pytest.raises(ValueError): token_usage(dict(input_tokens=True,output_tokens=0),'custom')
 
 
@@ -227,7 +395,7 @@ def test_graph_review_checks_evidence_and_accepted_annotation_agreement(tmp_path
     p=packets(tmp_path)[0]
     ev=p['originals'][0]
     value=dict(packet_id=p['packet_id'],packet_sha256=digest(encoded(p)),
-        verdict='accepted',rationale='Read original',conditions='',negated=False,applicability='v1',
+        verdict='accepted',rationale='Read original',conditions='',negated=False,applicability=ev['source_revision'],
         evidence=[dict(unit_id=ev['unit_id'],content_sha256=ev['content_sha256'],char_start=0,char_end=1,
                        quote=ev['content'][:1],assessment='checked')])
     assert validate_review(value,p)==value
@@ -237,6 +405,24 @@ def test_graph_review_checks_evidence_and_accepted_annotation_agreement(tmp_path
     with pytest.raises(ValueError,match='exactly'): validate_review(other,p)
     other=copy.deepcopy(value); other['packet_sha256']='0'*64
     with pytest.raises(ValueError,match='binding'): validate_review(other,p)
+
+
+def test_graph_review_applicability_only_exact_revision_or_original_qualifier(tmp_path):
+    from scripts.fp.graph_review import prompt,validate_review
+    p=packets(tmp_path)[0]; ev=p['originals'][0]
+    value=dict(packet_id=p['packet_id'],packet_sha256=digest(encoded(p)),verdict='rejected',
+        rationale='Read original',conditions='',negated=False,applicability=ev['source_revision'],
+        evidence=[dict(unit_id=ev['unit_id'],content_sha256=ev['content_sha256'],char_start=0,char_end=1,
+                       quote=ev['content'][:1],assessment='checked')])
+    assert validate_review(value,p)==value
+    value['applicability']=ev['content']
+    assert validate_review(value,p)==value  # Exact text provenance; narrower meaning is the reviewers' job.
+    for invalid in ('unreviewed; source revision '+ev['source_revision'],ev['source_revision']+' (only)', 'invented scope'):
+        value['applicability']=invalid
+        with pytest.raises(ValueError,match='applicability'): validate_review(value,p)
+    message=prompt(p)
+    assert message['applicability_source_revisions']==[ev['source_revision']]
+    assert 'prefixes' in message['instructions'].lower()
 
 
 def test_graph_c078_pending_assertions_are_not_positive_candidates(tmp_path):

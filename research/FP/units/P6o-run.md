@@ -1,5 +1,121 @@
 # P6o — semantic review and C078 harness handoff
 
+## P6s update — bounded schema repair and read-only resume (2026-10-21)
+
+Owner: coordinator / Gary. Worktree: `unit/fp-P6g`. **No model call was made
+in P6s. Changes remain uncommitted; the main checkout was not written.**
+This section supersedes the historical stop-on-invalid and no-resume behavior
+below. Independent model code review remains **DEFERRED** under the explicit
+no-model-call constraint; fake reviewers and coordinator inspection do not
+satisfy that judgment gate.
+
+The preserved `data/fp/graph/P6r/review-spread-60-live` has five calls charged
+at **121,705 tokens**, one rejected decision after unreconciled disagreement,
+and 59 pending packets. Its fifth call is marked `invalid-review` with
+`review evidence does not reopen exactly`; the answer also prefixes its
+applicability with `unreviewed; source revision `. The old validator did not
+enforce applicability provenance. The exact-evidence failure was independently
+reproduced by validating that saved answer against its saved packet. Before
+implementation the existing fake-schema regression reproduced the old immediate
+`invalid-review-stop`; new regressions failed on missing repair/resume behavior
+and acceptance of prefixed applicability.
+
+Key decisions:
+
+- Grounding: repository-wide KB/wiki search for semantic review, invalid-review,
+  C078 and resume found `knowledge_base/graph/OPERATIONS.md`, the P6o/P6r records,
+  and the actual runner/writer contracts. General-book cite: null for this local
+  protocol. Pattern: intrinsic-artifact gate, implemented coordinator-direct;
+  an agent chain would violate this unit's no-model-call instruction.
+- A schema/evidence-invalid answer with known usage gets **exactly one repair**
+  by the same reviewer. The repair prompt is the exact original prompt plus
+  `validation_error`, without new peer information. Initial repairs stay blind;
+  reconciliation repairs retain only the two initial verdicts already present
+  in their original reconciliation prompt. Each repair consumes one call and
+  its reported tokens under the same reservation/admission rules.
+- Two invalid answers finalize that packet with `status: invalid-review`,
+  `verdict: rejected`, and rejected/0 rationale; both raw answers, hashes, usage,
+  validation errors and call ordinals remain recorded. Assertion review rows use
+  valid rejection metadata rather than malformed reviewer fields. The next
+  packet proceeds. C078 rejects this label and cannot publish fixtures.
+- Applicability must equal a packet original's exact `source_revision`, or be
+  an exact qualifier copied from its text. Instructions explicitly list both
+  forms and examples and prohibit prefixes/commentary. Validation checks exact
+  text provenance; whether a quoted qualifier is semantically narrower remains
+  a reviewer judgment.
+- Recovery invariant: a fresh `--output` is mandatory. `--resume-from` reads
+  decisions, assertion rows, disputes and known call receipts without writing
+  the previous run. Packet bindings, reviewer identity/command, raw hashes and
+  usage accounting must match. Decided packets are skipped; known answers for
+  an unfinished packet are reused, including call five as the input to its one
+  repair. Prior calls/tokens carry forward, so resume cannot reset the budget.
+  Reservations, unknown usage and failed/uncertain transport are refused rather
+  than repeated. Proofs: `test_graph_review_resume_skips_decided_and_preserves_previous_run`,
+  `test_graph_review_resume_reuses_fifth_invalid_answer_and_preserves_budget`,
+  and `test_graph_review_resume_refuses_uncertain_call`.
+- External-effect durability and measurement invariant: every new launch still
+  has a durable call/token reservation before subprocess execution. Tests
+  `test_graph_review_zero_budget_and_durable_admission`,
+  `test_graph_review_repair_obeys_budget_and_leaves_undecided`, and
+  `test_graph_review_transport_failure_stops_without_repair` verify that
+  interrupted, exhausted or uncertain calls cannot finalize a packet.
+
+Resume command, **prepared only; not executed live** (this makes model calls):
+
+```sh
+UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run python -B scripts/fp/graph_review.py \
+  --database data/fp/graph/P6q-v5/graph.duckdb \
+  --scope research/FP/units/P6-scope-v3-attested.md \
+  --approved-scope bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf \
+  --scope research/FP/units/P6q-scope-v5.md \
+  --approved-scope fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed \
+  --catalog /Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite \
+  --select 60 --strategy spread --seed 0 \
+  --resume-from data/fp/graph/P6r/review-spread-60-live \
+  --output data/fp/graph/P6s/review-spread-60-resume \
+  --max-calls 240 --max-tokens 1700000 --call-token-reserve 64000 --timeout 600
+```
+
+The ceilings include the five historical calls and 121,705 tokens: admission
+leaves at most **235 new calls / 1,578,295 accounted tokens**. Do not subtract
+that spending again in the command. Packet two starts with a repair, not a
+repeat of call five. Keep previous run directories: carried raw file references
+and inherited decision evidence still point into them.
+
+The exact CLI above was executed **offline only**, adding `--dry-run` and
+using `--output /private/tmp/P6s-resume-dry-run`. It exited 0 with `dry-run`,
+one skipped decision, five carried calls, 121,705 carried tokens and 59 pending
+packets; **zero new reviewer subprocesses**. All 60 packet IDs/hashes matched
+the live run. Fresh-run worst-case estimates now allow eight calls per packet
+(two initial plus two reconciliation answers, each with one repair); the
+59-packet estimate is **118 initial / 472 maximum calls**, approximately
+**609,782 / 2,970,128 tokens**. These are byte-based scenarios, not bounds;
+the configured 240-call / 1.7M-token ceiling still stops the run if reached.
+
+Validation command:
+
+```sh
+UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run pytest -q tests -k graph
+```
+
+Final result: **115 passed / 236 deselected / 8 setup errors**, exit **1**,
+in **124.68 seconds** (5 deprecation warnings). All **49 review-harness cases
+passed**, including both schema/applicability repairs, twice-invalid rejection
+with continued trust/C078 checks, reconciliation repair, budgets, unknown usage,
+transport failure, immutable resume chains and reuse of the fifth answer.
+The eight unchanged relay fixtures fail before test execution when
+`ThreadingHTTPServer(('127.0.0.1', 0), Handler)` raises
+`PermissionError: [Errno 1] Operation not permitted`. No tests were weakened,
+skipped or replaced. **The requested all-green graph gate remains blocked by
+the execution sandbox**; rerun that exact command in a loopback-capable
+environment. This session cannot request a sandbox override. Sanitized result:
+[P6s-graph-tests.txt](P6s-graph-tests.txt). `git diff --check` passes.
+
+A final current-code dry run loaded all 60 real saved packets with
+`subprocess.run` patched to raise if reached: one decision skipped, all five
+calls / 121,705 tokens carried, 59 pending. SHA-256 of every previous-run file
+matched before/after. The previous run and graph remain unmodified.
+
 ## P6r update — merged graph and bounded spread selection (2026-10-20)
 
 Owner: coordinator / Gary. Worktree: `unit/fp-P6g`, base commit `df48733`.

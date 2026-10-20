@@ -1,0 +1,23 @@
+P6s validation — 2026-10-21
+Worktree: unit/fp-P6g
+No model calls. Changes uncommitted. Main checkout untouched.
+
+Command:
+UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run pytest -q tests -k graph
+
+Final pytest summary:
+115 passed, 236 deselected, 5 warnings, 8 errors in 124.68s (0:02:04)
+Exit: 1
+
+All 49 tests in tests/test_fp_graph_review.py passed.
+The 8 errors are setup failures in unchanged tests/test_fp_graph_relay.py:
+ThreadingHTTPServer(('127.0.0.1', 0), Handler) -> socket.bind
+PermissionError: [Errno 1] Operation not permitted
+No tests were skipped, replaced or weakened. Full green acceptance is blocked
+by the sandbox's loopback-binding restriction, also recorded in P6o/P6r.
+
+Current-code real-receipt dry run (reviewer subprocess forbidden):
+60 packet bindings match; 1 decision skipped; 5 calls / 121705 tokens carried;
+59 pending; no new reviewer subprocess; every prior-run file hash unchanged.
+
+git diff --check: passed.

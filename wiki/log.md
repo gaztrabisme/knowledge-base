@@ -432,3 +432,31 @@ written; changes remain uncommitted in unit/fp-P6g.
 [Handoff and exact commands](../research/FP/units/P6o-run.md),
 [dry-run checks](../research/FP/units/P6r-dry-run.json),
 [test output](../research/FP/units/P6r-graph-tests.txt).
+
+## 2026-10-21 — dev/P6s: bounded review repair and immutable resume
+
+Owner: coordinator / Gary. Schema/evidence-invalid answers now receive exactly
+one budgeted repair from the same reviewer using the original prompt plus its
+validation error. A second invalid answer records invalid-review/rejected/0 and
+continues, granting no trust or C078 label. Applicability instructions list exact
+source revisions and verbatim original qualifiers; validation rejects invented
+prefixes/commentary. Unknown usage, failed transport and exhausted budgets still
+stop without finalizing an unfinished packet.
+
+Fresh-directory resume reads prior decisions and known call receipts without
+altering source artifacts. It skips decided packets, reuses pending known
+answers, carries all spending, and refuses uncertain effects. The real offline
+check retained all five historical calls / 121,705 tokens, skipped one decision,
+left 59 pending, and preserved every prior-run file hash. Call six is the repair
+of call five. The exact live resume command is prepared in the handoff only.
+
+Final required suite: **115 passed / 236 deselected / 8 setup errors**, exit 1,
+124.68 seconds; all 49 review-harness tests passed. The eight unchanged relay
+setups fail at loopback socket binding with `PermissionError: [Errno 1]
+Operation not permitted`, matching P6o/P6r. No tests weakened or skipped;
+all-green acceptance remains blocked by this sandbox. `git diff --check` passed.
+Independent model review deferred under the no-model constraint. No model call,
+graph/main-checkout write or commit. Changes remain in `unit/fp-P6g`.
+
+[Handoff, decisions and resume command](../research/FP/units/P6o-run.md),
+[sanitized test result](../research/FP/units/P6s-graph-tests.txt).

@@ -1,5 +1,28 @@
 # Active Work
 
+## FP P6s: one invalid reviewer answer cannot end the review
+
+**Status (2026-10-21): implemented; offline resume verified; full graph gate
+blocked by sandbox loopback binding.** [Handoff](../research/FP/units/P6o-run.md).
+Owner: coordinator / Gary. Every schema/evidence-invalid answer with known
+usage gets one budgeted repair by the same reviewer. A second invalid answer
+records rejected/0 with `status: invalid-review` and continues; it cannot grant
+trust or pass C078. Applicability instructions and validation require the exact
+source revision or a verbatim original qualifier.
+
+`--resume-from` uses a fresh output directory, skips decided packets and reuses
+known pending answers without altering the source run. Calls and tokens carry
+forward; uncertain transport/usage/reservations remain blocked. The real offline
+check retained all five calls / 121,705 tokens, skipped one decision, preserved
+all previous file hashes, and left 59 packets pending. Call six will repair call
+five; the handoff records the exact prepared live resume command. **No model
+call was made.** Changes remain uncommitted in `unit/fp-P6g`; main untouched.
+Independent model review remains deferred under the no-model instruction.
+Final graph suite: **115 passed / 236 deselected / 8 setup errors**, exit 1;
+all 49 review-harness cases pass. The eight unchanged relay fixtures cannot
+bind loopback (`PermissionError: [Errno 1] Operation not permitted`). No tests
+were skipped or weakened; rerun in a loopback-capable environment for acceptance.
+
 ## FP P6r: merged review binding and spread selection
 
 **Status (2026-10-20): implemented; dry runs verified; full graph test gate
