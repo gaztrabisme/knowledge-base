@@ -18,6 +18,7 @@ from check_baseline import (check, validate_release_pins, verify_bppc_target,
 from capture_baseline import capture_source
 from baseline_runtime import verify_runtime
 from serving_amendment import approval_binding
+from reranker_amendment import verify_reranker_amendment
 
 
 class BaselineFailureTests(unittest.TestCase):
@@ -813,6 +814,95 @@ class BppcAmendmentTests(unittest.TestCase):
         self.assertIn('Mac machine amendment approved by coordinator', output.getvalue())
         self.assertIn('bppc machine amendment approved by Gary on 2026-10-15', output.getvalue())
         self.assertIn('PASS: FP P1 mechanical baseline gate', output.getvalue())
+
+
+class RerankerAmendmentTests(unittest.TestCase):
+    def setUp(self):
+        self.record = load(BASE / 'reranker-device-amendment-2026-10-21.json')
+
+    def verify(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            verify_reranker_amendment(self.record)
+
+    def rebind(self):
+        self.record['approval_binding_sha256'] = approval_binding(self.record)
+
+    def test_exact_two_file_amendment_passes_without_mutating_frozen_inputs(self):
+        record = copy.deepcopy(self.record)
+        baseline = fingerprint(BASE / 'baseline.json')
+        self.verify()
+        self.assertEqual(self.record, record)
+        self.assertEqual(fingerprint(BASE / 'baseline.json'), baseline)
+
+    def test_wrong_approver_date_schema_or_binding_fails(self):
+        original = copy.deepcopy(self.record)
+        for field, value in [('approved_by', 'Gary'), ('approved_at', '2026-10-22'),
+                             ('schema_version', 'unknown'), ('approval_binding_sha256', '0' * 64)]:
+            with self.subTest(field=field):
+                self.record = {**copy.deepcopy(original), field: value}
+                if field != 'approval_binding_sha256':
+                    self.rebind()
+                with self.assertRaisesRegex(ValueError, 'reranker amendment'):
+                    self.verify()
+
+    def test_rebound_extra_missing_reordered_or_foreign_file_scope_fails(self):
+        original = copy.deepcopy(self.record['files'])
+        for files in [original[:1], original[::-1], original + [original[0]],
+                      [dict(original[0], location={'backend': 'repo', 'path': 'knowledge_base/index.py'}), original[1]]]:
+            with self.subTest(files=files):
+                self.record['files'] = files
+                self.rebind()
+                with self.assertRaisesRegex(ValueError, 'file scope'):
+                    self.verify()
+
+    def test_rebound_changed_policy_does_not_authorize_candidate_or_embedding_change(self):
+        original = copy.deepcopy(self.record['changes'])
+        for field, value in [('candidates', 20), ('reranker_model', 'other'),
+                             ('embedding_device', 'mps'), ('override', 'KB_DEVICE')]:
+            with self.subTest(field=field):
+                self.record['changes'] = {**original, field: value}
+                self.rebind()
+                with self.assertRaisesRegex(ValueError, 'change scope'):
+                    self.verify()
+
+    def test_rebound_before_after_hash_and_source_revision_tampering_fails(self):
+        original = copy.deepcopy(self.record)
+        for section in ['before', 'after', 'revision', 'backend']:
+            with self.subTest(section=section):
+                self.record = copy.deepcopy(original)
+                if section == 'revision':
+                    self.record['source_revision'] = 'f' * 40
+                elif section == 'backend':
+                    self.record['files'][0]['location']['backend'] = 'main-checkout'
+                else:
+                    self.record['files'][0][section]['sha256'] = 'f' * 64
+                self.rebind()
+                with self.assertRaisesRegex(ValueError, 'reranker amendment'):
+                    self.verify()
+
+    def test_rebound_changed_frozen_baseline_binding_fails(self):
+        self.record['baseline']['sha256'] = '0' * 64
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, 'amendment frozen baseline'):
+            self.verify()
+
+    def test_working_tree_edit_to_either_approved_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for item in self.record['files']:
+                name = item['location']['path']
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((BASE.parents[1] / name).read_bytes())
+            with patch('reranker_amendment.ROOT', root):
+                self.verify()
+                for item in self.record['files']:
+                    path = root / item['location']['path']
+                    saved = path.read_bytes()
+                    path.write_bytes(saved + b'\n# unapproved change\n')
+                    with self.assertRaisesRegex(ValueError, 'approved knowledge_base/'):
+                        self.verify()
+                    path.write_bytes(saved)
 
 
 if __name__ == '__main__':
