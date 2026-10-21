@@ -78,4 +78,6 @@ if args.mode == 'missing-usage':
     usage = None
 if args.mode == 'overspend':
     usage = dict(input_tokens=10**9, output_tokens=1)
+if args.mode == 'overrun':
+    usage = dict(input_tokens=30_000, output_tokens=100_000)
 print(json.dumps(dict(review=review, usage=usage)))

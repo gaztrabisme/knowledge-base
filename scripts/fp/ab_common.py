@@ -10,6 +10,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import tempfile
@@ -20,6 +21,10 @@ ASSETS = HOME / 'ab2'
 FABLE = 'claude -p --model claude-fable-5-1 --tools ""'
 ASTRA = 'codex exec -m gpt-6-astra -c model_reasoning_effort=xhigh -s read-only'
 CLASSES = ('lookup', 'relational', 'coverage', 'gap_review')
+# AB4 author <= 64,183; tasks <= 124,597. Astra tool-using graph-label
+# review (P5F/astra-label-raw.txt): 2,678,428 input + 16,019 output.
+# Cached input is already included; never subtract it from the charged total.
+ROLE_TOKEN_RESERVES = dict(author=120_000, reconcile=120_000, tasks=200_000, check=3_000_000)
 
 
 def validator():
@@ -145,14 +150,19 @@ def token_usage(usage, protocol):
 class Runner:
     def __init__(self, output, *, max_calls=100, max_tokens=4_000_000,
                  max_prompt_bytes=180_000, timeout=1800, call_token_reserve=120_000,
+                 author_token_reserve=120_000, task_token_reserve=200_000, check_token_reserve=3_000_000,
                  prior_tokens_charged=0):
         require(all(type(n) is int and n >= 0 for n in (max_calls, max_tokens, prior_tokens_charged))
                 and type(max_prompt_bytes) is int and max_prompt_bytes > 0
                 and type(call_token_reserve) is int and call_token_reserve > 0
+                and all(type(n) is int and n > 0 for n in
+                        (author_token_reserve, task_token_reserve, check_token_reserve))
                 and math.isfinite(timeout) and timeout > 0, 'invalid runner limits')
         self.output = Path(output)
         self.limits = dict(max_calls=max_calls, max_tokens=max_tokens, max_prompt_bytes=max_prompt_bytes,
-                           timeout=timeout, call_token_reserve=call_token_reserve)
+                           timeout=timeout, call_token_reserve=call_token_reserve,
+                           role_token_reserves=dict(author=author_token_reserve, reconcile=author_token_reserve,
+                                                    tasks=task_token_reserve, check=check_token_reserve))
         self.report = dict(state='running', calls=[], tokens_charged=prior_tokens_charged,
                            prior_tokens_charged=prior_tokens_charged, limits=self.limits)
         self.save()
@@ -160,11 +170,15 @@ class Runner:
     def save(self):
         write(self.output / 'run.json', self.report)
 
+    def reservation(self, message):
+        return max(self.limits['call_token_reserve'], self.limits['role_token_reserves'][message['role']],
+                   math.ceil(len(encoded(message).encode()) / 2) + 12_000 + 64_000)
+
     def invoke(self, message, command, protocol, contract, validate, repair_of=None):
         if self.report['state'] != 'running':
             return None  # Preserve the first stop cause, even if a caller asks again.
         raw = encoded(message)
-        reserve = max(self.limits['call_token_reserve'], math.ceil(len(raw.encode()) / 2) + 12_000 + 64_000)
+        reserve = self.reservation(message)
         if len(raw.encode()) > self.limits['max_prompt_bytes']:
             self.report['state'] = 'prompt-size-stop'
         elif len(self.report['calls']) >= self.limits['max_calls'] or self.report['tokens_charged'] + reserve > self.limits['max_tokens']:
@@ -198,16 +212,17 @@ class Runner:
             charged = token_usage(usage, protocol)
             call['tokens_charged'] = charged
             self.report['tokens_charged'] += charged - reserve
-            overrun = charged > reserve
-            if overrun:
-                self.report['state'] = 'reservation-exceeded'
+            call['reservation_overrun_tokens'] = max(0, charged - reserve)
+            call['reservation_overrun'] = charged > reserve
+            if self.report['tokens_charged'] > self.limits['max_tokens']:
+                self.report['state'] = 'token-cap-exceeded'
             try:
                 check_schema(value, contract)
                 validate(value)
             except (ValueError, KeyError, TypeError, IndexError) as exc:
                 call.update(status='invalid-output', error=str(exc))
                 return None
-            call['status'] = 'reservation-exceeded' if overrun else 'returned'
+            call['status'] = 'returned'
             write(base / 'review.json', value)
             return value
         except subprocess.TimeoutExpired:
@@ -244,14 +259,19 @@ def add_runner_args(parser):
     parser.add_argument('--max-prompt-bytes', type=int, default=180_000)
     parser.add_argument('--timeout', type=float, default=1800)
     parser.add_argument('--call-token-reserve', type=int, default=120_000,
-                        help='total per-call floor; also reserves prompt/CLI overhead + 64000 output tokens')
+                        help='common reservation floor; role floors and prompt/CLI headroom also apply')
+    parser.add_argument('--author-token-reserve', type=int, default=120_000)
+    parser.add_argument('--task-token-reserve', type=int, default=200_000)
+    parser.add_argument('--check-token-reserve', type=int, default=3_000_000,
+                        help='Astra floor from observed AB1/graph total usage, including cached input')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--execute', action='store_true', help='permit subprocess calls (never used by dry run)')
     mode.add_argument('--dry-run', action='store_true', help='default; write packets only')
 
 
 def runner_options(args):
-    return {k: getattr(args, k) for k in ('max_calls', 'max_tokens', 'max_prompt_bytes', 'timeout', 'call_token_reserve')}
+    return {k: getattr(args, k) for k in ('max_calls', 'max_tokens', 'max_prompt_bytes', 'timeout',
+            'call_token_reserve', 'author_token_reserve', 'task_token_reserve', 'check_token_reserve')}
 
 
 def protocol(command, default, native):
@@ -269,12 +289,75 @@ def check_evidence(ref, bundle, allowed):
             and original['content'][start:end] == ref['quote'], 'evidence quote does not reopen')
 
 
+def rederive_quote(ref, original, path):
+    """Literal first, then whitespace-only; offsets are Unicode character hints.
+
+    Empty whole-passage absence refs still face the unchanged reopening gate.
+    Whitespace runs map back to their entire original span, including newlines.
+    """
+    quote, content = ref['quote'], original['content']
+    if not quote:
+        return None
+
+    def occurrences(text, needle):
+        start = text.find(needle)
+        while start >= 0:
+            yield start, start + len(needle)
+            start = text.find(needle, start + 1)  # Include overlapping occurrences.
+
+    matches = list(occurrences(content, quote))
+    rule = 'exact-substring'
+    if not matches:
+        normalized, spans = [], []
+        for match in re.finditer(r'\s+|\S', content):
+            normalized.append(' ' if match[0].isspace() else match[0])
+            spans.append(match.span())
+        collapsed = re.sub(r'\s+', ' ', quote)
+        matches = [(spans[start][0], spans[end - 1][1])
+                   for start, end in occurrences(''.join(normalized), collapsed)]
+        rule = 'whitespace-only'
+    require(bool(matches), 'evidence quote does not reopen')
+    start, end = min(matches, key=lambda span: (abs(span[0] - ref['char_start']), span[0]))
+    model = {k: ref[k] for k in ('char_start', 'char_end', 'quote')}
+    harness = dict(char_start=start, char_end=end, quote=content[start:end])
+    ref.update(harness)
+    return dict(path=path, rule=rule, model=model, harness=harness) if model != harness else None
+
+
+def absence_claim(label, claim):
+    return label['expected_state'] == 'no_support' and claim['negated'] is True
+
+
+def materialize_review(value, bundle):
+    """Derive positions in full-reference task/check responses on a private copy."""
+    result, corrections = copy.deepcopy(value), []
+    originals = {o['passage_id']: o for o in bundle['originals']}
+
+    def walk(node, path=''):
+        if isinstance(node, dict):
+            if {'unit_id', 'passage_id', 'char_start', 'char_end', 'quote'} <= node.keys():
+                original = originals.get(node['passage_id'])
+                require(original is not None and original['unit_id'] == node['unit_id'],
+                        'evidence outside required units')
+                correction = rederive_quote(node, original, path + '/')
+                if correction:
+                    corrections.append(correction)
+            else:
+                for key, child in node.items():
+                    walk(child, path + '/' + key)
+        elif isinstance(node, list):
+            for index, child in enumerate(node):
+                walk(child, path + '/' + str(index))
+    walk(result)
+    return result, corrections
+
+
 def materialize_items(items, slots, bundle, tasks, *, audit=None):
     """Expand the strict author contract from trusted slots/originals, then validate.
 
     Raw model output stays untouched. Only harness-owned fields are filled;
-    authored states, claims, selected units/passages, offsets and quotes survive
-    verbatim and must pass the same complete-record checks as before.
+    authored states, claims and selected units/passages survive verbatim.
+    Quote positions come from preserved text; only whitespace may be normalized.
     """
     check_schema(dict(items=items), 'author')
     by_id = {s['qid']: s for s in slots}
@@ -289,7 +372,7 @@ def materialize_items(items, slots, bundle, tasks, *, audit=None):
         slot = by_id[q['qid']]
         scope = scopes[slot['scope_id']]
         sources = sorted({units[u]['source_id'] for u in scope['required_unit_ids']})
-        filled = {}
+        filled, corrections = {}, []
 
         def fill(target, values, path):
             for key, value in values.items():
@@ -315,8 +398,11 @@ def materialize_items(items, slots, bundle, tasks, *, audit=None):
             require(original is not None and original['unit_id'] == ref['unit_id']
                     and ref['unit_id'] in scope['required_unit_ids'], 'evidence outside required units')
             fill(ref, {k: original[k] for k in ('source_id', 'revision', 'locator', 'content_sha256')}, path)
+            correction = rederive_quote(ref, original, path)
+            if correction:
+                corrections.append(correction)
         records.append(dict(qid=q['qid'], slot_sha256=sha(encoded(slot)), scope_sha256=sha(encoded(scope)),
-                            item_sha256=sha(encoded(item)), filled_fields=filled))
+                            item_sha256=sha(encoded(item)), filled_fields=filled, quote_corrections=corrections))
     validate_items(result, slots, bundle, tasks)
     if audit is not None:
         audit.extend(records)  # Record only fully validated batches.
@@ -368,7 +454,8 @@ def validate_items(items, slots, bundle, tasks):
             require(claim['claim_id'] not in claim_ids, 'duplicate claim ID')
             claim_ids.add(claim['claim_id'])
             refs.extend(claim['evidence'])
-            require(bool(claim['evidence']) and any(r['quote'] for r in claim['evidence']), 'atomic claim requires a witness')
+            require(bool(claim['evidence']) and (any(r['quote'] for r in claim['evidence'])
+                    or absence_claim(label, claim)), 'atomic claim requires a witness')
         for ref in refs:
             check_evidence(ref, bundle, required)
         if label['expected_state'] == 'answer':

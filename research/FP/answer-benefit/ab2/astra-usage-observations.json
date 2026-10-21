@@ -1,0 +1,42 @@
+{
+  "method": "Saved AB1 source reviews and P5F graph-label reviews; total = input_tokens + output_tokens, cached input already included; reasoning output already included. These tool-using multi-turn reviews are conservative per-call proxies, not measurements of tool-free AB5 label checking.",
+  "reservation": 3000000,
+  "samples": [
+    {
+      "cached_input_tokens": 1760128,
+      "input_tokens": 1908932,
+      "line": 69,
+      "output_tokens": 21026,
+      "source": "research/FP/answer-benefit/curation/source-check-raw.txt",
+      "source_sha256": "a31049646beb648d43198b808a0f3b5653e334118ab27d5ba08d361cc14777cb",
+      "total_tokens": 1929958
+    },
+    {
+      "cached_input_tokens": 1237120,
+      "input_tokens": 1353475,
+      "line": 53,
+      "output_tokens": 13866,
+      "source": "research/FP/answer-benefit/curation/source-check-round1-raw.txt",
+      "source_sha256": "1a5a4475e0cf2834dcb98a82a2b98b83901b388b0d918fdbd7c556e6e684d823",
+      "total_tokens": 1367341
+    },
+    {
+      "cached_input_tokens": 2526208,
+      "input_tokens": 2678428,
+      "line": 43,
+      "output_tokens": 16019,
+      "source": "../P5F/research/FP/units/P5F/astra-label-raw.txt",
+      "source_sha256": "f44a41692b6426494b050e7916d62c4946ea33181f59bf1cab1d5a5276366496",
+      "total_tokens": 2694447
+    },
+    {
+      "cached_input_tokens": 533632,
+      "input_tokens": 601754,
+      "line": 32,
+      "output_tokens": 6226,
+      "source": "../P5F/research/FP/units/P5F/astra-label-raw-round1.txt",
+      "source_sha256": "11c909776166ab98b4c1194708a2f75c723e83cc92c24373c4c21f57aea1e815",
+      "total_tokens": 607980
+    }
+  ]
+}

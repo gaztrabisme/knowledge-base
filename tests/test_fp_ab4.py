@@ -75,7 +75,7 @@ def test_model_cannot_supply_harness_owned_fields(case, path, key):
 
 
 @pytest.mark.parametrize('fault', ['unknown-qid', 'wrong-state', 'outside-unit', 'unknown-passage',
-                                  'unit-passage-mismatch', 'quote', 'offset', 'missing-claims',
+                                  'unit-passage-mismatch', 'quote', 'missing-claims',
                                   'empty-claim-witness', 'missing-limitations', 'extra-field'])
 def test_authored_content_and_evidence_stay_strict(case, fault):
     _, bundle, slot, raw = case
@@ -93,8 +93,6 @@ def test_authored_content_and_evidence_stay_strict(case, fault):
         ref['unit_id'] = bundle['scopes'][0]['required_unit_ids'][1]
     elif fault == 'quote':
         ref['quote'] = 'forged quote'
-    elif fault == 'offset':
-        ref['char_end'] = 100_000
     elif fault == 'missing-claims':
         label['required_atomic_claims'] = []
     elif fault == 'empty-claim-witness':

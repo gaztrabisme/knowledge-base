@@ -19,7 +19,8 @@ from scripts.fp.ab_questions import (estimate, make_packet, new_output, prepare_
                                      validate_tasks)
 
 
-def validate_check(value, packet, bundle):
+def validate_check(value, packet, bundle, *, audit=None):
+    value, corrections = C.materialize_review(value, bundle)
     C.require(value['packet_sha256'] == C.sha(C.encoded(packet)), 'checker packet hash mismatch')
     items = {i['question']['qid']: i for i in packet['items']}
     scopes = {s['scope_id']: s for s in packet['scope_ledger']}
@@ -40,12 +41,19 @@ def validate_check(value, packet, bundle):
             C.check_evidence(ref, bundle, q['required_unit_ids'])
         if finding['verdict'] == 'accept':
             C.require(sc['complete'] and all(c['verdict'] == 'supported' for c in checks), 'accept contradicts claim/scope checks')
+            claims_by_id = {c['claim_id']: c for c in label['required_atomic_claims']}
             for check in checks:
-                C.require(any(r['quote'] for r in check['evidence']), 'supported checker claim needs a nonempty witness')
+                C.require(bool(check['evidence']) and (any(r['quote'] for r in check['evidence']) or
+                          C.absence_claim(label, claims_by_id[check['claim_id']])),
+                          'supported checker claim needs a nonempty witness')
             if label['expected_state'] == 'no_support':
                 C.require(set(r['passage_id'] for r in refs) == set(scope['passage_ids']), 'checker absence review omits a passage')
             if label['expected_state'] == 'answer':
                 C.require(any(r['quote'] for r in refs), 'positive check requires exact source witness')
+    if audit is not None:
+        audit.append(dict(role='check', qids=sorted(items), review_sha256=C.sha(C.encoded(value)),
+                          quote_corrections=corrections))
+    return value
 
 
 def validate_reconcile(value, slots, bundle, tasks):
@@ -65,6 +73,7 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
     labels_by_id = {label['qid']: label for label in labels}
     C.require({q['qid'] for q in questions} == set(labels_by_id), 'unpaired input question/label')
     items = [dict(question=q, label=labels_by_id[q['qid']]) for q in questions]
+    complete = len(items) == 96
     tasks_list = C.load(authoring / 'requirement-sets.json')
     tasks = {t['requirement_set_id']: t for t in tasks_list}
     C.require(len(tasks) == len(tasks_list), 'duplicate requirement-set ID')
@@ -73,11 +82,14 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
             C.require(path.read_bytes() == (authoring / 'protocol' / path.relative_to(C.ASSETS)).read_bytes(),
                       'prompt/schema changed since author preparation; start a new run')
     if items:
-        C.require(len(items) == 96, 'all 96 authored pairs required before review/closure')
-        C.validate_items(items, slots, bundle, tasks)
-        C.check_schema(dict(requirement_sets=tasks_list), 'tasks')
-        validate_tasks(dict(requirement_sets=tasks_list), [s for s in slots if s['class'] == 'gap_review'], bundle)
-    C.require(not execute or len(items) == 96, 'cannot execute checker templates; author all 96 items first')
+        C.require(not execute or complete, 'all 96 authored pairs required before review/closure')
+        assigned = [s for s in slots if s['qid'] in labels_by_id]
+        C.validate_items(items, assigned, bundle, tasks)
+        if tasks_list or complete:
+            C.check_schema(dict(requirement_sets=tasks_list), 'tasks')
+            validate_tasks(dict(requirement_sets=tasks_list), [s for s in slots if s['class'] == 'gap_review'
+                           and (complete or s['requirement_set_id'] in tasks)], bundle)
+    C.require(not execute or complete, 'cannot execute checker templates; author all 96 items first')
     shutil.copytree(authoring / 'protocol', output / 'protocol')
     # Retain author outputs/repairs/reasons, but NEVER put them in an Astra prompt.
     shutil.copytree(authoring / 'label_review', output / 'label_review' / 'authoring')
@@ -98,10 +110,12 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
     fable_protocol = C.protocol(fable_command, C.FABLE, 'claude')
     commands = []
     for index, batch in enumerate(batches):
-        current = [working[s['qid']] for s in batch] if items else []
+        current = [working[s['qid']] for s in batch if s['qid'] in working]
         packet = make_packet(batch, bundle, tasks, items=current)
-        if not items:
-            packet['requires_authored_items'] = [s['qid'] for s in batch]
+        if not complete:
+            packet['requires_authored_items'] = [s['qid'] for s in batch if s['qid'] not in working]
+            packet['requires_requirement_sets'] = sorted({s['requirement_set_id'] for s in batch
+                                                         if s['requirement_set_id'] and s['requirement_set_id'] not in tasks})
             packet['template_only'] = True
         message = C.prompt('check', packet)
         messages.append(message)
@@ -117,6 +131,8 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
             if runner.report['state'] != 'running':
                 break
             continue  # Invalid output is terminal for this batch, not a semantic dispute.
+        checked = validate_check(checked, packet, bundle, audit=materialization.setdefault('reviews', []))
+        C.write(output / 'materialization.json', materialization)
         disputed = []
         for finding in checked['findings']:
             if finding['verdict'] == 'accept':
@@ -146,6 +162,9 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
         recheck_packet = make_packet(dispute_slots, bundle, tasks, items=corrected['items'])
         rechecked = runner.call(C.prompt('check', recheck_packet), astra_command, astra_protocol, 'check',
                                 lambda v: validate_check(v, recheck_packet, bundle))
+        if rechecked is not None:
+            rechecked = validate_check(rechecked, recheck_packet, bundle, audit=materialization.setdefault('reviews', []))
+            C.write(output / 'materialization.json', materialization)
         for qid in qids:
             finding = next((f for f in rechecked['findings'] if f['qid'] == qid), None) if rechecked else None
             decisions[qid] = dict(status='accepted' if finding and finding['verdict'] == 'accept' else 'unresolved',
@@ -155,7 +174,7 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
             break
     C.write(output / 'commands.json', commands)
     C.write(output / 'label_review' / 'resolutions.json', resolutions)
-    all_items = [working[s['qid']] for s in slots] if items else []
+    all_items = [working[s['qid']] for s in slots] if complete else []
     # Closure is over ALL 96, including labels that will be kept out. Never infer
     # independence from accepted-only rows or from any answer scores.
     grouping = C.assign_groups(all_items, bundle, development) if all_items else dict(
@@ -179,14 +198,14 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
                             dict(question_counts={k: 24 for k in C.CLASSES}, minimum_source_groups=8,
                                  source_diversity=dict(book=14, course=0, paper=0, repository=0)))
     report = dict(state='dry-run' if not execute else 'checked-draft' if not issues else 'blocked',
-                  model_calls=len(runner.report['calls']) if runner else 0, accepted=len(accepted),
+                  model_calls=len(runner.report['calls']) if runner else 0, accepted=len(accepted), authored_input_items=len(items),
                   unresolved=len(unresolved), issues=issues, planned_initial_check_calls=len(batches),
                   maximum_semantic_calls=dict(initial_astra=len(batches), fable_reconciliation=len(batches), astra_rechecks=len(batches)),
                   maximum_calls_including_one_repair=6 * len(batches),
                   budget=dict(cap=options.get('max_tokens', 4_000_000), prior_tokens_charged=prior,
                               remaining_before_run=max(0, options.get('max_tokens', 4_000_000) - prior)),
                   estimates=estimate(messages, C.load(authoring / 'preparation.json').get('measurements')),
-                  dry_template_caveat='Real check prompts add question/label/task outputs; estimate excludes unknown output bytes. No fake study labels were created.' if not items else None)
+                  dry_template_caveat='Missing question/label/task outputs remain dependency markers; no fake records or partial dependency closure. Prior charges exclude still-pending author calls.' if not complete else None)
     if runner:
         if runner.report['state'] == 'running':
             runner.report['state'] = 'complete'

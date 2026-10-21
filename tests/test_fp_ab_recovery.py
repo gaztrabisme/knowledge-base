@@ -121,7 +121,7 @@ def test_resume_revalidates_instead_of_trusting_returned_status(tmp_path, source
     new = Q.new_output(tmp_path / 'new')
     with patch('subprocess.run', side_effect=AssertionError('NO MODEL CALL')):
         result = Q.prepare(*source, new, resume_from=old)
-    assert result['reused_items'] == 0
+    assert result['reused_items'] == 1  # Keep the valid sibling, never the forged item.
     assert 'quote does not reopen' in C.load(new / 'resume.json')['calls'][0]['validation_error']
 
 
@@ -129,7 +129,7 @@ def test_reservation_overrun_keeps_valid_author_output(tmp_path, source):
     output = Q.new_output(tmp_path / 'author')
     report = Q.prepare(*source, output, execute=True, fable_command=command('overspend'))
     assert report['authored_items'] == 2
-    assert C.load(output / 'label_review/author/run.json')['state'] == 'reservation-exceeded'
+    assert C.load(output / 'label_review/author/run.json')['state'] == 'token-cap-exceeded'
 
 
 def test_resume_gap_tasks_are_reused_before_new_author_calls(tmp_path, source):
@@ -150,8 +150,17 @@ def test_checker_budget_includes_authoring_charges(tmp_path, source):
     from scripts.fp import ab_label_check as L
     old = Q.new_output(tmp_path / 'author')
     Q.prepare(*source, old, execute=True, fable_command=command())
-    spent = C.load(old / 'label_review/author/run.json')['tokens_charged']
+    run_path = old / 'label_review/author/run.json'
+    ledger = C.load(run_path)
+    ledger['prior_tokens_charged'] = 2_000_000
+    ledger['tokens_charged'] += ledger['prior_tokens_charged']
+    C.write(run_path, ledger)
+    spent = ledger['tokens_charged']
     checked = Q.new_output(tmp_path / 'checked')
     with patch('subprocess.run', side_effect=AssertionError('NO MODEL CALL')):
-        L.run(old, checked, source[1], execute=True, runner_options=dict(max_tokens=spent))
-    assert C.load(checked / 'label_review/checker/run.json')['tokens_charged'] == spent
+        result = L.run(old, checked, source[1], execute=True,
+                       runner_options=dict(max_tokens=4_000_000, prior_tokens_charged=0))
+    run = C.load(checked / 'label_review/checker/run.json')
+    assert run['tokens_charged'] == run['prior_tokens_charged'] == spent
+    assert run['state'] == 'budget-stop' and run['limits']['max_tokens'] == 4_000_000
+    assert result['model_calls'] == 0 and result['budget']['remaining_before_run'] == 4_000_000 - spent

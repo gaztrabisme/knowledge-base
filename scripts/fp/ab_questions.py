@@ -131,7 +131,8 @@ def batch_slots(slots, bundle, *, max_questions=3, max_bytes=BATCH_BYTES,
     return result
 
 
-def validate_tasks(value, slots, bundle):
+def validate_tasks(value, slots, bundle, *, audit=None):
+    value, corrections = C.materialize_review(value, bundle)
     wanted = {s['requirement_set_id']: s['scope_id'] for s in slots}
     got = value['requirement_sets']
     C.require(len(got) == len(wanted) and {t['requirement_set_id'] for t in got} == set(wanted), 'missing/duplicate gap task')
@@ -144,6 +145,10 @@ def validate_tasks(value, slots, bundle):
             for ref in requirement['evidence']:
                 C.check_evidence(ref, bundle, scopes[task['scope_id']]['required_unit_ids'])
                 C.require(bool(ref['quote']), 'task requirements need nonempty source witnesses')
+    if audit is not None:
+        audit.append(dict(role='tasks', requirement_set_ids=sorted(wanted),
+                          review_sha256=C.sha(C.encoded(value)), quote_corrections=corrections))
+    return value
 
 
 def copy_assets(output):
@@ -154,11 +159,12 @@ def copy_assets(output):
 
 def draft(output, curation, bundle, inventory, *, versions=None):
     draft = dict(schema_version='fp-ab2-freeze-draft/v1', status='DRAFT: Gary final freeze approval still required',
-                 authoring_contract=dict(version='fp-ab4/v1',
-                     authored='question.qid/wording; label state, claims, alternatives, limitations; evidence unit/passage, offsets and exact quote',
-                     harness_filled='question class/scope/full units/sources/revisions/requirement set/origin/group; label qid/group/scope/processing basis; evidence source/revision/locator/hash',
-                     validation='Materialize from assigned slot, scope ledger and preserved originals, then run unchanged complete-item evidence/state/scope gates.',
-                     audit='materialization.json; per-qid filled fields/values and slot/scope/item hashes; raw model output retained separately',
+                 authoring_contract=dict(version='fp-ab5/v1',
+                     authored='question.qid/wording; label state, claims, alternatives, limitations; evidence unit/passage and quote; offsets are hints',
+                     harness_filled='question class/scope/full units/sources/revisions/requirement set/origin/group; label qid/group/scope/processing basis; evidence source/revision/locator/hash and quote positions',
+                     quote_rule='Exact substring first; otherwise collapse whitespace runs on both sides and restore exact source text; choose the match nearest model char_start, earlier on ties; reject all other changes.',
+                     validation='Materialize from assigned slot, scope ledger and preserved originals; retain exact reopening, state and full-scope gates; empty refs support only negated bounded no_support claims.',
+                     audit='materialization.json; per-qid filled fields, model/harness quote corrections and rules, slot/scope/item hashes; raw model output retained separately',
                      legacy_replay='Exact pre-AB4 schema only; validate full legacy records unchanged, never normalize rejected old output.'),
                  composition_decision='Gary 2026-10-20; books only (AB2 task instruction)',
                  original_target=dict(works=dict(book=2, course=2, paper=8, repository=2), units_per_medium=12),
@@ -212,6 +218,7 @@ def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, b
     slots = slots_for(bundle)
     tasks, items, resume = recover(resume_from, bundle, slots) if resume_from else ({}, [], {})
     materialization = list(resume.get('materialization', []))
+    review_materialization = list(resume.get('review_materialization', []))
     C.require(not resume_from or Path(output).resolve() != Path(resume_from).resolve(), 'resume output must be new')
     prior = resume.get('prior_tokens_charged', 0)
     options = dict(runner_options or {})
@@ -245,7 +252,8 @@ def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, b
     def checkpoint():
         # This atomic snapshot is authoritative; JSONL files are durable projections.
         C.write(output / 'progress.json', dict(items=items, tasks=list(tasks.values())))
-        C.write(output / 'materialization.json', dict(schema_version='fp-ab4-materialization/v1', records=materialization))
+        C.write(output / 'materialization.json', dict(schema_version='fp-ab5-materialization/v1',
+                                                    records=materialization, reviews=review_materialization))
         C.write(output / 'requirement-sets.json', list(tasks.values()))
         C.write(output / 'label_review/original-items.json', items)
         C.jsonl(output / 'questions.jsonl', [i['question'] for i in items])
@@ -273,6 +281,7 @@ def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, b
                         if runner.report['state'] != 'running':
                             break
                         continue
+                    value = validate_tasks(value, missing, bundle, audit=review_materialization)
                     tasks.update({t['requirement_set_id']: t for t in value['requirement_sets']})
                     checkpoint()  # Durable tasks before the associated author call.
                     if runner.report['state'] != 'running':

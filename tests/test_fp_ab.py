@@ -174,7 +174,7 @@ def test_call_budget_stop_retains_all_unchecked_as_unresolved(tmp_path, source):
     assert C.load(output / 'label_review/checker/run.json')['state'] == 'budget-stop'
 
 
-@pytest.mark.parametrize('mode,state', [('missing-usage', 'usage-or-command-stop'), ('overspend', 'reservation-exceeded')])
+@pytest.mark.parametrize('mode,state', [('missing-usage', 'usage-or-command-stop'), ('overspend', 'token-cap-exceeded')])
 def test_unknown_or_excess_usage_stops_without_retry(tmp_path, source, mode, state):
     _, output, report = checked(tmp_path, source, mode)
     run = C.load(output / 'label_review/checker/run.json')
