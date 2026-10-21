@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,8 @@ C078_STANDING_GAPS = frozenset({
     'Known defects preserved: dropped short final group; repeated heading suffixes.',
     'Historical truncation extent and exact quote checks: not found.',
 })
+PARTIAL_REVIEW_DECISION = ('pi-mind/wiki/decisions.md, 2026-10-20, '
+                           '"Graph review, absence rule, re-extraction"')
 
 
 def c078_result(tools, case):
@@ -173,6 +176,32 @@ def c078(path, tools, scope):
         for case in selected:
             if case['expected'] != expected or not case['original_text_checks'] or not case['independent_review_record']:
                 raise ValueError('C078 fixture lacks original-text evidence/review')
+            args = case['request']['arguments']
+            required, _ = tools.scope(args['scope'])
+            checks = case['original_text_checks']
+            if not isinstance(checks, dict) or not set(checks) <= set(required):
+                raise ValueError('original-text checks must identify required catalog units')
+            if kind == 'known-present':
+                # Fixtures cite original units, not assertion IDs. Require trusted
+                # support there for this topic/predicate; neighbours may be pending.
+                topics = tools.resolve_topic(args['topic'])
+                support = [a for a in tools.edges(args['scope'])
+                           if a['unit_id'] in checks and a['predicate'] == args.get('predicate')
+                           and not a['negated'] and any(tools.store.resolve(a[s]) in topics
+                                                      for s in ('subject', 'object'))]
+                if not support or any(not tools.store.rows(
+                        "SELECT 1 FROM reviews WHERE assertion_id=? AND verdict='accepted'", [a['id']])
+                        for a in support):
+                    raise ValueError('C078 cited support lacks accepted semantic review: ' + case['case_id'])
+            else:
+                # A pending assertion could contain the relation whose absence is
+                # claimed, including when processing is made incomplete by a probe.
+                unreviewed = tools.store.rows(
+                    'SELECT a.id FROM assertions a WHERE unit_id IN (' + ','.join('?' for _ in required) + ') '
+                    "AND (semantic_state='pending' OR NOT EXISTS "
+                    '(SELECT 1 FROM reviews r WHERE r.assertion_id=a.id AND r.verdict=a.semantic_state))', required)
+                if unreviewed:
+                    raise ValueError('C078 required assertions lack semantic review: ' + case['case_id'])
             if kind == 'incomplete':
                 base = by_id.get(case.get('base_case_id'))
                 if not base or base['kind'] != 'no-support' or case['request'] != base['request'] or not case.get('ledger_overrides'):
@@ -186,9 +215,6 @@ def c078(path, tools, scope):
             case_result = dict(conclusion=result['data']['conclusion'], stated_limits=result['data']['stated_limits'])
             if (case.get('case_result') is not None or case_result['stated_limits']) and case.get('case_result') != case_result:
                 raise ValueError('C078 case result/stated limits differ: ' + case['case_id'])
-            checks = case['original_text_checks']
-            if not isinstance(checks, dict) or not set(checks) <= set(cert['required_units']):
-                raise ValueError('original-text checks must identify required catalog units')
             for unit_id, check in checks.items():
                 units = tools.store.rows('SELECT * FROM units WHERE unit_id=?', [unit_id])
                 if len(units) != 1 or check['content_sha256'] != units[0]['content_sha256'] or not check['review_record']:
@@ -204,6 +230,86 @@ def c078(path, tools, scope):
             if kind == 'known-present' and not result['data']['evidence']:
                 raise ValueError('known-present case has no catalog evidence')
     return len(cases)
+
+
+def audit_review_boundary(store, reader):
+    """Exercise all five real tools at deterministic pending/rejected endpoints.
+
+    Use a disposable graph copy, preserving all original assertions, endpoints,
+    extraction states and profiles. Suspend accepted support only in that copy:
+    otherwise a reviewed assertion at the same endpoint could legitimately yield
+    `supported`, or hide a leak behind an identical evidence-read. Register narrow
+    probe scopes/requirements there; never write to the supplied graph or catalog.
+    """
+    from .store import GraphStore
+    from .tools import GraphTools
+    counts = {state: 0 for state in ('accepted', 'rejected', 'pending')}
+    counts.update({r['semantic_state']: r['n'] for r in store.rows(
+        'SELECT semantic_state,count(*) AS n FROM assertions GROUP BY semantic_state')})
+    samples = []
+    for state in ('pending', 'rejected'):
+        # Round-robin predicates, then stable assertion ID; at most 12 per state.
+        samples.extend(store.rows(
+            'SELECT * FROM assertions WHERE semantic_state=? '
+            'QUALIFY row_number() OVER (PARTITION BY predicate ORDER BY id)<=12 '
+            'ORDER BY row_number() OVER (PARTITION BY predicate ORDER BY id),predicate,id LIMIT 12', [state]))
+    calls = 0
+    if samples:
+        with tempfile.TemporaryDirectory(prefix='fp-graph-review-') as directory:
+            path = Path(directory) / 'probe.duckdb'
+            shutil.copyfile(store.path, path)
+            with GraphStore.writer(path) as probe:
+                probe.db.execute("UPDATE assertions SET semantic_state='pending' WHERE semantic_state='accepted'")
+                tools = GraphTools(probe, reader)
+                for row in samples:
+                    scope_id = 'accept-review:' + row['id']
+                    probe.add_scope(scope_id, [row['unit_id']])
+                    requests = [('graph_evidence', dict(assertion_id=row['id'], revision=store.snapshot))]
+                    for side in ('subject', 'object'):
+                        endpoint = row[side]
+                        set_id = scope_id + ':' + side
+                        probe.db.execute('INSERT INTO requirements VALUES (?,?,?,?)',
+                                         [set_id, 'review-boundary', endpoint, row['predicate']])
+                        requests.extend([
+                            ('graph_evidence', dict(entity_id=endpoint, revision=store.snapshot)),
+                            ('graph_subgraph', dict(entity_id=endpoint, predicates=[row['predicate']], direction='both')),
+                            ('coverage', dict(topic=endpoint, requirement='review-boundary', predicate=row['predicate'],
+                                              scope=scope_id, snapshot=store.snapshot)),
+                            ('coverage_gaps', dict(requirement_set_id=set_id, scope=scope_id, snapshot=store.snapshot))])
+                    subject = probe.rows('SELECT node_type FROM canonical_nodes WHERE node_id=?',
+                                         [probe.resolve(row['subject'])])[0]['node_type']
+                    method, problem = ((row['object'], row['subject']) if subject == 'Problem'
+                                       else (row['subject'], row['object']))
+                    requests.append(('graph_who_tried', dict(method_ids=[method], problem_ids=[problem],
+                                                           predicate=row['predicate'], direction='both', scope=scope_id)))
+                    for operation, arguments in requests:
+                        result = tools.call(dict(schema_version='mind-tool-request/v1', operation=operation,
+                                                 arguments=arguments, context=store.context))
+                        data, meta = result['data'], result['metadata']
+                        safe = data is not None and not meta['errors'] and not meta['omitted_count'] and not meta['sources']
+                        if operation in ('graph_evidence', 'graph_subgraph'):
+                            safe = safe and data == []
+                        elif operation == 'coverage_gaps':
+                            # A disappeared requirement would falsely imply support.
+                            safe = (safe and len(data) == 1 and data[0]['requirement_id'] == 'review-boundary'
+                                    and data[0]['state'] in ('not-acquired', 'not-indexed', 'extraction-incomplete',
+                                                            'no-extracted-support', 'insufficient-support')
+                                    and not data[0]['nearby_evidence'])
+                        elif operation == 'coverage':
+                            safe = safe and data['conclusion'] in ('unknown', 'no-indexed-evidence-in-scope') and not data['evidence']
+                        else:
+                            safe = safe and data['absence_state'] in ('unknown', 'no-indexed-evidence-in-scope') and not data['relationships']
+                        if safe and operation in ('coverage', 'coverage_gaps', 'graph_who_tried') and row['semantic_state'] == 'pending':
+                            cert = data[0]['certificate'] if operation == 'coverage_gaps' else data['certificate']
+                            safe = any(g.endswith(' assertions await semantic review') for g in cert['omissions'])
+                            if operation == 'coverage_gaps':
+                                safe = safe and data[0]['state'] in ('not-acquired', 'not-indexed', 'extraction-incomplete')
+                            else:
+                                safe = safe and data['conclusion' if operation == 'coverage' else 'absence_state'] == 'unknown'
+                        if not safe:
+                            raise ValueError(f'semantic trust boundary: {operation} surfaced untrusted support or invalid probe response ({row["semantic_state"]}, {row["id"]})')
+                        calls += 1
+    return counts, len(samples), calls
 
 
 def validate_live_contracts(store, reader, scope):
@@ -312,13 +418,14 @@ def main():
                 trusted = store.check_quotes(reader)
                 if not trusted:
                     raise ValueError('no trusted assertions; nonempty exact-quote gate required')
-                if store.db.execute("SELECT count(*) FROM assertions WHERE semantic_state='pending'").fetchone()[0]:
-                    pending.append('semantic review of pending assertions')
                 count = validate_live_contracts(store, reader, ordered[0])
                 print(f'PASS: {count} actual graph tool/evidence contract instances')
                 if args.c078_fixtures:
                     count = c078(args.c078_fixtures, GraphTools(store, reader), scope_binding(approvals))
                     print(f'PASS: {count} independently labeled C078 source fixtures')
+                    counts, sampled, calls = audit_review_boundary(store, reader)
+                    print(f'PASS: scoped semantic review; C078 cited support accepted/reviewed; no-support/incomplete required assertions reviewed; five v1 tools, {calls} calls over {sampled} pending/rejected assertions; decision: {PARTIAL_REVIEW_DECISION}')
+                    print(f'STATED LIMIT: semantic assertions reviewed={counts["accepted"] + counts["rejected"]}, accepted={counts["accepted"]}, rejected={counts["rejected"]}, pending={counts["pending"]}, total={sum(counts.values())}; pending/rejected assertions remain untrusted; endpoint probes are a bounded sample')
                 print(f'PASS: {trusted} trusted exact quotes reopened through catalog')
         except (ValueError, KeyError, OSError) as exc:
             failures.append(str(exc))

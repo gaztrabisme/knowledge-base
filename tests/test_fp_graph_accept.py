@@ -9,6 +9,7 @@ from knowledge_base.graph import accept as gate
 from knowledge_base.graph.build import build_runs
 from knowledge_base.graph.scope import PACKAGE, load_scope, sha, verify_profile
 from knowledge_base.graph.store import GraphStore, encoded
+from knowledge_base.graph.tools import GraphTools
 from scripts.fp.graph_review import scope_binding
 from test_fp_graph import Catalog, accept, extraction, request
 from test_fp_graph_retry import retry_job
@@ -187,6 +188,129 @@ def test_graph_accept_keeps_run_and_c078_checks_strict(acceptance_job, monkeypat
 def test_graph_accept_skip_software_remains_pending(acceptance_job, monkeypatch, capsys):
     assert invoke(monkeypatch, acceptance_job, software=False) == 2
     assert 'PENDING: offline software' in capsys.readouterr().out
+
+
+def partial_review_job(job):
+    """Leave pending/rejected assertions outside every C078 required unit."""
+    with GraphStore.writer(job[3]) as store:
+        ids = store.rows("SELECT id FROM assertions WHERE unit_id IN ('u24','u25') ORDER BY unit_id")
+        for row in ids:
+            store.db.execute('DELETE FROM reviews WHERE assertion_id=?', [row['id']])
+            store.db.execute("UPDATE assertions SET semantic_state='pending' WHERE id=?", [row['id']])
+        store.review(ids[1]['id'], reviewer='synthetic reviewer', verdict='rejected',
+                     rationale='Synthetic rejected relation.', conditions='', negated=False,
+                     applicability='synthetic fixture only')
+        counts = {r['semantic_state']: r['n'] for r in store.rows(
+            'SELECT semantic_state,count(*) AS n FROM assertions GROUP BY semantic_state')}
+    return ids, counts
+
+
+def test_graph_accept_partial_review_passes_with_counts_and_five_real_tools(acceptance_job, monkeypatch, capsys):
+    ids, counts = partial_review_job(acceptance_job)
+    fixtures = acceptance_job[4]
+    value = json.loads(fixtures.read_text())
+    # Positive scopes may include pending/rejected assertions in uncited units.
+    value['cases'][0]['request']['arguments']['scope'] = load_scope(acceptance_job[0][0])['scope_id']
+    fixtures.write_text(json.dumps(value))
+    calls = []
+    original = GraphTools.call
+    def record(self, req):
+        calls.append((req['operation'], req['arguments']))
+        return original(self, req)
+    monkeypatch.setattr(GraphTools, 'call', record)
+    before = sha(acceptance_job[3])
+    assert invoke(monkeypatch, acceptance_job) == 0
+    out = capsys.readouterr().out
+    assert 'PASS: scoped semantic review' in out
+    assert 'pi-mind/wiki/decisions.md' in out and '2026-10-20' in out
+    assert 'Graph review, absence rule, re-extraction' in out
+    assert f"reviewed={counts['accepted'] + counts['rejected']}" in out
+    for state in ('accepted', 'rejected', 'pending'):
+        assert f'{state}={counts[state]}' in out
+    probes = {op for op, args in calls if args.get('scope', '').startswith('accept-review:')}
+    assert probes == {'coverage', 'coverage_gaps', 'graph_who_tried'}
+    assert any(op == 'graph_evidence' and args.get('assertion_id') == ids[0]['id'] for op, args in calls)
+    assert sha(acceptance_job[3]) == before
+
+
+@pytest.mark.parametrize('state', ['pending', 'rejected'])
+@pytest.mark.parametrize('operation', ['graph_evidence', 'graph_subgraph', 'graph_who_tried', 'coverage', 'coverage_gaps'])
+def test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions(
+        acceptance_job, monkeypatch, capsys, operation, state):
+    ids, _ = partial_review_job(acceptance_job)
+    leaked_id = ids[0 if state == 'pending' else 1]['id']
+    original = GraphTools.call
+    def leak(self, req):
+        response = original(self, req)
+        if req['operation'] != operation:
+            return response
+        # Leak only at a sampled assertion's real endpoint, leaving C078 intact.
+        row = self.store.rows('SELECT * FROM assertions WHERE id=?', [leaked_id])[0]
+        if operation == 'coverage_gaps':
+            # This operation selects endpoints through its registered requirement.
+            topics = self.store.rows('SELECT topic FROM requirements WHERE set_id=?',
+                                     [req['arguments']['requirement_set_id']])
+            if not any(r['topic'] in (row['subject'], row['object']) for r in topics):
+                return response
+        elif not any(row[side] in json.dumps(req['arguments']) for side in ('subject', 'object')) and req['arguments'].get('assertion_id') != leaked_id:
+            return response
+        ev = self.evidence(row)
+        if operation == 'graph_evidence': response['data'] = [ev]
+        elif operation == 'graph_subgraph': response['data'] = [self.assertion(row)]
+        elif operation == 'graph_who_tried':
+            response['data'].update(relationships=[self.assertion(row)], absence_state='supported')
+        elif operation == 'coverage': response['data'].update(conclusion='supported', evidence=[ev])
+        else: response['data'] = []  # Silently treats the unreviewed requirement as supported.
+        return response
+    monkeypatch.setattr(GraphTools, 'call', leak)
+    assert invoke(monkeypatch, acceptance_job) == 1
+    out = capsys.readouterr().out
+    assert f'FAIL: semantic trust boundary: {operation}' in out
+
+
+@pytest.mark.parametrize('state', ['pending', 'rejected'])
+def test_graph_accept_supported_case_allows_unreviewed_neighbours_in_cited_unit(
+        acceptance_job, monkeypatch, capsys, state):
+    fixtures = acceptance_job[4]
+    value = json.loads(fixtures.read_text())
+    value['cases'][1]['request']['arguments']['scope'] = load_scope(acceptance_job[0][0])['scope_id']
+    fixtures.write_text(json.dumps(value))
+    with GraphStore.writer(acceptance_job[3]) as store:
+        store.db.execute("INSERT INTO assertions SELECT 'unreviewed-extra',revision,extraction_id,unit_id,subject,'USES',object,conditions,negated,quote,char_start,char_end,profile,verification,applicability,? FROM assertions WHERE unit_id='u1' LIMIT 1", [state])
+    assert invoke(monkeypatch, acceptance_job) == 0
+    out = capsys.readouterr().out
+    assert 'C078 cited support accepted/reviewed; no-support/incomplete required assertions reviewed' in out
+
+
+@pytest.mark.parametrize('fault', ['pending', 'rejected', 'missing-review', 'unrelated-original'])
+def test_graph_c078_supported_case_requires_reviewed_trusted_support_in_cited_original(
+        acceptance_job, fault):
+    _, approvals, _, database, fixtures, reader = acceptance_job
+    value = json.loads(fixtures.read_text())
+    case = value['cases'][0]
+    case['request']['arguments']['scope'] = load_scope(acceptance_job[0][0])['scope_id']
+    with GraphStore.writer(database) as store:
+        if fault == 'unrelated-original':
+            # Other trusted evidence in the scope cannot replace the cited original.
+            case['original_text_checks'] = value['cases'][1]['original_text_checks']
+        else:
+            aid = store.rows("SELECT id FROM assertions WHERE unit_id='u0'")[0]['id']
+            if fault == 'missing-review':
+                store.db.execute('DELETE FROM reviews WHERE assertion_id=?', [aid])
+            else:
+                store.db.execute('UPDATE assertions SET semantic_state=? WHERE id=?', [fault, aid])
+        fixtures.write_text(json.dumps(value))
+        with pytest.raises(ValueError, match='C078 cited support lacks accepted semantic review: case-0'):
+            gate.c078(fixtures, GraphTools(store, reader), scope_binding(approvals))
+
+
+@pytest.mark.parametrize('state', ['pending', 'rejected'])
+def test_graph_accept_absence_cases_require_review_of_every_assertion_in_required_units(
+        acceptance_job, monkeypatch, capsys, state):
+    with GraphStore.writer(acceptance_job[3]) as store:
+        store.db.execute("INSERT INTO assertions SELECT 'unreviewed-extra',revision,extraction_id,'u12',subject,'USES',object,conditions,negated,quote,char_start,char_end,profile,verification,applicability,? FROM assertions WHERE unit_id='u1' LIMIT 1", [state])
+    assert invoke(monkeypatch, acceptance_job) == 1
+    assert 'C078 required assertions lack semantic review' in capsys.readouterr().out
 
 
 @pytest.mark.parametrize('version', ['v3', 'v4'])

@@ -241,6 +241,26 @@ responses. Each run retains its own reservation policy and cap; combined charged
 tokens must not exceed **6,141,862**. C078 uses the same canonical approval-set
 binding as `graph_c078.py`. See [P6v's exact two-run command](../../research/FP/units/P6v-run.md).
 
+Semantic review follows Gary's 2026-10-20 “Graph review, absence rule,
+re-extraction” decision in `pi-mind/wiki/decisions.md`, with the P6x clarification:
+known-present/supported cases require trusted support matching the requested
+topic and predicate in the originals cited by `original_text_checks`, with
+recorded accepted semantic review. Other assertions in those units or elsewhere
+in the positive scope may remain pending or rejected; they supply no trusted
+support. No-support and incomplete cases require every assertion in their
+required units to have a recorded review matching its current accepted/rejected
+state. A pending assertion could contain the relation whose absence is claimed.
+The shared `accept.c078` gate enforces this rule for acceptance and C078 fixture
+publication. The gate also exercises all five v1 tools at up to 12
+pending and 12 rejected assertion endpoints, requiring omission/uncertainty
+instead of trusted evidence or support. A private graph copy suspends accepted
+support during these probes so it cannot mask an untrusted assertion at a shared
+endpoint; the input graph is never changed. The receipt cites the decision and
+reports accepted, rejected, reviewed, pending and total counts as a stated limit.
+Endpoint probes are a bounded sample. [P6x's handoff](../../research/FP/units/P6x-run.md)
+records the corrected prerequisite; [P6w](../../research/FP/units/P6w-run.md)
+preserves the original scope finding and probe design.
+
 Historical v3/v4 profiles can audit completed receipts under their approved,
 transport-attested scopes. The output names each profile version. New extraction
 and new freezes still refuse v3/v4. Approved profiles and scopes remain immutable.

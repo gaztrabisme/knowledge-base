@@ -1,5 +1,28 @@
 # Active Work
 
+## FP P6x: supported C078 review prerequisite
+
+**Status (2026-10-21): implemented; 36 saved C078 fixtures pass read-only;
+180 graph tests pass, eight relay setups blocked by sandbox loopback.**
+Owner: coordinator / Gary.
+[Implementation and evidence](../research/FP/units/P6x-run.md).
+Gary clarified P6w's full-scope prerequisite: positives require trusted support
+in their cited originals with accepted semantic review; neighbours may remain
+pending. No-support/incomplete cases still require every assertion in required
+units to be reviewed. The shared gate protects acceptance and fixture publication.
+P6w's five-tool pending/rejected probes and review disposition output remain.
+
+The saved 12/12/12 C078 gate now passes with the source graph still at 20 accepted,
+14 rejected and 595 pending assertions. This resolves the positive-scope
+discrepancy recorded in [P6w](../research/FP/units/P6w-run.md); no review was
+fabricated or applied. Full suite: 180 passed, 236 deselected, five warnings,
+eight setup errors, exit 1 in 464.55 seconds. All nine focused cases and all ten
+five-tool leak injections pass; no test assertion failed or test was skipped.
+All 1,655 checked source files retain their hashes. Loopback binding remains
+denied by the sandbox. No model call or main-checkout write. Changes remain
+uncommitted. Next: rerun the suite where loopback binding is permitted; full
+acceptance and independent model review remain with the coordinator.
+
 ## FP P6v: merged two-run acceptance
 
 **Status (2026-10-21): implemented; 161 graph tests pass, eight relay setups
@@ -13,14 +36,15 @@ refuses those profiles. Frozen scope/profile identities are unchanged; original
 v5 acceptance/verifier bytes are retained in a pinned audit utility archive.
 The 12/12/12 C078 gate, original hashes, independent review records, standing-gap
 limits, exact quotes and quarantine rules are unchanged. The real graph still
-has 595 pending assertions: its existing all-assertion semantic-review pending
-gate remains in force. No model call, main-checkout write, or real acceptance run.
+has 595 pending assertions. P6w/P6x supersede the global all-assertion review gate;
+see the corrected positive prerequisite above. No model call, main-checkout write,
+or real acceptance run.
 Changes are uncommitted; the coordinator owns real acceptance and model review.
 All 24 new acceptance regressions pass; the full command exits 1 with no test
 assertion failures (236 deselected, five warnings, 274.24 seconds). No relay test
 was skipped or weakened. All 1,649 checked graph/run/scope/profile/fixture input
-files retain their hashes. Next: rerun tests with loopback access, then execute
-the handoff's real command; preserve its semantic-review PENDING prerequisite.
+files retain their hashes. P6x resolves P6w's review-boundary discrepancy.
+Next: rerun tests with loopback access, then execute the handoff's real command.
 
 ## FP P6t: C078 absence candidates that can be certified
 

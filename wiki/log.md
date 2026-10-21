@@ -511,3 +511,63 @@ preserved.
 
 [Exact command and handoff](../research/FP/units/P6v-run.md),
 [full graph-test output](../research/FP/units/P6v-graph-tests.txt).
+
+## 2026-10-21 — FP P6w: scoped review gate and untrusted endpoint probes
+
+Owner: coordinator / Gary. Replaced the global pending-assertion prerequisite
+with C078 required-scope review checks and all-five-tool probes at a bounded,
+deterministic sample of pending/rejected endpoints. Disposable copies suspend
+accepted support to expose leaks at shared endpoints; source graphs are not
+mutated. Passing output cites Gary's 2026-10-20 partial-review decision and
+states disposition counts. Existing receipt, cap, binding, contract, quote and
+C078 label/absence rules remain in place.
+
+Read-only inspection found that the request's “already reviewed” prerequisite
+does not hold for known-present full scopes: 515 pending assertions, with 24
+pending even in the positive evidence units. No-support/incomplete scopes are
+fully reviewed. Clarification was requested before narrowing the positive-case
+rule; the literal full-scope prerequisite remains enforced. No real acceptance
+PASS is claimed, and no review record was fabricated.
+
+Graph suite: 174 passed, 236 deselected, five warnings, eight unchanged relay
+setup errors, exit 1 in 386.99 seconds. All 13 new regressions pass, including
+pending/rejected leaks in all five tools. No test assertion failed or relay test
+was skipped/weakened. Sandbox loopback bind denial was reproduced directly.
+All 1,651 checked source inputs retain their hashes; shell/help/diff checks pass.
+Changes remain uncommitted in `unit/fp-P6g`. No model call, delegated session,
+main-checkout write or real acceptance run. Independent model review and the
+real check remain with the coordinator.
+
+[P6w handoff](../research/FP/units/P6w-run.md),
+[full graph-test output](../research/FP/units/P6w-graph-tests.txt).
+
+## 2026-10-21 — FP P6x: correct supported-case C078 review prerequisite
+
+Gary clarified P6w's literal full-scope requirement. `accept.c078` now requires
+trusted positive support matching the request in a cited original, with accepted
+semantic review; other assertions in a positive scope may stay pending.
+No-support/incomplete cases still require review of every assertion in required
+units. The C078 publisher shares this gate. P6w's five-tool leak probe is unchanged.
+Gate wording, operations guidance and current wiki state reflect the correction.
+
+Test-first reproduction: six failures and two passes before the production fix;
+nine focused tests pass after it. These cover pending/rejected neighbours in a
+cited positive unit, broad positive scopes, pending/rejected cited support,
+missing accepted review history, an unrelated cited original, and unreviewed
+assertions in absence units. The saved real C078 fixtures pass 36/36 with graph
+and catalog opened read-only, still at 20 accepted / 14 rejected / 595 pending.
+
+Required graph suite: 180 passed, 236 deselected, five warnings, eight relay
+setup errors, exit 1 in 464.55 seconds. Every error is the sandbox denying
+loopback bind with `PermissionError: [Errno 1] Operation not permitted`; no test
+assertion failed, and no test was skipped or weakened. All ten existing
+five-tool leak injections pass. All 1,655 checked source input hashes are
+unchanged. AST comparison confirms the P6w probe, result/standing-limit logic,
+run/graph binding and live contract checks are unchanged; diff/help checks pass.
+
+All changes remain uncommitted in `unit/fp-P6g`. No model call, delegated session
+or main-checkout write. The all-green suite is blocked by loopback permissions;
+rerun where binding is permitted. Full acceptance and independent model review
+remain with the coordinator.
+[P6x handoff](../research/FP/units/P6x-run.md),
+[full graph-test output](../research/FP/units/P6x-graph-tests.txt).
