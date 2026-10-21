@@ -36,6 +36,8 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [FP AB6 Codex strict schemas](../research/FP/answer-benefit/AB6-run.md) — 2026-10-21: checker metadata materialization, schema guard, unchanged 74 items/two task sets and zero-call dry runs.
+
 - [FP AB5 quote recovery and role budgets](../research/FP/answer-benefit/AB5-run.md) — 2026-10-21: re-derived source spans recover 8 missing items; 74/96 retained; real dry run and budget shortfall, with no model calls.
 
 - [FP AB3 recovery and AB4 scope materialization](../research/FP/answer-benefit/AB3-run.md) — 2026-10-21: authored-only model contract, audited harness metadata, strict resume, and measured dry plan; no model calls.

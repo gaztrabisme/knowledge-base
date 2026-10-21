@@ -53,28 +53,9 @@
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
-                      "unit_id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
                       "passage_id": {
                         "type": "string",
                         "minLength": 1
-                      },
-                      "source_id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "revision": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "locator": {
-                        "type": "object"
-                      },
-                      "content_sha256": {
-                        "type": "string",
-                        "pattern": "^[a-f0-9]{64}$"
                       },
                       "char_start": {
                         "type": "integer",
@@ -89,12 +70,7 @@
                       }
                     },
                     "required": [
-                      "unit_id",
                       "passage_id",
-                      "source_id",
-                      "revision",
-                      "locator",
-                      "content_sha256",
                       "char_start",
                       "char_end",
                       "quote"
@@ -152,28 +128,9 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "unit_id": {
-                  "type": "string",
-                  "minLength": 1
-                },
                 "passage_id": {
                   "type": "string",
                   "minLength": 1
-                },
-                "source_id": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "revision": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "locator": {
-                  "type": "object"
-                },
-                "content_sha256": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
                 },
                 "char_start": {
                   "type": "integer",
@@ -188,12 +145,7 @@
                 }
               },
               "required": [
-                "unit_id",
                 "passage_id",
-                "source_id",
-                "revision",
-                "locator",
-                "content_sha256",
                 "char_start",
                 "char_end",
                 "quote"

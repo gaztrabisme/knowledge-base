@@ -15,6 +15,8 @@ import shlex
 import subprocess
 import tempfile
 
+from scripts.fp.ab_codex_schema import validate as validate_codex_schema
+
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / 'research/FP/answer-benefit'
 ASSETS = HOME / 'ab2'
@@ -106,6 +108,7 @@ def argv(command, protocol, schema_path):
                    '--no-session-persistence', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
                    '--disable-slash-commands', '--setting-sources', '', '--safe-mode']
     elif protocol == 'codex':
+        validate_codex_schema(load(schema_path))
         result += ['--json', '--output-schema', str(Path(schema_path).resolve()),
                    '--skip-git-repo-check', '--ephemeral', '--ignore-user-config',
                    '-c', 'features.shell_tool=false', '-c', 'features.unified_exec=false',
@@ -328,17 +331,27 @@ def absence_claim(label, claim):
     return label['expected_state'] == 'no_support' and claim['negated'] is True
 
 
-def materialize_review(value, bundle):
-    """Derive positions in full-reference task/check responses on a private copy."""
+def materialize_review(value, bundle, *, fill_evidence=False, filled_fields=None):
+    """Derive positions and optional checker metadata on a private copy.
+
+    Claude tasks retain full-reference validation. Codex check/recheck evidence
+    selects only a passage; all identity fields are harness-owned and audited.
+    """
     result, corrections = copy.deepcopy(value), []
     originals = {o['passage_id']: o for o in bundle['originals']}
 
     def walk(node, path=''):
         if isinstance(node, dict):
-            if {'unit_id', 'passage_id', 'char_start', 'char_end', 'quote'} <= node.keys():
+            if {'passage_id', 'char_start', 'char_end', 'quote'} <= node.keys():
                 original = originals.get(node['passage_id'])
-                require(original is not None and original['unit_id'] == node['unit_id'],
-                        'evidence outside required units')
+                require(original is not None, 'evidence outside required units')
+                if fill_evidence:
+                    for key in ('unit_id', 'source_id', 'revision', 'locator', 'content_sha256'):
+                        require(key not in node, 'model returned harness-owned field: ' + path + '/' + key)
+                        node[key] = copy.deepcopy(original[key])
+                        if filled_fields is not None:
+                            filled_fields[path + '/' + key] = copy.deepcopy(original[key])
+                require(original['unit_id'] == node['unit_id'], 'evidence outside required units')
                 correction = rederive_quote(node, original, path + '/')
                 if correction:
                     corrections.append(correction)

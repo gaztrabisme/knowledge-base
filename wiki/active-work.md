@@ -1,5 +1,19 @@
 # Active Work
 
+## FP AB6 checker schema compatibility
+
+**Status 2026-10-21:** Implemented in the AB1 worktree; uncommitted. Codex
+checker/recheck evidence now selects passage/quote/offset hints; the harness
+fills and audits unit/source/revision/locator/hash. A strict schema guard runs
+at every native Codex argv boundary. Claude contracts remain unchanged.
+Guarded real dry runs make zero attempted subprocess/model calls; all 74 real
+pairs and both task sets match AB5 byte-for-byte, and all 1,128 files in the
+read-only AB2/AB4/AB5 directories remain unchanged. New schema hash and receipts
+are bound in the freeze draft; live commands now target fresh AB6 folders.
+See [AB6-run.md](../research/FP/answer-benefit/AB6-run.md). Next: separately
+authorized remaining authoring and checker budget decision, followed by
+dependency closure and final freeze. Owner: Gary; reviewed 2026-10-21.
+
 ## FP AB5 question/reference harness
 
 **Status 2026-10-21:** Implemented in the AB1 worktree; uncommitted. The guarded

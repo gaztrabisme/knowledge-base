@@ -84,7 +84,10 @@ def test_bounded_absence_claim_refs_match_the_prompt_and_checker(case, negated, 
         reason='All originals read.', scope_check=dict(scope_id=slot['scope_id'], complete=True,
         checked_passage_ids=bundle['scopes'][0]['passage_ids'], qualifications='Bounded.'),
         claim_checks=[dict(claim_id='c1', verdict='supported', reason='Bounded absence read.',
-        evidence=item['label']['required_atomic_claims'][0]['evidence'])], evidence=item['label']['evidence'])])
+        evidence=[{k: r[k] for k in ('passage_id', 'char_start', 'char_end', 'quote')}
+                  for r in item['label']['required_atomic_claims'][0]['evidence']])],
+        evidence=[{k: r[k] for k in ('passage_id', 'char_start', 'char_end', 'quote')}
+                  for r in item['label']['evidence']])])
     L.validate_check(runner_value, packet, bundle)
     item['label']['evidence'].pop()
     with pytest.raises(ValueError, match='every preserved scope original'):
@@ -140,16 +143,20 @@ def test_task_and_checker_corrections_are_audited_and_identity_checks_survive(ca
     assert audit[0]['quote_corrections'][0]['rule'] == 'whitespace-only'
     assert fixed['requirement_sets'][0]['requirements'][0]['evidence'][0]['quote'] == 'White\t \nspace'
     packet = Q.make_packet([slot], bundle, {}, items=[item])
+    check_ref = {k: ref[k] for k in ('passage_id', 'char_start', 'char_end', 'quote')}
     value = dict(packet_sha256=C.sha(C.encoded(packet)), findings=[dict(qid=slot['qid'], verdict='accept',
         reason='Full bounded read.', scope_check=dict(scope_id=slot['scope_id'], complete=True,
         checked_passage_ids=bundle['scopes'][0]['passage_ids'], qualifications='Bounded.'),
-        claim_checks=[dict(claim_id='c1', verdict='supported', reason='Exact witness.', evidence=[ref])], evidence=[])])
+        claim_checks=[dict(claim_id='c1', verdict='supported', reason='Exact witness.', evidence=[check_ref])], evidence=[])])
     before, audit = copy.deepcopy(value), []
     fixed = L.validate_check(value, packet, bundle, audit=audit)
     assert value == before and audit[0]['quote_corrections'][0]['rule'] == 'whitespace-only'
     assert fixed['findings'][0]['claim_checks'][0]['evidence'][0]['char_end'] < 9999
     ref['content_sha256'] = 'forged'
     with pytest.raises(ValueError, match='identity/locator/hash drift'):
+        Q.validate_tasks(task, [task_slot], bundle)
+    check_ref['content_sha256'] = 'forged'
+    with pytest.raises(ValueError, match='harness-owned field'):
         L.validate_check(value, packet, bundle)
 
 

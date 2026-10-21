@@ -16,8 +16,9 @@ originals = packet['originals']
 scopes = {s['scope_id']: s for s in packet['scope_ledger']}
 
 def ref(original, empty=False):
-    fields = ('unit_id', 'passage_id') if message['role'] == 'author' else (
-        'unit_id', 'passage_id', 'source_id', 'revision', 'locator', 'content_sha256')
+    fields = (('passage_id',) if message['role'] == 'check' else
+        ('unit_id', 'passage_id') if message['role'] == 'author' else
+        ('unit_id', 'passage_id', 'source_id', 'revision', 'locator', 'content_sha256'))
     return {**{k: original[k] for k in fields},
             'char_start': 0, 'char_end': 0 if empty else min(12, len(original['content'])),
             'quote': '' if empty else original['content'][:12]}
@@ -67,7 +68,8 @@ else:
             args.mode == 'dispute' and 'Reconciled.' not in q['wording'])
         evidence = [ref(o, label['expected_state'] == 'no_support') for o in originals if o['passage_id'] in scope['passage_ids']]
         findings.append(dict(qid=q['qid'], verdict='revise' if dispute else 'accept', reason='Bounded original-text check.',
-            claim_checks=[dict(claim_id=c['claim_id'], verdict='supported', reason='Exact evidence.', evidence=c['evidence'])
+            claim_checks=[dict(claim_id=c['claim_id'], verdict='supported', reason='Exact evidence.',
+            evidence=[{k: r[k] for k in ('passage_id', 'char_start', 'char_end', 'quote')} for r in c['evidence']])
             for c in label['required_atomic_claims']], scope_check=dict(scope_id=q['scope_id'], complete=True,
             checked_passage_ids=scope['passage_ids'], qualifications='All bounded originals read; pending extraction retained.'), evidence=evidence))
     review = dict(packet_sha256=message['packet_sha256'], findings=findings)

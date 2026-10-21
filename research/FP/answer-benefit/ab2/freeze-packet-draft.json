@@ -115,6 +115,14 @@
     "task_batches": 12
   },
   "checked_artifacts": [],
+  "checker_contract": {
+    "audit": "materialization.json reviews: raw/materialized response hashes, filled field paths/values and quote corrections; raw review.json/stdout retained",
+    "authored": "packet hash; verdicts/reasons; claim and scope checks; evidence passage_id/quote and offset hints",
+    "codex_schema_gate": "ab_codex_schema.validate at every Codex argv emission, including format repairs and rechecks",
+    "harness_filled": "evidence unit_id/source_id/revision/locator/content_sha256 and quote positions from preserved passage_id",
+    "quote_rule": "Same AB5 exact-first, whitespace-only, nearest-start/earlier-tie rule as authoring.",
+    "version": "fp-ab6/v1"
+  },
   "composition_decision": "Gary 2026-10-20; books only (AB2 task instruction)",
   "composition_table": [
     {
@@ -275,9 +283,9 @@
       },
       "prompt_files": [
         {
-          "bytes": 2986,
+          "bytes": 3216,
           "path": "research/FP/answer-benefit/ab2/prompts/author.txt",
-          "sha256": "bcf4b581ac3acd709de1f8e1bd971f4a18f1b6570f87bbcfa92f62f60f52076f"
+          "sha256": "745fb6c7cc67a831470bc0a60f52effafb9f2528e24f7a1cb24e710334e4ffa7"
         }
       ],
       "role": "question_author"
@@ -295,9 +303,9 @@
       },
       "prompt_files": [
         {
-          "bytes": 994,
+          "bytes": 1132,
           "path": "research/FP/answer-benefit/ab2/prompts/tasks.txt",
-          "sha256": "4f06d27c71799dc94ebfb3a309b58249be5375004d45da31c62eeee907a088b9"
+          "sha256": "74d012cf7d7aa371c068514bd5ec37f0c7fcf60703e6a9328feb8002d98fdcfd"
         }
       ],
       "role": "gap_task_author"
@@ -315,9 +323,9 @@
       },
       "prompt_files": [
         {
-          "bytes": 1530,
+          "bytes": 1768,
           "path": "research/FP/answer-benefit/ab2/prompts/reconcile.txt",
-          "sha256": "7c07eea5aa62e356392acd131c9f842fab845d205c22f11eacadc4d1a5b3e105"
+          "sha256": "23b7c5515dbe68e4a9665ac9808e5040b057706d5c0120f2e2bf07c0c652fc5f"
         }
       ],
       "role": "label_reconciler"
@@ -329,15 +337,15 @@
       "model_family": "gpt",
       "model_id": "gpt-6-astra",
       "output_schema": {
-        "bytes": 6089,
+        "bytes": 4507,
         "path": "research/FP/answer-benefit/ab2/schemas/check.json",
-        "sha256": "b505185d0b57599c89a9161337a06083ffb4b2899cba4537a267321fd0c8767a"
+        "sha256": "a66b2163a78459f3706cca3b9b1e07b4a218a24be48887c6c83242d4ba2d02a0"
       },
       "prompt_files": [
         {
-          "bytes": 2190,
+          "bytes": 2713,
           "path": "research/FP/answer-benefit/ab2/prompts/check.txt",
-          "sha256": "5da1812b436ccb6e47b981719688cebb6a2ff6c523bd9ffd529f7fda38ec498d"
+          "sha256": "f05881f13705140b2ce8a8372afd003eaf4165fa988744c01b6e8563d511b0a1"
         }
       ],
       "role": "label_checker"
@@ -366,24 +374,24 @@
   },
   "protocol_artifacts": [
     {
-      "bytes": 2986,
+      "bytes": 3216,
       "path": "research/FP/answer-benefit/ab2/prompts/author.txt",
-      "sha256": "bcf4b581ac3acd709de1f8e1bd971f4a18f1b6570f87bbcfa92f62f60f52076f"
+      "sha256": "745fb6c7cc67a831470bc0a60f52effafb9f2528e24f7a1cb24e710334e4ffa7"
     },
     {
-      "bytes": 2190,
+      "bytes": 2713,
       "path": "research/FP/answer-benefit/ab2/prompts/check.txt",
-      "sha256": "5da1812b436ccb6e47b981719688cebb6a2ff6c523bd9ffd529f7fda38ec498d"
+      "sha256": "f05881f13705140b2ce8a8372afd003eaf4165fa988744c01b6e8563d511b0a1"
     },
     {
-      "bytes": 1530,
+      "bytes": 1768,
       "path": "research/FP/answer-benefit/ab2/prompts/reconcile.txt",
-      "sha256": "7c07eea5aa62e356392acd131c9f842fab845d205c22f11eacadc4d1a5b3e105"
+      "sha256": "23b7c5515dbe68e4a9665ac9808e5040b057706d5c0120f2e2bf07c0c652fc5f"
     },
     {
-      "bytes": 994,
+      "bytes": 1132,
       "path": "research/FP/answer-benefit/ab2/prompts/tasks.txt",
-      "sha256": "4f06d27c71799dc94ebfb3a309b58249be5375004d45da31c62eeee907a088b9"
+      "sha256": "74d012cf7d7aa371c068514bd5ec37f0c7fcf60703e6a9328feb8002d98fdcfd"
     },
     {
       "bytes": 5799,
@@ -391,9 +399,9 @@
       "sha256": "420bf91944697b9aa35f8eb26da37074ec2534a26cc33331aa39b504ab9e4afb"
     },
     {
-      "bytes": 6089,
+      "bytes": 4507,
       "path": "research/FP/answer-benefit/ab2/schemas/check.json",
-      "sha256": "b505185d0b57599c89a9161337a06083ffb4b2899cba4537a267321fd0c8767a"
+      "sha256": "a66b2163a78459f3706cca3b9b1e07b4a218a24be48887c6c83242d4ba2d02a0"
     },
     {
       "bytes": 8097,
@@ -411,6 +419,23 @@
       "sha256": "15cf7e13de99ecf1a70bccb9127e345b7064ddec24a59d5afba6904085c61b2b"
     }
   ],
+  "schema_compatibility_verification": {
+    "current_draft": {
+      "bytes": 61070,
+      "path": "data/fp/ab6/dry-check-verified/freeze-packet-draft.json",
+      "sha256": "2f20b7bc5d1a202e6c5b18e3b2433b9068784cd6729d2e30c0f2715e9ab14c78"
+    },
+    "historical_reports": "Existing authoring_status/label_status and AB4 dry bindings are historical; current AB6 draft and verification are linked here.",
+    "no_model_calls": true,
+    "retained_items_unchanged": 74,
+    "task_sets_unchanged": 2,
+    "unit": "AB6",
+    "verification": {
+      "bytes": 147553,
+      "path": "data/fp/ab6/verification.json",
+      "sha256": "ff17d91a73f5e683958b54f02ea324dba8cf204cc987f5b43316b6afea0600d4"
+    }
+  },
   "schema_version": "fp-ab2-freeze-draft/v1",
   "selected": {
     "preserved_parents": 52,

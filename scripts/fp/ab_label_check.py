@@ -20,7 +20,9 @@ from scripts.fp.ab_questions import (estimate, make_packet, new_output, prepare_
 
 
 def validate_check(value, packet, bundle, *, audit=None):
-    value, corrections = C.materialize_review(value, bundle)
+    filled = {}
+    raw_hash = C.sha(C.encoded(value))
+    value, corrections = C.materialize_review(value, bundle, fill_evidence=True, filled_fields=filled)
     C.require(value['packet_sha256'] == C.sha(C.encoded(packet)), 'checker packet hash mismatch')
     items = {i['question']['qid']: i for i in packet['items']}
     scopes = {s['scope_id']: s for s in packet['scope_ledger']}
@@ -52,7 +54,7 @@ def validate_check(value, packet, bundle, *, audit=None):
                 C.require(any(r['quote'] for r in refs), 'positive check requires exact source witness')
     if audit is not None:
         audit.append(dict(role='check', qids=sorted(items), review_sha256=C.sha(C.encoded(value)),
-                          quote_corrections=corrections))
+                          raw_review_sha256=raw_hash, filled_fields=filled, quote_corrections=corrections))
     return value
 
 

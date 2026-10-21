@@ -262,6 +262,11 @@ git diff --check
 
 ### Exact live commands — NOT executed in AB5
 
+AB6 update (2026-10-21): fresh live output paths below use the corrected Codex
+checker schema. Do not execute saved AB5 check argv: it points at the immutable
+invalid schema. Re-run preparation with current assets. Flags and budget limits
+are unchanged. See [AB6-run.md](AB6-run.md). No live command was run in AB6.
+
 The first resumes AB4 with **2,062,116 prior tokens** automatically. It attempts
 only pending gap questions/tasks. It can stop before 96 if the cumulative
 reservation gate is reached. The second requires all 96 and will then stop
@@ -275,16 +280,16 @@ python3 scripts/fp/ab_questions.py \
   --database /Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite \
   --cli-versions research/FP/answer-benefit/ab2/cli-versions.json \
   --resume-from data/fp/ab4/author-live4 \
-  --output data/fp/ab5/author-live5 \
+  --output data/fp/ab6/author-live6 \
   --max-tokens 4000000 --batch-questions 3 --batch-bytes 60000 \
   --batch-output-tokens 20000 --author-token-reserve 120000 \
   --task-token-reserve 200000 --check-token-reserve 3000000 \
   --call-token-reserve 120000 --timeout 1800 --execute
 
 python3 scripts/fp/ab_label_check.py \
-  --authoring data/fp/ab5/author-live5 \
+  --authoring data/fp/ab6/author-live6 \
   --database /Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite \
-  --output data/fp/ab5/check-live5 \
+  --output data/fp/ab6/check-live6 \
   --max-tokens 4000000 --author-token-reserve 120000 \
   --task-token-reserve 200000 --check-token-reserve 3000000 \
   --call-token-reserve 120000 --timeout 1800 --execute
