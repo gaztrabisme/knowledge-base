@@ -10,7 +10,7 @@ from test_fp_graph import setup_store, extraction, accept
 from knowledge_base.graph.accept import c078
 from knowledge_base.graph.store import digest, encoded
 from knowledge_base.graph.tools import GraphTools
-from scripts.fp.graph_review import assertion_packets, run_review, Reviewer
+from scripts.fp.graph_review import assertion_packets, run_review, Reviewer, prompt, prompt_token_reserve
 from scripts.fp.graph_c078 import propose, run_fixtures
 from test_fp_graph_retry import retry_job
 
@@ -82,10 +82,12 @@ def test_graph_review_one_reconciliation_then_reject(tmp_path, second, expected)
     assert rec[0] == rec[1] and len(rec[0]['prior_reviews']) == 2
 
 
-@pytest.mark.parametrize('kwargs', [dict(max_calls=1),dict(max_tokens=1000,call_token_reserve=1000)])
+@pytest.mark.parametrize('kwargs', [dict(max_calls=1),dict(max_tokens='one-reserve')])
 def test_graph_review_budget_stop_keeps_partial_untrusted(tmp_path,kwargs):
     out=tmp_path/'out'
-    result=run_review(packets(tmp_path),out,[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')],**kwargs)
+    ps=packets(tmp_path)
+    if kwargs.get('max_tokens')=='one-reserve': kwargs=dict(max_tokens=prompt_token_reserve(prompt(ps[0])))
+    result=run_review(ps,out,[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')],**kwargs)
     assert result['state'] == 'budget-stop' and len(result['calls']) == 1
     assert json.loads((out/'reviews.json').read_text()) == []
     assert result['pending_packets']
@@ -97,7 +99,7 @@ def test_graph_review_unknown_usage_stops_without_repair(tmp_path):
     assert result['state'] == 'usage-stop' and len(result['calls']) == 1
     assert json.loads((out/'reviews.json').read_text()) == []
     assert (out/result['calls'][0]['stdout_file']).is_file()
-    assert result['calls'][0]['tokens_charged'] == result['call_token_reserve']
+    assert result['calls'][0]['tokens_charged'] == result['calls'][0]['tokens_reserved']
 
 
 @pytest.mark.parametrize('invalid', ['once','schema-once'])
@@ -139,7 +141,7 @@ def test_graph_review_transport_failure_stops_without_repair(tmp_path):
     result=run_review(packets(tmp_path),tmp_path/'out',reviewers)
     assert result['state']=='reviewer-error-stop' and len(result['calls'])==1
     assert result['decisions']==[]
-    assert result['calls'][0]['tokens_charged']==result['call_token_reserve']
+    assert result['calls'][0]['tokens_charged']==result['calls'][0]['tokens_reserved']
 
 
 def test_graph_review_invalid_twice_rejects_and_continues(tmp_path):
@@ -164,10 +166,12 @@ def test_graph_review_invalid_twice_rejects_and_continues(tmp_path):
 
 
 @pytest.mark.parametrize('kwargs,expected_calls', [(dict(max_calls=1),1),
-    (dict(max_tokens=1000,call_token_reserve=1000),1),(dict(max_calls=2),2)])
+    (dict(max_tokens='one-reserve'),1),(dict(max_calls=2),2)])
 def test_graph_review_repair_obeys_budget_and_leaves_undecided(tmp_path,kwargs,expected_calls):
     out=tmp_path/'out'
-    result=run_review(packets(tmp_path),out,[fake(tmp_path,'Fable',invalid='once'),fake(tmp_path,'Astra')],**kwargs)
+    ps=packets(tmp_path)
+    if kwargs.get('max_tokens')=='one-reserve': kwargs=dict(max_tokens=prompt_token_reserve(prompt(ps[0])))
+    result=run_review(ps,out,[fake(tmp_path,'Fable',invalid='once'),fake(tmp_path,'Astra')],**kwargs)
     assert result['state']=='budget-stop' and len(result['calls'])==expected_calls
     assert result['decisions']==[] and result['pending_packets']
     assert json.loads((out/'reviews.json').read_text())==[]
@@ -308,7 +312,13 @@ def test_graph_c078_checks_all_originals_and_preserves_blockers(tmp_path):
             store.db.execute('UPDATE scopes SET required_units=? WHERE scope_id=?',[json.dumps(members),f'scope-{i:02}'])
             scope['subscopes'][i]['required_units']=members
         proposal,ps=propose(store,reader,scope,'a'*64)
-        assert all(len(p['originals'])==2 for p in ps)
+        assert all(len(p['originals'])==(1 if p['case']['kind']=='known-present' else 2) for p in ps)
+        # The unchanged authoritative gate accepts evidence-only positive packets
+        # while both negative populations still review their two full originals.
+        reviewed=run_fixtures(proposal,ps,tmp_path/'subset-positive',
+            [fake(tmp_path,'Fable'),fake(tmp_path,'Astra')],store,reader,'a'*64)
+        assert reviewed['state']=='complete'
+        assert c078(tmp_path/'subset-positive'/'fixtures.json',GraphTools(store,reader),'a'*64)==36
         store.db.execute("UPDATE units SET omissions='[\"unavailable image\"]'")
         proposal,ps=propose(store,reader,scope,'a'*64)
         assert proposal['shortfalls']=={'no-support':12,'incomplete':12} and not proposal['ready']
@@ -378,7 +388,7 @@ def test_graph_review_zero_budget_and_durable_admission(tmp_path,monkeypatch):
     def crash(*args,**kwargs):
         ledger=json.loads((out/'run.json').read_text())
         assert ledger['calls'][0]['status']=='reserved'
-        assert ledger['tokens_charged']==ledger['call_token_reserve']
+        assert ledger['tokens_charged']==ledger['calls'][0]['tokens_reserved']
         raise KeyboardInterrupt('simulated crash after admission')
     reviewers=[Reviewer('Fable',['fake-fable']),Reviewer('Astra',['fake-astra'])]
     monkeypatch.setattr('scripts.fp.graph_review.subprocess.run',crash)
@@ -449,10 +459,13 @@ def test_graph_review_budget_during_reconciliation_keeps_no_final_verdict(tmp_pa
 
 def test_graph_review_reservation_breach_stops_and_records_known_usage(tmp_path):
     out=tmp_path/'out'
-    result=run_review(packets(tmp_path),out,[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')],call_token_reserve=100)
-    assert result['state']=='usage-stop' and result['tokens_charged']==150
+    reviewers=[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')]
+    script=Path(reviewers[0].command[1])
+    script.write_text(script.read_text().replace('input_tokens=100','input_tokens=200000'))
+    result=run_review(packets(tmp_path),out,reviewers)
+    assert result['state']=='usage-stop' and result['tokens_charged']==200050
     assert result['calls'][0]['status']=='reservation-exceeded'
-    assert result['calls'][0]['usage']==dict(input_tokens=100,output_tokens=50)
+    assert result['calls'][0]['usage']==dict(input_tokens=200000,output_tokens=50)
     assert json.loads((out/'reviews.json').read_text())==[]
 
 

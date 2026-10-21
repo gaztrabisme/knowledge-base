@@ -30,6 +30,7 @@ FABLE = 'Claude Fable 5.1'
 ASTRA = 'Codex Astra (GPT-6 Astra)'
 DEFAULT_FABLE = 'claude -p --model claude-fable-5-1 --tools ""'
 DEFAULT_ASTRA = 'codex exec -m gpt-6-astra -c model_reasoning_effort=xhigh -s read-only'
+DEFAULT_MAX_PROMPT_BYTES = 120_000
 EVIDENCE_SCHEMA = dict(type='object', additionalProperties=False,
     properties=dict(unit_id=dict(type='string',minLength=1),content_sha256=dict(type='string',minLength=64,maxLength=64),
                     char_start=dict(type='integer',minimum=0),char_end=dict(type='integer',minimum=0),
@@ -54,7 +55,8 @@ For conditions use the exact qualifier (empty when none). The ONLY allowed appli
 Prefixes or commentary make applicability INVALID: never add "unreviewed; source revision ", explanations,
 or suffixes to either allowed value. Put explanations in rationale. Reject rather than rewrite endpoints,
 predicate or direction. Include exact character
-spans and hashes as evidence. For a C078 label, independently read EVERY required original in full, verify the
+spans and hashes as evidence. For a supported C078 label, read every supplied evidence original in full.
+For no-support and incomplete C078 labels, independently read EVERY required scope original in full. Verify the
 request's precise topic identity and predicate, and judge the proposed label. A graph miss or string search alone
 cannot prove absence. Check the processing certificate for incomplete cases and preserve all omissions. For an
 absence check cite each unit, with quote="" and char_start=char_end=0 permitted, and explain what you searched
@@ -348,18 +350,35 @@ def agreement(reviews):
 def estimate(packets, output_tokens=1000):
     initial=sum(math.ceil(len(json_text(prompt(p)).encode())/4)+output_tokens for p in packets)*2
     # Allow two first verdicts of output_tokens each to be repeated in both re-grades.
-    return dict(method='ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; one repair per answer adds an estimated 1000-byte validation error; excludes CLI hidden context/reasoning and is not a bound',
+    result=dict(method='ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; one repair per answer adds an estimated 1000-byte validation error; excludes CLI hidden context/reasoning and is not a bound',
                 packets=len(packets),initial_calls=2*len(packets),maximum_calls=8*len(packets),
                 estimated_initial_tokens=initial,estimated_maximum_tokens=4*initial+(8*output_tokens+1000)*len(packets))
+    if packets and all(p['kind']=='c078' for p in packets):
+        result['small_packet_planning']=dict(input_tokens_per_call=8_000,output_tokens_per_call=4_000,
+            initial_calls=2*len(packets),estimated_initial_tokens=24_000*len(packets),
+            maximum_calls=8*len(packets),estimated_maximum_tokens=96_000*len(packets),
+            caveat='requested small-packet planning assumption; not a usage bound; excludes additional CLI context and larger repair/reconciliation prompts')
+    return result
+
+
+def prompt_bytes(message):
+    return len(json_text(message).encode('utf-8'))
+
+
+def prompt_token_reserve(message):
+    """Conservative input estimate plus measured CLI overhead and output allowance."""
+    return (prompt_bytes(message)+1)//2 + 12_000 + 64_000
 
 
 def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_tokens=1_000_000,
-               call_token_reserve=64_000, timeout=600, selection=None, resume_from=None):
+               call_token_reserve=64_000, timeout=600, selection=None, resume_from=None,
+               max_prompt_bytes=DEFAULT_MAX_PROMPT_BYTES):
     if (len(reviewers)!=2 or len({r.name for r in reviewers})!=2 or
             any(not r.name.strip() or not r.command for r in reviewers)):
         raise ValueError('two distinct named reviewers required')
     if (any(type(v) is not int or v<0 for v in (max_calls,max_tokens))
-            or type(call_token_reserve) is not int or call_token_reserve<=0 or timeout<=0 or not math.isfinite(timeout)):
+            or type(call_token_reserve) is not int or call_token_reserve<=0 or timeout<=0 or not math.isfinite(timeout)
+            or type(max_prompt_bytes) is not int or max_prompt_bytes<=0):
         raise ValueError('nonnegative budgets, positive reservation and timeout required')
     if len({p['packet_id'] for p in packets})!=len(packets): raise ValueError('distinct packet IDs required')
     inherited=[]; inherited_rows=[]; inherited_calls=[]; inherited_disputes=[]; resume=None
@@ -383,11 +402,20 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
             raise ValueError('resume assertion reviews differ from decisions')
         inherited_calls=copy.deepcopy(old['calls'])
         for ordinal,c in enumerate(inherited_calls,1):
-            if (c['ordinal']!=ordinal or c['packet_id'] not in by_id
-                    or c['packet_sha256']!=digest(encoded(by_id[c['packet_id']]))):
+            if c['ordinal']!=ordinal or c['packet_id'] not in by_id:
+                raise ValueError('resume call packet binding differs')
+            current=by_id[c['packet_id']]
+            changed=c['packet_sha256']!=digest(encoded(current))
+            # A resized C078 packet needs fresh labels. Keep the known failed call's
+            # raw receipt and full cost; never replay its oversized prompt or answer.
+            retired=(c['status']=='reservation-exceeded' and changed and current['kind']=='c078'
+                     and c['packet_id'] not in {d['packet_id'] for d in inherited})
+            retired=retired or (c.get('reusable') is False and changed and current['kind']=='c078'
+                               and c['status']=='reservation-exceeded')
+            if changed and not retired:
                 raise ValueError('resume call packet binding differs')
             # A known answer can be reused, never a reservation or an uncertain external effect.
-            if c['status'] not in ('returned','invalid-review'):
+            if c['status'] not in ('returned','invalid-review') and not retired:
                 raise ValueError('cannot resume unknown usage or failed/uncertain reviewer calls')
             if token_usage(c['usage'],next(r.protocol for r in reviewers if r.name==c['reviewer']))!=c['tokens_charged']:
                 raise ValueError('resume call usage accounting differs')
@@ -397,14 +425,23 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
                     raise ValueError('resume raw answer hash differs')
                 c[field]=str(path.resolve())
             message=json.loads(Path(c['prompt_file']).read_text())
-            if message['packet']!=by_id[c['packet_id']] or message['packet_sha256']!=c['packet_sha256']:
+            if (message['packet_sha256']!=c['packet_sha256']
+                    or digest(encoded(message['packet']))!=c['packet_sha256']
+                    or (not retired and message['packet']!=current)):
                 raise ValueError('resume prompt packet binding differs')
+            if retired:
+                r=next(r for r in reviewers if r.name==c['reviewer'])
+                _,usage=decode_output(Path(c['stdout_file']).read_text(),r.protocol)
+                if c.get('returncode')!=0 or token_usage(usage,r.protocol)!=c['tokens_charged']:
+                    raise ValueError('resume retired call raw usage differs')
+                c.update(reusable=False,reuse_exclusion='known usage; resized undecided C078 packet requires fresh review')
         if sum(c['tokens_charged'] for c in inherited_calls)!=old['tokens_charged']:
             raise ValueError('resume token accounting differs')
         decided_ids={d['packet_id'] for d in inherited}
         inherited_disputes=[d for d in json.loads((previous/'disagreements.json').read_text()) if d['packet_id'] in decided_ids]
         resume=dict(run=reference(previous/'run.json'),reviews=reference(previous/'reviews.json'),
                     skipped_packets=[d['packet_id'] for d in inherited],calls_carried=len(inherited_calls),
+                    calls_reused=sum(c.get('reusable',True) for c in inherited_calls),
                     tokens_carried=old['tokens_charged'])
     decided={d['packet_id'] for d in inherited}
     remaining=[p for p in packets if p['packet_id'] not in decided]
@@ -417,7 +454,8 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
     report=dict(schema_version='fp-graph-review-run/v1',state='dry-run' if dry_run else 'running',
                 reviewers=[dict(name=r.name,command=r.command,protocol=r.protocol) for r in reviewers],
                 max_calls=max_calls,max_tokens=max_tokens,call_token_reserve=call_token_reserve,
-                budget_basis='CLI invocations and reported tokens; reservation is not an enforced provider/transport envelope',
+                max_prompt_bytes=max_prompt_bytes,blocked_packets=[],
+                budget_basis='per-call max(reservation floor, ceil(UTF-8 prompt bytes/2) + 12000 CLI overhead + 64000 output); known reported usage replaces reservation; not an enforced provider envelope',
                 tokens_charged=sum(c['tokens_charged'] for c in inherited_calls),calls=inherited_calls.copy(),
                 decisions=inherited,pending_packets=[p['packet_id'] for p in remaining],
                 selection=reference(output/'selection.json'),estimate=estimate(remaining))
@@ -426,8 +464,14 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
     for i,p in enumerate(packets):
         path=output/'packets'/f'{i:04}.json'; write_json(path,p)
         stdin=output/'prompts'/f'{i:04}-initial.json'; write_json(stdin,prompt(p))
-        manifest.append(dict(packet_id=p['packet_id'],packet_sha256=digest(encoded(p)),file=reference(path)))
-        for r in reviewers if p['packet_id'] not in decided else []:
+        size=prompt_bytes(prompt(p))
+        manifest.append(dict(packet_id=p['packet_id'],packet_sha256=digest(encoded(p)),file=reference(path),
+                             passage_count=len(p['originals']),prompt_bytes=size,
+                             tokens_reserved=max(call_token_reserve,prompt_token_reserve(prompt(p)))))
+        if size>max_prompt_bytes and p['packet_id'] not in decided:
+            report['blocked_packets'].append(dict(packet_id=p['packet_id'],status='blocked',
+                round='initial',prompt_bytes=size,max_prompt_bytes=max_prompt_bytes))
+        for r in reviewers if p['packet_id'] not in decided and size<=max_prompt_bytes else []:
             argv=r.argv(output/'verdict-schema.json')
             commands.append(dict(packet_id=p['packet_id'],reviewer=r.name,argv=argv,stdin_file=str(stdin),
                                  shell_display=shlex.join(argv)+' < '+shlex.quote(str(stdin)),
@@ -445,17 +489,24 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
     if dry_run: return report
 
     def invoke(p,r,message,repair_of=None):
-        if len(report['calls'])>=max_calls or report['tokens_charged']+call_token_reserve>max_tokens:
+        size=prompt_bytes(message)
+        if size>max_prompt_bytes:
+            report['blocked_packets'].append(dict(packet_id=p['packet_id'],status='blocked',
+                round=message['round'],prompt_bytes=size,max_prompt_bytes=max_prompt_bytes))
+            report['state']='prompt-size-stop'; return None
+        reserve=max(call_token_reserve,prompt_token_reserve(message))
+        if len(report['calls'])>=max_calls or report['tokens_charged']+reserve>max_tokens:
             report['state']='budget-stop'; return None
         n=len(report['calls']); relative=Path('calls')/f'{n:05}'
         base=output/relative; base.mkdir(parents=True)
         argv=r.argv(output/'verdict-schema.json')
         write_json(base/'prompt.json',message)
         call=dict(ordinal=n+1,packet_id=p['packet_id'],packet_sha256=digest(encoded(p)),reviewer=r.name,
-                  round=message['round'],argv=argv,status='reserved',tokens_charged=call_token_reserve,
+                  round=message['round'],argv=argv,status='reserved',tokens_charged=reserve,
+                  prompt_bytes=size,tokens_reserved=reserve,
                   prompt_file=str(relative/'prompt.json'),stdout_file=str(relative/'stdout.txt'),stderr_file=str(relative/'stderr.txt'))
         if repair_of is not None: call['repair_of']=repair_of
-        report['calls'].append(call); report['tokens_charged']+=call_token_reserve
+        report['calls'].append(call); report['tokens_charged']+=reserve
         save()  # Durable reservation precedes the external effect; uncertain calls are never retried.
         try:
             with (base/'stdout.txt').open('w',encoding='utf-8') as stdout, (base/'stderr.txt').open('w',encoding='utf-8') as stderr:
@@ -473,8 +524,8 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
             except ValueError:
                 report['state']='usage-stop'; call['status']='usage-unknown'; return None
             call['tokens_charged']=charged
-            report['tokens_charged']+=charged-call_token_reserve
-            if charged>call_token_reserve:
+            report['tokens_charged']+=charged-reserve
+            if charged>reserve:
                 report['state']='usage-stop'; call['status']='reservation-exceeded'; return None
             try: value=validate_review(value,p)
             except (ValueError,TypeError,KeyError) as exc:
@@ -495,7 +546,7 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
     def grade(p,r,prior):
         message=prompt(p,prior)
         past=[c for c in inherited_calls if c['packet_id']==p['packet_id'] and c['reviewer']==r.name
-              and c['round']==message['round']]
+              and c['round']==message['round'] and c.get('reusable',True)]
         if past:
             # Keep the exact original prompt for a repair, including its existing blindness boundary.
             message=json.loads(Path(past[0]['prompt_file']).read_text())
@@ -514,6 +565,8 @@ def run_review(packets, output, reviewers, *, dry_run=False, max_calls=100, max_
         return value
 
     for p in remaining:
+        if any(b['packet_id']==p['packet_id'] for b in report['blocked_packets']):
+            report['state']='prompt-size-stop'; save(); return report
         first=[]
         for r in reviewers:
             v=grade(p,r,None)
@@ -565,14 +618,18 @@ def add_runner_arguments(parser):
     parser.add_argument('--independent-checker',default=ASTRA)
     parser.add_argument('--max-calls',type=int,default=100)
     parser.add_argument('--max-tokens',type=int,default=1_000_000)
-    parser.add_argument('--call-token-reserve',type=int,default=64_000)
+    parser.add_argument('--call-token-reserve',type=int,default=64_000,
+                        help='minimum reserve; every call also reserves ceil(prompt bytes/2) + 12000 overhead + 64000 output')
+    parser.add_argument('--max-prompt-bytes',type=int,default=DEFAULT_MAX_PROMPT_BYTES,
+                        help='hard UTF-8 JSON prompt cap per initial, repair or reconciliation call (default: 120000)')
     parser.add_argument('--timeout',type=float,default=600)
     parser.add_argument('--dry-run',action='store_true')
 
 
 def runner_options(args):
     return dict(dry_run=args.dry_run,max_calls=args.max_calls,max_tokens=args.max_tokens,
-                call_token_reserve=args.call_token_reserve,timeout=args.timeout,resume_from=args.resume_from)
+                call_token_reserve=args.call_token_reserve,timeout=args.timeout,resume_from=args.resume_from,
+                max_prompt_bytes=args.max_prompt_bytes)
 
 
 def reviewers_from(args):
