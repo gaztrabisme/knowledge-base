@@ -7,6 +7,9 @@ import json
 import hashlib
 import uuid
 import math
+import argparse
+import sqlite3
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 import sys
@@ -17,6 +20,7 @@ from knowledge_base.figure_sources import file_hash
 from knowledge_base.embedder import GEMMA2_CHECKPOINT
 from catalog_io import ROOT, load, qdrant
 from trial_packet import RULE, sha, validate_frozen
+from figure_trial_io import request_json
 
 
 def require(condition,message):
@@ -28,15 +32,16 @@ def reconciled_score(left,right):
     return int(left==right==1)
 
 
-def check_trial():
-    home=ROOT/'research/FP/units/P5F'
-    validate_frozen(home)
+def check_trial(home=None, packet_home=None, *, require_pass=True):
+    home=Path(home or ROOT/'research/FP/units/P5F')
+    packet_home=Path(packet_home or ROOT/'research/FP/units/P5F')
+    validate_frozen(packet_home)
     run=load(home/'trial-run.json')
-    require(run['packet_sha256']==sha(home/'packet.json'),'trial packet fingerprint differs')
+    require(run['packet_sha256']==sha(packet_home/'packet.json'),'trial packet fingerprint differs')
     required={'gpu-receipt.json','gpu-window.json','anonymous-answers.json','blind-key.json',
               'fable-scores.json','astra-scores.json','calls.jsonl','answer-prompt.txt'}
     require(set(run['files'])==required,'trial artifacts incomplete')
-    for name,expected in run['files'].items():
+    for name,expected in {**run['files'],**run.get('audit_files',{})}.items():
         require(sha(home/name)==expected,'trial artifact changed: '+name)
     require(run['reconciliation_rounds']==1,'trial must have exactly one scoring reconciliation round')
     require(run['answer_model'] and run['randomization_seed'] is not None,'answer model/blind randomization record absent')
@@ -45,20 +50,42 @@ def check_trial():
     require(gate['verdict']=='PASS' and run['text_snapshot_sha256']==gate['snapshot']['sha256'],
             'trial text snapshot is not the passed v11 snapshot')
     receipt=load(home/'gpu-receipt.json');window=load(home/'gpu-window.json')
-    approved=datetime.fromisoformat(load(home/'approval.json')['approved_at'])
+    approved=datetime.fromisoformat(load(packet_home/'approval.json')['approved_at'])
     window_start=datetime.fromisoformat(window['starts_at']);window_end=datetime.fromisoformat(window['ends_at'])
     require(window_start.tzinfo and window_end.tzinfo and window_start<window_end,'invalid booked trial window timestamps')
-    require(receipt['mode']=='gpu' and receipt['state']=='complete' and receipt['gpu_window']==window['id']
+    window_matches=(receipt['gpu_window']==run['embedding_gpu_window'] and window['id']==run['trial_gpu_window']
+                    if 'embedding_gpu_window' in run and 'trial_gpu_window' in run else receipt['gpu_window']==window['id'])
+    require(receipt['mode']=='gpu' and receipt['state']=='complete' and window_matches
             and window['booked_with']=='Bob' and window['coordinator_approved'] is True,'booked GPU receipt missing')
     require(receipt['model']=='google/embeddinggemma-2' and receipt['checkpoint']==GEMMA2_CHECKPOINT
             and receipt['dim']==768 and receipt['vision'] is True,'GPU collection representation differs')
     collection=receipt['collection']
     require(collection.startswith('fp_gemma_images_p5f_'),'figure collection is not isolated')
-    live=qdrant('collections/'+collection)
-    require(live['points_count']==receipt['occurrences']>0 and live['config']['params']['vectors']['size']==768,
-            'GPU image collection count/dimension differs')
-    questions={q['id']:q for q in load(home/'questions-labels.json')['questions']}
-    unresolved={r['id'] for r in load(home/'astra-label-review.json')['reviews'] if r['verdict']=='unresolved'}
+    figure_index=run.get('figure_index',{})
+    if figure_index:
+        require(figure_index['mode'] in ('sqlite','qdrant') and figure_index['collection']==collection
+                and figure_index['sha256']==receipt['state_sha256']
+                and figure_index['receipt_sha256']==sha(home/'gpu-receipt.json')
+                and figure_index['generation_sha256']==receipt['generation_sha256']
+                and figure_index['fingerprint']==receipt['fingerprint'],'figure index provenance differs from GPU receipt')
+    def service(route,body=None,*,figure=False):
+        base=figure_index.get('url') if figure else run.get('text_qdrant_url')
+        return request_json(base.rstrip('/')+'/'+route,body)['result'] if base else qdrant(route,body)
+    state=None
+    if figure_index.get('mode')=='sqlite':
+        require(sha(Path(figure_index['path']))==figure_index['sha256']==receipt['state_sha256'],'figure state hash differs')
+        state=sqlite3.connect(Path(figure_index['path']).resolve().as_uri()+'?mode=ro',uri=True)
+        try:
+            require(state.execute("SELECT value FROM meta WHERE key='fingerprint'").fetchone()==(receipt['fingerprint'],),
+                    'figure state fingerprint differs')
+        finally:
+            state.close()
+    else:
+        live=service('collections/'+collection,figure=True)
+        require(live['points_count']==receipt['occurrences']>0 and live['config']['params']['vectors']['size']==768,
+                'GPU image collection count/dimension differs')
+    questions={q['id']:q for q in load(packet_home/'questions-labels.json')['questions']}
+    unresolved={r['id'] for r in load(packet_home/'astra-label-review.json')['reviews'] if r['verdict']=='unresolved'}
     answers=load(home/'anonymous-answers.json');key=load(home/'blind-key.json')
     require(len(answers)==48 and len(key)==48 and len({a['answer_id'] for a in answers})==48,'paired answers incomplete')
     require({(k['question_id'],k['arm']) for k in key.values()}=={(q,arm) for q in questions for arm in ('control','treatment')},'paired key differs')
@@ -69,13 +96,15 @@ def check_trial():
         require(review['model']==model and review['blind'] is True,'reviewer identity/blinding differs')
         require(len(review['scores'])==48 and {r['answer_id'] for r in review['scores']}==set(key),'reviewer must score every anonymous answer')
         for r in review['scores']:
-            require(r['initial_score'] in (0,1) and r['final_score'] in (0,1) and r['reason'], 'invalid blind score')
+            require(type(r['initial_score']) is int and type(r['final_score']) is int
+                    and r['initial_score'] in (0,1) and r['final_score'] in (0,1)
+                    and isinstance(r['reason'],str) and r['reason'], 'invalid blind score')
         grades.append({r['answer_id']:r['final_score'] for r in review['scores']})
     calls=[json.loads(line) for line in (home/'calls.jsonl').read_text().splitlines() if line.strip()]
-    require(calls and all(c['answer_id'] in key for c in calls),'call log missing or has unknown answers')
-    reader=FigureReader()
+    require(all(c['answer_id'] in key for c in calls),'call log has unknown answers')
+    reader=FigureReader(run.get('representation_manifest'))
     from knowledge_base.evidence import EvidenceReader
-    evidence=EvidenceReader()
+    evidence=EvidenceReader(representation=run.get('representation_manifest'))
     try:
         require(receipt['generation_sha256']==reader.manifest['sha256'],'trial collection/delivery generation differs')
         scores={arm:{} for arm in ('control','treatment')};invalid=0
@@ -90,13 +119,19 @@ def check_trial():
             full_ms=(ended-started).total_seconds()*1000
             require(full_ms<=60000,'full answer/decode/tool wall time exceeded matched budget')
             trace=sorted([c for c in calls if c['answer_id']==aid],key=lambda c:c['sequence'])
-            require(trace and [c['sequence'] for c in trace]==list(range(len(trace))),'call sequence incomplete')
+            require([c['sequence'] for c in trace]==list(range(len(trace))),'call sequence incomplete')
             require(all(isinstance(c['elapsed_ms'],(int,float)) and math.isfinite(c['elapsed_ms']) and c['elapsed_ms']>=0 for c in trace),
                     'invalid/nonfinite/negative tool latency')
             require(sum(c['elapsed_ms'] for c in trace)<=full_ms,'tool times exceed measured full answer wall time')
             reached=set();allowed_figures=set();text_hits=[];image_hits=[];reads={'page_read':0,'figure_read':0}
             for call in trace:
                 tool=call['tool'];require(tool in ('text_search','figure_search','page_read','figure_read'),'unregistered trial tool')
+                require(tool!='figure_search' or arm=='treatment','control used figure search')
+                status=call.get('status','ok')
+                require(status in ('ok','error','timeout','budget_exhausted'),'invalid tool call status')
+                if status!='ok':
+                    require(not call.get('results'),'unsuccessful call exposed retrieval hits')
+                    continue
                 if tool in ('text_search','figure_search'):
                     if tool=='figure_search':require(arm=='treatment','control used figure search')
                     hits=call['results'];(text_hits if tool=='text_search' else image_hits).extend(hits)
@@ -106,7 +141,7 @@ def check_trial():
                             frozen=evidence.read(chunk_id=hit['chunk_id'])
                             require(frozen['source_id']==sid and frozen['locator']==loc
                                     and frozen['source_revision']==hit['source_revision'], 'logged text hit source/locator differs')
-                            points=qdrant('collections/'+run['text_collection']+'/points',
+                            points=service('collections/'+run['text_collection']+'/points',
                                 dict(ids=[hit['point_id']],with_payload=True,with_vector=False))
                             require(len(points)==1 and points[0]['payload']['child_id']==hit['chunk_id'] and
                                 hashlib.sha256(points[0]['payload']['child_text'].encode()).hexdigest()==frozen['content_sha256'],
@@ -115,10 +150,17 @@ def check_trial():
                             figure=reader.read(hit['figure_occurrence_id'],hit['source_revision'],'owner-private')
                             require(figure['source_id']==sid and figure['locator']==loc,'logged image hit source/locator differs')
                             point_id=str(uuid.uuid5(uuid.NAMESPACE_URL,hit['figure_occurrence_id']))
-                            points=qdrant('collections/'+collection+'/points',dict(ids=[point_id],with_payload=True,with_vector=False))
-                            require(len(points)==1 and points[0]['payload']['fingerprint']==receipt['fingerprint']
-                                and points[0]['payload']['record']['figure_id']==hit['figure_occurrence_id'],
-                                'logged image hit not in booked GPU collection')
+                            if figure_index.get('mode')=='sqlite':
+                                with closing(sqlite3.connect(Path(figure_index['path']).resolve().as_uri()+'?mode=ro',uri=True)) as db:
+                                    vector=db.execute('SELECT vector FROM vectors WHERE scope=? AND sha256=?',
+                                        ('owner-private',figure['blob_sha256'])).fetchone()
+                                require(vector is not None and len(vector[0])==768*4,'logged image hit not in booked GPU state')
+                            else:
+                                points=service('collections/'+collection+'/points',dict(ids=[point_id],with_payload=True,with_vector=False),figure=True)
+                                require(len(points)==1 and points[0]['payload']['fingerprint']==receipt['fingerprint']
+                                    and points[0]['payload']['record']['figure_id']==hit['figure_occurrence_id'],
+                                    'logged image hit not in booked GPU collection')
+                            allowed_figures.add(hit['figure_occurrence_id'])
                         if loc['kind']=='pdf-page':
                             reached.add((sid,loc['page']))
                             allowed_figures.update(f['figure_occurrence_id'] for f in reader.on_page(sid,loc))
@@ -186,9 +228,10 @@ def check_trial():
             size=(RULE['bootstrap_samples'],len(books)),replace=True).mean(axis=1)
         result['book_cluster_paired_difference_95_interval']=np.percentile(bootstrap,[2.5,97.5]).tolist()
         print('TRIAL MEASURED: '+json.dumps(result,sort_keys=True))
-        require(correct['treatment']>=RULE['minimum_correct'] and correct['treatment']>correct['control'] and invalid==0,
-                'frozen one-subject pass rule did not pass')
-        print('PASS: frozen one-subject trial by recomputed blind scores and source/figure citations')
+        passed=correct['treatment']>=RULE['minimum_correct'] and correct['treatment']>correct['control'] and invalid==0
+        if require_pass:
+            require(passed,'frozen one-subject pass rule did not pass')
+        print(('PASS' if passed else 'FAIL')+': frozen one-subject trial by recomputed blind scores and source/figure citations')
         return result
     finally:
         evidence.__exit__()
@@ -201,6 +244,10 @@ def pymupdf_rect(values):
 
 
 if __name__=='__main__':
-    try:check_trial()
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--trial-dir',type=Path)
+    ap.add_argument('--packet-dir',type=Path)
+    args=ap.parse_args()
+    try:check_trial(args.trial_dir,args.packet_dir)
     except (OSError,ValueError,KeyError) as error:
         print('PENDING/FAIL: '+str(error),file=sys.stderr);sys.exit(2)

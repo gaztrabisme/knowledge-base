@@ -1,0 +1,9 @@
+{
+  "id": "P5F-embed-2026-10-19",
+  "host": "bppc",
+  "booked_with": "Bob",
+  "coordinator_approved": true,
+  "starts_at": "2026-10-19T16:57:00+07:00",
+  "ends_at": "2026-10-19T19:00:00+07:00",
+  "provenance": "Bob granted P5F-embed 2026-10-19 (cross-session message): starts on RELEASED P-dogfood about 17:20, S1 stopped, about 1 h; Bob moved it to GO now (16:57) until about 18:00, hard stop off-GPU by 20:00; Bob extended to 19:00 hard stop (PPE render at 20:00)"
+}
