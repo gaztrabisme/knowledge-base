@@ -189,15 +189,26 @@ def bind_scope(store, scope, approvals=None):
     return scopes
 
 
-def select_assertions(store, count=None, *, strategy='spread', seed=0):
+def select_assertions(store, count=None, *, strategy='spread', seed=0, assertions=None):
     """Cycle books, and within each book predicates; hash ranks break ties stably."""
     if strategy!='spread' or type(seed) is not int or (count is not None and (type(count) is not int or count<0)):
         raise ValueError('spread strategy, integer seed and nonnegative select count required')
+    if assertions is not None:
+        if (count is not None or not isinstance(assertions,list)
+                or any(not isinstance(a,str) or not a.strip() for a in assertions)
+                or len(set(assertions))!=len(assertions)):
+            raise ValueError('distinct assertion IDs and no select count required')
     rows=store.rows('''SELECT a.*, u.source_id AS selection_book FROM assertions a
         JOIN extractions e ON a.extraction_id=e.extraction_id JOIN units u ON a.unit_id=u.unit_id
         WHERE a.semantic_state='pending' AND a.verification='exact' AND e.status='ok'
         AND e.superseded_by IS NULL AND a.profile=e.profile AND a.profile=u.profile
         AND a.revision=? ORDER BY a.id''',[store.snapshot])
+    if assertions is not None:
+        by_id={a['id']:a for a in rows}
+        invalid=[aid for aid in assertions if aid not in by_id]
+        if invalid:
+            raise ValueError('requested assertions are not eligible pending assertions: '+', '.join(invalid))
+        rows=[by_id[aid] for aid in assertions]
     if count is not None and count>len(rows):
         raise ValueError(f'select count {count} exceeds {len(rows)} eligible pending assertions')
     groups=defaultdict(lambda: defaultdict(list))
@@ -219,12 +230,29 @@ def select_assertions(store, count=None, *, strategy='spread', seed=0):
     return selected
 
 
-def assertion_packets(store, reader, scope_sha256=None, scope=None, *, select=None, strategy='spread', seed=0):
+def load_assertions(path, store, approvals):
+    """Accept a JSON ID array or the scope-bound C078 prerequisite manifest."""
+    value=json.loads(Path(path).read_text())
+    if isinstance(value,dict):
+        if (value.get('schema_version')!='fp-c078-review-prerequisites/v1'
+                or value.get('scope_sha256')!=scope_binding(approvals)
+                or value.get('scope_sha256s')!=scope_hashes(approvals)
+                or value.get('snapshot')!=store.snapshot or value.get('profile')!=store.profile):
+            raise ValueError('assertion prerequisite manifest binding differs')
+        value=value.get('assertion_ids')
+    if not isinstance(value,list):
+        raise ValueError('assertions file must contain a JSON ID array or C078 prerequisite manifest')
+    # Validate against the exact same eligibility predicate used to build packets.
+    select_assertions(store,assertions=value)
+    return value
+
+
+def assertion_packets(store, reader, scope_sha256=None, scope=None, *, select=None, strategy='spread', seed=0, assertions=None):
     cache={}
     packets=[]
     scopes=[scope] if isinstance(scope,dict) else scope or []
     notes=[n for s in scopes for n in s.get('subscopes',[])]
-    for a in select_assertions(store,select,strategy=strategy,seed=seed):
+    for a in select_assertions(store,select,strategy=strategy,seed=seed,assertions=assertions):
         uid=a['unit_id']
         if uid not in cache:
             cache[uid]=original(store,reader,store.rows('SELECT * FROM units WHERE unit_id=?',[uid])[0])
@@ -559,7 +587,9 @@ def main():
     parser.add_argument('--scope',required=True,type=Path,action='append',help='repeat for every build input scope')
     parser.add_argument('--approved-scope',required=True,action='append',help='repeat hashes in the same order as --scope')
     parser.add_argument('--output',required=True,type=Path,help='new private run directory; never overwritten')
-    parser.add_argument('--select',type=int,help='exact number of eligible pending assertions; refuses a shortfall')
+    subset=parser.add_mutually_exclusive_group()
+    subset.add_argument('--select',type=int,help='exact number of eligible pending assertions; refuses a shortfall')
+    subset.add_argument('--assertions',type=Path,help='review exactly this JSON ID array or C078 prerequisite manifest; refuses ineligible IDs')
     parser.add_argument('--strategy',choices=['spread'],default='spread',help='round-robin books, then each book\'s predicates')
     parser.add_argument('--seed',type=int,default=0,help='recorded deterministic selection seed (default: 0)')
     add_runner_arguments(parser)
@@ -567,9 +597,12 @@ def main():
     scopes=load_scopes(args.scope,args.approved_scope)
     with GraphStore(args.database) as store,EvidenceReader(args.catalog) as reader:
         scopes=bind_scope(store,scopes,args.approved_scope)
-        packets=assertion_packets(store,reader,args.approved_scope,scopes,select=args.select,strategy=args.strategy,seed=args.seed)
-    selection=dict(strategy=args.strategy if args.select is not None else 'all',seed=args.seed,requested=args.select,
+        ids=load_assertions(args.assertions,store,args.approved_scope) if args.assertions is not None else None
+        packets=assertion_packets(store,reader,args.approved_scope,scopes,select=args.select,strategy=args.strategy,seed=args.seed,assertions=ids)
+    selection=dict(strategy='assertions' if ids is not None else args.strategy if args.select is not None else 'all',
+                   seed=None if ids is not None else args.seed,requested=len(ids) if ids is not None else args.select,
                    scope_sha256s=scope_hashes(args.approved_scope),scope_sha256=scope_binding(args.approved_scope))
+    if args.assertions is not None: selection['assertions_file']=reference(args.assertions)
     result=run_review(packets,args.output,reviewers_from(args),selection=selection,**runner_options(args))
     print(json.dumps(dict(state=result['state'],estimate=result['estimate'],tokens_charged=result['tokens_charged'],
                           pending_packets_count=len(result['pending_packets'])),sort_keys=True))

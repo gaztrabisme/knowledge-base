@@ -460,3 +460,30 @@ graph/main-checkout write or commit. Changes remain in `unit/fp-P6g`.
 
 [Handoff, decisions and resume command](../research/FP/units/P6o-run.md),
 [sanitized test result](../research/FP/units/P6s-graph-tests.txt).
+
+## 2026-10-21 — FP P6t: C078 absence selection and exact prerequisites
+
+Owner: coordinator / Gary. Added whole-pool C078 candidate selection with intact
+certificates, no structural/unmapped or other permanent blockers, pending-count
+preference, per-book/predicate counts and explicit shortfalls. Real graph: 67
+candidates, 26 structurally clean, 18 certifiable after semantic review; selected
+12 absence cases and 12 matching incomplete probes without filling any gap.
+Nine deduplicated assertion IDs need 18 initial calls / 594,000 estimated tokens
+at the user-provided measured 33,000 per reviewer call. `--review-prerequisites`
+writes the scope-bound list; `--assertions` reviews exactly the eligible listed
+IDs through the unchanged two-reviewer protocol and budget/resume guards.
+
+Both real CLI dry runs recorded zero calls and zero charged tokens. Graph,
+frozen scopes and both P6s stopped-run files retained their hashes. No model
+call, graph/main-checkout write or commit. Fifteen new tests pass. Required
+suite: 130 passed / 236 deselected / 5 warnings / 8 setup errors, exit 1 in
+126.79 seconds; every error is the unchanged relay fixture's sandbox-denied
+loopback bind. No tests skipped or weakened; all-green acceptance remains
+blocked by the environment. Independent model review deferred under no-model
+instruction. Prepared future commands split the approved six-million cap
+between prerequisite review (one million) and C078 (five million), with explicit
+append-only application of genuine review rows in between.
+
+[Handoff and commands](../research/FP/units/P6t-run.md),
+[selection evidence](../research/FP/units/P6t-dry-run.json),
+[test output](../research/FP/units/P6t-graph-tests.txt).

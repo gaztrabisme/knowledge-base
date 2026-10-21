@@ -311,7 +311,8 @@ def test_graph_c078_checks_all_originals_and_preserves_blockers(tmp_path):
         assert all(len(p['originals'])==2 for p in ps)
         store.db.execute("UPDATE units SET omissions='[\"unavailable image\"]'")
         proposal,ps=propose(store,reader,scope,'a'*64)
-        assert proposal['blockers'] and not proposal['ready']
+        assert proposal['shortfalls']=={'no-support':12,'incomplete':12} and not proposal['ready']
+        assert all('unavailable image' in c['certificate']['omissions'] for c in proposal['absence_selection']['excluded'])
         out=tmp_path/'blocked'
         result=run_fixtures(proposal,ps,out,[fake(tmp_path,'Fable'),fake(tmp_path,'Astra')],store,reader,'a'*64,dry_run=True)
         assert result['state']=='dry-run' and not (out/'fixtures.json').exists()

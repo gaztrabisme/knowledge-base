@@ -7,6 +7,7 @@ only a complete dual review passing the existing c078 gate publishes fixtures.js
 """
 import argparse
 import copy
+from collections import defaultdict
 import json
 from pathlib import Path
 import sys
@@ -15,11 +16,12 @@ if __package__ in (None,''):
     sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 
 from knowledge_base.evidence import EvidenceReader
-from knowledge_base.graph.accept import c078, c078_result
+from knowledge_base.graph.accept import C078_STANDING_GAPS, c078, c078_result
 from knowledge_base.graph.store import GraphStore
 from knowledge_base.graph.tools import GraphTools
 from scripts.fp.graph_review import (add_runner_arguments, bind_scope, original, reference,
-    reviewers_from, runner_options, run_review, write_json, load_scopes, named_scopes, scope_binding, scope_hashes)
+    reviewers_from, runner_options, run_review, write_json, load_scopes, named_scopes, scope_binding, scope_hashes,
+    select_assertions)
 
 STATES=('missing','locked','failed','skipped','truncated','pending')
 
@@ -83,7 +85,16 @@ def propose(store,reader,scope,scope_sha256):
         seen.add(key)
         add('known-present','supported',req,n,assertion=a)
         if sum(c['kind']=='known-present' for c in cases)==12: break
-    negatives=[]
+    # One deterministic alias-absent topic/APPLIED_TO candidate per frozen scope,
+    # as before. Rank the whole pool, rather than stopping at the first 12 scopes.
+    aliases=defaultdict(list)
+    for row in store.rows('SELECT node_id,alias_name FROM aliases'):
+        aliases[row['node_id']].append(row['alias_name'])
+    pending=defaultdict(list)
+    for row in store.rows("SELECT id,unit_id FROM assertions WHERE semantic_state='pending' ORDER BY id"):
+        pending[row['unit_id']].append(row['id'])
+    eligible={a['id'] for a in select_assertions(store)}
+    candidates=[]
     for n in named:
         # Every required original is opened, hashed and supplied in full to BOTH reviewers.
         evs=read_scope(n)
@@ -91,15 +102,53 @@ def propose(store,reader,scope,scope_sha256):
         sources={e['source_id'] for e in evs}
         ordered=sorted(nodes,key=lambda node:(node['namespace'] not in sources,node['node_id']))
         for node in ordered:
-            aliases=[node['canonical_name']]+[r['alias_name'] for r in store.rows('SELECT alias_name FROM aliases WHERE node_id=?',[node['node_id']])]
-            if any(not alias.strip() or alias.casefold() in text for alias in aliases): continue
+            names=[node['canonical_name']]+aliases[node['node_id']]
+            if any(not alias.strip() or alias.casefold() in text for alias in names): continue
             req=request(node['node_id'],'APPLIED_TO',n)
             cov=tools.coverage(node['node_id'],req['arguments']['requirement'],'APPLIED_TO',n['scope_id'])
-            if cov['evidence']: continue
-            # Unknown is preserved as a blocker, never silently changed to absence.
-            case=add('no-support','no-indexed-evidence-in-scope',req,n)
-            negatives.append((case,n)); break
-        if len(negatives)==12: break
+            if cov['evidence'] or cov['ambiguities']: continue
+            cert=cov['certificate']
+            ids=sorted({aid for uid in n['required_units'] for aid in pending[uid]})
+            structural=[g for g in cert['omissions'] if g.startswith(('relation requires ontology/structural review:', 'unmapped'))]
+            # Forecast eligibility only. Keep every original certificate omission
+            # intact; actual labels still go through c078_result and the full gate.
+            review_gap={f'{len(ids)} assertions await semantic review'} if ids else set()
+            persisted={g for uid in n['required_units'] for g in json.loads(members[uid]['omissions'])}
+            remaining=[g for g in cert['omissions'] if g not in C078_STANDING_GAPS
+                       and (g not in review_gap or g in persisted)]
+            stage=cert['processing']
+            if (stage['state'] not in ('completed','valid-empty') or stage['errors']
+                    or stage['completed']['value']!=len(n['required_units'])):
+                remaining.append('required processing incomplete or has errors')
+            if not set(ids)<=eligible:
+                remaining.append('pending assertions not eligible for exact semantic review')
+            candidates.append(dict(scope=n['scope_id'],books=sorted(sources),predicate='APPLIED_TO',
+                topic=node['node_id'],required_units=list(n['required_units']),pending_assertion_ids=ids,
+                pending_assertion_count=len(ids),structural_or_unmapped_items=structural,
+                certifiable_after_review=not remaining,remaining_blockers=remaining,certificate=cert))
+            break
+    ranked=sorted((c for c in candidates if c['certifiable_after_review']),
+                  key=lambda c:(c['pending_assertion_count'],len(c['required_units']),c['scope'],c['topic']))
+    by_scope={n['scope_id']:n for n in named}
+    negatives=[]; chosen=[]
+    for candidate in ranked[:12]:
+        n=by_scope[candidate['scope']]
+        case=add('no-support','no-indexed-evidence-in-scope',request(candidate['topic'],candidate['predicate'],n),n)
+        negatives.append((case,n))
+        chosen.append(dict(case_id=case['case_id'],**{k:v for k,v in candidate.items() if k!='certificate'},
+            reason='no structural/unmapped or other non-review blockers; rank by pending assertion count, required-unit count, scope ID, topic ID'))
+    groups=[]
+    for book in sorted({u['source_id'] for u in members.values()}):
+        pool=[c for c in candidates if book in c['books']]
+        groups.append(dict(book=book,predicate='APPLIED_TO',candidates=len(pool),
+            clean_candidates=sum(not c['structural_or_unmapped_items'] for c in pool),
+            certifiable_after_review_candidates=sum(c['certifiable_after_review'] for c in pool),
+            selected=sum(book in c['books'] for c in chosen)))
+    selection=dict(candidate_definition='one alias-absent topic/APPLIED_TO request per registered frozen scope; multi-book scopes count in each constituent book',
+        frozen_scopes=len(named),candidates=len(candidates),
+        clean_candidates=sum(not c['structural_or_unmapped_items'] for c in candidates),
+        certifiable_after_review_candidates=len(ranked),requested=12,selected=len(chosen),shortfall=max(0,12-len(ranked)),
+        by_book_predicate=groups,chosen=chosen,excluded=[c for c in candidates if not c['certifiable_after_review']])
     for i,(base,n) in enumerate(negatives):
         add('incomplete','unknown',copy.deepcopy(base['request']),n,base=base['case_id'],
             overrides={n['required_units'][0]:STATES[i%len(STATES)]})
@@ -109,8 +158,27 @@ def propose(store,reader,scope,scope_sha256):
                   scope_sha256=scope_binding(scope_sha256),scope_sha256s=scope_hashes(scope_sha256),
                   label_author='',independent_checker='',cases=cases,
                   counts=counts,shortfalls=shortfalls,blockers=blockers,ready=not shortfalls and not blockers,
-                  selection_method='supported: accepted exact non-negated assertions; absence: all aliases absent in all required original texts (proposal only), then full original-text dual review; incomplete: identical no-support request with ledger-only overrides')
+                  absence_selection=selection,
+                  selection_method='supported: accepted exact non-negated assertions; absence: one alias-absent candidate per frozen scope, require certifiability after pending reviews, prefer fewer pending assertions, then full original-text dual review; incomplete: identical no-support request with ledger-only overrides')
     return proposal,packets
+
+
+def review_prerequisites(store, proposal):
+    """Exact pending IDs needed by chosen absence cases and their incomplete twins."""
+    cases=[c for c in proposal['cases'] if c['kind'] in ('no-support','incomplete')]
+    units={uid for c in cases for uid in c['original_text_checks']}
+    rows=[]
+    for a in store.rows("SELECT a.id,a.unit_id,u.source_id FROM assertions a JOIN units u ON a.unit_id=u.unit_id WHERE a.semantic_state='pending' ORDER BY a.id"):
+        if a['unit_id'] in units:
+            rows.append(dict(assertion_id=a['id'],unit_id=a['unit_id'],book=a['source_id'],
+                             case_ids=[c['case_id'] for c in cases if a['unit_id'] in c['original_text_checks']]))
+    return dict(schema_version='fp-c078-review-prerequisites/v1',
+        scope_sha256=proposal['scope_sha256'],scope_sha256s=proposal['scope_sha256s'],
+        snapshot=store.snapshot,profile=store.profile,assertion_ids=[r['assertion_id'] for r in rows],
+        assertion_count=len(rows),assertions=rows,
+        estimate=dict(method='measured 33,000 tokens per reviewer call; two initial calls per assertion; excludes repairs/reconciliation and is not a bound',
+            tokens_per_reviewer_call=33_000,initial_calls_per_assertion=2,initial_calls=2*len(rows),
+            estimated_initial_tokens=66_000*len(rows)))
 
 
 def run_fixtures(proposal,packets,output,reviewers,store,reader,scope_sha256,**options):
@@ -130,7 +198,7 @@ def run_fixtures(proposal,packets,output,reviewers,store,reader,scope_sha256,**o
         write_json(output/'run.json',result)
         return result
     fixture=copy.deepcopy(proposal)
-    for key in ('schema_version','status','counts','shortfalls','blockers','ready','selection_method'):
+    for key in ('schema_version','status','counts','shortfalls','blockers','ready','selection_method','absence_selection'):
         fixture.pop(key,None)
     fixture.update(label_author=reviewers[0].name,independent_checker=reviewers[1].name)
     by_id={d['packet_id']:d for d in result['decisions']}
@@ -161,14 +229,21 @@ def main():
     parser.add_argument('--scope',required=True,type=Path,action='append',help='repeat for every build input scope')
     parser.add_argument('--approved-scope',required=True,action='append',help='repeat hashes in the same order as --scope')
     parser.add_argument('--output',required=True,type=Path)
+    parser.add_argument('--review-prerequisites',type=Path,help='write the exact pending assertion IDs and measured initial token estimate to a new JSON file')
     add_runner_arguments(parser)
     args=parser.parse_args()
+    if args.review_prerequisites is not None and args.review_prerequisites.exists():
+        raise FileExistsError(args.review_prerequisites)
     scope=load_scopes(args.scope,args.approved_scope)
     with GraphStore(args.database) as store,EvidenceReader(args.catalog) as reader:
         proposal,packets=propose(store,reader,scope,args.approved_scope)
+        prerequisites=review_prerequisites(store,proposal)
         result=run_fixtures(proposal,packets,args.output,reviewers_from(args),store,reader,args.approved_scope,**runner_options(args))
+        if args.review_prerequisites is not None: write_json(args.review_prerequisites,prerequisites)
     print(json.dumps(dict(state=result['state'],counts=proposal['counts'],shortfalls=proposal['shortfalls'],
-                         blocked_cases=len(proposal['blockers']),estimate=result.get('estimate')),sort_keys=True))
+                         blocked_cases=len(proposal['blockers']),estimate=result.get('estimate'),
+                         absence_selection={k:v for k,v in proposal['absence_selection'].items() if k!='excluded'},
+                         review_prerequisites=dict(assertion_count=prerequisites['assertion_count'],estimate=prerequisites['estimate'])),sort_keys=True))
     return 0 if result['state'] in ('complete','dry-run') else 2
 
 

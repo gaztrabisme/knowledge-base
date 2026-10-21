@@ -1,4 +1,5 @@
 """Per-unit reservation and C078 standing-limit regressions; local fakes only."""
+import copy
 import json
 
 import pytest
@@ -124,12 +125,22 @@ def test_graph_c078_standing_gaps_are_recorded_limits_but_extra_gap_is_unknown(t
         before = store.rows('SELECT unit_id,state,omissions FROM units ORDER BY unit_id')
         proposal, packets = propose(store, reader, scope, 'a' * 64)
         negatives = [c for c in proposal['cases'] if c['kind'] == 'no-support']
-        assert len(negatives) == 12
+        assert len(negatives) == (0 if extra else 12)
         assert all(c['case_result']['stated_limits'] == sorted(C078_STANDING_GAPS) for c in negatives)
         assert all(c['case_result']['conclusion'] == ('unknown' if extra else 'no-indexed-evidence-in-scope') for c in negatives)
         assert proposal['ready'] is (not extra)
         incomplete = [c for c in proposal['cases'] if c['kind'] == 'incomplete']
-        assert len(incomplete) == 12 and all(c['ledger_overrides'] and c['case_result']['conclusion'] == 'unknown' for c in incomplete)
+        assert len(incomplete) == (0 if extra else 12)
+        assert all(c['ledger_overrides'] and c['case_result']['conclusion'] == 'unknown' for c in incomplete)
+        if extra:
+            assert proposal['shortfalls'] == {'no-support':12,'incomplete':12}
+            assert all('unit u23: truncated' in c['certificate']['omissions'] for c in proposal['absence_selection']['excluded'])
+            from knowledge_base.graph.accept import c078_result
+            probe = dict(kind='no-support',request=copy.deepcopy(proposal['cases'][0]['request']),original_text_checks={'u0':{}})
+            probe['request']['arguments']['topic'] = store.rows("SELECT subject FROM assertions WHERE unit_id='u1'")[0]['subject']
+            result = c078_result(GraphTools(store,reader),probe)['data']
+            assert result['conclusion'] == 'unknown'
+            assert result['stated_limits'] == sorted(C078_STANDING_GAPS)
         if not extra:
             output = tmp_path / 'reviewed'
             result = run_fixtures(proposal, packets, output, [fake(tmp_path, 'Fable'), fake(tmp_path, 'Astra')], store, reader, 'a' * 64)

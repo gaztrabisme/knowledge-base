@@ -1,5 +1,32 @@
 # Active Work
 
+## FP P6t: C078 absence candidates that can be certified
+
+**Status (2026-10-21): implemented and dry-run verified; all-green graph gate
+blocked by sandbox loopback binding.** Owner: coordinator / Gary.
+[Handoff, chosen cases and exact future commands](../research/FP/units/P6t-run.md).
+The real graph still has 25 review records / 16 trusted assertions. Selection
+examines the whole frozen pool, rejects permanent certificate blockers and ranks
+by pending assertions. Of 67 candidates, 26 lack structural/unmapped items and
+18 could be certified after pending reviews; eight clean scopes fail processing.
+Twelve absence cases and their incomplete twins were chosen with no shortfall.
+They require nine distinct assertion reviews, estimated at 594,000 tokens for
+18 initial calls. The scope-bound prerequisite manifest feeds `--assertions`;
+that exact-list path retains the existing bounded two-reviewer protocol and
+fresh append-only output directories. No certificate rule or omission changed.
+
+Both real CLI dry runs recorded zero calls/tokens. The graph, frozen scopes and
+P6s stopped C078 artifacts retain their hashes. Prepared future commands split
+the approved 6,000,000 tokens into 1,000,000 for prerequisites and 5,000,000 for
+C078, including an explicit review-history append between runs. No live review
+or application was performed. Graph suite: **130 passed / 236 deselected /
+8 setup errors**, exit 1; all 15 new tests pass. The eight unchanged relay
+fixtures cannot bind loopback (`PermissionError: [Errno 1] Operation not
+permitted`). No tests skipped or weakened. Independent model review deferred
+under the no-model instruction. Changes remain uncommitted in `unit/fp-P6g`;
+no main-checkout write or model call. Next: rerun the full gate where loopback
+is permitted, then use the prepared review/application/C078 sequence.
+
 ## FP P6s: one invalid reviewer answer cannot end the review
 
 **Status (2026-10-21): implemented; offline resume verified; full graph gate
