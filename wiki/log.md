@@ -487,3 +487,27 @@ append-only application of genuine review rows in between.
 [Handoff and commands](../research/FP/units/P6t-run.md),
 [selection evidence](../research/FP/units/P6t-dry-run.json),
 [test output](../research/FP/units/P6t-graph-tests.txt).
+
+## 2026-10-21 — FP P6v merged two-run acceptance
+
+Owner: coordinator / Gary. Added positional repeated scope/approval/run triples
+and reused the review/C078 scope binder. Acceptance now requires exact recorded
+run receipt hashes and totals, all original/retry raw responses by unit/profile,
+per-run reservation/cap audits and a combined 6,141,862 cap. Historical approved,
+attested v3/v4 receipts audit successfully; new extraction still refuses those
+profiles. Preserved approved scope/profile bytes with a pinned archive of the
+original two v5 audit utilities; all other current package pins still apply.
+C078 populations, original-text/review checks, standing gaps, quotes and quarantine
+handling are unchanged. No model call, main-checkout write or real acceptance run.
+
+Full graph suite: 161 passed, 236 deselected, five warnings, eight unchanged relay
+setup errors, exit 1, 274.24 seconds. All 24 new regressions pass; no assertion
+fails. The sandbox denies loopback socket.bind, matching P6u's baseline; no test
+was skipped or weakened. All 1,649 checked inputs retain their hashes. Shell
+syntax/help and diff whitespace checks pass. Changes remain uncommitted. The
+coordinator runs real acceptance and independent review. Read-only inspection
+also found 595 pending assertions; the existing semantic-review PENDING gate is
+preserved.
+
+[Exact command and handoff](../research/FP/units/P6v-run.md),
+[full graph-test output](../research/FP/units/P6v-graph-tests.txt).

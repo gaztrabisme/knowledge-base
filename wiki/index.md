@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P6v merged graph acceptance](../research/FP/units/P6v-run.md) — exact two-run receipt binding, per-run and combined caps, historical receipt auditing; 161 tests pass, eight relay setups blocked by sandbox loopback permissions; prepared coordinator command, no model call.
 - [P6t certifiable C078 absence candidates](../research/FP/units/P6t-run.md) — 18 eligible candidates, 12 chosen, nine exact prerequisite assertion IDs / 594,000 estimated initial tokens; zero model calls; 130 graph tests pass, eight relay setups blocked by sandbox loopback permissions.
 - [P6s repair and read-only resume](../research/FP/units/P6o-run.md) — one budgeted schema repair, rejected/0 continuation, exact applicability, and all five calls reused; 115 graph tests pass, eight relay setups blocked by sandbox loopback permissions.
 - [P6r merged review and spread selection](../research/FP/units/P6o-run.md) — exact two-scope binding, reproducible 60-packet dry run, zero model calls; 101 graph tests pass, eight relay setups blocked by sandbox loopback permissions.

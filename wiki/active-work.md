@@ -1,5 +1,27 @@
 # Active Work
 
+## FP P6v: merged two-run acceptance
+
+**Status (2026-10-21): implemented; 161 graph tests pass, eight relay setups
+blocked by sandbox loopback permissions.**
+Owner: coordinator / Gary. [Exact acceptance command and evidence](../research/FP/units/P6v-run.md).
+Acceptance pairs repeated scope/approval/run flags, reuses the review/C078 binder,
+requires exact recorded build receipts and all original/retry raw responses by
+unit/profile, audits each run's cap, and enforces the combined 6,141,862 cap.
+Historical approved, attested v3/v4 receipts can be audited; new extraction still
+refuses those profiles. Frozen scope/profile identities are unchanged; original
+v5 acceptance/verifier bytes are retained in a pinned audit utility archive.
+The 12/12/12 C078 gate, original hashes, independent review records, standing-gap
+limits, exact quotes and quarantine rules are unchanged. The real graph still
+has 595 pending assertions: its existing all-assertion semantic-review pending
+gate remains in force. No model call, main-checkout write, or real acceptance run.
+Changes are uncommitted; the coordinator owns real acceptance and model review.
+All 24 new acceptance regressions pass; the full command exits 1 with no test
+assertion failures (236 deselected, five warnings, 274.24 seconds). No relay test
+was skipped or weakened. All 1,649 checked graph/run/scope/profile/fixture input
+files retain their hashes. Next: rerun tests with loopback access, then execute
+the handoff's real command; preserve its semantic-review PENDING prerequisite.
+
 ## FP P6t: C078 absence candidates that can be certified
 
 **Status (2026-10-21): implemented and dry-run verified; all-green graph gate

@@ -231,6 +231,24 @@ alone supplies no independent label and never passes final acceptance.
 bash scripts/fp/accept-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --run /path/to/private-run --database /path/to/private-graph.duckdb --c078-fixtures /path/to/independent-c078.json
 ```
 
+For a merged graph, repeat `--scope`, `--approved-scope`, and `--run`, paired by
+position. Supply every build input exactly once. The shared review/C078 binder
+restores build order from `graph_meta.build_runs`, verifies the exact scope set,
+profiles, context, snapshots, units and named memberships, and acceptance also
+compares each recorded run receipt's SHA-256 and charged tokens. Every stored
+response is matched by unit **and profile**, including superseded quarantined
+responses. Each run retains its own reservation policy and cap; combined charged
+tokens must not exceed **6,141,862**. C078 uses the same canonical approval-set
+binding as `graph_c078.py`. See [P6v's exact two-run command](../../research/FP/units/P6v-run.md).
+
+Historical v3/v4 profiles can audit completed receipts under their approved,
+transport-attested scopes. The output names each profile version. New extraction
+and new freezes still refuse v3/v4. Approved profiles and scopes remain immutable.
+`profile-v5-audit-assets.zip` retains the original `accept.py` and `scope.py` bytes
+under their existing v5 file pins, with an additional archive hash in the current
+verifier. These two offline utilities can evolve while all extraction, transport,
+schema, tool, prompt, validator and adapter assets retain their current-file pins.
+
 Exit 0 means all gates passed; exit 2 means specifically listed prerequisites are
 pending; exit 1 means a checked invariant failed. A default invocation reports the
 current draft scope and missing execution/review artifacts. It does not treat

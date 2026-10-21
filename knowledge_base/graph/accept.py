@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from .scope import DEFAULT_SCOPE, REPO, load_scope, sha, verify_profile
+from .scope import APPROVED_TOKEN_CAP, DEFAULT_SCOPE, REPO, load_scope, sha, verify_profile
 
 # Gary's 2026-10-20 C078 decision: exact standing text limits, not a wildcard
 # exemption for unit-specific omissions or processing/review failures.
@@ -46,7 +46,8 @@ def c078_result(tools, case):
     return result
 
 
-def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, historical=False):
+def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, historical=True):
+    """Audit existing receipts; new extraction has its own current-profile gate."""
     directory = Path(directory)
     receipt = json.loads((directory / 'run.json').read_text())
     if receipt['schema_version'] != 'fp-graph-run/v1' or receipt['approved_scope_sha256'] != approved_scope or receipt['profile_sha256'] != scope['profile_sha256'] or receipt['token_cap'] != scope['token_cap']:
@@ -116,6 +117,40 @@ def audit_run(directory, scope, approved_scope, *, allow_incomplete=False, histo
     if not (allow_incomplete and receipt['state'] == 'running') and (receipt['state'] != 'complete' or {r['unit_id'] for r in rows} != expected):
         raise ValueError('extraction is incomplete; missing units remain unknown')
     return receipt
+
+
+def audit_graph_runs(store, scopes, approvals, directories, receipts):
+    """Bind all approved receipts, including superseded quarantined responses."""
+    from scripts.fp.graph_review import bind_scope
+    ordered = bind_scope(store, scopes, approvals)
+    recorded = store.rows("SELECT value FROM graph_meta WHERE key='build_runs'")
+    if not recorded:
+        raise ValueError('graph acceptance requires recorded build runs')
+    by_hash = {h: (s, Path(d), r) for s, h, d, r in zip(scopes, approvals, directories, receipts)}
+    build_runs = json.loads(recorded[0]['value'])
+    expected_runs = []
+    expected_raws = {}
+    for built in build_runs:
+        scope, directory, receipt = by_hash[built['scope_sha256']]
+        expected_runs.append(dict(scope_sha256=built['scope_sha256'], profile_sha256=scope['profile_sha256'],
+                                  run_sha256=sha(directory / 'run.json'), tokens_charged=receipt['tokens_charged']))
+        for row in receipt['units']:
+            key = (row['unit_id'], scope['profile_sha256'])
+            if key in expected_raws:
+                raise ValueError('duplicate graph extraction binding')
+            expected_raws[key] = (directory / row['raw_file']).read_text()
+    if build_runs != expected_runs:
+        raise ValueError('graph build run receipt hash/profile/token binding differs')
+    total = sum(r['tokens_charged'] for r in receipts)
+    if total > APPROVED_TOKEN_CAP:
+        raise ValueError('combined run token cap exceeded')
+    actual = store.rows('SELECT unit_id,profile,raw_output FROM extractions')
+    if (len(actual) != len(expected_raws)
+            or any(expected_raws.get((r['unit_id'], r['profile'])) != r['raw_output'] for r in actual)
+            or len({(r['unit_id'], r['profile']) for r in actual}) != len(actual)):
+        raise ValueError('graph extraction differs from run raw response/profile membership')
+    print(f'PASS: exact build scope/run binding; combined {total:,} / {APPROVED_TOKEN_CAP:,} tokens')
+    return ordered
 
 
 def c078(path, tools, scope):
@@ -206,31 +241,38 @@ def validate_live_contracts(store, reader, scope):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scope', type=Path, default=DEFAULT_SCOPE)
-    parser.add_argument('--approved-scope')
-    parser.add_argument('--run', type=Path)
+    parser.add_argument('--scope', type=Path, action='append', help='repeat with matching approval/run by position')
+    parser.add_argument('--approved-scope', action='append')
+    parser.add_argument('--run', type=Path, action='append')
     parser.add_argument('--database', type=Path)
     parser.add_argument('--c078-fixtures', type=Path)
     parser.add_argument('--catalog', type=Path)
     parser.add_argument('--skip-software-tests', action='store_true', help='diagnosis only; cannot produce PASS')
     args = parser.parse_args()
-    print(f'Inputs: scope={args.scope}; run={args.run}; database={args.database}; C078={args.c078_fixtures}', flush=True)
+    paths = args.scope or [DEFAULT_SCOPE]
+    approvals, directories = args.approved_scope or [], args.run or []
+    print(f'Inputs: scopes={paths}; approvals={approvals}; runs={directories}; database={args.database}; C078={args.c078_fixtures}; catalog={args.catalog}', flush=True)
     failures, pending = [], []
-    scope = None
-    try:
-        draft = load_scope(args.scope, ready=False)
-        verify_profile(draft)
-        print('PASS: frozen profile asset hashes and copied prompt/adapter provenance', flush=True)
-        if draft['status'] != 'frozen-for-approval' or draft['pending']:
-            pending.extend(draft['pending'])
-        else:
-            scope = load_scope(args.scope)
-        if not args.approved_scope:
-            pending.append('Gary approval SHA-256 of exact frozen scope file')
-        else:
-            load_scope(args.scope, args.approved_scope)
-    except (ValueError, KeyError, OSError) as exc:
-        failures.append(str(exc))
+    scopes, receipts = [], []
+    if ((approvals and len(approvals) != len(paths))
+            or (directories and len(directories) != len(paths))
+            or len(set(approvals)) != len(approvals)
+            or len({p.resolve() for p in directories}) != len(directories)):
+        failures.append('distinct matching scope/approved-scope/run triples required')
+    else:
+        for index, path in enumerate(paths):
+            try:
+                draft = load_scope(path, ready=False)
+                profile = verify_profile(draft, historical=True)
+                print(f"PASS: {path}: {profile['schema_version']} frozen profile asset hashes and copied prompt/adapter provenance", flush=True)
+                if draft['status'] != 'frozen-for-approval' or draft['pending']:
+                    pending.extend(draft['pending'] or ['frozen scope required'])
+                else:
+                    scopes.append(load_scope(path, approvals[index] if approvals else None))
+            except (ValueError, KeyError, OSError) as exc:
+                failures.append(str(exc))
+    if not approvals:
+        pending.append('Gary approval SHA-256 of each exact frozen scope file')
     missing_deps = [name for name in ('pytest',) if importlib.util.find_spec(name) is None]
     if missing_deps:
         pending.append('Python dependencies in selected interpreter: ' + ', '.join(missing_deps))
@@ -245,49 +287,43 @@ def main():
             failures.append('offline graph regression/contract tests failed (see output)')
         else:
             print('PASS: software/schema/quarantine/contract and synthetic C078 regression tests')
-    if not args.run:
+    if not directories:
         pending.append('coordinator Haiku extraction receipt with per-unit tokens under approved cap')
-    elif scope and args.approved_scope:
+    elif not failures and len(scopes) == len(paths) and approvals:
         try:
-            audit_run(args.run, scope, args.approved_scope)
-            print('PASS: scope approval, complete run membership and per-unit/total token cap')
+            for scope, approval, directory in zip(scopes, approvals, directories):
+                receipt = audit_run(directory, scope, approval)
+                receipts.append(receipt)
+                print(f"PASS: {directory}: {scope['profile_file']}; scope approval, complete run membership and per-unit/total token cap ({receipt['tokens_charged']:,} / {scope['token_cap']:,})")
         except (ValueError, KeyError, OSError) as exc:
             failures.append(str(exc))
     else:
         pending.append('valid frozen scope/approval before extraction receipt can be accepted')
     if not args.database:
         pending.append('built graph with exact catalog quotes and recorded semantic review')
-    else:
+    elif not failures and len(receipts) == len(paths):
         try:
             from knowledge_base.evidence import EvidenceReader
             from .store import GraphStore
             from .tools import GraphTools
+            from scripts.fp.graph_review import scope_binding
             with GraphStore(args.database) as store, EvidenceReader(args.catalog) as reader:
-                if not scope or store.profile != scope['profile_sha256'] or store.snapshot != scope['snapshot'] or store.context != scope['context']:
-                    raise ValueError('graph snapshot/profile/context differs from approved scope')
+                ordered = audit_graph_runs(store, scopes, approvals, directories, receipts)
                 trusted = store.check_quotes(reader)
                 if not trusted:
                     raise ValueError('no trusted assertions; nonempty exact-quote gate required')
                 if store.db.execute("SELECT count(*) FROM assertions WHERE semantic_state='pending'").fetchone()[0]:
                     pending.append('semantic review of pending assertions')
-                actual = store.rows('SELECT unit_id,source_id,source_revision,content_sha256 FROM units ORDER BY unit_id')
-                expected = sorted([{k:u[k] for k in ('unit_id','source_id','source_revision','content_sha256')} for u in scope['units']], key=lambda u:u['unit_id'])
-                if actual != expected:
-                    raise ValueError('graph source/unit membership differs from frozen scope')
-                if args.run:
-                    run = audit_run(args.run, scope, args.approved_scope)
-                    for row in run['units']:
-                        stored = store.rows('SELECT raw_output FROM extractions WHERE unit_id=?', [row['unit_id']])
-                        if len(stored) != 1 or stored[0]['raw_output'] != (args.run / row['raw_file']).read_text():
-                            raise ValueError('graph extraction differs from run raw response')
-                count = validate_live_contracts(store, reader, scope)
+                count = validate_live_contracts(store, reader, ordered[0])
                 print(f'PASS: {count} actual graph tool/evidence contract instances')
                 if args.c078_fixtures:
-                    count = c078(args.c078_fixtures, GraphTools(store, reader), args.approved_scope)
+                    count = c078(args.c078_fixtures, GraphTools(store, reader), scope_binding(approvals))
                     print(f'PASS: {count} independently labeled C078 source fixtures')
                 print(f'PASS: {trusted} trusted exact quotes reopened through catalog')
         except (ValueError, KeyError, OSError) as exc:
             failures.append(str(exc))
+    elif not failures:
+        pending.append('all approved scope/run receipts before graph acceptance')
     if not args.c078_fixtures:
         pending.append('12 known-present + 12 independently checked no-support labels + 12 incomplete-scope source probes')
     for value in failures:

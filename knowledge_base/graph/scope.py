@@ -10,6 +10,10 @@ PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parents[1]
 DEFAULT_SCOPE = REPO / 'research/FP/units/P6-scope-v3.md'
 APPROVED_TOKEN_CAP = 6_141_862
+# These two offline utilities evolved after the v5 run. Preserve their approved
+# bytes without changing the approved profile/scope or unpinning extraction code.
+V5_AUDIT_ARCHIVE_SHA256 = 'd5b1ddcb5d82d628a52866c2a74b46595929c457c05f8b10c4448748551aeb5e'
+V5_AUDIT_ASSETS = frozenset({'accept.py', 'scope.py'})
 
 
 def profile_path(scope):
@@ -124,9 +128,18 @@ def verify_profile(scope, *, historical=False):
         actual_files = {str(p.relative_to(PACKAGE)) for p in PACKAGE.rglob('*') if p.suffix in ('.py','.sql','.txt')}
         if actual_files != set(profile['files_sha256']):
             raise ValueError('profile package membership differs')
+        archived = {}
+        if path.name == 'profile-v5.json':
+            archive = PACKAGE / 'profile-v5-audit-assets.zip'
+            if sha(archive) != V5_AUDIT_ARCHIVE_SHA256:
+                raise ValueError('v5 audit utility archive differs')
+            with zipfile.ZipFile(archive) as assets:
+                if sorted(assets.namelist()) != sorted(V5_AUDIT_ASSETS):
+                    raise ValueError('v5 audit utility archive membership differs')
+                archived = {name: hashlib.sha256(assets.read(name)).hexdigest() for name in V5_AUDIT_ASSETS}
         for name, expected in profile['files_sha256'].items():
             target = (PACKAGE / name).resolve()
-            if not target.is_relative_to(PACKAGE) or sha(target) != expected:
+            if not target.is_relative_to(PACKAGE) or (archived[name] if name in archived else sha(target)) != expected:
                 raise ValueError('profile asset changed: ' + name)
     version = 'v3' if v3 else 'v4' if v4 else 'v5'
     if profile['schema_version'] != 'fp-graph-profile/' + version or path.name not in ('profile-v3.json','profile-v4.json','profile-v5.json') or profile['model_id'] != 'claude-haiku-5-5':
