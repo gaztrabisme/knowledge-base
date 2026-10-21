@@ -87,6 +87,16 @@ def test_full_fake_outputs_pass_real_manifest_validator(tmp_path, source):
     C.V.seal_fixture(case, manifest)
     C.V.validate(case / 'manifest.json')
     assert C.load(output / 'freeze-packet-draft.json')['status'].startswith('DRAFT')
+    audit = C.load(authored / 'materialization.json')['records']
+    assert len(audit) == 96 and {r['qid'] for r in audit} == {q['qid'] for q in questions}
+    assert all('/question/required_unit_ids' in r['filled_fields'] for r in audit)
+    frozen_audit = next(a for a in C.load(authored / 'freeze-packet-draft.json')['authoring_artifacts']
+                        if a['path'] == 'materialization.json')
+    assert frozen_audit['sha256'] == C.sha((authored / 'materialization.json').read_bytes())
+    for path in (authored / 'label_review/author/calls').glob('*/review.json'):
+        value = C.load(path)
+        if 'items' in value:
+            assert all(set(i['question']) == {'qid', 'wording'} for i in value['items'])
     # Tasks were durably written before the first gap authoring prompt, and checks
     # carry only records/source ledger, never authoring reasoning or transcripts.
     assert len(C.load(authored / 'requirement-sets.json')) == 14
@@ -115,6 +125,10 @@ def test_one_reconciliation_then_fresh_recheck(tmp_path, source):
     assert sum(c['role'] == 'reconcile' for c in calls) == 1
     assert report['model_calls'] == report['planned_initial_check_calls'] + 2
     assert len(C.load(output / 'label_review/resolutions.json')) == 1
+    assert len(C.load(output / 'materialization.json')['records']) == 97
+    freeze = C.load(output / 'freeze-packet-draft.json')
+    for artifact in freeze['authoring_artifacts'] + freeze['checked_artifacts']:
+        assert artifact == C.artifact(output / artifact['path'], output)
     assert C.load(output / 'label_review/decisions.json')['ab2-lookup-001']['round'] == 1
 
 
@@ -165,7 +179,7 @@ def test_unknown_or_excess_usage_stops_without_retry(tmp_path, source, mode, sta
     _, output, report = checked(tmp_path, source, mode)
     run = C.load(output / 'label_review/checker/run.json')
     assert run['state'] == state and len(run['calls']) == 1
-    assert report['accepted'] == 0
+    assert report['accepted'] == (len(C.load(output / 'batches.json')[0]) if mode == 'overspend' else 0)
 
 
 def test_original_drift_and_truncation_fail_closed(source):

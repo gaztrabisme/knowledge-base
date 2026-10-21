@@ -3,6 +3,7 @@
 No graph imports or graph reads. Model subprocesses are reachable only from an
 explicit --execute command; custom commands use {review, usage} envelopes.
 """
+import copy
 import hashlib
 import importlib.util
 import json
@@ -45,18 +46,27 @@ def load(path):
 
 def write(path, value):
     """Durable reservation/progress before any subprocess; never resume silently."""
+    atomic_text(path, encoded(value))
+
+
+def atomic_text(path, text):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + '.tmp')
     with temp.open('w', encoding='utf-8') as stream:
-        stream.write(encoded(value))
+        stream.write(text)
         stream.flush()
         os.fsync(stream.fileno())
     temp.replace(path)
+    fd = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def jsonl(path, rows):
-    Path(path).write_text(''.join(encoded(r).replace('\n', '') + '\n' for r in rows), encoding='utf-8')
+    atomic_text(path, ''.join(encoded(r).replace('\n', '') + '\n' for r in rows))
 
 
 def artifact(path, base):
@@ -133,22 +143,26 @@ def token_usage(usage, protocol):
 
 
 class Runner:
-    def __init__(self, output, *, max_calls=100, max_tokens=8_000_000,
-                 max_prompt_bytes=180_000, timeout=600, call_token_reserve=64_000):
-        require(all(type(n) is int and n >= 0 for n in (max_calls, max_tokens))
+    def __init__(self, output, *, max_calls=100, max_tokens=4_000_000,
+                 max_prompt_bytes=180_000, timeout=1800, call_token_reserve=120_000,
+                 prior_tokens_charged=0):
+        require(all(type(n) is int and n >= 0 for n in (max_calls, max_tokens, prior_tokens_charged))
                 and type(max_prompt_bytes) is int and max_prompt_bytes > 0
                 and type(call_token_reserve) is int and call_token_reserve > 0
                 and math.isfinite(timeout) and timeout > 0, 'invalid runner limits')
         self.output = Path(output)
         self.limits = dict(max_calls=max_calls, max_tokens=max_tokens, max_prompt_bytes=max_prompt_bytes,
                            timeout=timeout, call_token_reserve=call_token_reserve)
-        self.report = dict(state='running', calls=[], tokens_charged=0, limits=self.limits)
+        self.report = dict(state='running', calls=[], tokens_charged=prior_tokens_charged,
+                           prior_tokens_charged=prior_tokens_charged, limits=self.limits)
         self.save()
 
     def save(self):
         write(self.output / 'run.json', self.report)
 
     def invoke(self, message, command, protocol, contract, validate, repair_of=None):
+        if self.report['state'] != 'running':
+            return None  # Preserve the first stop cause, even if a caller asks again.
         raw = encoded(message)
         reserve = max(self.limits['call_token_reserve'], math.ceil(len(raw.encode()) / 2) + 12_000 + 64_000)
         if len(raw.encode()) > self.limits['max_prompt_bytes']:
@@ -184,18 +198,22 @@ class Runner:
             charged = token_usage(usage, protocol)
             call['tokens_charged'] = charged
             self.report['tokens_charged'] += charged - reserve
-            if charged > reserve:
-                call['status'] = self.report['state'] = 'reservation-exceeded'
-                return None
+            overrun = charged > reserve
+            if overrun:
+                self.report['state'] = 'reservation-exceeded'
             try:
                 check_schema(value, contract)
                 validate(value)
             except (ValueError, KeyError, TypeError, IndexError) as exc:
                 call.update(status='invalid-output', error=str(exc))
                 return None
-            call['status'] = 'returned'
+            call['status'] = 'reservation-exceeded' if overrun else 'returned'
             write(base / 'review.json', value)
             return value
+        except subprocess.TimeoutExpired:
+            call.update(status='timeout', error=f'command timed out after {self.limits["timeout"]} seconds; usage unknown, reservation retained')
+            self.report['state'] = 'usage-or-command-stop'
+            return None
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
             call.update(status='command-or-usage-error', error=str(exc))
             self.report['state'] = 'usage-or-command-stop'
@@ -221,10 +239,12 @@ def add_runner_args(parser):
     parser.add_argument('--fable-command', default=FABLE)
     parser.add_argument('--astra-command', default=ASTRA)
     parser.add_argument('--max-calls', type=int, default=100)
-    parser.add_argument('--max-tokens', type=int, default=8_000_000)
+    parser.add_argument('--max-tokens', type=int, default=4_000_000,
+                        help='cumulative authoring + checking cap, including resume charges')
     parser.add_argument('--max-prompt-bytes', type=int, default=180_000)
-    parser.add_argument('--timeout', type=float, default=600)
-    parser.add_argument('--call-token-reserve', type=int, default=64_000)
+    parser.add_argument('--timeout', type=float, default=1800)
+    parser.add_argument('--call-token-reserve', type=int, default=120_000,
+                        help='total per-call floor; also reserves prompt/CLI overhead + 64000 output tokens')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--execute', action='store_true', help='permit subprocess calls (never used by dry run)')
     mode.add_argument('--dry-run', action='store_true', help='default; write packets only')
@@ -249,6 +269,67 @@ def check_evidence(ref, bundle, allowed):
             and original['content'][start:end] == ref['quote'], 'evidence quote does not reopen')
 
 
+def materialize_items(items, slots, bundle, tasks, *, audit=None):
+    """Expand the strict author contract from trusted slots/originals, then validate.
+
+    Raw model output stays untouched. Only harness-owned fields are filled;
+    authored states, claims, selected units/passages, offsets and quotes survive
+    verbatim and must pass the same complete-record checks as before.
+    """
+    check_schema(dict(items=items), 'author')
+    by_id = {s['qid']: s for s in slots}
+    scopes = {s['scope_id']: s for s in bundle['scopes']}
+    units = {u['unit_id']: u for u in bundle['units']}
+    works = {w['source_id']: w for w in bundle['works']}
+    originals = {o['passage_id']: o for o in bundle['originals']}
+    result, records = copy.deepcopy(items), []
+    for item in result:
+        q, label = item['question'], item['label']
+        require(q['qid'] in by_id, 'unexpected qid')
+        slot = by_id[q['qid']]
+        scope = scopes[slot['scope_id']]
+        sources = sorted({units[u]['source_id'] for u in scope['required_unit_ids']})
+        filled = {}
+
+        def fill(target, values, path):
+            for key, value in values.items():
+                require(key not in target, 'model returned harness-owned field: ' + path + key)
+                target[key] = copy.deepcopy(value)
+                filled[path + key] = copy.deepcopy(value)
+
+        fill(q, dict(scope_id=slot['scope_id'], **{'class': slot['class']},
+                     required_unit_ids=scope['required_unit_ids'], source_ids=sources,
+                     source_revisions={s: works[s]['revision'] for s in sources},
+                     requirement_set_id=slot['requirement_set_id'],
+                     origin=dict(kind='new', original_qid=None, original_path=None, edits=[]),
+                     source_group_id=works[sources[0]]['source_group_id']), '/question/')
+        fill(label, dict(qid=q['qid'], source_group_id=q['source_group_id']), '/label/')
+        fill(label['scope_qualifications'], dict(scope_id=scope['scope_id'],
+             processing_basis=scope['processing_basis']), '/label/scope_qualifications/')
+        refs = [(ref, f'/label/evidence/{index}/') for index, ref in enumerate(label['evidence'])]
+        for index, claim in enumerate(label['required_atomic_claims']):
+            refs.extend((ref, f'/label/required_atomic_claims/{index}/evidence/{n}/')
+                        for n, ref in enumerate(claim['evidence']))
+        for ref, path in refs:
+            original = originals.get(ref['passage_id'])
+            require(original is not None and original['unit_id'] == ref['unit_id']
+                    and ref['unit_id'] in scope['required_unit_ids'], 'evidence outside required units')
+            fill(ref, {k: original[k] for k in ('source_id', 'revision', 'locator', 'content_sha256')}, path)
+        records.append(dict(qid=q['qid'], slot_sha256=sha(encoded(slot)), scope_sha256=sha(encoded(scope)),
+                            item_sha256=sha(encoded(item)), filled_fields=filled))
+    validate_items(result, slots, bundle, tasks)
+    if audit is not None:
+        audit.extend(records)  # Record only fully validated batches.
+    return result
+
+
+def legacy_author_schema():
+    """Exact pre-AB4 author contract, accepted only for read-only strict replay."""
+    contract = schema('author')
+    contract['properties']['items']['items'] = schema('item')
+    return contract
+
+
 def validate_items(items, slots, bundle, tasks):
     require(len(items) == len(slots), 'missing/extra question records')
     slots = {s['qid']: s for s in slots}
@@ -268,7 +349,9 @@ def validate_items(items, slots, bundle, tasks):
                 (slot['class'] == 'gap_review' and label['expected_state'] in ('answer', 'unknown', 'no_support')),
                 'slot expected state changed')
         required = scopes[q['scope_id']]['required_unit_ids']
-        require(q['required_unit_ids'] == required, 'scope required units changed/withheld')
+        require(q['required_unit_ids'] == required,
+                f'scope required units changed/withheld for {qid}: required_unit_ids must equal '
+                f'scope_ledger[{q["scope_id"]}]; expected {required}, got {q["required_unit_ids"]}')
         sources = sorted({units[u]['source_id'] for u in required})
         require(sorted(q['source_ids']) == sources and len(set(q['source_ids'])) == len(sources), 'source dependencies differ')
         require(q['source_revisions'] == {s: next(u['revision'] for u in units.values() if u['source_id'] == s)
@@ -277,7 +360,8 @@ def validate_items(items, slots, bundle, tasks):
         if q['class'] == 'gap_review':
             require(q['requirement_set_id'] in tasks, 'gap task must precede question writing')
         origin = q['origin']
-        require(origin['kind'] == 'new', 'AB2 packets use new questions only; bench adaptation needs positive source and edit audit')
+        require(origin == dict(kind='new', original_qid=None, original_path=None, edits=[]),
+                'AB2 packets use new questions only; bench adaptation needs positive source and edit audit')
         refs = list(label['evidence'])
         claim_ids = set()
         for claim in label['required_atomic_claims']:

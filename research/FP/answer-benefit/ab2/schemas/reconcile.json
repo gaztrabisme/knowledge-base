@@ -16,114 +16,20 @@
                 "type": "string",
                 "minLength": 1
               },
-              "class": {
-                "enum": [
-                  "lookup",
-                  "relational",
-                  "coverage",
-                  "gap_review"
-                ]
-              },
               "wording": {
-                "type": "string",
-                "minLength": 1
-              },
-              "source_ids": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "minItems": 1
-              },
-              "source_revisions": {
-                "type": "object"
-              },
-              "required_unit_ids": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "minItems": 1
-              },
-              "scope_id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "requirement_set_id": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "origin": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "new"
-                    ]
-                  },
-                  "original_qid": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "original_path": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "edits": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "minItems": 0
-                  }
-                },
-                "required": [
-                  "kind",
-                  "original_qid",
-                  "original_path",
-                  "edits"
-                ]
-              },
-              "source_group_id": {
                 "type": "string",
                 "minLength": 1
               }
             },
             "required": [
               "qid",
-              "class",
-              "wording",
-              "source_ids",
-              "source_revisions",
-              "required_unit_ids",
-              "scope_id",
-              "requirement_set_id",
-              "origin",
-              "source_group_id"
+              "wording"
             ]
           },
           "label": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "qid": {
-                "type": "string",
-                "minLength": 1
-              },
-              "source_group_id": {
-                "type": "string",
-                "minLength": 1
-              },
               "expected_state": {
                 "enum": [
                   "answer",
@@ -171,21 +77,6 @@
                             "type": "string",
                             "minLength": 1
                           },
-                          "source_id": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "revision": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "locator": {
-                            "type": "object"
-                          },
-                          "content_sha256": {
-                            "type": "string",
-                            "pattern": "^[a-f0-9]{64}$"
-                          },
                           "char_start": {
                             "type": "integer",
                             "minimum": 0
@@ -201,10 +92,6 @@
                         "required": [
                           "unit_id",
                           "passage_id",
-                          "source_id",
-                          "revision",
-                          "locator",
-                          "content_sha256",
                           "char_start",
                           "char_end",
                           "quote"
@@ -246,21 +133,6 @@
                       "type": "string",
                       "minLength": 1
                     },
-                    "source_id": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "revision": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "locator": {
-                      "type": "object"
-                    },
-                    "content_sha256": {
-                      "type": "string",
-                      "pattern": "^[a-f0-9]{64}$"
-                    },
                     "char_start": {
                       "type": "integer",
                       "minimum": 0
@@ -276,10 +148,6 @@
                   "required": [
                     "unit_id",
                     "passage_id",
-                    "source_id",
-                    "revision",
-                    "locator",
-                    "content_sha256",
                     "char_start",
                     "char_end",
                     "quote"
@@ -291,13 +159,6 @@
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                  "scope_id": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "processing_basis": {
-                    "const": "preserved-original-text-read"
-                  },
                   "limitations": {
                     "type": "array",
                     "items": {
@@ -308,15 +169,11 @@
                   }
                 },
                 "required": [
-                  "scope_id",
-                  "processing_basis",
                   "limitations"
                 ]
               }
             },
             "required": [
-              "qid",
-              "source_group_id",
               "expected_state",
               "required_atomic_claims",
               "acceptable_alternatives",

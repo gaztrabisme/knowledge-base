@@ -16,7 +16,9 @@ originals = packet['originals']
 scopes = {s['scope_id']: s for s in packet['scope_ledger']}
 
 def ref(original, empty=False):
-    return {**{k: original[k] for k in ('unit_id', 'passage_id', 'source_id', 'revision', 'locator', 'content_sha256')},
+    fields = ('unit_id', 'passage_id') if message['role'] == 'author' else (
+        'unit_id', 'passage_id', 'source_id', 'revision', 'locator', 'content_sha256')
+    return {**{k: original[k] for k in fields},
             'char_start': 0, 'char_end': 0 if empty else min(12, len(original['content'])),
             'quote': '' if empty else original['content'][:12]}
 
@@ -34,24 +36,27 @@ elif message['role'] == 'author':
     for slot in packet['slots']:
         scope = scopes[slot['scope_id']]
         source_originals = [o for o in originals if o['passage_id'] in scope['passage_ids']]
-        sources = sorted({o['source_id'] for o in source_originals})
         state = slot['expected_state']
-        q = dict(qid=slot['qid'], **{'class': slot['class']}, wording='What is supported in this explicitly bounded preserved-text scope?',
-            source_ids=sources, source_revisions={o['source_id']: o['revision'] for o in source_originals},
-            required_unit_ids=scope['required_unit_ids'], scope_id=slot['scope_id'], requirement_set_id=slot['requirement_set_id'],
-            origin=dict(kind='new', original_qid=None, original_path=None, edits=[]), source_group_id=sources[0])
-        label = dict(qid=q['qid'], source_group_id=q['source_group_id'], expected_state=state,
+        q = dict(qid=slot['qid'], wording='What is supported in this explicitly bounded preserved-text scope?')
+        label = dict(expected_state=state,
             required_atomic_claims=[] if state == 'no_support' else [dict(claim_id='c1', text='A source-grounded claim.',
             direction='method to problem', negated=False, conditions='bounded source revision', evidence=[ref(source_originals[0])])],
-            acceptable_alternatives=[], evidence=[ref(o, state == 'no_support') for o in source_originals],
-            scope_qualifications=dict(scope_id=q['scope_id'], processing_basis='preserved-original-text-read',
-            limitations=['Only these preserved text passages; parse/extraction pending; no images.']))
+            acceptable_alternatives=[], evidence=[ref(o, True) for o in source_originals] if state == 'no_support' else [ref(source_originals[0])],
+            scope_qualifications=dict(limitations=['Only these preserved text passages; parse/extraction pending; no images.']))
         items.append(dict(question=q, label=label))
     review = dict(items=items)
 elif message['role'] == 'reconcile':
     items = copy.deepcopy(packet['items'])
     for i in items:
         i['question']['wording'] += ' Reconciled.'
+        i['question'] = {k: i['question'][k] for k in ('qid', 'wording')}
+        label = i['label']
+        for key in ('qid', 'source_group_id'):
+            del label[key]
+        label['scope_qualifications'] = dict(limitations=label['scope_qualifications']['limitations'])
+        for evidence in [label['evidence']] + [c['evidence'] for c in label['required_atomic_claims']]:
+            for n, r in enumerate(evidence):
+                evidence[n] = {k: r[k] for k in ('unit_id', 'passage_id', 'char_start', 'char_end', 'quote')}
     review = dict(items=items, resolutions=[dict(qid=i['question']['qid'], reason='Clarified scope wording from originals.') for i in items])
 else:
     findings = []

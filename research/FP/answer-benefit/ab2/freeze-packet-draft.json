@@ -1,6 +1,119 @@
 {
   "answers_or_labels_generated": false,
   "artifact_path_base": "repository root",
+  "authoring_artifacts": [
+    {
+      "bytes": 18818,
+      "path": "data/fp/ab4/dry-author-verified/slots.json",
+      "sha256": "98ed7ce67b9f02608959ecd256ce85d16526774a1dd20a3d53a6f104d25595a2"
+    },
+    {
+      "bytes": 22990,
+      "path": "data/fp/ab4/dry-author-verified/scope-ledger.json",
+      "sha256": "54078b74556671c00128138285acc5ec729a61fc5e25d0d8b75de484b511ba6d"
+    },
+    {
+      "bytes": 69,
+      "path": "data/fp/ab4/dry-author-verified/materialization.json",
+      "sha256": "8f887ebaf604a690e840444aa992e1a3f4ec6112b51d70878ee1aeff646328ee"
+    }
+  ],
+  "authoring_contract": {
+    "audit": "materialization.json; per-qid filled fields/values and slot/scope/item hashes; raw model output retained separately",
+    "authored": "question.qid/wording; label state, claims, alternatives, limitations; evidence unit/passage, offsets and exact quote",
+    "harness_filled": "question class/scope/full units/sources/revisions/requirement set/origin/group; label qid/group/scope/processing basis; evidence source/revision/locator/hash",
+    "legacy_replay": "Exact pre-AB4 schema only; validate full legacy records unchanged, never normalize rejected old output.",
+    "validation": "Materialize from assigned slot, scope ledger and preserved originals, then run unchanged complete-item evidence/state/scope gates.",
+    "version": "fp-ab4/v1"
+  },
+  "authoring_status": {
+    "authored_items": 0,
+    "batch_caps": {
+      "expected_output_tokens": 20000,
+      "output_tokens_per_question": 10000,
+      "questions": 3,
+      "source_packet_bytes": 60000
+    },
+    "budget": {
+      "cap": 4000000,
+      "prior_tokens_charged": 353421,
+      "remaining_before_run": 3646579
+    },
+    "dry_gap_prompt_caveat": "Actual gap-question prompts also contain task/requirement outputs; dry prompts carry a dependency marker. No labels or tasks invented.",
+    "estimates": {
+      "high_output_tokens_per_question": 9225.333333333334,
+      "high_output_total_estimated_tokens": 1829760,
+      "input_tokens_per_question": 6022.666666666667,
+      "measurements": [
+        {
+          "input_tokens": 33863,
+          "ordinal": 1,
+          "output_tokens": 39744,
+          "questions": 6
+        },
+        {
+          "input_tokens": 33881,
+          "ordinal": 2,
+          "output_tokens": 27992,
+          "questions": 6
+        },
+        {
+          "input_tokens": 40664,
+          "ordinal": 3,
+          "output_tokens": 55352,
+          "questions": 6
+        }
+      ],
+      "method": "Observed author calls: sum(input + cache creation + cache read)/sum(actual question counts), and mean/max output tokens per actual question, including thinking. Task/check roles use the same author proxy, not measured task/Astra rates. AB4 retains legacy full-record rates without claiming savings from omitted metadata or thinking. Linear scaling, no repair allowance or upper-bound guarantee.",
+      "output_tokens_per_question": 6838.222222222223,
+      "roles": {
+        "author": {
+          "calls": 48,
+          "estimated_tokens": 1234656,
+          "high_output_estimated_tokens": 1463808,
+          "slot_deliveries": 96
+        },
+        "tasks": {
+          "calls": 12,
+          "estimated_tokens": 308664,
+          "high_output_estimated_tokens": 365952,
+          "slot_deliveries": 24
+        }
+      },
+      "total_estimated_tokens": 1543320
+    },
+    "measurements": [
+      {
+        "input_tokens": 33863,
+        "ordinal": 1,
+        "output_tokens": 39744,
+        "questions": 6
+      },
+      {
+        "input_tokens": 33881,
+        "ordinal": 2,
+        "output_tokens": 27992,
+        "questions": 6
+      },
+      {
+        "input_tokens": 40664,
+        "ordinal": 3,
+        "output_tokens": 55352,
+        "questions": 6
+      }
+    ],
+    "model_calls": 0,
+    "planned_authoring_calls": 60,
+    "question_batches": 48,
+    "reused_items": 0,
+    "source_counts": {
+      "preserved_parents": 52,
+      "units": 48,
+      "works": 14
+    },
+    "state": "dry-run",
+    "task_batches": 12
+  },
   "checked_artifacts": [],
   "composition_decision": "Gary 2026-10-20; books only (AB2 task instruction)",
   "composition_table": [
@@ -94,27 +207,57 @@
   ],
   "label_status": {
     "accepted": 0,
+    "budget": {
+      "cap": 4000000,
+      "prior_tokens_charged": 353421,
+      "remaining_before_run": 3646579
+    },
     "dry_template_caveat": "Real check prompts add question/label/task outputs; estimate excludes unknown output bytes. No fake study labels were created.",
     "estimates": {
-      "anchor_prompt_bytes": 2537,
-      "anchor_prompt_sha256": "3753aec14c7f32bca5b304391d2df20ad01e594406b613c0559a5a8ce0eb806d",
-      "astra_calls": 20,
-      "astra_proxy_tokens": 1043129,
-      "fable_calls": 0,
-      "fable_estimated_tokens": 0,
-      "method": "Gary-reported project observation: Fable ~33000 total tokens/call including CLI context and thinking. Anchor to measured AB1 source-curator-prompt.txt UTF-8 bytes. Estimate = 33000 + max(0, ceil((new prompt bytes - anchor bytes)/4)). Astra uses the SAME proxy (not a measured Astra rate). Not an upper bound; output length/reasoning/provider context drift.",
-      "prompt_bytes": 1583223,
-      "total_estimated_tokens": 1043129
+      "high_output_tokens_per_question": 9225.333333333334,
+      "high_output_total_estimated_tokens": 1463808,
+      "input_tokens_per_question": 6022.666666666667,
+      "measurements": [
+        {
+          "input_tokens": 33863,
+          "ordinal": 1,
+          "output_tokens": 39744,
+          "questions": 6
+        },
+        {
+          "input_tokens": 33881,
+          "ordinal": 2,
+          "output_tokens": 27992,
+          "questions": 6
+        },
+        {
+          "input_tokens": 40664,
+          "ordinal": 3,
+          "output_tokens": 55352,
+          "questions": 6
+        }
+      ],
+      "method": "Observed author calls: sum(input + cache creation + cache read)/sum(actual question counts), and mean/max output tokens per actual question, including thinking. Task/check roles use the same author proxy, not measured task/Astra rates. AB4 retains legacy full-record rates without claiming savings from omitted metadata or thinking. Linear scaling, no repair allowance or upper-bound guarantee.",
+      "output_tokens_per_question": 6838.222222222223,
+      "roles": {
+        "check": {
+          "calls": 48,
+          "estimated_tokens": 1234656,
+          "high_output_estimated_tokens": 1463808,
+          "slot_deliveries": 96
+        }
+      },
+      "total_estimated_tokens": 1234656
     },
     "issues": [],
-    "maximum_calls_including_one_repair": 120,
+    "maximum_calls_including_one_repair": 288,
     "maximum_semantic_calls": {
-      "astra_rechecks": 20,
-      "fable_reconciliation": 20,
-      "initial_astra": 20
+      "astra_rechecks": 48,
+      "fable_reconciliation": 48,
+      "initial_astra": 48
     },
     "model_calls": 0,
-    "planned_initial_check_calls": 20,
+    "planned_initial_check_calls": 48,
     "state": "dry-run",
     "unresolved": 96
   },
@@ -126,15 +269,15 @@
       "model_family": "claude",
       "model_id": "claude-fable-5-1",
       "output_schema": {
-        "bytes": 10239,
+        "bytes": 5799,
         "path": "research/FP/answer-benefit/ab2/schemas/author.json",
-        "sha256": "a4e295331f9eb64bdfaa3a6c34a57ce532fa512b46348259470bff8e10085460"
+        "sha256": "420bf91944697b9aa35f8eb26da37074ec2534a26cc33331aa39b504ab9e4afb"
       },
       "prompt_files": [
         {
-          "bytes": 2945,
+          "bytes": 2986,
           "path": "research/FP/answer-benefit/ab2/prompts/author.txt",
-          "sha256": "d05beea46d0652d26086085166b0753ef2333425ee4afe4d8741ef0f24badc35"
+          "sha256": "bcf4b581ac3acd709de1f8e1bd971f4a18f1b6570f87bbcfa92f62f60f52076f"
         }
       ],
       "role": "question_author"
@@ -166,15 +309,15 @@
       "model_family": "claude",
       "model_id": "claude-fable-5-1",
       "output_schema": {
-        "bytes": 10703,
+        "bytes": 6263,
         "path": "research/FP/answer-benefit/ab2/schemas/reconcile.json",
-        "sha256": "09863b388bcdcced1d376e7c13fb5813c78fe7ec35a5051880aa68964a201c7e"
+        "sha256": "07f7e2b0e5a9c3e28a630bce98f340080306264907fc77f4b7f2eec1cf9c28f5"
       },
       "prompt_files": [
         {
-          "bytes": 1137,
+          "bytes": 1530,
           "path": "research/FP/answer-benefit/ab2/prompts/reconcile.txt",
-          "sha256": "2040cc88b1ba2b43a382c26926717a82bcd549a4edf67b318c09d5c2e48328a0"
+          "sha256": "7c07eea5aa62e356392acd131c9f842fab845d205c22f11eacadc4d1a5b3e105"
         }
       ],
       "role": "label_reconciler"
@@ -223,9 +366,9 @@
   },
   "protocol_artifacts": [
     {
-      "bytes": 2945,
+      "bytes": 2986,
       "path": "research/FP/answer-benefit/ab2/prompts/author.txt",
-      "sha256": "d05beea46d0652d26086085166b0753ef2333425ee4afe4d8741ef0f24badc35"
+      "sha256": "bcf4b581ac3acd709de1f8e1bd971f4a18f1b6570f87bbcfa92f62f60f52076f"
     },
     {
       "bytes": 2190,
@@ -233,9 +376,9 @@
       "sha256": "5da1812b436ccb6e47b981719688cebb6a2ff6c523bd9ffd529f7fda38ec498d"
     },
     {
-      "bytes": 1137,
+      "bytes": 1530,
       "path": "research/FP/answer-benefit/ab2/prompts/reconcile.txt",
-      "sha256": "2040cc88b1ba2b43a382c26926717a82bcd549a4edf67b318c09d5c2e48328a0"
+      "sha256": "7c07eea5aa62e356392acd131c9f842fab845d205c22f11eacadc4d1a5b3e105"
     },
     {
       "bytes": 994,
@@ -243,9 +386,9 @@
       "sha256": "4f06d27c71799dc94ebfb3a309b58249be5375004d45da31c62eeee907a088b9"
     },
     {
-      "bytes": 10239,
+      "bytes": 5799,
       "path": "research/FP/answer-benefit/ab2/schemas/author.json",
-      "sha256": "a4e295331f9eb64bdfaa3a6c34a57ce532fa512b46348259470bff8e10085460"
+      "sha256": "420bf91944697b9aa35f8eb26da37074ec2534a26cc33331aa39b504ab9e4afb"
     },
     {
       "bytes": 6089,
@@ -258,9 +401,9 @@
       "sha256": "8fa14741c49e0dbec4d84d9487f2e197e30afa2de1d8a714c1bbf8f89779b40e"
     },
     {
-      "bytes": 10703,
+      "bytes": 6263,
       "path": "research/FP/answer-benefit/ab2/schemas/reconcile.json",
-      "sha256": "09863b388bcdcced1d376e7c13fb5813c78fe7ec35a5051880aa68964a201c7e"
+      "sha256": "07f7e2b0e5a9c3e28a630bce98f340080306264907fc77f4b7f2eec1cf9c28f5"
     },
     {
       "bytes": 3519,

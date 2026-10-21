@@ -49,7 +49,7 @@ def validate_check(value, packet, bundle):
 
 
 def validate_reconcile(value, slots, bundle, tasks):
-    C.validate_items(value['items'], slots, bundle, tasks)
+    C.materialize_items(value['items'], slots, bundle, tasks)
     C.require(len(value['resolutions']) == len(slots) and
               {r['qid'] for r in value['resolutions']} == {s['qid'] for s in slots}, 'one resolution reason per disputed qid required')
 
@@ -81,13 +81,19 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
     shutil.copytree(authoring / 'protocol', output / 'protocol')
     # Retain author outputs/repairs/reasons, but NEVER put them in an Astra prompt.
     shutil.copytree(authoring / 'label_review', output / 'label_review' / 'authoring')
+    shutil.copy2(authoring / 'materialization.json', output / 'label_review/authoring/materialization.json')
     shutil.copy2(authoring / 'freeze-packet-draft.json', output / 'freeze-packet-draft.json')
+    shutil.copy2(authoring / 'materialization.json', output / 'materialization.json')
+    materialization = C.load(output / 'materialization.json')
     for name in ('originals.json', 'scope-ledger.json', 'requirement-sets.json', 'slots.json', 'batches.json'):
         shutil.copy2(authoring / name, output / name)
     C.write(output / 'label_review' / 'original-items.json', items)
     working = {i['question']['qid']: copy.deepcopy(i) for i in items}
     decisions, messages, resolutions = {}, [], []
-    runner = C.Runner(output / 'label_review' / 'checker', **(runner_options or {})) if execute else None
+    author_run = authoring / 'label_review/author/run.json'
+    prior = C.load(author_run)['tokens_charged'] if author_run.exists() else C.load(authoring / 'preparation.json').get('budget', {}).get('prior_tokens_charged', 0)
+    options = dict(runner_options or {}, prior_tokens_charged=prior)
+    runner = C.Runner(output / 'label_review' / 'checker', **options) if execute else None
     astra_protocol = C.protocol(astra_command, C.ASTRA, 'codex')
     fable_protocol = C.protocol(fable_command, C.FABLE, 'claude')
     commands = []
@@ -132,6 +138,9 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
                 break
             continue
         resolutions.extend(corrected['resolutions'])
+        corrected['items'] = C.materialize_items(corrected['items'], dispute_slots, bundle, tasks,
+                                                 audit=materialization['records'])
+        C.write(output / 'materialization.json', materialization)
         working.update({i['question']['qid']: i for i in corrected['items']})
         # No original findings, peer reasons, or transcript reaches the fresh Astra recheck.
         recheck_packet = make_packet(dispute_slots, bundle, tasks, items=corrected['items'])
@@ -173,7 +182,10 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
                   model_calls=len(runner.report['calls']) if runner else 0, accepted=len(accepted),
                   unresolved=len(unresolved), issues=issues, planned_initial_check_calls=len(batches),
                   maximum_semantic_calls=dict(initial_astra=len(batches), fable_reconciliation=len(batches), astra_rechecks=len(batches)),
-                  maximum_calls_including_one_repair=6 * len(batches), estimates=estimate(messages),
+                  maximum_calls_including_one_repair=6 * len(batches),
+                  budget=dict(cap=options.get('max_tokens', 4_000_000), prior_tokens_charged=prior,
+                              remaining_before_run=max(0, options.get('max_tokens', 4_000_000) - prior)),
+                  estimates=estimate(messages, C.load(authoring / 'preparation.json').get('measurements')),
                   dry_template_caveat='Real check prompts add question/label/task outputs; estimate excludes unknown output bytes. No fake study labels were created.' if not items else None)
     if runner:
         if runner.report['state'] == 'running':
@@ -181,9 +193,12 @@ def run(authoring, output, bundle, *, execute=False, astra_command=C.ASTRA, fabl
         runner.save()
     C.write(output / 'review-summary.json', report)
     freeze = C.load(output / 'freeze-packet-draft.json')
+    for artifact in freeze.get('authoring_artifacts', []):
+        if artifact['path'] == 'materialization.json':
+            artifact['path'] = 'label_review/authoring/materialization.json'
     freeze.update(label_status=report, grouping=grouping,
                   checked_artifacts=[C.artifact(output / n, output) for n in
-                                     ('questions.jsonl', 'labels.jsonl', 'requirement-sets.json', 'source-groups.json', 'scope-ledger.json')])
+                                     ('questions.jsonl', 'labels.jsonl', 'requirement-sets.json', 'source-groups.json', 'scope-ledger.json', 'materialization.json')])
     C.write(output / 'freeze-packet-draft.json', freeze)
     return report
 

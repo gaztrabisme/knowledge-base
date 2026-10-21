@@ -36,6 +36,8 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [FP AB3 recovery and AB4 scope materialization](../research/FP/answer-benefit/AB3-run.md) — 2026-10-21: authored-only model contract, audited harness metadata, strict resume, and measured dry plan; no model calls.
+
 - [FP AB2 harness and dry run](../research/FP/answer-benefit/AB2-run.md) — Source-only question/reference preparation, independent label checks, fake-command tests and model-free cost planning.
 
 - [Active Work](active-work.md) — Current work in progress.

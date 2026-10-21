@@ -16,6 +16,13 @@ if __package__ in (None, ''):
 
 from knowledge_base.evidence import EvidenceReader
 from scripts.fp import ab_common as C
+from scripts.fp.ab_recovery import measured_estimate, recover
+
+# 55,352 output tokens / 6 observed questions = 9,226 per question.
+# Round up and leave room for variation; includes hidden thinking output.
+OUTPUT_TOKENS_PER_QUESTION = 10_000
+BATCH_OUTPUT_TOKENS = 20_000
+BATCH_BYTES = 60_000
 
 
 def new_output(path):
@@ -98,8 +105,14 @@ def make_packet(slots, bundle, tasks=None, items=None, findings=None):
     return packet
 
 
-def batch_slots(slots, bundle, *, max_questions=8, max_bytes=90_000):
-    """Keep a work's slots together, then greedily pack several works per class."""
+def batch_slots(slots, bundle, *, max_questions=3, max_bytes=BATCH_BYTES,
+                max_output_tokens=BATCH_OUTPUT_TOKENS):
+    """Split slots at caps, always retaining each slot's complete source scope."""
+    C.require(all(type(n) is int and n > 0 for n in (max_questions, max_bytes, max_output_tokens)),
+              'invalid authoring batch limits')
+    def fits(batch):
+        return (len(batch) <= max_questions and len(batch) * OUTPUT_TOKENS_PER_QUESTION <= max_output_tokens
+                and len(C.encoded(make_packet(batch, bundle)).encode()) <= max_bytes)
     result = []
     for kind in C.CLASSES:
         batch = []
@@ -107,13 +120,12 @@ def batch_slots(slots, bundle, *, max_questions=8, max_bytes=90_000):
             group = [s for s in slots if s['class'] == kind and s['scope_id'] == scope['scope_id']]
             if not group:
                 continue
-            candidate = batch + group
-            if batch and (len(candidate) > max_questions or len(C.encoded(make_packet(candidate, bundle)).encode()) > max_bytes):
-                result.append(batch)
-                batch = []
-            batch += group
-            C.require(len(batch) <= max_questions and len(C.encoded(make_packet(batch, bundle)).encode()) <= max_bytes,
-                      'one complete work packet exceeds authoring batch cap')
+            for slot in group:
+                if batch and not fits(batch + [slot]):
+                    result.append(batch)
+                    batch = []
+                batch.append(slot)
+                C.require(fits(batch), 'one complete work packet exceeds authoring batch cap')
         if batch:
             result.append(batch)
     return result
@@ -142,6 +154,12 @@ def copy_assets(output):
 
 def draft(output, curation, bundle, inventory, *, versions=None):
     draft = dict(schema_version='fp-ab2-freeze-draft/v1', status='DRAFT: Gary final freeze approval still required',
+                 authoring_contract=dict(version='fp-ab4/v1',
+                     authored='question.qid/wording; label state, claims, alternatives, limitations; evidence unit/passage, offsets and exact quote',
+                     harness_filled='question class/scope/full units/sources/revisions/requirement set/origin/group; label qid/group/scope/processing basis; evidence source/revision/locator/hash',
+                     validation='Materialize from assigned slot, scope ledger and preserved originals, then run unchanged complete-item evidence/state/scope gates.',
+                     audit='materialization.json; per-qid filled fields/values and slot/scope/item hashes; raw model output retained separately',
+                     legacy_replay='Exact pre-AB4 schema only; validate full legacy records unchanged, never normalize rejected old output.'),
                  composition_decision='Gary 2026-10-20; books only (AB2 task instruction)',
                  original_target=dict(works=dict(book=2, course=2, paper=8, repository=2), units_per_medium=12),
                  selected=dict(works=dict(Counter(w['medium'] for w in bundle['works'])),
@@ -170,8 +188,10 @@ def draft(output, curation, bundle, inventory, *, versions=None):
     C.write(output / 'freeze-packet-draft.json', draft)
 
 
-def estimate(messages):
+def estimate(messages, measurements=None):
     """Affine prompt-size adjustment of Gary's observed project call cost."""
+    if measurements:
+        return measured_estimate(messages, measurements)
     anchor = C.HOME / 'curation/source-curator-prompt.txt'
     anchor_bytes = anchor.stat().st_size
     fable = [m for m in messages if m['role'] != 'check']
@@ -186,15 +206,31 @@ def estimate(messages):
                 prompt_bytes=sum(len(C.encoded(m).encode()) for m in messages))
 
 
-def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, batch_questions=8,
-            batch_bytes=90_000, versions=None, runner_options=None):
+def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, batch_questions=3,
+            batch_bytes=BATCH_BYTES, batch_output_tokens=BATCH_OUTPUT_TOKENS,
+            versions=None, runner_options=None, resume_from=None):
+    slots = slots_for(bundle)
+    tasks, items, resume = recover(resume_from, bundle, slots) if resume_from else ({}, [], {})
+    materialization = list(resume.get('materialization', []))
+    C.require(not resume_from or Path(output).resolve() != Path(resume_from).resolve(), 'resume output must be new')
+    prior = resume.get('prior_tokens_charged', 0)
+    options = dict(runner_options or {})
+    options['prior_tokens_charged'] = prior
+    budget = options.get('max_tokens', 4_000_000)
     inventory = copy_assets(output)
     C.write(output / 'originals.json', bundle)
     C.write(output / 'scope-ledger.json', bundle['scopes'])
-    slots = slots_for(bundle)
     C.write(output / 'slots.json', slots)
-    batches = batch_slots(slots, bundle, max_questions=batch_questions, max_bytes=batch_bytes)
+    batches = batch_slots(slots, bundle, max_questions=batch_questions, max_bytes=batch_bytes,
+                          max_output_tokens=batch_output_tokens)
     C.write(output / 'batches.json', batches)
+    kept = {i['question']['qid'] for i in items}
+    pending = batch_slots([s for s in slots if s['qid'] not in kept], bundle,
+                         max_questions=batch_questions, max_bytes=batch_bytes, max_output_tokens=batch_output_tokens)
+    C.write(output / 'pending-batches.json', pending)
+    if resume_from:
+        C.write(output / 'resume.json', resume)
+        C.write(output / 'resume-items.json', dict(tasks=list(tasks.values()), items=items))
     scopes = {s['scope_id']: s for s in bundle['scopes']}
     C.write(output / 'held-out-draft.json', dict(
         status='provisional slot dependencies only; final closure requires all 96 authored question/reference pairs',
@@ -204,53 +240,81 @@ def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, b
         slot_sources={s['qid']: scopes[s['scope_id']]['source_ids'] for s in slots},
         calibration='separate works/groups only; explicit inventory required before freeze'))
     draft(output, curation, bundle, inventory, versions=versions)
-    tasks, items, unresolved, messages, commands = {}, [], [], [], []
-    runner = C.Runner(output / 'label_review' / 'author', **(runner_options or {})) if execute else None
+    unresolved, messages, commands, task_files = [], [], [], {}
+
+    def checkpoint():
+        # This atomic snapshot is authoritative; JSONL files are durable projections.
+        C.write(output / 'progress.json', dict(items=items, tasks=list(tasks.values())))
+        C.write(output / 'materialization.json', dict(schema_version='fp-ab4-materialization/v1', records=materialization))
+        C.write(output / 'requirement-sets.json', list(tasks.values()))
+        C.write(output / 'label_review/original-items.json', items)
+        C.jsonl(output / 'questions.jsonl', [i['question'] for i in items])
+        C.jsonl(output / 'labels.jsonl', [i['label'] for i in items])
+
+    checkpoint()
+    runner = C.Runner(output / 'label_review' / 'author', **options) if execute else None
     native = C.protocol(fable_command, C.FABLE, 'claude')
-    for index, batch in enumerate(batches):
+    for index, batch in enumerate(pending):
         if batch[0]['class'] == 'gap_review':
-            message = C.prompt('tasks', make_packet(batch, bundle))
-            messages.append(message)
-            C.write(output / 'packets' / f'{index:02}-tasks.json', message)
-            commands.append(dict(role='tasks', stdin=f'packets/{index:02}-tasks.json',
-                                 argv=C.argv(fable_command, native, output / 'protocol/schemas/tasks.json')))
-            if execute:
-                value = runner.call(message, fable_command, native, 'tasks', lambda v: validate_tasks(v, batch, bundle))
-                if value is None:
-                    unresolved.extend(dict(qid=s['qid'], reason='task unresolved or budget/usage stop') for s in batch)
+            missing = [s for s in batch if s['requirement_set_id'] not in tasks
+                       and (execute or s['requirement_set_id'] not in task_files)]
+            if missing:
+                message = C.prompt('tasks', make_packet(missing, bundle))
+                messages.append(message)
+                filename = f'packets/{index:02}-tasks.json'
+                C.write(output / filename, message)
+                task_files.update({s['requirement_set_id']: filename for s in missing})
+                commands.append(dict(role='tasks', stdin=filename,
+                                     argv=C.argv(fable_command, native, output / 'protocol/schemas/tasks.json')))
+                if execute:
+                    value = runner.call(message, fable_command, native, 'tasks', lambda v: validate_tasks(v, missing, bundle))
+                    if value is None:
+                        unresolved.extend(dict(qid=s['qid'], reason='task unresolved or budget/usage stop') for s in batch)
+                        if runner.report['state'] != 'running':
+                            break
+                        continue
+                    tasks.update({t['requirement_set_id']: t for t in value['requirement_sets']})
+                    checkpoint()  # Durable tasks before the associated author call.
                     if runner.report['state'] != 'running':
                         break
-                    continue
-                tasks.update({t['requirement_set_id']: t for t in value['requirement_sets']})
-                C.write(output / 'requirement-sets.json', list(tasks.values()))  # Before author call.
         packet = make_packet(batch, bundle, tasks)
         if not execute and batch[0]['class'] == 'gap_review':
-            packet['requires_prior_task_output'] = f'packets/{index:02}-tasks.json'
+            packet['requires_prior_task_output'] = sorted({task_files[s['requirement_set_id']] for s in batch
+                                                         if s['requirement_set_id'] not in tasks})
         message = C.prompt('author', packet)
         messages.append(message)
         C.write(output / 'packets' / f'{index:02}-author.json', message)
         commands.append(dict(role='author', stdin=f'packets/{index:02}-author.json',
                              argv=C.argv(fable_command, native, output / 'protocol/schemas/author.json')))
         if execute:
-            value = runner.call(message, fable_command, native, 'author', lambda v: C.validate_items(v['items'], batch, bundle, tasks))
+            value = runner.call(message, fable_command, native, 'author',
+                                lambda v: C.materialize_items(v['items'], batch, bundle, tasks))
             if value is None:
                 unresolved.extend(dict(qid=s['qid'], reason='author output unresolved or budget/usage stop') for s in batch)
             else:
-                items.extend(value['items'])
+                items.extend(C.materialize_items(value['items'], batch, bundle, tasks, audit=materialization))
+                checkpoint()  # Before the next subprocess, repair, timeout, or budget stop.
             if runner.report['state'] != 'running':
                 break
     C.write(output / 'commands.json', commands)
-    C.write(output / 'requirement-sets.json', list(tasks.values()))
+    checkpoint()
     unfinished = {s['qid'] for s in slots} - {i['question']['qid'] for i in items} - {r['qid'] for r in unresolved}
     unresolved.extend(dict(qid=qid, reason='not authored before run stopped') for qid in sorted(unfinished))
     C.write(output / 'unresolved.json', unresolved)
-    C.write(output / 'label_review' / 'original-items.json', items)
-    C.jsonl(output / 'questions.jsonl', [i['question'] for i in items])
-    C.jsonl(output / 'labels.jsonl', [i['label'] for i in items])
+    C.write(output / 'call-plan.json', [dict(role=m['role'], qids=[s['qid'] for s in m['packet']['slots']],
+                                           source_packet_bytes=len(C.encoded(make_packet(m['packet']['slots'], bundle)).encode()),
+                                           prompt_bytes=len(C.encoded(m).encode()),
+                                           expected_output_tokens=len(m['packet']['slots']) * OUTPUT_TOKENS_PER_QUESTION)
+                                      for m in messages])
     report = dict(state='authored-unchecked' if execute and len(items) == 96 else 'incomplete' if execute else 'dry-run',
                   model_calls=len(runner.report['calls']) if runner else 0, planned_authoring_calls=len(messages),
-                  question_batches=len(batches), task_batches=sum(b[0]['class'] == 'gap_review' for b in batches),
-                  authored_items=len(items), estimates=estimate(messages),
+                  question_batches=len(pending), task_batches=sum(m['role'] == 'tasks' for m in messages),
+                  authored_items=len(items), reused_items=len(kept),
+                  budget=dict(cap=budget, prior_tokens_charged=prior, remaining_before_run=max(0, budget - prior)),
+                  batch_caps=dict(questions=batch_questions, source_packet_bytes=batch_bytes,
+                                  expected_output_tokens=batch_output_tokens,
+                                  output_tokens_per_question=OUTPUT_TOKENS_PER_QUESTION),
+                  measurements=resume.get('measurements', []), estimates=estimate(messages, resume.get('measurements')),
                   dry_gap_prompt_caveat='Actual gap-question prompts also contain task/requirement outputs; dry prompts carry a dependency marker. No labels or tasks invented.',
                   source_counts=dict(works=14, units=48, preserved_parents=len(bundle['originals'])))
     if runner:
@@ -258,6 +322,11 @@ def prepare(curation, bundle, output, *, execute=False, fable_command=C.FABLE, b
             runner.report['state'] = 'complete' if report['state'] == 'authored-unchecked' else 'incomplete'
         runner.save()
     C.write(output / 'preparation.json', report)
+    freeze = C.load(output / 'freeze-packet-draft.json')
+    freeze.update(authoring_status=report,
+                  authoring_artifacts=[C.artifact(output / name, output) for name in
+                                       ('slots.json', 'scope-ledger.json', 'materialization.json')])
+    C.write(output / 'freeze-packet-draft.json', freeze)
     return report
 
 
@@ -267,8 +336,10 @@ def main():
     parser.add_argument('--database', type=Path, help='read-only preserved catalog.sqlite; never a graph database')
     parser.add_argument('--records', type=Path, default=C.ROOT / 'data/catalog-fp')
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--batch-questions', type=int, default=8)
-    parser.add_argument('--batch-bytes', type=int, default=90_000)
+    parser.add_argument('--batch-questions', type=int, default=3)
+    parser.add_argument('--batch-bytes', type=int, default=BATCH_BYTES, help='UTF-8 source packet cap; scopes are never truncated')
+    parser.add_argument('--batch-output-tokens', type=int, default=BATCH_OUTPUT_TOKENS)
+    parser.add_argument('--resume-from', type=Path, help='read-only prior run; replay and validate saved calls, carry all charges')
     parser.add_argument('--cli-versions', type=Path, help='offline JSON {claude: version, codex: version}')
     C.add_runner_args(parser)
     args = parser.parse_args()
@@ -280,6 +351,7 @@ def main():
         result = prepare(curation, bundle, new_output(args.output), execute=args.execute,
                          fable_command=args.fable_command, batch_questions=args.batch_questions,
                          batch_bytes=args.batch_bytes, versions=C.load(args.cli_versions) if args.cli_versions else None,
+                         batch_output_tokens=args.batch_output_tokens, resume_from=args.resume_from,
                          runner_options=C.runner_options(args))
         print(C.encoded(result), end='')
         return 0 if result['state'] in ('dry-run', 'authored-unchecked') else 1
