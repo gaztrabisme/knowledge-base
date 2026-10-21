@@ -1,0 +1,327 @@
+{
+  "calibration": "separate works/groups only; explicit inventory required before freeze",
+  "held_out_sources": [
+    "book:hands-on-large-language-models",
+    "book:natural-language-processing-transformers",
+    "book:transformers-in-action",
+    "book:build-reasoning-model",
+    "book:domain-specific-small-language-models",
+    "book:hands-on-rag-production",
+    "book:ai-powered-search",
+    "book:designing-llm-applications",
+    "book:generative-ai-in-action",
+    "book:building-applications-ai-agents",
+    "book:illustrated-guide-ai-agents",
+    "book:llms-in-production",
+    "book:llmops",
+    "book:building-reliable-ai-systems"
+  ],
+  "held_out_work_groups": [
+    "book:ai-powered-search",
+    "book:build-reasoning-model",
+    "book:building-applications-ai-agents",
+    "book:building-reliable-ai-systems",
+    "book:designing-llm-applications",
+    "book:domain-specific-small-language-models",
+    "book:generative-ai-in-action",
+    "book:hands-on-large-language-models",
+    "book:hands-on-rag-production",
+    "book:illustrated-guide-ai-agents",
+    "book:llmops",
+    "book:llms-in-production",
+    "book:natural-language-processing-transformers",
+    "book:transformers-in-action"
+  ],
+  "includes": "all neighboring sections, editions and translations of each selected work",
+  "slot_sources": {
+    "ab2-coverage-001": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-coverage-002": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-coverage-003": [
+      "book:transformers-in-action"
+    ],
+    "ab2-coverage-004": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-coverage-005": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-coverage-006": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-coverage-007": [
+      "book:ai-powered-search"
+    ],
+    "ab2-coverage-008": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-coverage-009": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-coverage-010": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-coverage-011": [
+      "book:illustrated-guide-ai-agents"
+    ],
+    "ab2-coverage-012": [
+      "book:llms-in-production"
+    ],
+    "ab2-coverage-013": [
+      "book:llmops"
+    ],
+    "ab2-coverage-014": [
+      "book:building-reliable-ai-systems"
+    ],
+    "ab2-coverage-015": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-coverage-016": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-coverage-017": [
+      "book:transformers-in-action"
+    ],
+    "ab2-coverage-018": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-coverage-019": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-coverage-020": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-coverage-021": [
+      "book:ai-powered-search"
+    ],
+    "ab2-coverage-022": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-coverage-023": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-coverage-024": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-gap_review-001": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-gap_review-002": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-gap_review-003": [
+      "book:transformers-in-action"
+    ],
+    "ab2-gap_review-004": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-gap_review-005": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-gap_review-006": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-gap_review-007": [
+      "book:ai-powered-search"
+    ],
+    "ab2-gap_review-008": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-gap_review-009": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-gap_review-010": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-gap_review-011": [
+      "book:illustrated-guide-ai-agents"
+    ],
+    "ab2-gap_review-012": [
+      "book:llms-in-production"
+    ],
+    "ab2-gap_review-013": [
+      "book:llmops"
+    ],
+    "ab2-gap_review-014": [
+      "book:building-reliable-ai-systems"
+    ],
+    "ab2-gap_review-015": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-gap_review-016": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-gap_review-017": [
+      "book:transformers-in-action"
+    ],
+    "ab2-gap_review-018": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-gap_review-019": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-gap_review-020": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-gap_review-021": [
+      "book:ai-powered-search"
+    ],
+    "ab2-gap_review-022": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-gap_review-023": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-gap_review-024": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-lookup-001": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-lookup-002": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-lookup-003": [
+      "book:transformers-in-action"
+    ],
+    "ab2-lookup-004": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-lookup-005": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-lookup-006": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-lookup-007": [
+      "book:ai-powered-search"
+    ],
+    "ab2-lookup-008": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-lookup-009": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-lookup-010": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-lookup-011": [
+      "book:illustrated-guide-ai-agents"
+    ],
+    "ab2-lookup-012": [
+      "book:llms-in-production"
+    ],
+    "ab2-lookup-013": [
+      "book:llmops"
+    ],
+    "ab2-lookup-014": [
+      "book:building-reliable-ai-systems"
+    ],
+    "ab2-lookup-015": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-lookup-016": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-lookup-017": [
+      "book:transformers-in-action"
+    ],
+    "ab2-lookup-018": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-lookup-019": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-lookup-020": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-lookup-021": [
+      "book:ai-powered-search"
+    ],
+    "ab2-lookup-022": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-lookup-023": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-lookup-024": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-relational-001": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-relational-002": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-relational-003": [
+      "book:transformers-in-action"
+    ],
+    "ab2-relational-004": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-relational-005": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-relational-006": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-relational-007": [
+      "book:ai-powered-search"
+    ],
+    "ab2-relational-008": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-relational-009": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-relational-010": [
+      "book:building-applications-ai-agents"
+    ],
+    "ab2-relational-011": [
+      "book:illustrated-guide-ai-agents"
+    ],
+    "ab2-relational-012": [
+      "book:llms-in-production"
+    ],
+    "ab2-relational-013": [
+      "book:llmops"
+    ],
+    "ab2-relational-014": [
+      "book:building-reliable-ai-systems"
+    ],
+    "ab2-relational-015": [
+      "book:hands-on-large-language-models"
+    ],
+    "ab2-relational-016": [
+      "book:natural-language-processing-transformers"
+    ],
+    "ab2-relational-017": [
+      "book:transformers-in-action"
+    ],
+    "ab2-relational-018": [
+      "book:build-reasoning-model"
+    ],
+    "ab2-relational-019": [
+      "book:domain-specific-small-language-models"
+    ],
+    "ab2-relational-020": [
+      "book:hands-on-rag-production"
+    ],
+    "ab2-relational-021": [
+      "book:ai-powered-search"
+    ],
+    "ab2-relational-022": [
+      "book:designing-llm-applications"
+    ],
+    "ab2-relational-023": [
+      "book:generative-ai-in-action"
+    ],
+    "ab2-relational-024": [
+      "book:building-applications-ai-agents"
+    ]
+  },
+  "status": "provisional slot dependencies only; final closure requires all 96 authored question/reference pairs"
+}

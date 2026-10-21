@@ -36,6 +36,8 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [FP AB2 harness and dry run](../research/FP/answer-benefit/AB2-run.md) — Source-only question/reference preparation, independent label checks, fake-command tests and model-free cost planning.
+
 - [Active Work](active-work.md) — Current work in progress.
 - [v8 Technical Shelf Intake](v8-technical-shelf.md) — Intake status, validation, and the hard-link blocker.
 - [v9 C2 Intake Report](../data/intake/v9-C2-report.md) — 29-book audit, repaired front matter, parent/child totals, and acceptance evidence.

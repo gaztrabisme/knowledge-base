@@ -1,5 +1,16 @@
 # Active Work
 
+## FP AB2 question/reference harness
+
+**Status 2026-10-21:** Implemented in the AB1 worktree; uncommitted. Real-curation
+dry run used zero model calls and read no graph output. It verified 48 units /
+52 parents in 14 books, plans 25 Fable author/task calls and 20 Astra initial
+checks, and retains a draft freeze packet. 100 relevant pytest tests and 66
+manifest self-checks passed. [Commands, estimates and evidence](../research/FP/answer-benefit/AB2-run.md).
+Next: a separately authorized author/check run, final dependency closure over
+96 records, explicit external calibration inventory and Gary's freeze approval
+before answers. Code/model review requiring model calls was not run in AB2.
+
 ## Philosophy phase B: rest of the Falun Dafa archive
 **Status:** Built and gated 2026-10-01. **Not promoted:** the gate failed conditions (b), (c) and (f) ([gate report](../data/bench/gate-philosophy-b.md)). The decision is Gary's. Goal file: [2026-09-30-philosophy-phase-b](goals/2026-09-30-philosophy-phase-b.md).
 

@@ -1,0 +1,124 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "requirement_sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requirement_set_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "requirement_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "introduction",
+                    "implementation",
+                    "evaluation",
+                    "prerequisite"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "unit_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "passage_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "revision": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "locator": {
+                        "type": "object"
+                      },
+                      "content_sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "char_start": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "char_end": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "unit_id",
+                      "passage_id",
+                      "source_id",
+                      "revision",
+                      "locator",
+                      "content_sha256",
+                      "char_start",
+                      "char_end",
+                      "quote"
+                    ]
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "requirement_id",
+                "kind",
+                "text",
+                "evidence"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "requirement_set_id",
+          "scope_id",
+          "task",
+          "requirements"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "requirement_sets"
+  ]
+}

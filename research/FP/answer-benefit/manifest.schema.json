@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:fp:answer-benefit:manifest:2",
+  "$id": "urn:fp:answer-benefit:manifest:3",
   "title": "Approved pre-results FP answer-benefit freeze (not a result receipt)",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "run_id", "phase", "frozen_at", "approval", "pre_results", "protocol", "files"],
   "properties": {
-    "schema_version": {"const": "fp-answer-benefit-manifest/v2"},
+    "schema_version": {"const": "fp-answer-benefit-manifest/v3"},
     "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"},
     "phase": {"const": "pre-results"},
     "frozen_at": {"$ref": "#/$defs/timestamp"},
@@ -31,8 +31,8 @@
       "properties": {
         "question_counts": {"const": {"lookup": 24, "relational": 24, "coverage": 24, "gap_review": 24}},
         "source_units": {"const": 48},
-        "units_per_medium": {"const": {"book": 12, "course": 12, "paper": 12, "repository": 12}},
-        "source_diversity": {"const": {"book": 2, "course": 2, "paper": 8, "repository": 2}},
+        "units_per_medium": {"const": {"book": 48, "course": 0, "paper": 0, "repository": 0}},
+        "source_diversity": {"const": {"book": 14, "course": 0, "paper": 0, "repository": 0}},
         "coverage_cases": {"const": {"present": 12, "no_support": 12}},
         "minimum_source_groups": {"const": 8},
         "scoring": {"const": "supported-binary/v1"},

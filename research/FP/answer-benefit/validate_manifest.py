@@ -332,7 +332,7 @@ def fixture(base, schema):
                           lane_fixture("scorer-astra", "codex-astra", ["score", "reconcile"])])
     protocol["budget"].update(vocabulary_sha256="a" * 64, counter="python-tiktoken/0.14.0:cl100k_base:" + "a" * 64)
     protocol["execution"].update(model_seed=None, python_version="3.11.0")
-    manifest = {"schema_version": "fp-answer-benefit-manifest/v2", "run_id": "synthetic-only",
+    manifest = {"schema_version": schema["properties"]["schema_version"]["const"], "run_id": "synthetic-only",
         "phase": "pre-results", "frozen_at": "2026-10-15T01:00:00Z",
         "approval": {"approved_by": "Gary", "approved_at": "2026-10-15T00:00:00Z"},
         "pre_results": {"answers_generated": False, "retrieval_run": False, "scores_seen": False},

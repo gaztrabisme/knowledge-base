@@ -187,3 +187,9 @@ Gary said "Promote" after seeing both numbers: the pre-set gate FAIL at 0.793 (2
   - Before publishing, the coordinator corrected one wrong sentence in the release notes: the review changes are 1 query rewritten, 2 labels fixed and 1 dropped.
   - `r_u9.sh` PASS. Release `data-v9` is published with 4 assets whose SHA-256 match `manifest.json`, and main is pushed.
   - `.mcp.json` sets no `KB_COLLECTION`, so the live server follows the alias. The new "320 books" instruction text appears when each MCP server restarts.
+
+### 2026-10-21 — FP AB2 source-only question/reference harness
+
+- Added Fable author/task packets, fresh Astra checking batches, one Fable reconciliation and Astra recheck, bounded calls/tokens, one output repair, exact evidence contracts, transitive source grouping and whole-work holdout. No model calls or graph-output reads; main checkout read-only.
+- Books-only composition decision (Gary 2026-10-20) is explicit in PLAN.md and manifest schema v3; historical approval hashes retained. Dry run reopens 48 curated units / 52 parents / 294,086 characters. Initial plan: 25 Fable + 20 Astra calls; approximately 2.57M planning tokens including assumed future record sizes, with Astra explicitly a proxy.
+- Verification: 100 relevant pytest tests, 66 offline manifest self-checks, Ruff and whitespace checks passed. Actual fake pipeline JSONL passes the manifest validator. Final labels and freeze approval remain pending. Commands, assumptions, gate tailoring and retained draft artifacts: research/FP/answer-benefit/AB2-run.md. Changes uncommitted in unit/fp-AB1.
