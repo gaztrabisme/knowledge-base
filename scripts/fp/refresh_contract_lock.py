@@ -17,6 +17,10 @@ def refresh():
         BASE / 'serving-stack-amendment-2026-10-16.json',
         BASE / 'bppc-machine-amendment-2026-10-15.json',
         BASE / 'mac-machine-amendment-2026-10-19.json', ROOT / '.gitignore']
+    paths.extend([BASE / 'reranker-device-amendment-2026-10-21.json',
+                  *list((ROOT / 'data/bench').glob('latency-limit-????-??-??.json')),
+                  ROOT / 'scripts/fp/check-latency.sh',
+                  ROOT / 'tests/test_fp_latency.py', ROOT / 'tests/test_reranker_device.py'])
     dump(BASE / 'contracts-lock.json', {'schema_version': 'mind/contracts-lock@1', 'artifacts': [
          {'location': {'backend': 'repo', 'path': str(path.relative_to(ROOT))}, **fingerprint(path)} for path in sorted(paths)]})
     release = load(BASE / 'tested-release-v10.json')

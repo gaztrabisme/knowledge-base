@@ -9,6 +9,8 @@ from baseline_io import (BASE, ROOT, compare, fingerprint, git_fingerprint, load
 from validate_contracts import Contracts
 from serving_amendment import (AMENDMENT_NAME, BPPC_AMENDMENT_NAME, MAC_AMENDMENT_NAME,
                                amended_bppc_machine, amended_mac_machine, amended_machine)
+from reranker_amendment import (AMENDMENT_NAME as RERANKER_AMENDMENT_NAME,
+                               verify_reranker_amendment)
 
 
 def artifact_refs(value):
@@ -146,6 +148,9 @@ def check():
         seen[key] = expected
     for item in lock['artifacts']:
         verify(item)
+    reranker_amendment = BASE / RERANKER_AMENDMENT_NAME
+    if reranker_amendment.exists():
+        verify_reranker_amendment(load(reranker_amendment))
     verify_pi_copies(pack.schemas, baseline, locations)
     verify(release['baseline'])
     verify(release['contract_inventory'])

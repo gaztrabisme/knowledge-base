@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "choice": 10,
+  "date": "2026-10-16",
+  "approved_by": "Gary",
+  "provenance": "answer to the coordinator's choice-10 question, pi-mind coordinator session",
+  "limit": {"median_ms": 150},
+  "scope": {
+    "alias": "developer_knowledge",
+    "path": "normal knowledge_base.search.hybrid_search, top_k=10, rerank=True",
+    "machine": "this Mac",
+    "warmed": true,
+    "device_policy": "CPU explicitly selected through KB_DEVICE=cpu; no Mac GPU acquired"
+  },
+  "measured_references": {
+    "sources": ["data/bench/gate-v11.md", "data/bench/gate-v11.json"],
+    "json_pointer": "/mac_query_latency_cpu_8_threads",
+    "method": "query embedding alone, 100 hard questions, CPU 8 threads, 3 runs per model, oMLX busy in background",
+    "gemma768_v11": {
+      "embedder_id": "google/embeddinggemma-2",
+      "median_ms_reported": [98.0, 82.9, 77.9],
+      "rounded_median_range_ms_reported": [78, 98]
+    },
+    "jina_v10": {
+      "embedder_id": "jinaai/jina-embeddings-v5-text-small-retrieval",
+      "median_ms_reported": [166.3, 168.0, 137.6],
+      "rounded_median_range_ms_reported": [138, 168]
+    },
+    "reference_ms_reported": 300,
+    "caveat": "These informed Gary's decision but did not time full live hybrid search. They are not a P5L receipt. P5L applies 150 ms to the full search path. No oMLX use is permitted by P5L."
+  },
+  "measurement_plan": {
+    "query_file": "data/golden/golden_queries_hard.jsonl",
+    "sha256": "16641565b1f299716f2a4605bc273fe09b07c591f8dd3d0c66ee6e6897cb6cb1",
+    "n": 438,
+    "selection": "all queries in file order, once each",
+    "n_rationale": "The entire hard set gives 438 varied observations, more than the 100-query reference, avoiding a small prefix and reducing individual outlier influence on the median. This is a reproducible workload median, not a claim of a confidence interval or stability under load.",
+    "warmup": "existing bench_latency method: one full hybrid search and one isolated query embedding, excluded from timings",
+    "instrument": "scripts/bench_latency.py:measure_queries (time.perf_counter seconds converted to ms)",
+    "p95": "nearest rank: sorted samples[ceil(0.95*n)-1]",
+    "decision": "unrounded full-search median_ms <= limit.median_ms",
+    "minimum_memory_free_percent": 20
+  }
+}

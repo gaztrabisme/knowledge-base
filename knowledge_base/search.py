@@ -1,8 +1,10 @@
 """Hybrid search (dense + BM25) with Ettin-150m cross-encoder reranking."""
 
+import logging
 import os
 import sys
 from dataclasses import dataclass
+from threading import RLock
 
 from qdrant_client import QdrantClient, models
 from sentence_transformers import CrossEncoder
@@ -11,20 +13,41 @@ from .config import (
     COLLECTION_NAME,
     QDRANT_DIR,
     RERANKER_MODEL,
+    RERANKER_DEVICE,
     RERANKER_MIN_RESULTS,
     RERANKER_SCORE_FLOOR,
 )
 from .index import embed_texts, text_to_sparse_vector
 
 _reranker: CrossEncoder | None = None
+_reranker_device = RERANKER_DEVICE
+_reranker_lock = RLock()
+_logger = logging.getLogger(__name__)
 _client: QdrantClient | None = None
+
+
+def _fallback_to_cpu(error: Exception) -> None:
+    global _reranker, _reranker_device
+    with _reranker_lock:
+        if _reranker_device.split(":")[0] == "mps":
+            # Latch once, including when several in-flight MPS calls fail.
+            _reranker_device = "cpu"
+            _reranker = None
+            _logger.warning("MPS reranker failed (%s); using CPU for this process", type(error).__name__)
 
 
 def get_ranker() -> CrossEncoder:
     global _reranker
-    if _reranker is None:
-        _reranker = CrossEncoder(RERANKER_MODEL, trust_remote_code=True, device=os.environ.get("KB_DEVICE"))
-    return _reranker
+    with _reranker_lock:
+        if _reranker is None:
+            try:
+                _reranker = CrossEncoder(RERANKER_MODEL, trust_remote_code=True, device=_reranker_device)
+            except Exception as error:
+                if _reranker_device.split(":")[0] != "mps":
+                    raise
+                _fallback_to_cpu(error)
+                _reranker = CrossEncoder(RERANKER_MODEL, trust_remote_code=True, device="cpu")
+        return _reranker
 
 
 def get_client() -> QdrantClient:
@@ -217,7 +240,13 @@ def _rerank(query: str, results: list[dict], top_k: int) -> list[dict]:
 
     documents = [_rerank_doc(r["payload"]) for r in results]
 
-    rankings = reranker.rank(query, documents)
+    try:
+        rankings = reranker.rank(query, documents)
+    except Exception as error:
+        if str(reranker.device).split(":")[0] != "mps":
+            raise
+        _fallback_to_cpu(error)
+        rankings = get_ranker().rank(query, documents)
 
     scored = []
     for item in rankings:

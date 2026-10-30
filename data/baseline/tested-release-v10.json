@@ -17,8 +17,8 @@
       "backend": "repo",
       "path": "data/baseline/contracts-lock.json"
     },
-    "sha256": "f5b5584b9496b536811fb6850d30339be681c6d159f308dea2ce85bdff49cdc9",
-    "bytes": 51123
+    "sha256": "d67a3fdfd61d628d8079940cd600cc87e41c88b81c461dbb7fb05bd73ba3131f",
+    "bytes": 53155
   },
   "components": [
     {
