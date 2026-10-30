@@ -1,5 +1,16 @@
 # Wiki Log
 
+## [2026-10-20] P6j | Offline single-request bound fails
+
+Pinned production `extract.execute`/M6C command, seven controls and 300-second
+timeout tested against a local fake Messages provider. Ten scenarios completed:
+normal success and oversized input each made two requests; post-header
+disconnect, malformed body, output-limit stop and thinking-only reply each made
+three. All serialized max_tokens values were at most 64,000. Actual Anthropic
+input-token counting remains unproved. No cloud model request was made; external
+proxy tunnels were refused. Graph tests: 24 passed. No production code/profile
+change or extraction; work left uncommitted. [Verdict and evidence](../research/FP/units/P6j-dispatch.md).
+
 ## [2026-10-01] run | Philosophy phase B: rest of the Falun Dafa archive (gate failed, not promoted)
 Goal file: [2026-09-30-philosophy-phase-b](goals/2026-09-30-philosophy-phase-b.md). Gate: [gate-philosophy-b.md](../data/bench/gate-philosophy-b.md) — DO NOT PROMOTE (b, c, f fail).
 
@@ -267,3 +278,375 @@ Deliverables copied to `data/intake/kbu-2026-10-07/`: `product-brief.md`, `desig
 - Added isolated `wiki` dense/BM25 indexing and DBSF search, server-only Qdrant access, SHA-256 incremental updates, heading/date chunks, worktree exclusion, confined page reads, and conditional MCP tools. Roots: Linkcruiser and agent-workflow; manifest ignored by Git.
 - Offline wiki and edition checks: 31 passed. Full suite blocked at collection by an uncached `cl100k_base` tokenizer; excluding that module exposed 73 pinned-validator failures (`jsonschema` observed 4.26.0, expected 4.23.0), two missing-philosophy-data failures, and three skips. Live indexing, repeat pass and three real queries remain for the coordinator.
 - No commit or live index was run. Independent review could not start: automatic approval review rejected the collaboration tool as unrecognized. Detailed evidence and LOAD usage: [wiki corpus report](runs/2026-10-27-wiki-corpus.md).
+
+## [2026-10-19] build | P6i bounded graph scope frozen offline
+
+Owner: coordinator / Gary. Exact AB1 curator order retained: 14 books, 48 sections mapped to 52 parents, plus 579 parents from the three requested figure-trial books. Frozen scope: 662,382 M3 source tokens; total cap 6,141,862 provider tokens. Profile and scope freezers exit 0; graph tests 24 passed. Reopened all 631 content hashes, checked exact rational cap, pending-admission rejection and byte-identical regeneration. No network model call, extraction, main-checkout write or commit. Transport verification remains false / PENDING coordinator. Evidence and reproducible commands: [P6i report](../research/FP/units/P6i-report.md); next actions: [handoff](../research/FP/units/P6i-left.md).
+
+
+## [2026-10-20] analyze | P6k environment-only dispatch matrix completed offline
+
+Owner: coordinator / Gary. Reused unchanged P6j fixture for eight complete
+passes (80 cases, 114 inference dispatches). Identified the 3072 secondary
+request as a phone-notification session-state classifier. Two-variable pairs
+suppress classifier/stream replacement, but output-limit and thinking-only
+continuations still dispatch twice; no candidate rejects oversized input.
+All counts reconciled to provider logs and original pins/argv/stdin/prompt/
+300-second timeout. Exact partial profile patch and numeric conservative input
+pre-check proposed in [P6k report](../research/FP/units/P6k-dispatch.md), neither
+applied. Graph tests: 24 passed. No cloud model request, extraction, main-checkout
+write or commit. Bound remains false / PENDING coordinator. No P6k run remains
+pending; next work needs a versioned bounded transport and approved new pins.
+
+
+## 2026-10-20 — dev/P6l: v2 candidate, hard bound disproved
+
+Owner: coordinator / Gary. Added a separate v2 profile and scope; v1 bytes stay
+unchanged. The canonical UTF-8 input guard adds 50,000 bytes for CLI overhead,
+refuses oversized input before starting the CLI, and records the decision. The
+runner durably reserves 2,128,000 tokens per invocation, releases only after
+recorded known usage, and keeps the full reserve on every CLI error, including
+partial usage with a model. Receipts retain separately qualified CLI turn counts;
+acceptance rejects counts above two or unknown. Review fixed partial-error
+release, omitted transport tests and accidental rate-limit clearing.
+
+The final ten unchanged P6j scenarios pass their count checks: 11 fake-provider
+requests, admitted ≤2, over-bound 0. A retained adversarial probe repeats output
+limit responses and produces four requests; explicit --max-turns 1 also produces
+four. Thus the requested universal two-request bound is FAILED; extraction stays
+blocked pending a hard shared dispatch guard and a proved continuation input
+bound. The scope review remains false. The unchanged forecast-plus-headroom
+formula gives 7,205,862 (v1 6,141,862 plus 1,064,000). Membership remains exactly
+17 books / 631 units / 662,382 source tokens. Graph tests: 41 passed, 236 deselected.
+
+[Report and final hashes](../research/FP/units/P6-transport-bound-v2.md),
+[remaining work](../research/FP/units/P6l-left.md),
+[code review](../research/FP/units/P6l-review.md). No cloud model request,
+selected-source extraction, accept-graph.sh, main-checkout write or commit.
+
+
+## 2026-10-20 — dev/P6m: hard counting relay, local acceptance PASS
+
+Owner: coordinator / Gary. Verified subscription-login routing to loopback first
+(one Bearer request, no API key), then implemented one relay per claude -p
+invocation. The relay durably reserves at most two upstream Messages dispatches,
+checks every full HTTP body at 1,000,000 bytes and max_tokens at 64,000, preserves
+body/auth values, and latches HTTP 400 refusal. Receipts record time, bytes,
+max_tokens, ordinal and status before/after dispatch. Unknown/error usage retains
+the full doubled reservation; shutdown joins receipt writers. Independent review
+fixed late receipt writes and incomplete-evidence false passes, plus cancellation,
+fixture assertion and auth attribution details.
+
+The final pinned eleven-case probe passes: 13 provider POSTs total, every
+invocation ≤2, oversized 0. Repeated output limits reach the provider twice;
+relay attempt three receives 400, CLI exits 1, no further attempt. Real
+300-second timeout retained. Graph tests: 52 passed, 236 deselected, five existing
+warnings. V3 profile/scope preserve all 17 sources / 631 units / 662,382 M3 tokens;
+the approved total remains 6,141,862 and the 2,128,000 reservation comes from it.
+Historical v1/v2 profiles and scopes are unchanged. No cloud model request,
+selected-source extraction, accept-graph.sh, main-checkout write or commit.
+Coordinator attestation and Gary's exact new scope-hash approval remain pending
+before extraction. [Report and hashes](../research/FP/units/P6m-dispatch.md),
+[review](../research/FP/units/P6m-review.md), [remaining work](../research/FP/units/P6m-left.md).
+
+
+## 2026-10-20 — dev/P6n: attested v3 freeze, graph gate blocked by sandbox
+
+Recorded the coordinator's live transport attestation (SHA-256
+`969cb92763acdee19ca6a064543a1117e78b15e878f4d4b0e5d27cb7f460e175`) in the
+v3 selection. The active field is `invocation_bound_verified: true`; the legacy
+`single_request_bound_verified` remains false because the attested bound is two
+provider dispatches per invocation. Corrected the selection's stale v2 profile
+filename to v3 without changing any profile bytes.
+
+The real offline scope freezer exited 0, writing a new attested file and
+preserving the original pending v3 scope. Approved scope SHA-256:
+`bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf`.
+Approver: **coordinator on Gary's delegation**. Ready-scope/profile validation
+passes, pending is empty, and exact sources/units/subscopes/budget comparison
+preserves 17 books / 631 units / 662,382 M3 source tokens and the 6,141,862 cap.
+The reservation remains 2,128,000 drawn from that cap.
+
+[P6n-run.md](../research/FP/units/P6n-run.md) records the exact extract/build
+commands, receipts and DuckDB paths, interruption recovery and observable stop
+rules. [P6n-approval.json](../research/FP/units/P6n-approval.json) binds the approver
+to the exact hash supplied in both prepared `--approved-scope` arguments.
+`UV_CACHE_DIR=/private/tmp/p6n-uv-cache UV_OFFLINE=1 uv run pytest -q tests -k graph`
+exited 1: **44 passed, 236 deselected, 8 setup errors**. All eight relay fixture
+errors are `PermissionError: [Errno 1] Operation not permitted` binding loopback;
+no test assertion failed. [Full test output](../research/FP/units/P6n-graph-tests.txt).
+The test acceptance criterion remains blocked pending a loopback-capable runner.
+No P6n cloud request, extraction, production DuckDB, main-checkout write or commit.
+
+
+## 2026-10-20 — dev/P6o: offline semantic review and C078 harnesses
+
+Owner: coordinator / Gary. Added hashed original-text semantic review packets,
+blind Fable/Astra command adapters, fixed verdict/evidence schema, one
+reconciliation, unresolved rejection/0, durable call/token admission and explicit
+stop receipts. `reviews.json` uses the existing append-only graph writer shape.
+C078 proposals require accepted positive assertions and every required original
+for absence checks; final fixtures require 36 accepted dual judgments plus the
+unchanged source-label gate. Fake reviewers verify the protocol, not source
+truth or model identity.
+
+Real dry-run: 498 semantic packets, 996 initial / at most 1,992 reviewer CLI
+invocations, estimated 6,180,542 / 14,353,084 tokens (prompt UTF-8 bytes/4 plus
+1,000 output tokens per call; excludes hidden context/reasoning). Actual calls
+and tokens are zero. C078 writes 24 drafts and explicitly reports 12 missing
+supported cases; preserved omissions on every unit block every absence label.
+All 498 packet hashes reproduce despite fresh EvidenceReader read IDs. Scope
+and extraction profile are unchanged; graph remains 631 units / 1,672 nodes /
+498 assertions / 0 trusted / 0 reviews.
+
+Required suite: **63 passed / 236 deselected / 8 setup errors**, exit 1;
+all 19 new harness cases passed. Existing relay fixtures cannot bind loopback in
+this sandbox. No weakening/skipping or assertion failure. Actual source reviews,
+C078 labels and acceptance remain deferred; no model call, main-checkout write,
+production graph write or commit. [Handoff](../research/FP/units/P6o-run.md),
+[remaining work](../research/FP/units/P6o-left.md),
+[tests](../research/FP/units/P6o-graph-tests.txt),
+[dry-run hashes](../research/FP/units/P6o-dry-run.json).
+
+
+## 2026-10-20 — dev/P6p: frozen quote-only retry and two-run build
+
+Owner: coordinator / Gary. Prepared exactly 188 units whose sole quarantine
+error is non-exact quotation; eight endpoint failures stay excluded (four carry
+both error classes). Selection comes from the read-only P6n graph, checked
+against the audited 631-unit run and original frozen membership.
+
+The v4 prompt preserves every M3 byte and appends the quote-strict rule; 3,005
+bytes, SHA-256 `6d3c43e7ca301bea819d095b590d84fbe4022169ae998b1f2c7873fe5a1a31b7`.
+Every v3 transport setting is retained. Historical v3 source assets are archived
+and individually checked against the original manifest for offline audits.
+The scope freezer exited 0 with no pending prerequisites: 10 books / 188 units /
+215,505 source tokens, fixed provider-token cap 2,155,532. Delegated approval
+binds SHA-256 `c4b5db225a96b6eca1c3b0d53daf59b4680d171689c60e9662ac5620a39fa8c5`.
+
+The build CLI accepts ordered scope/approval/run triples. It audits both runs,
+recomputes quote-only membership and verifies unchanged source/unit identity,
+parent provenance and remaining cap before creating a new staged generation.
+All original raw extractions remain; the 188 replacements supersede their old
+records, including retries that fail validation. Profiles remain explicit and
+all assertions start pending review. Existing single-run offline builds remain
+available. The original P6n database/run are unchanged.
+
+Full graph suite: **83 passed / 236 deselected / 5 deprecation warnings**, exit 0
+in 64.93 seconds. Includes 12 new retry cases with fake providers/receipts and
+existing real loopback relay tests. The 2,128,000 reservation leaves only 27,532
+charged tokens before another invocation cannot be admitted; likely early stop
+is explicitly recorded and incomplete builds are refused.
+
+[P6p-run.md](../research/FP/units/P6p-run.md),
+[P6p-approval.json](../research/FP/units/P6p-approval.json),
+[P6p-graph-tests.txt](../research/FP/units/P6p-graph-tests.txt).
+No cloud model request, production P6p extraction/build, main-checkout write or
+commit. Preparation complete; future extraction uses the exact frozen command
+and unchanged cap/guard.
+
+
+## 2026-10-20 — dev/P6q: per-unit v5 reservations and C078 stated limits
+
+Owner: coordinator / Gary. V5 reserves `2 * (unit_admitted_input_bound + 64,000)`
+using the existing conservative UTF-8 pre-check plus measured CLI overhead/margin.
+The relay enforces that same unit bound on every body, including continuations.
+Durable-before-effect reservation, recorded-usage-only release, unknown/crash
+stopping, two-dispatch cap and next-unit cap stopping remain enforced. Receipt
+audits bind frozen admissions, per-unit reserves, wire bodies and input usage.
+
+The same 188 units / 10 books / 215,505 source tokens and 2,155,532-token cap are
+refrozen; delegated approval is recorded for scope SHA-256
+`fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed`.
+Profile SHA-256 `c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b`.
+Reservations are 236,918–251,998. A full real-loop/offline-fake usage simulation
+and receipt audit fit 188/188 at 6,400 each: 1,203,200 charged, 952,332 remaining.
+Historical v3/v4 bytes remain unchanged; v4 source assets are archived exactly.
+The original 631-unit v3 run re-audits at 3,986,330, and its graph/run hashes match.
+
+C078 now copies six exact standing gaps into `case_result.stated_limits` while
+preserving the original certificate. After independent review of every required
+text, standing-only omissions can pass; extra omissions or incomplete processing
+remain unknown. Incomplete probes still use in-memory `ledger_overrides`.
+Final gates reject omitted/changed limits. General graph coverage is unchanged.
+
+Verification: original ten pinned-CLI/fake-provider scenarios plus two guard
+probes PASS (14 provider dispatches total). Every admitted invocation <=2;
+oversized input 0. A 65,960-byte continuation exceeds its 53,182-byte unit bound
+and is refused before a second provider dispatch. Repeated output limits stop
+at two. Production timeout remains 300 seconds (300.906 observed). No cloud
+request; routing uses loopback and refusal-only local proxies.
+
+Required suite: **93 passed / 236 deselected / 5 warnings**, exit 0, 70.19 seconds.
+Final scope/profile/approval, membership, exact historical bytes, original ledger,
+command syntax and no-production-output checks pass. Independent model-based
+review was not run under the no-cloud constraint. Changes remain uncommitted in
+`unit/fp-P6g`; no production retry/build or main-checkout write.
+
+[Handoff](../research/FP/units/P6q-run.md),
+[approval](../research/FP/units/P6q-approval.json),
+[dispatch checks](../research/FP/units/P6q-dispatch-checks.json),
+[sizing](../research/FP/units/P6q-sizing.json),
+[final checks](../research/FP/units/P6q-final-checks.json),
+[tests](../research/FP/units/P6q-graph-tests.txt).
+
+## 2026-10-20 — FP P6r: merged scope binding and spread selection
+
+Implemented repeated scope/approval pairs in review and C078 harnesses, checking
+the exact recorded build scope/profile set, latest generation and unit/scope
+membership. Added deterministic seeded round-robin books/predicates selection
+over active exact pending assertions; frozen selected IDs precede reviewer calls.
+The actual merged-graph dry run produced 60 packets across 16 books / 7 predicates,
+estimated 120/240 calls and 599,778/1,439,556 tokens. Both review and C078 dry runs
+had calls=[] and tokens_charged=0. All 60 packets reproduced from reopened source
+texts and reversed input order; missing/extra CLI pairs refused before outputs.
+
+Required graph suite: 101 passed / 236 deselected / 8 setup errors (exit 1),
+including all 16 new P6r cases passing. Unchanged relay fixtures fail at loopback
+bind with PermissionError under this sandbox; the all-green acceptance gate is
+blocked, with no tests weakened or skipped. Independent model review deferred
+under the explicit no-model-call instruction. Graph and main checkout were not
+written; changes remain uncommitted in unit/fp-P6g.
+
+[Handoff and exact commands](../research/FP/units/P6o-run.md),
+[dry-run checks](../research/FP/units/P6r-dry-run.json),
+[test output](../research/FP/units/P6r-graph-tests.txt).
+
+## 2026-10-21 — dev/P6s: bounded review repair and immutable resume
+
+Owner: coordinator / Gary. Schema/evidence-invalid answers now receive exactly
+one budgeted repair from the same reviewer using the original prompt plus its
+validation error. A second invalid answer records invalid-review/rejected/0 and
+continues, granting no trust or C078 label. Applicability instructions list exact
+source revisions and verbatim original qualifiers; validation rejects invented
+prefixes/commentary. Unknown usage, failed transport and exhausted budgets still
+stop without finalizing an unfinished packet.
+
+Fresh-directory resume reads prior decisions and known call receipts without
+altering source artifacts. It skips decided packets, reuses pending known
+answers, carries all spending, and refuses uncertain effects. The real offline
+check retained all five historical calls / 121,705 tokens, skipped one decision,
+left 59 pending, and preserved every prior-run file hash. Call six is the repair
+of call five. The exact live resume command is prepared in the handoff only.
+
+Final required suite: **115 passed / 236 deselected / 8 setup errors**, exit 1,
+124.68 seconds; all 49 review-harness tests passed. The eight unchanged relay
+setups fail at loopback socket binding with `PermissionError: [Errno 1]
+Operation not permitted`, matching P6o/P6r. No tests weakened or skipped;
+all-green acceptance remains blocked by this sandbox. `git diff --check` passed.
+Independent model review deferred under the no-model constraint. No model call,
+graph/main-checkout write or commit. Changes remain in `unit/fp-P6g`.
+
+[Handoff, decisions and resume command](../research/FP/units/P6o-run.md),
+[sanitized test result](../research/FP/units/P6s-graph-tests.txt).
+
+## 2026-10-21 — FP P6t: C078 absence selection and exact prerequisites
+
+Owner: coordinator / Gary. Added whole-pool C078 candidate selection with intact
+certificates, no structural/unmapped or other permanent blockers, pending-count
+preference, per-book/predicate counts and explicit shortfalls. Real graph: 67
+candidates, 26 structurally clean, 18 certifiable after semantic review; selected
+12 absence cases and 12 matching incomplete probes without filling any gap.
+Nine deduplicated assertion IDs need 18 initial calls / 594,000 estimated tokens
+at the user-provided measured 33,000 per reviewer call. `--review-prerequisites`
+writes the scope-bound list; `--assertions` reviews exactly the eligible listed
+IDs through the unchanged two-reviewer protocol and budget/resume guards.
+
+Both real CLI dry runs recorded zero calls and zero charged tokens. Graph,
+frozen scopes and both P6s stopped-run files retained their hashes. No model
+call, graph/main-checkout write or commit. Fifteen new tests pass. Required
+suite: 130 passed / 236 deselected / 5 warnings / 8 setup errors, exit 1 in
+126.79 seconds; every error is the unchanged relay fixture's sandbox-denied
+loopback bind. No tests skipped or weakened; all-green acceptance remains
+blocked by the environment. Independent model review deferred under no-model
+instruction. Prepared future commands split the approved six-million cap
+between prerequisite review (one million) and C078 (five million), with explicit
+append-only application of genuine review rows in between.
+
+[Handoff and commands](../research/FP/units/P6t-run.md),
+[selection evidence](../research/FP/units/P6t-dry-run.json),
+[test output](../research/FP/units/P6t-graph-tests.txt).
+
+## 2026-10-21 — FP P6v merged two-run acceptance
+
+Owner: coordinator / Gary. Added positional repeated scope/approval/run triples
+and reused the review/C078 scope binder. Acceptance now requires exact recorded
+run receipt hashes and totals, all original/retry raw responses by unit/profile,
+per-run reservation/cap audits and a combined 6,141,862 cap. Historical approved,
+attested v3/v4 receipts audit successfully; new extraction still refuses those
+profiles. Preserved approved scope/profile bytes with a pinned archive of the
+original two v5 audit utilities; all other current package pins still apply.
+C078 populations, original-text/review checks, standing gaps, quotes and quarantine
+handling are unchanged. No model call, main-checkout write or real acceptance run.
+
+Full graph suite: 161 passed, 236 deselected, five warnings, eight unchanged relay
+setup errors, exit 1, 274.24 seconds. All 24 new regressions pass; no assertion
+fails. The sandbox denies loopback socket.bind, matching P6u's baseline; no test
+was skipped or weakened. All 1,649 checked inputs retain their hashes. Shell
+syntax/help and diff whitespace checks pass. Changes remain uncommitted. The
+coordinator runs real acceptance and independent review. Read-only inspection
+also found 595 pending assertions; the existing semantic-review PENDING gate is
+preserved.
+
+[Exact command and handoff](../research/FP/units/P6v-run.md),
+[full graph-test output](../research/FP/units/P6v-graph-tests.txt).
+
+## 2026-10-21 — FP P6w: scoped review gate and untrusted endpoint probes
+
+Owner: coordinator / Gary. Replaced the global pending-assertion prerequisite
+with C078 required-scope review checks and all-five-tool probes at a bounded,
+deterministic sample of pending/rejected endpoints. Disposable copies suspend
+accepted support to expose leaks at shared endpoints; source graphs are not
+mutated. Passing output cites Gary's 2026-10-20 partial-review decision and
+states disposition counts. Existing receipt, cap, binding, contract, quote and
+C078 label/absence rules remain in place.
+
+Read-only inspection found that the request's “already reviewed” prerequisite
+does not hold for known-present full scopes: 515 pending assertions, with 24
+pending even in the positive evidence units. No-support/incomplete scopes are
+fully reviewed. Clarification was requested before narrowing the positive-case
+rule; the literal full-scope prerequisite remains enforced. No real acceptance
+PASS is claimed, and no review record was fabricated.
+
+Graph suite: 174 passed, 236 deselected, five warnings, eight unchanged relay
+setup errors, exit 1 in 386.99 seconds. All 13 new regressions pass, including
+pending/rejected leaks in all five tools. No test assertion failed or relay test
+was skipped/weakened. Sandbox loopback bind denial was reproduced directly.
+All 1,651 checked source inputs retain their hashes; shell/help/diff checks pass.
+Changes remain uncommitted in `unit/fp-P6g`. No model call, delegated session,
+main-checkout write or real acceptance run. Independent model review and the
+real check remain with the coordinator.
+
+[P6w handoff](../research/FP/units/P6w-run.md),
+[full graph-test output](../research/FP/units/P6w-graph-tests.txt).
+
+## 2026-10-21 — FP P6x: correct supported-case C078 review prerequisite
+
+Gary clarified P6w's literal full-scope requirement. `accept.c078` now requires
+trusted positive support matching the request in a cited original, with accepted
+semantic review; other assertions in a positive scope may stay pending.
+No-support/incomplete cases still require review of every assertion in required
+units. The C078 publisher shares this gate. P6w's five-tool leak probe is unchanged.
+Gate wording, operations guidance and current wiki state reflect the correction.
+
+Test-first reproduction: six failures and two passes before the production fix;
+nine focused tests pass after it. These cover pending/rejected neighbours in a
+cited positive unit, broad positive scopes, pending/rejected cited support,
+missing accepted review history, an unrelated cited original, and unreviewed
+assertions in absence units. The saved real C078 fixtures pass 36/36 with graph
+and catalog opened read-only, still at 20 accepted / 14 rejected / 595 pending.
+
+Required graph suite: 180 passed, 236 deselected, five warnings, eight relay
+setup errors, exit 1 in 464.55 seconds. Every error is the sandbox denying
+loopback bind with `PermissionError: [Errno 1] Operation not permitted`; no test
+assertion failed, and no test was skipped or weakened. All ten existing
+five-tool leak injections pass. All 1,655 checked source input hashes are
+unchanged. AST comparison confirms the P6w probe, result/standing-limit logic,
+run/graph binding and live contract checks are unchanged; diff/help checks pass.
+
+All changes remain uncommitted in `unit/fp-P6g`. No model call, delegated session
+or main-checkout write. The all-green suite is blocked by loopback permissions;
+rerun where binding is permitted. Full acceptance and independent model review
+remain with the coordinator.
+[P6x handoff](../research/FP/units/P6x-run.md),
+[full graph-test output](../research/FP/units/P6x-graph-tests.txt).

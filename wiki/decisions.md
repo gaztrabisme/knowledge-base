@@ -809,3 +809,72 @@ Reusable infra: `scripts/gpu_sweep.sh` (unattended index→eval driver for candi
 **Labels:** 8 PostgreSQL gate labels were remapped by text overlap after re-chunking; p140 is unmapped (M1c report).
 **Rollback:** point `developer_knowledge` back to `developer_knowledge_v10` (kept), set `KB_EMBEDDING_MODEL=jinaai/jina-embeddings-v5-text-small-retrieval` for the MCP server (or revert 2b35da9), and restart the KB MCP servers.
 **Choice 10** (speed acceptance) has its evidence: Gemma's median is about 0.5–0.6× Jina's, with lower p95 and memory. The choice itself remains Huy's.
+
+## [2026-10-20] FP P6k: environment controls are partial mitigation only
+
+**Owner:** coordinator / Gary. **Status:** offline measurement complete;
+profile proposal awaits coordinator decision, no extraction approval.
+
+**Context:** P6j disproved the pinned single-request claim. P6k measured eight
+environment sets across its same ten local scenarios. Every set retains an
+admitted double-dispatch witness, and every oversized fixture reaches the
+provider. The 3072 call is a notification classifier; stream replacement and
+output/thinking continuations have distinct owners.
+
+**Decision:** Retain false / PENDING coordinator and the frozen bytes. Propose
+only partial profile controls (essential traffic + disable nonstream fallback)
+for review; require a separately versioned shared dispatch budget and adapter
+input pre-check before claiming bounded transport. The proposed
+2.5× combined M3 Qwen / serialized-byte floor + 50k reserve is a conservative
+policy, not certified Anthropic token counting.
+
+**Rejected approaches:** A turn/retry flag alone, nonessential/telemetry flags
+alone, or their fallback/disable-thinking combinations as proof of one request;
+the provider logs contain counterexamples. A 1M M3-source threshold alone also
+fails the fixture's measured byte-token basis. No generic absence proof is
+claimed for arbitrary environment changes.
+
+**Evidence:** [P6k report](../research/FP/units/P6k-dispatch.md), eight reconciled
+provider logs and checks, 80 cases / 114 dispatches; graph tests 24 passed. No
+cloud model request. All unit changes remain uncommitted.
+
+
+## [2026-10-20] FP P6q: per-unit reserve and C078 standing text limits
+
+**Owner:** coordinator / Gary. **Authority:** Gary's Unit P6q instruction and
+pi-mind's dated “Graph review, absence rule, re-extraction” decision, read at its
+source (`pi-mind/wiki/decisions.md`, 2026-10-20).
+
+**Context:** V4's flat 2,128,000-token reservation nearly consumes the fixed
+2,155,532 remaining cap before each invocation. The pre-check already supplies
+a smaller conservative byte-token upper bound for each unit. C078's earlier
+all-omissions rule also blocks text absence on the standing gaps every unit has.
+
+**Decision:** V5 reserves twice the unit's admitted input bound plus 64,000 output
+tokens per dispatch; the relay enforces that same unit bound on every full body,
+including continuations. Preserve two dispatches, recorded-usage-only release,
+unknown-usage/crash stopping, and next-unit cap admission. Refreeze the same 188
+units and same cap; record coordinator approval on Gary's delegation for the new
+exact hash. Historical v3/v4 profiles/scopes/accounting remain archived and auditable.
+
+C078 may pass a no-support case after independent full-text review of every
+required original. Copy the six exact standing omissions to
+`case_result.stated_limits`; preserve the original certificate. Any additional
+omission or incomplete processing/review still gives unknown, and incomplete
+probes still use `ledger_overrides`. The exception is in C078's reviewed-label
+path, leaving general graph-tool coverage certificate semantics intact.
+
+**Rejected approaches:** Shrinking reservations while retaining a global 1M-byte
+continuation allowance (unreserved input could escape); enlarging the cap or
+changing membership; ignoring all omissions or matching gaps by substring;
+deriving independent source labels from a graph/string miss. No new dependency
+or new provider-tokenizer measurement is needed.
+
+**Evidence:** [P6q handoff](../research/FP/units/P6q-run.md),
+[scope approval](../research/FP/units/P6q-approval.json),
+[sizing](../research/FP/units/P6q-sizing.json),
+[local dispatch checks](../research/FP/units/P6q-dispatch-checks.json),
+[graph suite](../research/FP/units/P6q-graph-tests.txt). Reservations are
+236,918–251,998; at 6,400 recorded tokens per unit all 188 fit, with 1,203,200
+charged. Graph suite: 93 passed / 236 deselected. No cloud model request or
+production extraction/build; changes uncommitted.

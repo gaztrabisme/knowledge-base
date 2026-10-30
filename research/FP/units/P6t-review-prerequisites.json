@@ -1,0 +1,112 @@
+{
+  "assertion_count": 9,
+  "assertion_ids": [
+    "assertion:02fa01d393d326e7c43de2717a37c1435f146c2b168c13f3306db75914b29269",
+    "assertion:0322ec00c18b0b42a8fd8531c219645abbeb24a7492855abe4c8f7516a42a9aa",
+    "assertion:05023f69d80de8b2766437e67a889efb9551e3878fd032974ef677e6421bf2ef",
+    "assertion:17be7647a8ddad731b9dda2faabe7e9624b73d4282065bdb77002afc386789b4",
+    "assertion:282a1ff130de8d3dfd0022c548b381ccb93503de3738dcd05658108181eb1e99",
+    "assertion:be224d38bc5daeaeeb8d890449bddfdc83ed2437eb68d81ad54424da34b9609d",
+    "assertion:e14e578cf0bb92e7956d0a2c2a30cda9db57d14426930d977533830d184a552c",
+    "assertion:f30b163c07f18834d7875942fdf240ef3a05bc883b4af99550a076ac6518061d",
+    "assertion:fb35fc2ad763ef80e509f2acbd15352b05e6451447dd1ab04157d7a41266e8d8"
+  ],
+  "assertions": [
+    {
+      "assertion_id": "assertion:02fa01d393d326e7c43de2717a37c1435f146c2b168c13f3306db75914b29269",
+      "book": "book:build-reasoning-model",
+      "case_ids": [
+        "no-support-05",
+        "incomplete-05"
+      ],
+      "unit_id": "build-reasoning-model-p65"
+    },
+    {
+      "assertion_id": "assertion:0322ec00c18b0b42a8fd8531c219645abbeb24a7492855abe4c8f7516a42a9aa",
+      "book": "book:llms-in-production",
+      "case_ids": [
+        "no-support-10",
+        "incomplete-10"
+      ],
+      "unit_id": "llms-in-production-p159"
+    },
+    {
+      "assertion_id": "assertion:05023f69d80de8b2766437e67a889efb9551e3878fd032974ef677e6421bf2ef",
+      "book": "book:build-reasoning-model",
+      "case_ids": [
+        "no-support-12",
+        "incomplete-12"
+      ],
+      "unit_id": "build-reasoning-model-p38"
+    },
+    {
+      "assertion_id": "assertion:17be7647a8ddad731b9dda2faabe7e9624b73d4282065bdb77002afc386789b4",
+      "book": "book:domain-specific-small-language-models",
+      "case_ids": [
+        "no-support-07",
+        "incomplete-07"
+      ],
+      "unit_id": "domain-specific-small-language-models-p127"
+    },
+    {
+      "assertion_id": "assertion:282a1ff130de8d3dfd0022c548b381ccb93503de3738dcd05658108181eb1e99",
+      "book": "book:building-applications-ai-agents",
+      "case_ids": [
+        "no-support-11",
+        "incomplete-11"
+      ],
+      "unit_id": "building-applications-ai-agents-p166"
+    },
+    {
+      "assertion_id": "assertion:be224d38bc5daeaeeb8d890449bddfdc83ed2437eb68d81ad54424da34b9609d",
+      "book": "book:ai-powered-search",
+      "case_ids": [
+        "no-support-08",
+        "incomplete-08"
+      ],
+      "unit_id": "ai-powered-search-p155"
+    },
+    {
+      "assertion_id": "assertion:e14e578cf0bb92e7956d0a2c2a30cda9db57d14426930d977533830d184a552c",
+      "book": "book:domain-specific-small-language-models",
+      "case_ids": [
+        "no-support-06",
+        "incomplete-06"
+      ],
+      "unit_id": "domain-specific-small-language-models-p109"
+    },
+    {
+      "assertion_id": "assertion:f30b163c07f18834d7875942fdf240ef3a05bc883b4af99550a076ac6518061d",
+      "book": "book:build-reasoning-model",
+      "case_ids": [
+        "no-support-12",
+        "incomplete-12"
+      ],
+      "unit_id": "build-reasoning-model-p38"
+    },
+    {
+      "assertion_id": "assertion:fb35fc2ad763ef80e509f2acbd15352b05e6451447dd1ab04157d7a41266e8d8",
+      "book": "book:building-applications-ai-agents",
+      "case_ids": [
+        "no-support-09",
+        "incomplete-09"
+      ],
+      "unit_id": "building-applications-ai-agents-p33"
+    }
+  ],
+  "estimate": {
+    "estimated_initial_tokens": 594000,
+    "initial_calls": 18,
+    "initial_calls_per_assertion": 2,
+    "method": "measured 33,000 tokens per reviewer call; two initial calls per assertion; excludes repairs/reconciliation and is not a bound",
+    "tokens_per_reviewer_call": 33000
+  },
+  "profile": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+  "schema_version": "fp-c078-review-prerequisites/v1",
+  "scope_sha256": "bc2805a2871fe69a8afd4bac1d31081efd4502194a663f57aef974118dad6e74",
+  "scope_sha256s": [
+    "bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf",
+    "fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed"
+  ],
+  "snapshot": "fp-P6q/v5"
+}

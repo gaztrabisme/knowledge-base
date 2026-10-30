@@ -1,0 +1,218 @@
+{
+  "verdict": "PASS",
+  "scenarios": [
+    {
+      "scenario": "normal",
+      "provider_dispatches": 1,
+      "cli_turns": 1,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": null,
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "429",
+      "provider_dispatches": 1,
+      "cli_turns": 1,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": "rate_limited",
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "529",
+      "provider_dispatches": 1,
+      "cli_turns": 1,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": "transport_error",
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "disconnect_before_headers",
+      "provider_dispatches": 1,
+      "cli_turns": 1,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": "transport_error",
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "disconnect_after_headers",
+      "provider_dispatches": 1,
+      "cli_turns": 1,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": "transport_error",
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "timeout",
+      "provider_dispatches": 1,
+      "cli_turns": null,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": "timeout",
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "malformed_body",
+      "provider_dispatches": 1,
+      "cli_turns": 1,
+      "wire_max_tokens": [
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": "transport_error",
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "max_tokens",
+      "provider_dispatches": 2,
+      "cli_turns": 2,
+      "wire_max_tokens": [
+        64000,
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443,
+        5767
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": null,
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "thinking_only",
+      "provider_dispatches": 2,
+      "cli_turns": 2,
+      "wire_max_tokens": [
+        64000,
+        64000
+      ],
+      "canonical_input_bytes": [
+        5443,
+        5571
+      ],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2998,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 52998,
+        "input_limit": 1000000,
+        "admitted": true
+      },
+      "transport_status": null,
+      "count_verdict": "PASS"
+    },
+    {
+      "scenario": "over_bound_input",
+      "provider_dispatches": 0,
+      "cli_turns": 0,
+      "wire_max_tokens": [],
+      "canonical_input_bytes": [],
+      "input_admission": {
+        "instrument": "canonical UTF-8 bytes plus pinned CLI overhead allowance/v2",
+        "controlled_input_bytes": 2203000,
+        "cli_overhead_allowance_bytes": 50000,
+        "input_upper_bound": 2253000,
+        "input_limit": 1000000,
+        "admitted": false
+      },
+      "transport_status": "input_bound_rejected",
+      "count_verdict": "PASS"
+    }
+  ],
+  "total_dispatches": 11,
+  "no_cloud_request": "Loopback provider; dummy key; local proxies refuse CONNECT and never forward",
+  "limitation": "CLI num_turns is not a general HTTP counter. Fixture counts are authoritative for this pass."
+}

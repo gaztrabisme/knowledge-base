@@ -1,0 +1,26 @@
+{
+  "schema_version": "fp/graph-transport-attestation@1",
+  "date": "2026-10-20",
+  "reviewer": "coordinator (pi-mind session) on Gary's delegation and his 2026-10-20 decision 'Allow 2, reserve double'",
+  "procedure": "P6-transport-bound.md step 3: one live request, synthetic non-study source, production extract.execute with profile-v3 and the per-invocation dispatch relay",
+  "profile_sha256": "f6d96d1afec5f75c7f54c07f9b76bc12b37ef2a4d7b18fbee68f5a6a2e94c3f7",
+  "scope_sha256": "6e8a6fdb5865f92cb10b7157734b369872058a60bb8cd996a3b1de3ddea3b19b",
+  "result": {
+    "model_reported": "claude-haiku-5-5",
+    "dispatches_observed_by_relay": 1,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1778,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2346
+    },
+    "raw_output_chars": 515
+  },
+  "offline_evidence": [
+    "P6m-dispatch.md (eleven scenarios, <=2 per invocation, oversized 0)",
+    "P6j-dispatch.md",
+    "P6k-dispatch.md"
+  ],
+  "bound_attested": "at most 2 provider requests per invocation enforced by the relay; per-request max_tokens <= 64,000; serialized body bytes <= input bound before dispatch; total cap 6,141,862 with a 2,128,000 reservation per invocation drawn from it",
+  "caveat": "The byte bound is an upper bound under byte-level tokenization; it does not certify Anthropic's exact token count."
+}

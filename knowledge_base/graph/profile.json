@@ -1,0 +1,37 @@
+{
+  "adapter_version": "M6C-cli_adapters.py@1343025ec6caaa3833cd1c573bbb2714df7a4dea667a1a9594bc72713c1f4b24",
+  "budget_caveat": "Admission reserves a 1M input + 64k output single-turn envelope. CLI controls were inspected offline, not measured in this unit. Unknown or over-envelope usage stops and fails acceptance. The coordinator must verify the CLI/provider honors this bound before extraction.",
+  "calibration_sha256": "d8bcce02db0122b27b92421f1542c674deac0a6c9f7da7af484daaa984e8d813",
+  "cli_sha256": "d2da3b003dc08b88b7230469014fe3e1dc6fe94bc8f648e89b34175d30269370",
+  "files_sha256": {
+    "__init__.py": "d6067f4fd3dc582e89ec924b39b383c71a37726ac540a7733e5f4646c9df2cf6",
+    "accept.py": "e3a6072ba8d04c099da52f85026e029f7e07213f3c2b46ffe07ec4ab6e81b03d",
+    "cli.py": "2c517bd8f4643f248a6429a11a58049c9bc1e7a9dea5564575aee39cc6930832",
+    "extract.py": "4d81847a9c615d8f417b578694e433261e44a2d63cefbc7c0f284eb2912945fc",
+    "requirements.txt": "1f6882b8549ad33e8a7f69b5b0e7f7cec877093e0305b62e631d0555476485f4",
+    "schema.sql": "a6aab5f90b8a533ebca83a7c84eec417dfa6c613aab9aee3f95f866695126909",
+    "scope.py": "36207372fd8a81b881653cc31f54809a0258f49301cb91dd6d4e13b60bf38a05",
+    "store.py": "b6af65df3fd814a2c4a497544b99683d31f607c817df8de08f50053c209d2384",
+    "tools.py": "b1dfffcc41dd06bd3ba85fc188a8de99021be1f605458efa38a3d85df266230d",
+    "vendor/m3_validator.py": "c6d762d46ebf75b2450404307e8b53e72a05d4318984fc877407e75185d87e3e",
+    "vendor/m6c_adapter.py": "1343025ec6caaa3833cd1c573bbb2714df7a4dea667a1a9594bc72713c1f4b24",
+    "vendor/prompt.txt": "e86dedec04583e9d30540a4e688788619bb5ba7a17f849a89c026c3cc5fc100e"
+  },
+  "lane": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "per_request_reserve": 1064000,
+  "prompt_version": "m3_mixed_v1",
+  "schema_version": "fp-graph-profile/v1",
+  "source_token_basis": "M3 frozen Qwen tokenizer, add_special_tokens=False",
+  "source_tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "timeout_seconds": 300,
+  "transport_environment": {
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "1000000",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "64000",
+    "CLAUDE_CODE_MAX_RETRIES": "0",
+    "CLAUDE_CODE_MAX_TURNS": "1",
+    "CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES": "0",
+    "DISABLE_AUTO_COMPACT": "1",
+    "DISABLE_COMPACT": "1"
+  }
+}

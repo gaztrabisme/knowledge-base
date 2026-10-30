@@ -1,0 +1,38 @@
+{
+  "schema_version": "fp-P6q-final-checks/v1",
+  "result": "PASS",
+  "no_cloud_request": true,
+  "scope_sha256": "fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed",
+  "profile_sha256": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+  "selection_sha256": "0d57c80c7f9d7ed6f57329e9e43356d788a48e041f906f6e8decbf7c7e562117",
+  "unit_count": 188,
+  "source_count": 10,
+  "source_tokens": 215505,
+  "token_cap": 2155532,
+  "standing_gaps_exactly_matched": true,
+  "original_run_audited_tokens": 3986330,
+  "base_run_and_graph_unchanged": true,
+  "historical_bytes_preserved": [
+    "knowledge_base/graph/profile.json",
+    "knowledge_base/graph/profile-v2.json",
+    "knowledge_base/graph/profile-v3.json",
+    "knowledge_base/graph/profile-v4.json",
+    "research/FP/units/P6p-scope-v4.md",
+    "research/FP/units/P6p-selection-v4.json",
+    "research/FP/units/P6p-approval.json",
+    "research/FP/units/P6-scope-v3-attested.md",
+    "knowledge_base/graph/vendor/prompt.txt",
+    "knowledge_base/graph/vendor/prompt-quote-strict.txt",
+    "knowledge_base/graph/vendor/m6c_adapter.py",
+    "knowledge_base/graph/vendor/m3_validator.py"
+  ],
+  "dispatch_scenarios": 12,
+  "provider_dispatches": 14,
+  "graph_tests": {
+    "passed": 93,
+    "deselected": 236,
+    "exit_code": 0
+  },
+  "prepared_commands_syntax": "PASS",
+  "production_P6q_output_absent": true
+}

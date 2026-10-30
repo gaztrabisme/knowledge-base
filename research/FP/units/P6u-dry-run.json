@@ -1,0 +1,273 @@
+{
+  "state": "dry-run",
+  "output": "data/fp/graph/P6u/c078-resume-dry-run-final",
+  "no_model_call": true,
+  "reviewer_subprocess_guard": "forbidden during real-graph dry run",
+  "new_calls": 0,
+  "reused_calls": 8,
+  "historical_nonreusable_calls": 1,
+  "resume": {
+    "calls_carried": 9,
+    "calls_reused": 8,
+    "reviews": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P6g/data/fp/graph/P6t/c078-live/reviews.json#sha256=37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "run": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P6g/data/fp/graph/P6t/c078-live/run.json#sha256=58beb4a7667a38d4d819770c28b514f46864b431d8855174719b5320fd7ad068",
+    "skipped_packets": [
+      "known-present-01",
+      "known-present-02",
+      "known-present-03",
+      "known-present-04"
+    ],
+    "tokens_carried": 717674
+  },
+  "counts": {
+    "incomplete": 12,
+    "known-present": 12,
+    "no-support": 12
+  },
+  "cap_tokens": 6000000,
+  "prerequisite_review_tokens": 568020,
+  "previous_c078_tokens": 717674,
+  "spent_tokens": 1285694,
+  "remaining_tokens": 4714306,
+  "runner_max_tokens": 5431980,
+  "absence_and_incomplete_cases_unchanged": true,
+  "remaining_cases": 32,
+  "estimate": {
+    "estimated_initial_tokens": 369678,
+    "estimated_maximum_tokens": 1766712,
+    "initial_calls": 64,
+    "maximum_calls": 256,
+    "method": "ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; one repair per answer adds an estimated 1000-byte validation error; excludes CLI hidden context/reasoning and is not a bound",
+    "packets": 32,
+    "small_packet_planning": {
+      "caveat": "requested small-packet planning assumption; not a usage bound; excludes additional CLI context and larger repair/reconciliation prompts",
+      "estimated_initial_tokens": 768000,
+      "estimated_maximum_tokens": 3072000,
+      "initial_calls": 64,
+      "input_tokens_per_call": 8000,
+      "maximum_calls": 256,
+      "output_tokens_per_call": 4000
+    }
+  },
+  "max_prompt_bytes": 120000,
+  "largest_prompt_bytes": 42662,
+  "size_blocked_cases": [],
+  "packets": [
+    {
+      "packet_id": "known-present-01",
+      "passage_count": 1,
+      "prompt_bytes": 17956,
+      "tokens_reserved": 84978
+    },
+    {
+      "packet_id": "known-present-02",
+      "passage_count": 1,
+      "prompt_bytes": 16446,
+      "tokens_reserved": 84223
+    },
+    {
+      "packet_id": "known-present-03",
+      "passage_count": 1,
+      "prompt_bytes": 18293,
+      "tokens_reserved": 85147
+    },
+    {
+      "packet_id": "known-present-04",
+      "passage_count": 1,
+      "prompt_bytes": 20232,
+      "tokens_reserved": 86116
+    },
+    {
+      "packet_id": "known-present-05",
+      "passage_count": 1,
+      "prompt_bytes": 41090,
+      "tokens_reserved": 96545
+    },
+    {
+      "packet_id": "known-present-06",
+      "passage_count": 1,
+      "prompt_bytes": 16466,
+      "tokens_reserved": 84233
+    },
+    {
+      "packet_id": "known-present-07",
+      "passage_count": 1,
+      "prompt_bytes": 17262,
+      "tokens_reserved": 84631
+    },
+    {
+      "packet_id": "known-present-08",
+      "passage_count": 1,
+      "prompt_bytes": 17896,
+      "tokens_reserved": 84948
+    },
+    {
+      "packet_id": "known-present-09",
+      "passage_count": 1,
+      "prompt_bytes": 42662,
+      "tokens_reserved": 97331
+    },
+    {
+      "packet_id": "known-present-10",
+      "passage_count": 1,
+      "prompt_bytes": 30694,
+      "tokens_reserved": 91347
+    },
+    {
+      "packet_id": "known-present-11",
+      "passage_count": 1,
+      "prompt_bytes": 17744,
+      "tokens_reserved": 84872
+    },
+    {
+      "packet_id": "known-present-12",
+      "passage_count": 1,
+      "prompt_bytes": 19257,
+      "tokens_reserved": 85629
+    },
+    {
+      "packet_id": "no-support-01",
+      "passage_count": 1,
+      "prompt_bytes": 14872,
+      "tokens_reserved": 83436
+    },
+    {
+      "packet_id": "no-support-02",
+      "passage_count": 1,
+      "prompt_bytes": 17140,
+      "tokens_reserved": 84570
+    },
+    {
+      "packet_id": "no-support-03",
+      "passage_count": 1,
+      "prompt_bytes": 16322,
+      "tokens_reserved": 84161
+    },
+    {
+      "packet_id": "no-support-04",
+      "passage_count": 1,
+      "prompt_bytes": 15568,
+      "tokens_reserved": 83784
+    },
+    {
+      "packet_id": "no-support-05",
+      "passage_count": 1,
+      "prompt_bytes": 14747,
+      "tokens_reserved": 83374
+    },
+    {
+      "packet_id": "no-support-06",
+      "passage_count": 1,
+      "prompt_bytes": 14693,
+      "tokens_reserved": 83347
+    },
+    {
+      "packet_id": "no-support-07",
+      "passage_count": 1,
+      "prompt_bytes": 17375,
+      "tokens_reserved": 84688
+    },
+    {
+      "packet_id": "no-support-08",
+      "passage_count": 1,
+      "prompt_bytes": 14903,
+      "tokens_reserved": 83452
+    },
+    {
+      "packet_id": "no-support-09",
+      "passage_count": 1,
+      "prompt_bytes": 15715,
+      "tokens_reserved": 83858
+    },
+    {
+      "packet_id": "no-support-10",
+      "passage_count": 1,
+      "prompt_bytes": 15698,
+      "tokens_reserved": 83849
+    },
+    {
+      "packet_id": "no-support-11",
+      "passage_count": 2,
+      "prompt_bytes": 21331,
+      "tokens_reserved": 86666
+    },
+    {
+      "packet_id": "no-support-12",
+      "passage_count": 2,
+      "prompt_bytes": 25242,
+      "tokens_reserved": 88621
+    },
+    {
+      "packet_id": "incomplete-01",
+      "passage_count": 1,
+      "prompt_bytes": 14970,
+      "tokens_reserved": 83485
+    },
+    {
+      "packet_id": "incomplete-02",
+      "passage_count": 1,
+      "prompt_bytes": 17217,
+      "tokens_reserved": 84609
+    },
+    {
+      "packet_id": "incomplete-03",
+      "passage_count": 1,
+      "prompt_bytes": 16399,
+      "tokens_reserved": 84200
+    },
+    {
+      "packet_id": "incomplete-04",
+      "passage_count": 1,
+      "prompt_bytes": 15664,
+      "tokens_reserved": 83832
+    },
+    {
+      "packet_id": "incomplete-05",
+      "passage_count": 1,
+      "prompt_bytes": 14847,
+      "tokens_reserved": 83424
+    },
+    {
+      "packet_id": "incomplete-06",
+      "passage_count": 1,
+      "prompt_bytes": 14769,
+      "tokens_reserved": 83385
+    },
+    {
+      "packet_id": "incomplete-07",
+      "passage_count": 1,
+      "prompt_bytes": 17464,
+      "tokens_reserved": 84732
+    },
+    {
+      "packet_id": "incomplete-08",
+      "passage_count": 1,
+      "prompt_bytes": 14986,
+      "tokens_reserved": 83493
+    },
+    {
+      "packet_id": "incomplete-09",
+      "passage_count": 1,
+      "prompt_bytes": 15789,
+      "tokens_reserved": 83895
+    },
+    {
+      "packet_id": "incomplete-10",
+      "passage_count": 1,
+      "prompt_bytes": 15775,
+      "tokens_reserved": 83888
+    },
+    {
+      "packet_id": "incomplete-11",
+      "passage_count": 2,
+      "prompt_bytes": 21424,
+      "tokens_reserved": 86712
+    },
+    {
+      "packet_id": "incomplete-12",
+      "passage_count": 2,
+      "prompt_bytes": 25332,
+      "tokens_reserved": 88666
+    }
+  ]
+}
