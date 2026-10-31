@@ -11,6 +11,9 @@ from serving_amendment import (AMENDMENT_NAME, BPPC_AMENDMENT_NAME, MAC_AMENDMEN
                                amended_bppc_machine, amended_mac_machine, amended_machine)
 from reranker_amendment import (AMENDMENT_NAME as RERANKER_AMENDMENT_NAME,
                                verify_reranker_amendment)
+from gitignore_amendment import (AMENDMENT_NAME as GITIGNORE_AMENDMENT_NAME,
+                                CHECKER_AMENDMENT_NAME, verify_checker_amendment,
+                                verify_gitignore_amendment)
 
 
 def artifact_refs(value):
@@ -130,6 +133,11 @@ def check():
     compare('fixture inventory', sorted(locked_fixture_paths), sorted(actual_fixture_paths))
     sources = {(item['location']['backend'], item['location']['path']): item
                for item in baseline['local_sources']}
+    amendments = {
+        ('repo', '.gitignore'): (BASE / GITIGNORE_AMENDMENT_NAME, verify_gitignore_amendment),
+        ('repo', 'scripts/fp/check_baseline.py'): (BASE / CHECKER_AMENDMENT_NAME,
+                                                verify_checker_amendment),
+    }
     seen = {}
     def verify(artifact, remote=None):
         location = artifact['location']
@@ -144,7 +152,11 @@ def check():
                     {k: source[k] for k in ['sha256', 'bytes']}, expected)
             verify_source(source, locations, revisions)
         else:
-            verify_artifact(artifact, locations, remote)
+            amendment = amendments.get(key)
+            if amendment is not None and amendment[0].exists():
+                amendment[1](artifact, load(amendment[0]))
+            else:
+                verify_artifact(artifact, locations, remote)
         seen[key] = expected
     for item in lock['artifacts']:
         verify(item)

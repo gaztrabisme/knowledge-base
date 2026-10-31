@@ -1,5 +1,16 @@
 # Active Work
 
+## FP P1g5: exact reviewed baseline amendment (2026-10-30)
+
+Owner: Huy / coordinator. The connected baseline gate passes using Python
+3.11.5/jsonschema 4.23.0 in a temporary pinned runtime. The reviewed `.gitignore`
+changes from `aec5a58` and `a88491a` and the necessary checker edit have separate
+exact-hash approvals. Frozen baseline, inventory, release references and
+reranker files are unchanged. All 97 distinct tests pass (17 new, 80 existing);
+the final Mac/bppc gate exited 0. [Findings and commands](../research/FP/units/P1g5-run.md).
+Changes remain uncommitted for coordinator review; no model call or
+main-checkout write. Export the report's `FP_PYTHON` for a repeat connected run.
+
 ## Project wiki corpus (2026-10-27)
 **Status:** Implemented on `wiki-corpus`, uncommitted. All six independent-review findings fixed; offline wiki and edition checks pass (44 cases). Coordinator full suite: 247 passed, 75 known failures, 3 skipped. Live acceptance is blocked by denied localhost Qdrant connections.
 

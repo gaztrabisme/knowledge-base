@@ -1,0 +1,36 @@
+{
+  "schema_version": "fp/baseline-checker-amendment@1",
+  "approved_by": "coordinator on Huy's delegation (2026-10-30)",
+  "approved_at": "2026-10-30",
+  "baseline": {
+    "location": {
+      "backend": "repo",
+      "path": "data/baseline/baseline.json"
+    },
+    "sha256": "6074b5d0cb8a85fc57191aab83eacb12eeebce407ba205f6d8fcb0e9232ea879",
+    "bytes": 141323
+  },
+  "contracts_lock": {
+    "sha256": "d67a3fdfd61d628d8079940cd600cc87e41c88b81c461dbb7fb05bd73ba3131f",
+    "bytes": 53155
+  },
+  "evidence": "Unit P1g5 requires a checker integration edit. This separate instrument approval binds that uncommitted edit exactly without changing the frozen inventory or its release references.",
+  "source_revision": "9b69fc4c3ca7f8af5d09b9e8711c0688dfaefddf",
+  "reviewed_unit": "P1g5 (uncommitted)",
+  "file": {
+    "location": {
+      "backend": "repo",
+      "path": "scripts/fp/check_baseline.py"
+    },
+    "before": {
+      "sha256": "5af875f0d140757594d9f03fa200d3974dbb11cf9d02670fc0b9bafefaf4630e",
+      "bytes": 10936
+    },
+    "after": {
+      "sha256": "477b8cee2f6d2a92737328ea915de929ce602f337d79fb5610b32906a8dd3c8a",
+      "bytes": 11621
+    }
+  },
+  "supersedes_field": "Only the exact P1g5 checker integration fingerprint; all other artifacts remain strict.",
+  "approval_binding_sha256": "bc130738ef9d6668542b08da439527f5d2a7f53ed565804f021834a6d7019ce4"
+}
