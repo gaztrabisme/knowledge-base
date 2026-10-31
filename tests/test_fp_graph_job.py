@@ -254,9 +254,9 @@ def test_graph_two_dispatches_are_admitted_and_reconciled(tmp_path):
 
 
 def test_graph_v3_freeze_preserves_membership_and_approved_cap():
-    from knowledge_base.graph.scope import DEFAULT_SCOPE, REPO
+    from knowledge_base.graph.scope import REPO
     old = load_scope(REPO / 'research/FP/units/P6-scope.md', ready=False)
-    new = load_scope(DEFAULT_SCOPE, ready=False)
+    new = load_scope(REPO / 'research/FP/units/P6-scope-v3.md', ready=False)
     assert new['sources'] == old['sources'] and len(new['sources']) == 17
     assert new['units'] == old['units'] and len(new['units']) == 631
     assert new['subscopes'] == old['subscopes']

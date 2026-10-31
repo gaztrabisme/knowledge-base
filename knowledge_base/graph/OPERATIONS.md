@@ -1,22 +1,34 @@
 # FP graph handoff
 
-Current preparation: [P6q-run.md](../../research/FP/units/P6q-run.md) refreezes
-the same 188 quote-only retries under v5 and the same 2,155,532-token cap.
-V5 retains the v4 quote-strict prompt, CLI and environment controls. It reserves
-`2 * (unit_admitted_input_bound + 64,000)` per invocation. That input bound is
-canonical UTF-8 system/messages bytes plus 50,000 bytes (3,210 measured CLI
-overhead + 46,790 margin), using one byte per token as the conservative policy.
-The scope freezes each unit's admission; execution recomputes it from catalog text
-before creating a run. Every wire body, including continuations, must fit that
-same bound. Reservations range from 236,918 to 251,998 tokens for this scope.
-At 6,400 charged tokens per unit, all 188 fit (1,203,200 charged tokens).
+Current preparation: [G1-run.md](../../research/FP/units/G1-run.md) freezes the
+complete original 17-source / 631-unit selection as
+[P6y-scope.md](../../research/FP/units/P6y-scope.md), under unchanged quote-strict
+profile v5, in one run capped at **6,141,862** tokens. P6y's delegated approval,
+real-catalog dry run, reservation/usage forecasts and exact coordinator sequence
+are in that handoff. Run it from the **main checkout**, writing under
+`data/fp/graph/P6y/`; defaults now select that scope, its recorded approval, run,
+graph and `c078-live/fixtures.json`. The old two-run result was lost with its
+ignored worktree data. Historical scopes, approvals, profiles and the successful
+2026-10-21 receipt remain unchanged; their paired-run acceptance path is retained.
+The historical [P6q handoff](../../research/FP/units/P6q-run.md) documents the
+188-unit retry, which cannot execute alone without the lost original run.
 
-Historical v3/v4 profiles, scopes and receipts retain their original accounting
-and are checked against archived assets; new extraction requires v5. The handoff includes both exact approval hashes
-and a two-run build command using repeated `--scope`, `--approved-scope`, and
-`--run` flags in original-then-retry order. It writes a new graph generation,
-keeps superseded raw extractions, and refuses incomplete retry runs. See that
-handoff for the current cap-stop rule and local verification evidence.
+V5 reserves `2 * (unit_admitted_input_bound + 64,000)` per invocation. The bound
+is canonical UTF-8 system/messages bytes plus 50,000 bytes (3,210 measured CLI
+overhead + 46,790 margin), with one byte per token as the conservative policy.
+The scope freezes every admission; execution reopens originals before output.
+Every wire body, including continuations, must fit the same unit bound. P6y's
+reservations are 234,296–252,170 tokens. Recorded-mean forecasts fit the approved
+cap; they do not guarantee completion at worst-case usage. Stop on the next
+reservation that cannot fit; never skip units or silently expand the cap.
+
+Extraction and build reject output inside any linked Git worktree. An intentional
+test/disposable output needs `--disposable-worktree /exact/linked/root`; no boolean
+or ancestor override is accepted. Symlinks and build staging paths are checked.
+`extract-graph.sh --dry-run` validates scope/approval/profile, every catalog original
+and input admission, the output location and the CLI pin without output or model
+calls. The currently installed CLI may have drifted; G1's live sequence selects
+the preserved exact v5 binary rather than repinning it.
 
 This optional package never imports search, embedding or configuration code.
 DuckDB is authoritative; read handles use `read_only=True` and never create a
@@ -104,9 +116,10 @@ versioned profile rather than replacing either frozen file.
 Gary, or the coordinator acting on his recorded delegation, approves the final
 scope's exact SHA-256 before **any** extraction. The historical v3 approval and exact
 commands are in [P6n-run.md](../../research/FP/units/P6n-run.md), with a separate
-attested scope that preserves the previous pending scope. The first job has
-since completed at 3,986,330 charged tokens. Its graph is read-only input to the
-P6p selection; P6p extraction and the new graph build remain prepared only.
+attested scope that preserves the previous pending scope. The historical first job
+completed at 3,986,330 charged tokens; its now-lost graph supplied the P6p
+selection. The completed two-run result and its subsequent loss are documented
+in G1. Use P6y for the new full rebuild.
 
 ```sh
 bash scripts/fp/extract-graph.sh --scope /path/to/frozen-P6-scope.md --approved-scope APPROVED_SHA256 --output /path/to/private-run
@@ -266,11 +279,16 @@ transport-attested scopes. The output names each profile version. New extraction
 and new freezes still refuse v3/v4. Approved profiles and scopes remain immutable.
 `profile-v5-audit-assets.zip` retains the original `accept.py` and `scope.py` bytes
 under their existing v5 file pins, with an additional archive hash in the current
-verifier. These two offline utilities can evolve while all extraction, transport,
-schema, tool, prompt, validator and adapter assets retain their current-file pins.
+verifier. These two offline utilities can evolve. G1 also retains the original
+build/CLI/extract bytes in `profile-v5-output-assets.zip`: the verifier checks those
+against v5, pins that archive, and separately pins every current output-safety /
+default / dry-run replacement plus `outputs.py`. All transport, schema, tool,
+prompt, validator and adapter assets retain their original current-file pins.
+Changing any safety replacement also requires its explicit verifier pin update;
+this is not a general exception to extraction asset validation.
 
 Exit 0 means all gates passed; exit 2 means specifically listed prerequisites are
 pending; exit 1 means a checked invariant failed. A default invocation reports the
-current draft scope and missing execution/review artifacts. It does not treat
+current approved P6y scope and missing execution/review artifacts. It does not treat
 synthetic fixtures, a supplied digest or a planned extraction as Gary's approval.
 No answer-benefit or answer-harm measurement belongs to this package.

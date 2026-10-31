@@ -1,0 +1,6 @@
+Inputs: scopes=[PosixPath('/Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/research/FP/units/P6y-scope.md')]; approvals=['614b5b57b87b82d50c72bbee908f1e432253c45894f62a057ab658b829b14d38']; runs=[PosixPath('/Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/data/fp/graph/P6y/run')]; database=/Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/data/fp/graph/P6y/graph.duckdb; C078=/Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/data/fp/graph/P6y/c078-live/fixtures.json; catalog=None
+PASS: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/research/FP/units/P6y-scope.md: fp-graph-profile/v5 frozen profile asset hashes and copied prompt/adapter provenance
+PENDING: offline software/schema/quarantine/C078 regression tests
+PENDING: complete extraction receipt: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/data/fp/graph/P6y/run/run.json
+PENDING: built graph with exact catalog quotes and recorded semantic review
+PENDING: 12 known-present + 12 independently checked no-support labels + 12 incomplete-scope source probes

@@ -1,0 +1,327 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.5, pytest-9.1.1, pluggy-1.6.0 -- /Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python
+rootdir: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 902 items / 696 deselected / 206 selected
+
+tests/test_check_headings.py::test_flags_numbered_prose_promoted_from_a_paragraph PASSED [  0%]
+tests/test_check_headings.py::test_flags_a_heading_that_splits_an_ongoing_paragraph PASSED [  0%]
+tests/test_fp_graph.py::test_invalid_raw_quarantined_and_exact_is_separate_from_semantics PASSED [  1%]
+tests/test_fp_graph.py::test_c078_twelve_present_twelve_no_indexed_support_twelve_incomplete PASSED [  1%]
+tests/test_fp_graph.py::test_contracts_direction_snapshot_privacy_paging_and_unknown PASSED [  2%]
+tests/test_fp_graph.py::test_identifier_first_resolution_does_not_merge_ambiguous_names PASSED [  2%]
+tests/test_fp_graph.py::test_reader_does_not_create_missing_database PASSED [  3%]
+tests/test_fp_graph.py::test_real_catalog_locator_and_revision_open_without_services PASSED [  3%]
+tests/test_fp_graph.py::test_fuzzy_match_context_omission_and_unreviewed_evidence_never_prove_absence PASSED [  4%]
+tests/test_fp_graph.py::test_source_fixture_gate_requires_every_original_and_independent_labels PASSED [  4%]
+tests/test_fp_graph_accept.py::test_graph_accept_two_approved_runs_and_all_c078_cases_pass[False] PASSED [  5%]
+tests/test_fp_graph_accept.py::test_graph_accept_two_approved_runs_and_all_c078_cases_pass[True] PASSED [  5%]
+tests/test_fp_graph_accept.py::test_graph_accept_refuses_missing_extra_or_misbound_runs[missing-triple] PASSED [  6%]
+tests/test_fp_graph_accept.py::test_graph_accept_refuses_missing_extra_or_misbound_runs[extra-triple] PASSED [  6%]
+tests/test_fp_graph_accept.py::test_graph_accept_refuses_missing_extra_or_misbound_runs[missing-run] PASSED [  7%]
+tests/test_fp_graph_accept.py::test_graph_accept_refuses_missing_extra_or_misbound_runs[extra-run] PASSED [  7%]
+tests/test_fp_graph_accept.py::test_graph_accept_refuses_missing_extra_or_misbound_runs[swapped-runs] PASSED [  8%]
+tests/test_fp_graph_accept.py::test_graph_accept_refuses_missing_extra_or_misbound_runs[changed-receipt] PASSED [  8%]
+tests/test_fp_graph_accept.py::test_graph_accept_checks_build_totals_profile_raws_and_combined_cap[build-tokens] PASSED [  9%]
+tests/test_fp_graph_accept.py::test_graph_accept_checks_build_totals_profile_raws_and_combined_cap[profile-raw] PASSED [  9%]
+tests/test_fp_graph_accept.py::test_graph_accept_checks_build_totals_profile_raws_and_combined_cap[extra-extraction] PASSED [ 10%]
+tests/test_fp_graph_accept.py::test_graph_accept_checks_build_totals_profile_raws_and_combined_cap[combined-cap] PASSED [ 10%]
+tests/test_fp_graph_accept.py::test_graph_accept_checks_build_totals_profile_raws_and_combined_cap[missing-build] PASSED [ 11%]
+tests/test_fp_graph_accept.py::test_graph_accept_keeps_run_and_c078_checks_strict[cap] PASSED [ 11%]
+tests/test_fp_graph_accept.py::test_graph_accept_keeps_run_and_c078_checks_strict[incomplete] PASSED [ 12%]
+tests/test_fp_graph_accept.py::test_graph_accept_keeps_run_and_c078_checks_strict[unattested] PASSED [ 12%]
+tests/test_fp_graph_accept.py::test_graph_accept_keeps_run_and_c078_checks_strict[original-hash] PASSED [ 13%]
+tests/test_fp_graph_accept.py::test_graph_accept_keeps_run_and_c078_checks_strict[review-record] PASSED [ 13%]
+tests/test_fp_graph_accept.py::test_graph_accept_keeps_run_and_c078_checks_strict[scope-binding] PASSED [ 14%]
+tests/test_fp_graph_accept.py::test_graph_accept_skip_software_remains_pending PASSED [ 14%]
+tests/test_fp_graph_accept.py::test_graph_accept_partial_review_passes_with_counts_and_five_real_tools PASSED [ 15%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[graph_evidence-pending] PASSED [ 15%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[graph_evidence-rejected] PASSED [ 16%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[graph_subgraph-pending] PASSED [ 16%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[graph_subgraph-rejected] PASSED [ 16%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[graph_who_tried-pending] PASSED [ 17%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[graph_who_tried-rejected] PASSED [ 17%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[coverage-pending] PASSED [ 18%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[coverage-rejected] PASSED [ 18%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[coverage_gaps-pending] PASSED [ 19%]
+tests/test_fp_graph_accept.py::test_graph_accept_fails_when_any_tool_trusts_unreviewed_or_rejected_assertions[coverage_gaps-rejected] PASSED [ 19%]
+tests/test_fp_graph_accept.py::test_graph_accept_supported_case_allows_unreviewed_neighbours_in_cited_unit[pending] PASSED [ 20%]
+tests/test_fp_graph_accept.py::test_graph_accept_supported_case_allows_unreviewed_neighbours_in_cited_unit[rejected] PASSED [ 20%]
+tests/test_fp_graph_accept.py::test_graph_c078_supported_case_requires_reviewed_trusted_support_in_cited_original[pending] PASSED [ 21%]
+tests/test_fp_graph_accept.py::test_graph_c078_supported_case_requires_reviewed_trusted_support_in_cited_original[rejected] PASSED [ 21%]
+tests/test_fp_graph_accept.py::test_graph_c078_supported_case_requires_reviewed_trusted_support_in_cited_original[missing-review] PASSED [ 22%]
+tests/test_fp_graph_accept.py::test_graph_c078_supported_case_requires_reviewed_trusted_support_in_cited_original[unrelated-original] PASSED [ 22%]
+tests/test_fp_graph_accept.py::test_graph_accept_absence_cases_require_review_of_every_assertion_in_required_units[pending] PASSED [ 23%]
+tests/test_fp_graph_accept.py::test_graph_accept_absence_cases_require_review_of_every_assertion_in_required_units[rejected] PASSED [ 23%]
+tests/test_fp_graph_accept.py::test_graph_accept_historical_profile_never_authorizes_new_extraction[v3] PASSED [ 24%]
+tests/test_fp_graph_accept.py::test_graph_accept_historical_profile_never_authorizes_new_extraction[v4] PASSED [ 24%]
+tests/test_fp_graph_accept.py::test_graph_accept_frozen_runtime_and_audit_archive_still_reject_changed_hashes[transport.py] PASSED [ 25%]
+tests/test_fp_graph_accept.py::test_graph_accept_frozen_runtime_and_audit_archive_still_reject_changed_hashes[profile-v5-audit-assets.zip] PASSED [ 25%]
+tests/test_fp_graph_c078_packets.py::test_graph_c078_supported_packet_only_evidence_units_and_scope_notes PASSED [ 26%]
+tests/test_fp_graph_c078_packets.py::test_graph_c078_prompt_cap_blocks_and_reselects_same_populations PASSED [ 26%]
+tests/test_fp_graph_c078_packets.py::test_graph_review_prompt_reservation_and_utf8_cap_never_launches PASSED [ 27%]
+tests/test_fp_graph_c078_packets.py::test_graph_review_cap_checks_actual_followup_prompt[repair] PASSED [ 27%]
+tests/test_fp_graph_c078_packets.py::test_graph_review_cap_checks_actual_followup_prompt[reconciliation] PASSED [ 28%]
+tests/test_fp_graph_c078_packets.py::test_graph_c078_small_scope_preference_and_resume_keeps_prior_absences PASSED [ 28%]
+tests/test_fp_graph_c078_packets.py::test_graph_review_resume_reuses_decisions_accounts_changed_known_oversize_call PASSED [ 29%]
+tests/test_fp_graph_job.py::test_approval_hash_and_pending_scope_precede_any_request PASSED [ 29%]
+tests/test_fp_graph_job.py::test_offline_freeze_with_pending_bound_still_blocks_extraction PASSED [ 30%]
+tests/test_fp_graph_job.py::test_admission_stops_before_an_indivisible_request_exceeds_cap PASSED [ 30%]
+tests/test_fp_graph_job.py::test_usage_or_transport_fault_stops_after_one_request[unknown] PASSED [ 31%]
+tests/test_fp_graph_job.py::test_usage_or_transport_fault_stops_after_one_request[negative] PASSED [ 31%]
+tests/test_fp_graph_job.py::test_usage_or_transport_fault_stops_after_one_request[bool] PASSED [ 32%]
+tests/test_fp_graph_job.py::test_usage_or_transport_fault_stops_after_one_request[model] PASSED [ 32%]
+tests/test_fp_graph_job.py::test_usage_or_transport_fault_stops_after_one_request[transport] PASSED [ 33%]
+tests/test_fp_graph_job.py::test_usage_or_transport_fault_stops_after_one_request[envelope] PASSED [ 33%]
+tests/test_fp_graph_job.py::test_crash_reservation_survives_and_blocks_automatic_retry PASSED [ 33%]
+tests/test_fp_graph_job.py::test_complete_run_reconciles_units_tokens_and_raw_hashes PASSED [ 34%]
+tests/test_fp_graph_job.py::test_calibration_is_paired_by_medium_and_headroom_is_explicit PASSED [ 34%]
+tests/test_fp_graph_job.py::test_tampered_provider_usage_and_resume_total_are_rejected PASSED [ 35%]
+tests/test_fp_graph_job.py::test_graph_doubled_reservation_precedes_effect_and_release_follows_usage PASSED [ 35%]
+tests/test_fp_graph_job.py::test_graph_unknown_usage_retains_entire_doubled_reservation PASSED [ 36%]
+tests/test_fp_graph_job.py::test_graph_dispatch_allowance_stops_job_and_fails_audit[None] PASSED [ 36%]
+tests/test_fp_graph_job.py::test_graph_dispatch_allowance_stops_job_and_fails_audit[True] PASSED [ 37%]
+tests/test_fp_graph_job.py::test_graph_dispatch_allowance_stops_job_and_fails_audit[0] PASSED [ 37%]
+tests/test_fp_graph_job.py::test_graph_dispatch_allowance_stops_job_and_fails_audit[3] PASSED [ 38%]
+tests/test_fp_graph_job.py::test_graph_two_dispatches_are_admitted_and_reconciled PASSED [ 38%]
+tests/test_fp_graph_job.py::test_graph_v3_freeze_preserves_membership_and_approved_cap PASSED [ 39%]
+tests/test_fp_graph_job.py::test_graph_live_dispatch_receipt_is_durable_before_effect_and_survives_crash PASSED [ 39%]
+tests/test_fp_graph_job.py::test_graph_audit_rejects_tampered_relay_metadata_even_with_matching_file_hash PASSED [ 40%]
+tests/test_fp_graph_outputs.py::test_graph_output_guard_allows_main_external_and_sibling_but_refuses_linked PASSED [ 40%]
+tests/test_fp_graph_outputs.py::test_graph_output_guard_resolves_symlinks_and_dotdot PASSED [ 41%]
+tests/test_fp_graph_outputs.py::test_graph_real_worktree_refuses_extraction_and_build_before_writes_or_effects PASSED [ 41%]
+tests/test_fp_graph_outputs.py::test_graph_disposable_override_reaches_real_runner_and_builder PASSED [ 42%]
+tests/test_fp_graph_outputs.py::test_graph_v5_safety_replacements_stay_pinned[build.py] PASSED [ 42%]
+tests/test_fp_graph_outputs.py::test_graph_v5_safety_replacements_stay_pinned[extract.py] PASSED [ 43%]
+tests/test_fp_graph_outputs.py::test_graph_v5_safety_replacements_stay_pinned[cli.py] PASSED [ 43%]
+tests/test_fp_graph_outputs.py::test_graph_v5_safety_replacements_stay_pinned[outputs.py] PASSED [ 44%]
+tests/test_fp_graph_outputs.py::test_graph_output_guard_fails_closed_if_git_inventory_unavailable PASSED [ 44%]
+tests/test_fp_graph_outputs.py::test_graph_extract_dry_run_checks_cli_pin_and_never_creates_output PASSED [ 45%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_prefers_clean_scopes_then_fewer_pending_assertions PASSED [ 45%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_shortfall_never_filled_with_uncertifiable_cases[unmapped entity type Module] PASSED [ 46%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_shortfall_never_filled_with_uncertifiable_cases[relation requires ontology/structural review: CITES] PASSED [ 46%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_shortfall_never_filled_with_uncertifiable_cases[extra unit omission] PASSED [ 47%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_shortfall_never_filled_with_uncertifiable_cases[failed] PASSED [ 47%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_prerequisites_are_exact_deduplicated_and_measured PASSED [ 48%]
+tests/test_fp_graph_prerequisites.py::test_graph_c078_eleven_certifiable_candidates_report_one_shortfall PASSED [ 48%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_explicit_ids_fail_closed_before_packets[missing] PASSED [ 49%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_explicit_ids_fail_closed_before_packets[duplicate] PASSED [ 49%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_explicit_ids_fail_closed_before_packets[accepted] PASSED [ 50%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_explicit_ids_fail_closed_before_packets[quarantined] PASSED [ 50%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_assertions_cli_exact_list_protocol_and_budgets[True-100-0] PASSED [ 50%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_assertions_cli_exact_list_protocol_and_budgets[False-100-2] PASSED [ 51%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_assertions_cli_exact_list_protocol_and_budgets[False-1-1] PASSED [ 51%]
+tests/test_fp_graph_prerequisites.py::test_graph_review_assertions_manifest_scope_binding_and_empty_list PASSED [ 52%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_full_v5_single_run_and_default_approval PASSED [ 52%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_single_run_has_no_gate_bypass[missing-unit] PASSED [ 53%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_single_run_has_no_gate_bypass[cap] PASSED [ 53%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_single_run_has_no_gate_bypass[build-binding] PASSED [ 54%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_single_run_has_no_gate_bypass[quote] PASSED [ 54%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_single_run_has_no_gate_bypass[fixture] PASSED [ 55%]
+tests/test_fp_graph_rebuild.py::test_graph_accept_single_run_has_no_gate_bypass[review] PASSED [ 55%]
+tests/test_fp_graph_relay.py::test_graph_relay_preserves_bytes_auth_and_atomically_caps_parallel_dispatches ERROR [ 56%]
+tests/test_fp_graph_relay.py::test_graph_relay_checks_full_wire_body_at_equality_and_latches_refusal ERROR [ 56%]
+tests/test_fp_graph_relay.py::test_graph_relay_refuses_redirects_that_could_escape_the_counting_path ERROR [ 57%]
+tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{bad] ERROR [ 57%]
+tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":64001}] ERROR [ 58%]
+tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":true}] ERROR [ 58%]
+tests/test_fp_graph_relay.py::test_graph_relay_persistence_failure_prevents_upstream_effect ERROR [ 59%]
+tests/test_fp_graph_relay.py::test_graph_relay_exit_joins_handler_before_returning_final_receipt ERROR [ 59%]
+tests/test_fp_graph_relay.py::test_graph_dispatch_evidence_requires_eleven_cases_and_checks_injections PASSED [ 60%]
+tests/test_fp_graph_retry.py::test_graph_retry_selects_188_quote_only_and_excludes_eight_endpoint_failures PASSED [ 60%]
+tests/test_fp_graph_retry.py::test_graph_two_run_merge_preserves_old_raws_and_uses_new_even_when_quarantined PASSED [ 61%]
+tests/test_fp_graph_retry.py::test_graph_single_historical_run_build_remains_available PASSED [ 61%]
+tests/test_fp_graph_retry.py::test_graph_retry_fake_provider_uses_strict_prompt_and_remaining_cap[10-188-complete] PASSED [ 62%]
+tests/test_fp_graph_retry.py::test_graph_retry_fake_provider_uses_strict_prompt_and_remaining_cap[14000-138-token-cap-stop] PASSED [ 62%]
+tests/test_fp_graph_retry.py::test_graph_two_run_merge_rejects_invalid_inputs_before_database_creation[raw] PASSED [ 63%]
+tests/test_fp_graph_retry.py::test_graph_two_run_merge_rejects_invalid_inputs_before_database_creation[incomplete] PASSED [ 63%]
+tests/test_fp_graph_retry.py::test_graph_two_run_merge_rejects_invalid_inputs_before_database_creation[changed-unit] PASSED [ 64%]
+tests/test_fp_graph_retry.py::test_graph_two_run_merge_rejects_invalid_inputs_before_database_creation[wrong-selection] PASSED [ 64%]
+tests/test_fp_graph_retry.py::test_graph_two_run_merge_rejects_invalid_inputs_before_database_creation[cap] PASSED [ 65%]
+tests/test_fp_graph_retry.py::test_graph_v4_prompt_and_transport_pins_and_historical_v3 PASSED [ 65%]
+tests/test_fp_graph_retry.py::test_graph_real_frozen_retry_selection_matches_188_quarantine_rows PASSED [ 66%]
+tests/test_fp_graph_review.py::test_graph_review_agreement_packets_and_cli_format PASSED [ 66%]
+tests/test_fp_graph_review.py::test_graph_review_one_reconciliation_then_reject[reconcile-accepted] PASSED [ 66%]
+tests/test_fp_graph_review.py::test_graph_review_one_reconciliation_then_reject[rejected-rejected] PASSED [ 67%]
+tests/test_fp_graph_review.py::test_graph_review_budget_stop_keeps_partial_untrusted[kwargs0] PASSED [ 67%]
+tests/test_fp_graph_review.py::test_graph_review_budget_stop_keeps_partial_untrusted[kwargs1] PASSED [ 68%]
+tests/test_fp_graph_review.py::test_graph_review_unknown_usage_stops_without_repair PASSED [ 68%]
+tests/test_fp_graph_review.py::test_graph_review_invalid_then_valid_one_blind_repair[once] PASSED [ 69%]
+tests/test_fp_graph_review.py::test_graph_review_invalid_then_valid_one_blind_repair[schema-once] PASSED [ 69%]
+tests/test_fp_graph_review.py::test_graph_review_invalid_reconciliation_repairs_once_then_continues PASSED [ 70%]
+tests/test_fp_graph_review.py::test_graph_review_transport_failure_stops_without_repair PASSED [ 70%]
+tests/test_fp_graph_review.py::test_graph_review_invalid_twice_rejects_and_continues PASSED [ 71%]
+tests/test_fp_graph_review.py::test_graph_review_repair_obeys_budget_and_leaves_undecided[kwargs0-1] PASSED [ 71%]
+tests/test_fp_graph_review.py::test_graph_review_repair_obeys_budget_and_leaves_undecided[kwargs1-1] PASSED [ 72%]
+tests/test_fp_graph_review.py::test_graph_review_repair_obeys_budget_and_leaves_undecided[kwargs2-2] PASSED [ 72%]
+tests/test_fp_graph_review.py::test_graph_review_resume_skips_decided_and_preserves_previous_run PASSED [ 73%]
+tests/test_fp_graph_review.py::test_graph_review_resume_refuses_changed_decided_packet PASSED [ 73%]
+tests/test_fp_graph_review.py::test_graph_review_resume_reuses_fifth_invalid_answer_and_preserves_budget PASSED [ 74%]
+tests/test_fp_graph_review.py::test_graph_review_resume_refuses_uncertain_call[False] PASSED [ 74%]
+tests/test_fp_graph_review.py::test_graph_review_resume_refuses_uncertain_call[True] PASSED [ 75%]
+tests/test_fp_graph_review.py::test_graph_review_dry_run_never_launches PASSED [ 75%]
+tests/test_fp_graph_review.py::test_graph_review_quote_drift_fails_before_packet PASSED [ 76%]
+tests/test_fp_graph_review.py::test_graph_c078_shape_originals_independence_and_acceptance PASSED [ 76%]
+tests/test_fp_graph_review.py::test_graph_c078_checks_all_originals_and_preserves_blockers PASSED [ 77%]
+tests/test_fp_graph_review.py::test_graph_c078_rejected_label_never_published PASSED [ 77%]
+tests/test_fp_graph_review.py::test_graph_c078_invalid_review_rejects_label_and_continues PASSED [ 78%]
+tests/test_fp_graph_review.py::test_graph_review_cli_envelopes_and_cache_accounting PASSED [ 78%]
+tests/test_fp_graph_review.py::test_graph_review_zero_budget_and_durable_admission PASSED [ 79%]
+tests/test_fp_graph_review.py::test_graph_review_checks_evidence_and_accepted_annotation_agreement PASSED [ 79%]
+tests/test_fp_graph_review.py::test_graph_review_applicability_only_exact_revision_or_original_qualifier PASSED [ 80%]
+tests/test_fp_graph_review.py::test_graph_c078_pending_assertions_are_not_positive_candidates PASSED [ 80%]
+tests/test_fp_graph_review.py::test_graph_review_budget_during_reconciliation_keeps_no_final_verdict PASSED [ 81%]
+tests/test_fp_graph_review.py::test_graph_review_reservation_breach_stops_and_records_known_usage PASSED [ 81%]
+tests/test_fp_graph_review.py::test_graph_review_packet_hash_excludes_ephemeral_evidence_read_id PASSED [ 82%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_bind_exact_build_scope_set PASSED [ 82%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[missing] PASSED [ 83%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[extra] PASSED [ 83%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[duplicate] PASSED [ 83%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[wrong-hash] PASSED [ 84%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[profile] PASSED [ 84%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[snapshot] PASSED [ 85%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[context] PASSED [ 85%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[unit] PASSED [ 86%]
+tests/test_fp_graph_review.py::test_graph_review_and_c078_refuse_other_scope_sets[membership] PASSED [ 86%]
+tests/test_fp_graph_review.py::test_graph_review_spread_deterministic_books_predicates_and_count PASSED [ 87%]
+tests/test_fp_graph_review.py::test_graph_review_selection_excludes_ineligible_assertions[quarantined] PASSED [ 87%]
+tests/test_fp_graph_review.py::test_graph_review_selection_excludes_ineligible_assertions[superseded] PASSED [ 88%]
+tests/test_fp_graph_review.py::test_graph_review_selection_excludes_ineligible_assertions[accepted] PASSED [ 88%]
+tests/test_fp_graph_review.py::test_graph_review_selection_excludes_ineligible_assertions[rejected] PASSED [ 89%]
+tests/test_fp_graph_review.py::test_graph_review_selected_ids_durable_before_call_and_budget_applies PASSED [ 89%]
+tests/test_fp_graph_transport.py::test_graph_input_bound_includes_unicode_json_escaping_and_boundary PASSED [ 90%]
+tests/test_fp_graph_transport.py::test_graph_oversized_input_is_recorded_without_starting_cli PASSED [ 90%]
+tests/test_fp_graph_transport.py::test_graph_execute_reports_relay_count_separately_from_cli_turns[1-None-] PASSED [ 91%]
+tests/test_fp_graph_transport.py::test_graph_execute_reports_relay_count_separately_from_cli_turns[2-None-] PASSED [ 91%]
+tests/test_fp_graph_transport.py::test_graph_execute_reports_relay_count_separately_from_cli_turns[3-transport_error-] PASSED [ 92%]
+tests/test_fp_graph_transport.py::test_graph_execute_reports_relay_count_separately_from_cli_turns[None-dispatch_count_mismatch-] PASSED [ 92%]
+tests/test_fp_graph_transport.py::test_graph_execute_reports_relay_count_separately_from_cli_turns[2-rate_limited-429 rate limited] PASSED [ 93%]
+tests/test_fp_graph_transport.py::test_graph_error_zero_usage_is_unknown_and_cannot_release_reservation PASSED [ 93%]
+tests/test_fp_graph_transport.py::test_graph_failed_continuation_with_model_keeps_partial_usage_unknown PASSED [ 94%]
+tests/test_fp_graph_v5.py::test_graph_v5_reserves_each_admitted_unit_before_effect_and_releases_after_receipt PASSED [ 94%]
+tests/test_fp_graph_v5.py::test_graph_v5_execute_passes_admitted_bound_to_continuation_relay PASSED [ 95%]
+tests/test_fp_graph_v5.py::test_graph_v5_cap_uses_the_next_unit_reservation_without_skipping_it PASSED [ 95%]
+tests/test_fp_graph_v5.py::test_graph_v5_reopened_text_must_match_frozen_unit_bound_before_output PASSED [ 96%]
+tests/test_fp_graph_v5.py::test_graph_v5_audit_rejects_per_unit_bound_tampering[reservation] PASSED [ 96%]
+tests/test_fp_graph_v5.py::test_graph_v5_audit_rejects_per_unit_bound_tampering[admission] PASSED [ 97%]
+tests/test_fp_graph_v5.py::test_graph_v5_audit_rejects_per_unit_bound_tampering[wire] PASSED [ 97%]
+tests/test_fp_graph_v5.py::test_graph_v5_audit_rejects_per_unit_bound_tampering[input-usage] PASSED [ 98%]
+tests/test_fp_graph_v5.py::test_graph_c078_standing_gaps_are_recorded_limits_but_extra_gap_is_unknown[False] PASSED [ 98%]
+tests/test_fp_graph_v5.py::test_graph_c078_standing_gaps_are_recorded_limits_but_extra_gap_is_unknown[True] PASSED [ 99%]
+tests/test_philosophy_phase_b.py::test_philosophy_chunking_restores_a_short_final_paragraph PASSED [ 99%]
+tests/test_wiki_corpus.py::test_chunk_caps_paragraphs_and_unbroken_text_without_losing_tail PASSED [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at setup of test_graph_relay_preserves_bytes_auth_and_atomically_caps_parallel_dispatches _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_checks_full_wire_body_at_equality_and_latches_refusal _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_refuses_redirects_that_could_escape_the_counting_path _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_refuses_unbounded_output_and_invalid_json[{bad] _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":64001}] _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":true}] _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_persistence_failure_prevents_upstream_effect _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+_ ERROR at setup of test_graph_relay_exit_joins_handler_before_returning_final_receipt _
+tests/test_fp_graph_relay.py:37: in upstream
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+/Users/GaryT/.pyenv/versions/3.11.5/lib/python3.11/socketserver.py:472: in server_bind
+    self.socket.bind(self.server_address)
+E   PermissionError: [Errno 1] Operation not permitted
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:241
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_preserves_bytes_auth_and_atomically_caps_parallel_dispatches - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_checks_full_wire_body_at_equality_and_latches_refusal - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_redirects_that_could_escape_the_counting_path - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{bad] - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":64001}] - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":true}] - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_persistence_failure_prevents_upstream_effect - PermissionError: [Errno 1] Operation not permitted
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_exit_joins_handler_before_returning_final_receipt - PermissionError: [Errno 1] Operation not permitted
+==== 198 passed, 696 deselected, 5 warnings, 8 errors in 937.67s (0:15:37) =====
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

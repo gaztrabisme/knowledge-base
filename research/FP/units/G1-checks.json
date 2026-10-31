@@ -1,0 +1,22 @@
+{
+  "verdict": "PASS",
+  "model_calls": 0,
+  "bppc_calls": 0,
+  "scope_sha256": "614b5b57b87b82d50c72bbee908f1e432253c45894f62a057ab658b829b14d38",
+  "selection_sha256": "614b41dc94d9d526d3174484887ee0b0141982431a1e3f522803ee44973aacc5",
+  "profile_sha256": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+  "full_original_membership_equal": true,
+  "unit_count": 631,
+  "source_count": 17,
+  "immutable_tracked_files_checked": 228,
+  "all_immutable_bytes_equal_HEAD": true,
+  "extraction_reservation_accounting_recovery_AST_equal": true,
+  "main_output_allowed": true,
+  "actual_linked_output_refused": true,
+  "exact_disposable_exception_allowed": true,
+  "pinned_cli_2_1_303_matches": true,
+  "default_cli_matches": false,
+  "production_output_absent": true,
+  "no_measured_v3_wall_clock": "v3 start/end timestamps not found in tracked records",
+  "no_real_per_unit_replay": "actual receipts lost; forecasts use means derived from recorded totals"
+}

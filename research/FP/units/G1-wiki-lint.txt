@@ -1,0 +1,12 @@
+Wiki: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/G1/wiki
+
+log-over-cap (1):
+  log.md: 652 lines exceeds cap 400
+
+undated-page (6):
+  agent-benchmark.md: no date in filename or first 15 lines
+  gotchas.md: no date in filename or first 15 lines
+  interface-bench.md: no date in filename or first 15 lines
+  ops-runbook.md: no date in filename or first 15 lines
+  v8/C3-report.md: no date in filename or first 15 lines
+  v8-technical-shelf.md: no date in filename or first 15 lines
