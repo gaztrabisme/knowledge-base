@@ -66,13 +66,30 @@ else:
         scope = scopes[q['scope_id']]
         dispute = q['qid'] == 'ab2-lookup-001' and (args.mode == 'unresolved' or
             args.mode == 'dispute' and 'Reconciled.' not in q['wording'])
+        if args.mode == 'two-disputes' and any(s['qid'] == 'ab2-lookup-001' for s in packet['slots']) and 'Reconciled.' not in q['wording']:
+            dispute = True
+        if args.mode == 'large-dispute' and any(s['qid'] == 'ab2-lookup-001' for s in packet['slots']):
+            dispute = True
         evidence = [ref(o, label['expected_state'] == 'no_support') for o in originals if o['passage_id'] in scope['passage_ids']]
-        findings.append(dict(qid=q['qid'], verdict='revise' if dispute else 'accept', reason='Bounded original-text check.',
+        findings.append(dict(qid=q['qid'], verdict='revise' if dispute else 'accept',
+            reason='x' * 100_000 if args.mode == 'large-dispute' and dispute else 'Bounded original-text check.',
             claim_checks=[dict(claim_id=c['claim_id'], verdict='supported', reason='Exact evidence.',
             evidence=[{k: r[k] for k in ('passage_id', 'char_start', 'char_end', 'quote')} for r in c['evidence']])
             for c in label['required_atomic_claims']], scope_check=dict(scope_id=q['scope_id'], complete=True,
             checked_passage_ids=scope['passage_ids'], qualifications='All bounded originals read; pending extraction retained.'), evidence=evidence))
     review = dict(packet_sha256=message['packet_sha256'], findings=findings)
+if message['role'] == 'reconcile' and args.mode == 'reverse':
+    review['items'].reverse()
+    review['resolutions'].reverse()
+if message['role'] == 'check' and args.mode == 'two-disputes':
+    review['findings'].reverse()
+if message['role'] == 'check' and 'validation_error' not in message:
+    if args.mode == 'invent-claims':
+        for finding in review['findings']:
+            finding['claim_checks'] = [dict(claim_id='invented', verdict='supported', reason='Invented ID.', evidence=[])]
+    elif args.mode == 'omit-claims':
+        for finding in review['findings']:
+            finding['claim_checks'] = []
 if args.mode == 'invalid' or args.mode == 'repair' and 'validation_error' not in message:
     review = {}
 usage = dict(input_tokens=100, output_tokens=50)

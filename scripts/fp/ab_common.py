@@ -184,6 +184,8 @@ class Runner:
         reserve = self.reservation(message)
         if len(raw.encode()) > self.limits['max_prompt_bytes']:
             self.report['state'] = 'prompt-size-stop'
+            self.report['blocked_prompt'] = dict(role=message['role'], packet_sha256=message['packet_sha256'],
+                                                prompt_bytes=len(raw.encode()), limit=self.limits['max_prompt_bytes'])
         elif len(self.report['calls']) >= self.limits['max_calls'] or self.report['tokens_charged'] + reserve > self.limits['max_tokens']:
             self.report['state'] = 'budget-stop'
         if self.report['state'] != 'running':

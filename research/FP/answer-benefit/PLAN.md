@@ -553,3 +553,26 @@ computed over all 96 authored question/reference dependencies before unresolved
 items are excluded; fewer than eight groups or missing classes blocks freeze.
 The freeze packet stays a draft pending independently checked labels and Gary's
 final approval before any answers. Exact commands and estimates: [AB2-run.md](AB2-run.md).
+
+## AB7 label-check resume amendment — 2026-10-31
+
+approved_by: "coordinator on Huy's delegation (2026-10-31)"
+
+The independent label checker supports explicit `--resume-from` into a new
+output directory. It verifies previous artifact, packet, item and review hashes
+and replays the saved review records before carrying accepted decisions and
+working items forward. Previous outputs remain read-only. Accepted qids are
+not resent, including accepted siblings in an unresolved batch. The cumulative
+token ledger continues from the previous checker run's total, including its
+inherited author charges. A prompt-size failure leaves that batch unresolved
+and permits later batches to run; the cumulative token cap remains a hard stop.
+
+Under section 2's source-text rewrite or replacement rule, a qid still disputed
+after its first reconciliation may receive one further Fable rewrite or
+replacement and a fresh independent Astra recheck on explicit resume. Record
+the round number and reason. Two semantic reconciliation rounds are the limit
+across the run lineage; a further dispute stays unresolved and prevents freeze.
+The existing prompts, schemas, fresh isolated processes and Astra blinding
+remain in force. Closure uses all 96 working items and complete checked outputs
+retain the ordinary downstream file format, with per-qid run provenance in the
+review summary. This amendment does not approve a freeze or answer generation.
