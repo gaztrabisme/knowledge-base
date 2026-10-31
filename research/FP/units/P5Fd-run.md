@@ -230,3 +230,80 @@ Neither the baseline pin nor the main environment was changed to bypass this
 gate. The unchanged HEAD version of `baseline_runtime.py` independently reproduced
 the identical failure. No locally cached 4.23.0 package was found. Run that suite separately after
 its pinned runtime is available; it is not included in the focused command above.
+
+## 2026-10-31 — P5Fr recovery change and next attempt
+
+The coordinator approves this runner behavior change on Huy's delegation dated
+2026-10-31. It changes the runner behavior tested by the original trial protocol;
+the frozen questions, labels and limits remain the approved packet. Neither prior
+attempt is rerun or relabeled. Their directories remain immutable evidence.
+
+Outcome counts supplied in the P5Fr brief, without answer content:
+
+| Attempt | Answer records | Complete | Budget exhausted | Other outcomes |
+| --- | ---: | ---: | ---: | --- |
+| `trial-p5fd-1` | Not supplied | Not supplied | Not supplied | Per-status counts not supplied; stopped on the now-fixed server setting |
+| `trial-p5fd-2` (Gemma 4 12B) | 48 | 0 | 25 | 23 remaining; reported as mostly `error`, exact split not supplied |
+
+These counts come from the coordinator's task brief, not a reread of either
+protected trial directory. Exact missing counts await coordinator input.
+
+Correctable tool refusals now return a short `role=tool` error reply so the model
+can correct the call or answer from evidence already obtained. Every refused call
+is retained in `calls.jsonl` as `budget_exhausted`, or `error` with its exception
+name, with no returned evidence and no backend invocation. Successful recovery
+ends as `complete`, preserving the answer and citations. Both arms use the same
+loop. Limits remain 10 text hits, 10 image hits, 10 page reads, 12 figure reads,
+60 seconds including decoding and 64 model requests. Clock/request ceilings and
+infrastructure/final-JSON failures keep their existing statuses. The scorer skips
+unsuccessful calls before enforcing tool availability on successful calls; refused
+unknown tools or control figure searches therefore do not invalidate an answer.
+
+2026-10-31 (P5Fs): If a final reply without tool calls fails `final_answer_json`
+or the answer-shape checks, both arms now retain that assistant reply and append
+a fixed user request to restate it as the required JSON without new facts or
+citations beyond the evidence already shown. At most one repair request follows,
+with no tools or generation parameters and a strict `response_format` JSON
+schema allowing only `text` and `citations`; each citation requires the three
+string identity fields and integer `page`, with no extra keys. The repair is
+logged in `model-calls.jsonl`, consumes one of the same 64 requests and stays
+inside the same 60-second question clock. Invalid repair replies remain `error`;
+valid first replies need no repair. Downstream citation validation is unchanged,
+and fake runs containing repair calls are accepted by the existing scorer.
+Only fake endpoints were exercised; no model or bppc call was made. Verification
+and findings are in [P5Fs-run.md](P5Fs-run.md).
+
+The **next attempt must use `research/FP/units/P5F/trial-p5fd-3`**. Override the
+historical example variable above before using the arm commands:
+
+```sh
+P5FD_OUT="$PWD/research/FP/units/P5F/trial-p5fd-3"
+```
+
+First exercise one unrelated practice question, in one named arm, through the
+real answer loop and worker watchdog. The rehearsal directory is required, must
+be empty and outside every trial directory, and must not use `--output-dir`.
+Trial question text is refused, including case/whitespace/Unicode variants and
+text embedded in a longer prompt. Probe and rehearsal are separate modes.
+
+```sh
+"$P5FD_PY" scripts/fp/run_figure_trial.py \
+  --endpoint "$P5FD_ENDPOINT" --model "$P5FD_MODEL" --api-key-file "$P5FD_KEY" \
+  --arm control \
+  --rehearsal-question "Describe the visual evidence for a practice topic unrelated to the trial questions." \
+  --rehearsal-dir /private/tmp/p5fr-rehearsal-20261031 \
+  --text-qdrant-url http://127.0.0.1:6333 \
+  --figure-state "$PWD/data/fp/trial-inputs/gpu-image-vectors.sqlite"
+```
+
+The same manifest/original-root/text-gate and index options as the real trial are
+available. Rehearsal validates the frozen packet and real tool setup, without
+creating a trial booking, trial attempt, blind key or anonymous trial answers.
+It does not use the trial booking-window gate. It prints JSON with `status`,
+`tool_counts` (attempt counts, including refusals), final `text` and `citations`;
+it saves `rehearsal-result.json` and call/status audits only in the rehearsal
+directory. Exit 0 requires `complete`; other outcomes exit 2. A rehearsal can
+make real endpoint/retrieval calls when the coordinator runs it; **no live
+rehearsal or model/bppc call was made in unit P5Fr**.
+
+Build findings and offline verification are recorded in [P5Fr-run.md](P5Fr-run.md).

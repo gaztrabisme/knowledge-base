@@ -56,7 +56,7 @@ def check_trial(home=None, packet_home=None, *, require_pass=True):
     window_matches=(receipt['gpu_window']==run['embedding_gpu_window'] and window['id']==run['trial_gpu_window']
                     if 'embedding_gpu_window' in run and 'trial_gpu_window' in run else receipt['gpu_window']==window['id'])
     require(receipt['mode']=='gpu' and receipt['state']=='complete' and window_matches
-            and window['booked_with']=='Bob' and window['coordinator_approved'] is True,'booked GPU receipt missing')
+            and window['booked_with'] in ('Bob','Huy') and window['coordinator_approved'] is True,'booked GPU receipt missing')
     require(receipt['model']=='google/embeddinggemma-2' and receipt['checkpoint']==GEMMA2_CHECKPOINT
             and receipt['dim']==768 and receipt['vision'] is True,'GPU collection representation differs')
     collection=receipt['collection']
@@ -125,13 +125,15 @@ def check_trial(home=None, packet_home=None, *, require_pass=True):
             require(sum(c['elapsed_ms'] for c in trace)<=full_ms,'tool times exceed measured full answer wall time')
             reached=set();allowed_figures=set();text_hits=[];image_hits=[];reads={'page_read':0,'figure_read':0}
             for call in trace:
-                tool=call['tool'];require(tool in ('text_search','figure_search','page_read','figure_read'),'unregistered trial tool')
-                require(tool!='figure_search' or arm=='treatment','control used figure search')
+                tool=call['tool']
                 status=call.get('status','ok')
                 require(status in ('ok','error','timeout','budget_exhausted'),'invalid tool call status')
                 if status!='ok':
-                    require(not call.get('results'),'unsuccessful call exposed retrieval hits')
+                    require(not call.get('results') and not call.get('image') and not call.get('figures'),
+                            'unsuccessful call exposed evidence')
                     continue
+                require(tool in ('text_search','figure_search','page_read','figure_read'),'unregistered trial tool')
+                require(tool!='figure_search' or arm=='treatment','control used figure search')
                 if tool in ('text_search','figure_search'):
                     if tool=='figure_search':require(arm=='treatment','control used figure search')
                     hits=call['results'];(text_hits if tool=='text_search' else image_hits).extend(hits)

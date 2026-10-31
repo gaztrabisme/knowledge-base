@@ -1,6 +1,7 @@
 """Run the approved P5F questions, with matched budgets and anonymous outputs.
 
 No calls are made on import. --probe-vision is a separate, single-request mode.
+--rehearsal-question runs one non-trial question in an isolated --rehearsal-dir.
 """
 import argparse
 import base64
@@ -14,6 +15,7 @@ import random
 import secrets
 import sys
 import time
+import unicodedata
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -35,6 +37,17 @@ Return only JSON: {"text":"your answer", "citations":[{"figure_occurrence_id":
 "the exposed occurrence ID", "source_revision":"the original sha256: revision",
 "source_id":"the source ID", "page":1}]}. Cite every required visual fact.
 '''
+ANSWER_REPAIR_PROMPT = (
+    'Restate your answer as only the required JSON object with text and citations. '
+    'Add no new facts or citations beyond the evidence already shown.')
+ANSWER_RESPONSE_FORMAT = dict(type='json_schema', json_schema=dict(
+    name='final_answer', strict=True,
+    schema=dict(type='object', additionalProperties=False, required=['text', 'citations'], properties={
+        'text': {'type': 'string'},
+        'citations': dict(type='array', items=dict(type='object', additionalProperties=False,
+            required=['figure_occurrence_id', 'source_revision', 'source_id', 'page'], properties={
+                'figure_occurrence_id': {'type': 'string'}, 'source_revision': {'type': 'string'},
+                'source_id': {'type': 'string'}, 'page': {'type': 'integer'}}))})))
 
 
 def tool_schemas(arm):
@@ -59,11 +72,13 @@ class ChatEndpoint:
         self.url = base if base.endswith('/chat/completions') else base + ('/chat/completions' if base.endswith('/v1') else '/v1/chat/completions')
         self.model, self.api_key = model, api_key
 
-    def chat(self, messages, tools=None, timeout=60):
+    def chat(self, messages, tools=None, timeout=60, *, response_format=None):
         # Sampling, thinking and token limits belong to the server. No overrides.
         body = dict(model=self.model, messages=messages)
         if tools is not None:
             body['tools'] = tools
+        if response_format is not None:
+            body['response_format'] = response_format
         return request_json(self.url, body, timeout=timeout, api_key=self.api_key)
 
     def safe(self, value):
@@ -117,14 +132,60 @@ class BudgetExhausted(ValueError):
     pass
 
 
+class RehearsalRefused(ValueError):
+    """A fixed, safe-to-print rehearsal input error."""
+
+
+def final_answer_json(content):
+    """Parse the final reply; prose before a closing answer object is discarded."""
+    content = content.strip()
+    try:
+        return json.loads(content)
+    except ValueError:
+        start = content.rfind('{"text"')
+        if start < 0:
+            raise
+        parsed, end = json.JSONDecoder().raw_decode(content, start)
+        if content[end:].strip():
+            raise ValueError('text after final answer JSON') from None
+        return parsed
+
+
+def checked_tool_arguments(name, raw, schemas):
+    """Refuse model-correctable calls before any tool runs or evidence is exposed."""
+    if name not in schemas:
+        raise ValueError('unknown or unavailable tool')
+    try:
+        args = json.loads(raw)
+    except (ValueError, TypeError):
+        raise ValueError('tool arguments differ from schema') from None
+    schema = schemas[name]
+    if (not isinstance(args, dict) or not set(schema['required']).issubset(args)
+            or set(args) - set(schema['properties'])):
+        raise ValueError('tool arguments differ from schema')
+    if name.endswith('search'):
+        limit = args.get('limit', 10)
+        if type(limit) is not int or not 1 <= limit <= 10:
+            raise ValueError('search limit must be an integer 1..10')
+    for key, value in args.items():
+        rule = schema['properties'][key]
+        if ((rule['type'] == 'string' and not isinstance(value, str))
+                or (rule['type'] == 'integer' and (type(value) is not int or value < rule['minimum']))):
+            raise ValueError('tool arguments differ from schema')
+    if name.endswith('search') and not args['query'].strip():
+        raise ValueError('query must be nonempty')
+    return args
+
+
 def answer_question(aid, question, arm, client, tools, home, *, seconds=60):
     started, start = now(), time.monotonic()
     messages = [dict(role='system', content=ANSWER_PROMPT), dict(role='user', content=question)]
     schemas = tool_schemas(arm)
-    allowed = {s['function']['name'] for s in schemas}
+    parameters = {s['function']['name']: s['function']['parameters'] for s in schemas}
     counts = {name: 0 for name in BUDGETS if name != 'seconds'}
     reached, figures = set(), set()
     sequence, status = 0, 'complete'
+    repair_attempted = False
     answer = dict(text='Insufficient evidence to answer.', citations=[])
     try:
         with deadline(seconds - min(.1, seconds / 10)) as end:
@@ -133,7 +194,11 @@ def answer_question(aid, question, arm, client, tools, home, *, seconds=60):
                 audit = dict(answer_id=aid, sequence=turn, started_at=now(), status='started')
                 append(home / 'model-calls.jsonl', audit)
                 try:
-                    response = client.chat(messages, schemas, timeout=end - time.monotonic())
+                    if repair_attempted:
+                        response = client.chat(messages, response_format=ANSWER_RESPONSE_FORMAT,
+                                               timeout=end - time.monotonic())
+                    else:
+                        response = client.chat(messages, schemas, timeout=end - time.monotonic())
                     audit.update(status='ok', response=client.safe(response))
                 except (OSError, ValueError, TimeoutError) as error:
                     audit.update(status='timeout' if isinstance(error, TimeoutError) else 'error', error=type(error).__name__)
@@ -142,54 +207,64 @@ def answer_question(aid, question, arm, client, tools, home, *, seconds=60):
                     audit['elapsed_ms'] = (time.monotonic() - call_start) * 1000
                     append(home / 'model-calls.jsonl', audit)
                 message = response['choices'][0]['message']
+                if repair_attempted and message.get('tool_calls'):
+                    raise ValueError('final answer repair returned tool calls')
                 if not message.get('tool_calls'):
-                    parsed = json.loads(message.get('content') or '')
-                    if not isinstance(parsed['text'], str) or not parsed['text'].strip() or not isinstance(parsed['citations'], list):
-                        raise ValueError('invalid final answer JSON')
-                    citations = []
-                    for citation in parsed['citations']:
-                        if set(citation) != {'figure_occurrence_id', 'source_revision', 'source_id', 'page'} or type(citation['page']) is not int:
-                            raise ValueError('invalid final citation shape')
-                        if not all(isinstance(citation[k], str) for k in ('figure_occurrence_id', 'source_revision', 'source_id')):
-                            raise ValueError('invalid final citation values')
-                        citations.append(citation)
+                    try:
+                        parsed = final_answer_json(message.get('content') or '')
+                        if (not isinstance(parsed, dict) or set(parsed) != {'text', 'citations'}
+                                or not isinstance(parsed['text'], str) or not parsed['text'].strip()
+                                or not isinstance(parsed['citations'], list)):
+                            raise ValueError('invalid final answer JSON')
+                        citations = []
+                        for citation in parsed['citations']:
+                            if set(citation) != {'figure_occurrence_id', 'source_revision', 'source_id', 'page'} or type(citation['page']) is not int:
+                                raise ValueError('invalid final citation shape')
+                            if not all(isinstance(citation[k], str) for k in ('figure_occurrence_id', 'source_revision', 'source_id')):
+                                raise ValueError('invalid final citation values')
+                            citations.append(citation)
+                    except (ValueError, KeyError, TypeError):
+                        if repair_attempted:
+                            raise
+                        messages.append(dict(role='assistant', content=message.get('content') or ''))
+                        messages.append(dict(role='user', content=ANSWER_REPAIR_PROMPT))
+                        repair_attempted = True
+                        continue  # Repair shares this question's request ceiling and deadline.
                     answer = dict(text=blind_text(parsed['text']), citations=citations)
                     break
                 messages.append({k: v for k, v in message.items() if k in ('role', 'content', 'tool_calls')})
                 for tool_call in message['tool_calls']:
                     name = tool_call['function']['name']
-                    if name not in allowed:
-                        status = 'invalid_tool'
-                        raise ValueError('unavailable tool')
-                    args = json.loads(tool_call['function']['arguments'])
-                    if not isinstance(args, dict):
-                        raise ValueError('tool arguments must be an object')
-                    schema = next(s['function']['parameters'] for s in schemas if s['function']['name'] == name)
-                    if not set(schema['required']).issubset(args) or set(args) - set(schema['properties']):
-                        raise ValueError('tool arguments differ from schema')
                     tool_start = time.monotonic()
-                    record = dict(answer_id=aid, sequence=sequence, tool=name, status='error', **args)
+                    record = dict(answer_id=aid, sequence=sequence, tool=name, status='error')
                     sequence += 1
                     if name.endswith('search'):
                         record['results'] = []
-                    if name == 'page_read':
-                        record['locator'] = dict(kind='pdf-page', page=args['page'])
-                    append(home / 'tool-attempts.jsonl', dict(record, status='started', started_at=now()))
                     try:
-                        remaining = BUDGETS[name] - counts[name]
-                        if remaining <= 0:
-                            record['status'] = 'budget_exhausted'
-                            raise BudgetExhausted(name)
-                        if name.endswith('search'):
-                            requested = args.get('limit', 10)
-                            if type(requested) is not int or not 1 <= requested <= 10:
-                                raise ValueError('search limit must be an integer 1..10')
-                            args['limit'] = min(requested, remaining)
-                        else:
-                            if name == 'page_read' and (args['source_id'], args['page']) not in reached:
+                        try:
+                            args = checked_tool_arguments(name, tool_call['function'].get('arguments'),
+                                                          parameters)
+                            record.update(args)
+                            if name == 'page_read':
+                                record['locator'] = dict(kind='pdf-page', page=args['page'])
+                            remaining = BUDGETS[name] - counts[name]
+                            if remaining <= 0:
+                                raise BudgetExhausted('tool budget exhausted; use available evidence or another permitted tool')
+                            if name.endswith('search'):
+                                args['limit'] = min(args.get('limit', 10), remaining)
+                            elif name == 'page_read' and (args['source_id'], args['page']) not in reached:
                                 raise ValueError('page not exposed by permitted hits')
-                            if name == 'figure_read' and (args['figure_occurrence_id'], args['source_revision']) not in figures:
+                            elif name == 'figure_read' and (args['figure_occurrence_id'], args['source_revision']) not in figures:
                                 raise ValueError('figure not exposed by permitted hits/pages')
+                        except ValueError as error:
+                            record.update(status='budget_exhausted' if isinstance(error, BudgetExhausted) else 'error',
+                                          error=type(error).__name__)
+                            append(home / 'tool-attempts.jsonl', dict(record, status='started', started_at=now()))
+                            messages.append(dict(role='tool', tool_call_id=tool_call['id'],
+                                                 content=json.dumps(dict(error=str(error)))))
+                            continue
+                        append(home / 'tool-attempts.jsonl', dict(record, status='started', started_at=now()))
+                        if not name.endswith('search'):
                             counts[name] += 1
                         result = tools.invoke(name, args, max(.001, end - time.monotonic()))
                         if name.endswith('search'):
@@ -228,8 +303,6 @@ def answer_question(aid, question, arm, client, tools, home, *, seconds=60):
                     messages.append(dict(role='user', content=[dict(type='text', text='Preserved visual evidence in tool reply order:'), *images]))
             else:
                 status = 'model_call_budget_exhausted'
-    except BudgetExhausted:
-        status = 'budget_exhausted'
     except TimeoutError:
         status = 'timeout'
     except (OSError, ValueError, KeyError, TypeError, IndexError):
@@ -366,7 +439,7 @@ def run(args, *, tools_factory=TrialTools):
     def check_window():
         current = datetime.now(timezone.utc)
         if not (first.tzinfo and last.tzinfo and max(first, approved) <= current < last
-                and receipt['gpu_window'] and window['host'] == 'bppc' and window['booked_with'] == 'Bob'
+                and receipt['gpu_window'] and window['host'] == 'bppc' and window['booked_with'] in ('Bob', 'Huy')
                 and window['coordinator_approved'] is True and window['provenance']):
             raise ValueError('actual approved booked trial window required')
         if (last - current).total_seconds() < 60:
@@ -437,12 +510,62 @@ def run(args, *, tools_factory=TrialTools):
         tools.close()
 
 
+def run_rehearsal(args, *, tools_factory=TrialTools):
+    """Exercise the real loop without spending or writing a trial attempt."""
+    if (not args.rehearsal_question or not args.rehearsal_question.strip() or not args.rehearsal_dir
+            or args.arm not in ('control', 'treatment') or args.output_dir
+            or not (args.figure_state or args.figure_qdrant_url)):
+        raise RehearsalRefused('rehearsal requires a question, --rehearsal-dir, one named arm and figure index; omit --output-dir')
+    home = args.rehearsal_dir.resolve()
+    # Check both spellings so symlinks cannot hide a trial parent. Existing trial
+    # artifacts also identify trial directories whose names lack the prefix.
+    for target in (args.rehearsal_dir.absolute(), home):
+        for parent in (target, *target.parents):
+            if (parent.name.casefold() == 'trial' or parent.name.casefold().startswith(('trial-', 'trial_'))
+                    or any((parent / name).exists() for name in
+                           ('trial-run.json', 'blind-key.json', 'anonymous-answers.json', 'answer-attempts.jsonl'))):
+                raise RehearsalRefused('rehearsal directory must be outside any trial directory')
+    if home.exists() and (not home.is_dir() or any(home.iterdir())):
+        raise RehearsalRefused('rehearsal directory must be empty')
+    def normalized(text):
+        return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
+    questions = load(args.packet_dir / 'questions-labels.json')['questions']
+    if any(normalized(q['question']) in normalized(args.rehearsal_question) for q in questions):
+        raise RehearsalRefused('rehearsal must not use trial question text')
+    validate_frozen(args.packet_dir)
+    home.mkdir(parents=True, exist_ok=True, mode=0o700)
+    (home / 'calls.jsonl').touch()
+    # The worker uses output_dir internally; never mutate the caller's trial args.
+    worker_args = argparse.Namespace(**vars(args))
+    worker_args.output_dir = home
+    tools = TrialWorker(worker_args) if tools_factory is TrialTools else tools_factory(worker_args)
+    try:
+        if isinstance(tools, TrialWorker):
+            answer, status = tools.answer('rehearsal', args.rehearsal_question, args.arm)
+        else:
+            client = ChatEndpoint(args.endpoint, args.model, args.api_key_file.read_text().strip() if args.api_key_file else None)
+            answer, status = answer_question('rehearsal', args.rehearsal_question, args.arm, client, tools, home)
+    finally:
+        tools.close()
+    calls = [json.loads(line) for line in (home / 'calls.jsonl').read_text().splitlines()]
+    tool_counts = {name: 0 for name in BUDGETS if name != 'seconds'}
+    for call in calls:
+        tool_counts[call['tool']] = tool_counts.get(call['tool'], 0) + 1
+    result = dict(status=status, tool_counts=tool_counts, text=answer['text'], citations=answer['citations'])
+    write(home / 'rehearsal-result.json', result)
+    print(json.dumps(result, ensure_ascii=False), flush=True)
+    return result
+
+
 def parser():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--endpoint', required=True)
     ap.add_argument('--model', required=True)
     ap.add_argument('--api-key-file', type=Path)
-    ap.add_argument('--probe-vision', action='store_true')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--probe-vision', action='store_true')
+    mode.add_argument('--rehearsal-question', help='One practice question; trial question text is refused.')
+    ap.add_argument('--rehearsal-dir', type=Path, help='Required empty non-trial output directory for rehearsal logs.')
     ap.add_argument('--arm', choices=('control', 'treatment', 'both'), default='both')
     ap.add_argument('--seed', type=int, default=20261021)
     ap.add_argument('--output-dir', type=Path)
@@ -463,12 +586,19 @@ if __name__ == '__main__':
     args = ap.parse_args()
     try:
         if args.probe_vision:
+            if args.rehearsal_dir:
+                ap.error('--rehearsal-dir requires --rehearsal-question')
             result = probe_vision(ChatEndpoint(args.endpoint, args.model, args.api_key_file.read_text().strip() if args.api_key_file else None))
             print(json.dumps(result))
             sys.exit(0 if result['describes_detail'] else 2)
+        if args.rehearsal_question is not None or args.rehearsal_dir is not None:
+            result = run_rehearsal(args)
+            sys.exit(0 if result['status'] == 'complete' else 2)
         if not args.output_dir or not (args.figure_state or args.figure_qdrant_url):
             ap.error('trial requires --output-dir and --figure-qdrant-url or --figure-state')
         run(args)
+    except RehearsalRefused as error:
+        ap.error(str(error))
     except (OSError, ValueError, KeyError, TypeError) as error:
         # Endpoint errors may reflect request headers. Never print their text.
         ap.exit(2, 'PENDING: trial stopped (' + type(error).__name__ + '); inspect coordinator artifacts\n')
