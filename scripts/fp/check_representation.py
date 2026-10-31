@@ -190,7 +190,8 @@ def figure_gate(reader):
                     pdfs[str(path)][loc['page']]=pdf_locator(doc[loc['page']-1],loc['page'])
             expected=pdfs[str(path)][loc['page']]
             require(all(loc[k]==expected[k] for k in expected if k!='rectangle'),'figure page dimensions/rotation differ')
-            box=pymupdf.Rect(0,0,loc['width'],loc['height']);rect=pymupdf.Rect(loc['rectangle'])
+            # PyMuPDF float32 rounding: 42 full-page figures overhang by 0.00003 point.
+            box=pymupdf.Rect(0,0,loc['width'],loc['height'])+(-.001,-.001,.001,.001);rect=pymupdf.Rect(loc['rectangle'])
             require(not rect.is_empty and box.contains(rect),'figure rectangle outside original page')
         elif loc['kind']=='epub-image':
             from knowledge_base.figure_sources import epub_spine,epub_path
@@ -293,6 +294,23 @@ def delivery_gate(reader):
     print(f'PASS: page delivery/read route for every trial-subject figure page ({pages} pages, {count} occurrences)')
 
 
+def figure_search_exclusion_gate():
+    from figure_search_exclusion import EXCLUSION_NAME, verify_record
+    from figure_search_exposure import verify_default_exposure
+    try:
+        path=ROOT/'data/baseline'/EXCLUSION_NAME
+        record=load(path)
+        verify_record(record,root=ROOT)
+        print('INFO: figure search exclusion record: '+str(path),flush=True)
+        for checkout in dict.fromkeys((ROOT.resolve(),MAIN.resolve())):
+            verify_default_exposure(checkout)
+    except Exception as e:
+        # A missing/malformed approval or an unavailable exposure probe is a FAIL,
+        # never the generic runner's FileNotFoundError -> PENDING fallback.
+        raise ValueError('figure search exclusion cannot be verified: '+str(e)) from e
+    print('figure search: EXCLUDED, trial did not pass')
+
+
 def main():
     failures=[];pending=[]
     def run(name,fn):
@@ -328,8 +346,7 @@ def main():
             if reader:reader.close()
     run('frozen trial and Gary approval',lambda:validate_frozen(ROOT/'research/FP/units/P5F'))
     run('M2-four CPU image proof',cpu_proof_gate)
-    from score_figure_trial import check_trial
-    run('booked GPU collection and blind answer trial',check_trial)
+    run('figure search release exclusion',figure_search_exclusion_gate)
     print(f'REPRESENTATION: {"FAIL" if failures else "PENDING" if pending else "PASS"}; failed={failures}; pending={pending}')
     return 1 if failures else 2 if pending else 0
 

@@ -1,0 +1,414 @@
+[
+  {
+    "answer_id": "A-db26dd3015ff02227604e779ce4c194d",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:34:58.294999+00:00",
+    "ended_at": "2026-10-31T02:35:57.896326+00:00"
+  },
+  {
+    "answer_id": "A-37282e3190621cac19ceeebef74aec91",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:39:56.322940+00:00",
+    "ended_at": "2026-10-31T02:40:55.927544+00:00"
+  },
+  {
+    "answer_id": "A-1859eabda412c250657dd00891567fe8",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:56:49.052090+00:00",
+    "ended_at": "2026-10-31T02:57:48.662342+00:00"
+  },
+  {
+    "answer_id": "A-6c813bc962003550f8602e8fcebd0a1f",
+    "text": "I wasn't able to retrieve the Understanding Deep Learning grokking figure (Figure 20.13) itself — no version of that plot or its caption was available in the material I could access, so I cannot reliably state how many initialization radii are shown or the training steps at which the dashed (training) error collapses versus the solid (test) error for the largest radius. This would require inspecting the figure; any numbers I gave would be guesswork.",
+    "citations": [],
+    "started_at": "2026-10-31T03:00:47.502463+00:00",
+    "ended_at": "2026-10-31T03:01:14.035559+00:00"
+  },
+  {
+    "answer_id": "A-03dfee24a770fb91341c7631cf8d3480",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:36:57.507155+00:00",
+    "ended_at": "2026-10-31T02:37:57.110478+00:00"
+  },
+  {
+    "answer_id": "A-ab5bbad58e86298154371107282608fa",
+    "text": "I could not inspect the actual Figure 8-10 plot (no figure image was exposed for it), so I cannot reliably state the dimension index, the minimum log_var value, or the mu value at that dimension — doing so would be guesswork. The only evidence available is the surrounding text: Figure 8-10 plots mu (blue line) and log_var (orange line) for each of the 32 latent dimensions of one observation, and the book notes that only 12 of the 32 dimensions differ significantly from the standard normal (mu = 0, log_var = 0), because the VAE minimizes KL divergence. Any claim about which specific dimension the orange log_var curve bottoms out at (and its approximate value, e.g. how negative it is), or about what the blue mu curve is doing there (e.g. near zero vs. a large positive/negative value), requires the figure itself, which was not retrievable. So the evidence is insufficient to answer the quantitative/visual part of the question.",
+    "citations": [
+      {
+        "figure_occurrence_id": "",
+        "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+        "source_id": "book:generative-deep-learning",
+        "page": 148
+      }
+    ],
+    "started_at": "2026-10-31T02:45:04.784288+00:00",
+    "ended_at": "2026-10-31T02:45:56.544866+00:00"
+  },
+  {
+    "answer_id": "A-ba8321b6a4c301964458ed43aed65dbc",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:37:57.112021+00:00",
+    "ended_at": "2026-10-31T02:38:56.714082+00:00"
+  },
+  {
+    "answer_id": "A-07b7621c9903826b9d06c2e0c6364605",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:04:58.174502+00:00",
+    "ended_at": "2026-10-31T03:05:57.782736+00:00"
+  },
+  {
+    "answer_id": "A-4373c4feb3a52bca12d3f4bccc01881e",
+    "text": "I could not retrieve the figure itself, so the visually specific parts of your question cannot be verified. The narrative text confirms only the general structure: Figure 5-6 is described as \"The U-Net architecture diagram,\" with a downsampling half (images compressed spatially, expanded channel-wise) and an upsampling half (representations expanded spatially, channels reduced), plus skip connections \"between equivalently shaped layers in the upsampling and downsampling parts\" implemented with Keras Concatenate layers joined along the channels dimension (channels grow from k to 2k while spatial dimensions stay the same). However, no accessible evidence shows the tensor shape printed at the bottom of the U, the exact number of skip connections drawn in the diagram, or the colour scheme used to distinguish downsampling versus upsampling layers. A direct view of Figure 5-6 would be needed to answer those three items.",
+    "citations": [],
+    "started_at": "2026-10-31T02:42:43.075327+00:00",
+    "ended_at": "2026-10-31T02:43:11.355865+00:00"
+  },
+  {
+    "answer_id": "A-9e8b152fbe0491aa3ddef4f886eeb45c",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:48:33.029655+00:00",
+    "ended_at": "2026-10-31T02:49:32.636246+00:00"
+  },
+  {
+    "answer_id": "A-5074a648415259b8f257fbe9536b8f59",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:07:51.132092+00:00",
+    "ended_at": "2026-10-31T03:08:50.734260+00:00"
+  },
+  {
+    "answer_id": "A-86d994880bee12ec2d5c7305b58a7797",
+    "text": "I was unable to retrieve and inspect Figure 5-6 itself (the U-Net architecture diagram in Chapter 5, \"Your First CycleGAN\"), so the purely visual details you ask about — the tensor shape written at the bottom of the U and the exact colour coding used for the downsampling vs. upsampling blocks — cannot be verified from the evidence available to me. The surrounding text confirms only the general structure: the U-Net has a downsampling half (input images compressed spatially but expanded channel-wise) and an upsampling half (representations expanded spatially while channels are reduced), with skip connections between equivalently shaped layers in the two halves, implemented with Concatenate layers joined along the channels dimension (no learnable weights). Based on the accompanying U-Net generator code, three such skip connections are used (d4→u1 with d3, u1→u2 with d2, u2→u3 with d1), which would correspond to three skip connections drawn in the diagram — but the shape label at the base of the U and the blue/orange (or otherwise) colour coding of the down- and up-sampling blocks would need the figure itself to confirm.",
+    "citations": [],
+    "started_at": "2026-10-31T03:03:23.352642+00:00",
+    "ended_at": "2026-10-31T03:03:50.035700+00:00"
+  },
+  {
+    "answer_id": "A-15c71f76407a84f7eb9be01545537d8f",
+    "text": "In Figure 6-8 (“An LSTM cell,” Generative Deep Learning, p. 177), the numbered boxes that are suspended by arrows dropping from the upper horizontal h_{t-1} → h_t line are, in left‑to‑right order: 1 (under the “forget” gate icon, left of centre), then 2 (under the “input” arrow icon), 3 (under the “NEW”/input‑gate box), and 5 (under the “output” gate icon) — i.e. 1, 2, 3, 5. (Box 6 is not hung from that line; it hangs off the output branch of box 5 and is fed from below by the tanh of the cell state.) The only numbered box drawn directly on the lower C_{t-1} → C_t (cell‑state) line is box 4, sitting on that line in the middle of the cell where the updated state is written. The two circled multiplication (×) nodes are placed: (a) on the lower cell‑state line itself, at the left‑third of the cell directly beneath box 1, where f_t is multiplied with C_{t-1}; and (b) inside the cell body in the middle‑right area, just above box 4, where the two drops from boxes 2 (i_t) and 3 (C̃_t) converge and are multiplied before being merged into the cell‑state line.",
+    "citations": [
+      {
+        "figure_occurrence_id": "figure:5154866439bd8c909715f5945acfff6b98e88f8023741edec2b1e31ded420f93",
+        "source_revision": "sha256:94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+        "source_id": "book:generative-deep-learning",
+        "page": 197
+      }
+    ],
+    "started_at": "2026-10-31T03:04:16.242981+00:00",
+    "ended_at": "2026-10-31T03:04:58.172258+00:00"
+  },
+  {
+    "answer_id": "A-1100d60ab8786bc15f47b5b78465433f",
+    "text": "In Figure 4-8 (Generative Deep Learning, \"Loss and accuracy of the discriminator and generator during training\"), the orange generator-loss curve is the one that climbs steadily across the 2000 batches: after starting near ~0.6 (the same neighbourhood as the two discriminator loss curves, which drift down toward ~0.5), it rises continuously and ends at roughly 1.3–1.4 on the loss axis (slightly above the 1.25 gridline). This is the effect the book highlights: the generator's loss increases over training even as image quality improves. In the right-hand accuracy panel, the generator's accuracy (orange) starts high, collapses during the first few hundred batches, and settles at a low value of roughly 0.15–0.2 (about a fifth) for the remainder of training, while the discriminator real/fake accuracies (green/red) settle up around ~0.7.",
+    "citations": [
+      {
+        "figure_occurrence_id": "figure:7a3877542f84146136f8c8e09dd8af436f1603ebf8b4887342e69eece15989a8",
+        "source_revision": "sha256:94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+        "source_id": "book:generative-deep-learning",
+        "page": 130
+      }
+    ],
+    "started_at": "2026-10-31T03:02:13.643991+00:00",
+    "ended_at": "2026-10-31T03:02:47.864712+00:00"
+  },
+  {
+    "answer_id": "A-34f13b218e81b350b64837299b5b1c30",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:58:48.284026+00:00",
+    "ended_at": "2026-10-31T02:59:47.891993+00:00"
+  },
+  {
+    "answer_id": "A-3784aa963aa71dd9ab4e2373480086f5",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:01:14.037693+00:00",
+    "ended_at": "2026-10-31T03:02:13.641722+00:00"
+  },
+  {
+    "answer_id": "A-016687c3f6edca1fd0543e770e5b4185",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:40:55.929130+00:00",
+    "ended_at": "2026-10-31T02:41:55.536788+00:00"
+  },
+  {
+    "answer_id": "A-2e675b1537cc144677650a578d9f1d23",
+    "text": "Figure 1-5 contains two Classifier Output bar charts, each with four x-axis class labels.\n\nTop chart (banana classifier input): x-axis labels are banana, slug, snail, orange. The dominant bar is banana (about 0.98), coloured green. The slug bar is blue.\n\nBottom chart (banana with adversarial patch): x-axis labels are toaster, banana, piggy_bank, spaghetti. The dominant bar is toaster (about 0.97), coloured red. The banana bar is green.",
+    "citations": [
+      {
+        "figure_occurrence_id": "figure:d4f272f780197478c8b390dcffab229ffb13897a7fa8dbc1c58ec74b987ac9ad",
+        "source_revision": "sha256:6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+        "source_id": "book:strengthening-deep-neural-networks",
+        "page": 29
+      }
+    ],
+    "started_at": "2026-10-31T03:06:57.412276+00:00",
+    "ended_at": "2026-10-31T03:07:51.125451+00:00"
+  },
+  {
+    "answer_id": "A-83ec09e1b8d88a2721fadfca2692cc60",
+    "text": "I could locate the textual discussion of the LSTM cell in Generative Deep Learning (the passage describing the six update steps around Figure 6-8), but no version of the Figure 6-8 artwork itself was retrievable from the available evidence, so I cannot verify the visual details you are asking about (which numbered boxes hang from the upper h₍t‑1₎ line and in what left‑to‑right order, which numbered box sits on the lower C₍t‑1₎→Cₜ line, and the exact placement of the two circled × multiplication nodes). What the accompanying text does confirm is only the logical structure, not the drawing layout: the concatenated [h₍t‑1₎, xₜ] vector feeds the forget gate (sigmoid, Wf, bf → fₜ), the input gate (sigmoid, Wi, bi → iₜ), a tanh dense layer (Wc, bc) producing the new candidate information, and the output gate (sigmoid, Wo, bo → oₜ); fₜ and iₜ are applied to the previous/updated cell state by element‑wise multiplication, and oₜ is element‑wise multiplied with tanh of the updated cell state to give hₜ. Because the figure itself is not exposed, the requested box numbering/order and node positions cannot be answered from evidence.",
+    "citations": [],
+    "started_at": "2026-10-31T02:44:10.966276+00:00",
+    "ended_at": "2026-10-31T02:45:04.782667+00:00"
+  },
+  {
+    "answer_id": "A-c7e17f16e681b0d0f7196948d4a4840e",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:10:49.975980+00:00",
+    "ended_at": "2026-10-31T03:11:49.584646+00:00"
+  },
+  {
+    "answer_id": "A-2c318975589f6a1582211d8b7819ceba",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:33:58.691323+00:00",
+    "ended_at": "2026-10-31T02:34:58.293565+00:00"
+  },
+  {
+    "answer_id": "A-df74c5f4d2478ad64f5037938f75dab9",
+    "text": "In panel d) (Size = 3, Stride = 1, Dilation = 2), the highlighted output is z₅, and the three shaded (grey) input positions feeding it are x₃, x₅ and x₇ — i.e., every other input, with x₄ and x₆ skipped. The kernel weights ω₁, ω₂, ω₃ apply to x₃, x₅, x₇ respectively (the dilation of 2 means the zero-interleaved kernel spans five input positions while using only three weights).\n\nThe orange '0' at the top of panel a) is a zero-padded input entry: because the size‑3 kernel with stride 2 is centered at x₁ for the first output z₁, it would need the input position before x₁, which lies outside the valid range. Zero‑padding treats that out‑of‑range input as zero, so the term ω₁·0 contributes nothing to z₁ — indicated by the red crossed circle (⊗) marking that multiplication as contributing nothing (the same crossed marks appear on the other weight‑input connections in that panel).",
+    "citations": [
+      {
+        "figure_occurrence_id": "figure:a0829047d5000f164809d7d45e98391f52e2abc33dca7d30e0abbb058615579c",
+        "source_revision": "sha256:f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+        "source_id": "book:understanding-deep-learning",
+        "page": 178
+      }
+    ],
+    "started_at": "2026-10-31T02:55:53.420551+00:00",
+    "ended_at": "2026-10-31T02:56:49.046571+00:00"
+  },
+  {
+    "answer_id": "A-390512e9d6cc3230deb0e8a96f22ca2f",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:35:57.897819+00:00",
+    "ended_at": "2026-10-31T02:36:57.505496+00:00"
+  },
+  {
+    "answer_id": "A-5f4770ba82541c2e987473817ae35a85",
+    "text": "In Figure 4-18 (right-hand \"gradient penalty loss\" panel), the blue gradient-penalty curve begins with an extremely sharp spike that goes off the top of the plot (above the ~10–12 axis maximum, i.e. >10) at the very first batches. It collapses almost immediately: it drops to below ~1–2 within roughly the first ~50–100 batches, and by a few hundred batches it is essentially flat at ~0, staying near zero for the rest of the ~2,500-batch run. In the left-hand \"wasserstein loss\" panel, it is the red curve — critic (fake) — that rises above +100, spiking to roughly +130/+140 at about batch 200–300 (i.e., a few hundred batches, well before the 500 gridline), after which it decays steadily toward 0 alongside the critic (real), critic (average) and generator curves.",
+    "citations": [
+      {
+        "figure_occurrence_id": "figure:05caab9d58660a6dab7c98a8da8700cce5249fc96ecda0c1dadefdc7f91bdde4",
+        "source_revision": "sha256:94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+        "source_id": "book:generative-deep-learning",
+        "page": 146
+      }
+    ],
+    "started_at": "2026-10-31T03:02:47.875443+00:00",
+    "ended_at": "2026-10-31T03:03:23.350373+00:00"
+  },
+  {
+    "answer_id": "A-fe70115f733a2aedb2f6f1c1f2e30212",
+    "text": "I could locate the figure's discussion but not the figure image itself, so the exact cell values in the matrix could not be verified visually. The book text states only that, in Figure 9-5, each row corresponds to the true label and cells give the proportion predicted as each column label; the explicitly quoted values are that T-shirt/top is correctly labeled 0.83 (83%) and mislabeled as \"Shirt\" 0.07 (7%), and that shirts are the class most often misclassified (11% of the time, interpreted by the model as another class). I was unable to retrieve the remaining diagonal entries, so I cannot identify with confidence which true class has the lowest diagonal value or which has the highest, nor the proportion of true Pullover images predicted as Coat. That part of the question is unsupported by the evidence available to me.",
+    "citations": [],
+    "started_at": "2026-10-31T03:11:49.596028+00:00",
+    "ended_at": "2026-10-31T03:12:13.012978+00:00"
+  },
+  {
+    "answer_id": "A-3fe6530e63c7085a27d29b330ead80ad",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:57:48.677157+00:00",
+    "ended_at": "2026-10-31T02:58:48.281492+00:00"
+  },
+  {
+    "answer_id": "A-26bc13524a387fb6479162d6c4696a92",
+    "text": "I could not inspect Figure 6-5 itself — the figure was not exposed in the retrievable evidence, so I cannot verify the direction of the red FGSM arrow or the marker it terminates on in either panel. The only related textual evidence available says the figure is captioned “The Fast Gradient Sign Method assuming model linearity and nonlinearity,” and that the left panel depicts DNNs having consistent gradients across the input-space landscape (linear behavior), while the right panel depicts inconsistent, continually varying gradients (nonlinear “dips and hills”). Any claim about the arrow’s direction (e.g., uphill/downhill) or the specific end marker in each panel would be guesswork rather than evidence-based.",
+    "citations": [],
+    "started_at": "2026-10-31T02:49:32.638106+00:00",
+    "ended_at": "2026-10-31T02:50:14.924272+00:00"
+  },
+  {
+    "answer_id": "A-b55946a5a294599b72d470235db98472",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:32:59.083452+00:00",
+    "ended_at": "2026-10-31T02:33:58.689946+00:00"
+  },
+  {
+    "answer_id": "A-e0b1020775c90e80465791d5171f987a",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:59:47.894603+00:00",
+    "ended_at": "2026-10-31T03:00:47.500219+00:00"
+  },
+  {
+    "answer_id": "A-bc06773e2b8a818153ebcfaaa6fc9ea4",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:13:12.646188+00:00",
+    "ended_at": "2026-10-31T03:14:12.257559+00:00"
+  },
+  {
+    "answer_id": "A-3661eee50c21179f5398db163952891b",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:05:57.792684+00:00",
+    "ended_at": "2026-10-31T03:06:57.400561+00:00"
+  },
+  {
+    "answer_id": "A-b6267644f6faba3fabe0e59e5e07e986",
+    "text": "I was able to confirm the caption of the figure in question — \"Figure 1-5. Digitally generated adversarial patch causing confident misclassification of a banana as a toaster (from Brown et al. 2017)\" — and the surrounding text stating that the patch makes the image look to the DNN like \"a very toastery toaster\" rather than a banana. However, the figure image itself (and its two bar charts) was not available for direct inspection in the retrieved evidence, so I cannot reliably list the four class labels shown on each x-axis or state the colour of the dominant bar in each chart. Reporting those details would require guessing, so the evidence is insufficient for the visual specifics.",
+    "citations": [],
+    "started_at": "2026-10-31T02:46:56.154345+00:00",
+    "ended_at": "2026-10-31T02:47:53.830021+00:00"
+  },
+  {
+    "answer_id": "A-cacaf1cd848704bd41bd8b44a756c7e3",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:54:53.810798+00:00",
+    "ended_at": "2026-10-31T02:55:53.418012+00:00"
+  },
+  {
+    "answer_id": "A-8d9e16f9e1cc9799caa7c7fb011972cb",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:53:54.196454+00:00",
+    "ended_at": "2026-10-31T02:54:53.808466+00:00"
+  },
+  {
+    "answer_id": "A-25cac542a3ecb29dc1b1c368c735f33d",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:09:50.359217+00:00",
+    "ended_at": "2026-10-31T03:10:49.964765+00:00"
+  },
+  {
+    "answer_id": "A-a1ef5d09b5ed22f1ad822aadc240d4d7",
+    "text": "I was able to retrieve the caption and surrounding text for Figure 10-6 — \"The test data (right) has a similar distribution to the training data (left) except for one OoD point\" — but the figure image itself was not available for inspection in the exposed evidence, so I cannot reliably confirm the visual details asked about (the symbol/colour used for the out-of-distribution point, its exact position relative to the three class clusters, and the marker shapes/colours of the three classes). Rather than guess, I have to report that the visual evidence needed to answer those specifics is insufficient. What is supported by the text is only the conceptual point: the test input space is drawn from essentially the same distribution as the training input space, apart from a single point that falls outside it (OoD), and such OoD input may be an unrepresented edge case or an unrealistic sample for which the network can still return a confident but less reliable prediction.",
+    "citations": [
+      {
+        "figure_occurrence_id": "strengthening-deep-neural-networks-p105-c2",
+        "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+        "source_id": "book:strengthening-deep-neural-networks",
+        "page": 105
+      }
+    ],
+    "started_at": "2026-10-31T02:51:58.983690+00:00",
+    "ended_at": "2026-10-31T02:52:55.836858+00:00"
+  },
+  {
+    "answer_id": "A-4668be211ff821ec3422364ab6fba179",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:12:13.023847+00:00",
+    "ended_at": "2026-10-31T03:13:12.635995+00:00"
+  },
+  {
+    "answer_id": "A-b086784d11f4bfe782c305de0b930941",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:50:59.375939+00:00",
+    "ended_at": "2026-10-31T02:51:58.980709+00:00"
+  },
+  {
+    "answer_id": "A-1c3966c09259344cd2f77f013c391d7f",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:45:56.546652+00:00",
+    "ended_at": "2026-10-31T02:46:56.151777+00:00"
+  },
+  {
+    "answer_id": "A-c495baa4b03c8dfac49e19c31a86f0eb",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:38:56.715670+00:00",
+    "ended_at": "2026-10-31T02:39:56.321330+00:00"
+  },
+  {
+    "answer_id": "A-cc899543df3506c797f45142695de7f9",
+    "text": "I was unable to view Figure 6-13 itself (the figure and its page were not retrievable here), so I cannot visually verify the exact grid layout or the exact digits printed beneath each panel. What the surrounding text does state: Figure 6-13 displays the adversarial image \"after every hundred iterations (up to 1,200 iterations)\" of the targeted boundary attack that turns a Fashion-MNIST sneaker into something classified as a Sandal, with \"the sandal prediction ... in brackets under each image,\" and the author notes it \"creeps around the boundary with the prediction close to 0.5\" throughout the optimization. So the sequence runs from a genuine sandal (sandal confidence at/near 1.00) to panels where the printed sandal score hovers around ~0.50, while the images progressively come to resemble the original sneaker (the attack's starting point was a sandal, and the goal was an image that looks like a sneaker yet is still classified as a Sandal). The exact panel count/grid arrangement and the precise printed scores would need the figure itself, which I could not access, so that part is unconfirmed.",
+    "citations": [
+      {
+        "source_id": "book:strengthening-deep-neural-networks",
+        "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+        "page": 69,
+        "figure_occurrence_id": "strengthening-deep-neural-networks-p69-c4"
+      },
+      {
+        "source_id": "book:strengthening-deep-neural-networks",
+        "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+        "page": 68,
+        "figure_occurrence_id": "strengthening-deep-neural-networks-p68-c3"
+      }
+    ],
+    "started_at": "2026-10-31T02:50:14.926076+00:00",
+    "ended_at": "2026-10-31T02:50:59.373882+00:00"
+  },
+  {
+    "answer_id": "A-8e1252519a4ff0b9f13ee355e90f0333",
+    "text": "I could not obtain the visual evidence needed to answer this. The only retrievable material from the Generative Deep Learning source is prose describing the WGAN‑GP loss construction (a gradient‑penalty term added alongside the two Wasserstein terms, weighted by a factor of 10, Adam with beta_1=0.5, no batch normalization in the critic); no page or figure image for the Figure 4‑18 loss plots was exposed, so the plotted starting value of the gradient‑penalty loss, its rate of decay, and the identity/batch of the critic curve peaking above +100 in the Wasserstein loss panel cannot be verified. Reporting specific numbers (e.g., a gradient‑penalty start of ~50–100 falling within a few hundred batches, or a particular real/fake critic curve peaking near a given batch) would be guesswork rather than something supported by the evidence available here.",
+    "citations": [],
+    "started_at": "2026-10-31T02:41:55.538408+00:00",
+    "ended_at": "2026-10-31T02:42:43.073695+00:00"
+  },
+  {
+    "answer_id": "A-54917daf61c4b193934bc7c2514bd3b8",
+    "text": "The four cubes appear, from left to right, as: **Batch Norm → Layer Norm → Instance Norm → Group Norm**. In the rightmost Group Norm cube, the blue (jointly normalized) region is a single slice at one position on the batch axis that covers **two adjacent channel columns** along the C axis (and the full H,W height of the cube). So along the N axis the blue block is only **one unit / one slice deep** — it occupies a single batch element, unlike Batch Norm (blue slab spanning the whole N depth for one channel) or Layer Norm (blue slab spanning all channels at one N position).",
+    "citations": [
+      {
+        "figure_occurrence_id": "figure:b61d142fbd9301d0b915a7cbb8fe1f45e8a0e83f5704ac0ae2af3b417c74d51b",
+        "source_revision": "sha256:94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+        "source_id": "book:generative-deep-learning",
+        "page": 161
+      }
+    ],
+    "started_at": "2026-10-31T03:03:50.037961+00:00",
+    "ended_at": "2026-10-31T03:04:16.240349+00:00"
+  },
+  {
+    "answer_id": "A-eb38aad852820d254217582684e890b6",
+    "text": "I could retrieve the caption text for this figure but the figure image itself was not available for inspection, so the printed classification percentages under the three panels cannot be verified from the evidence I have.\n\nWhat the caption does establish: the three panels show (a) elephant skin, (b) a cat, and (c) a cat with elephant-skin texture cues (reproduced from Geirhos et al. 2019). Thus the cat-silhouette/filled-with-elephant-skin image is panel (c). The three numeric classification percentages shown beneath the images are not stated in the text and could not be read off the figure, so I cannot report them reliably.",
+    "citations": [
+      {
+        "figure_occurrence_id": "strengthening-deep-neural-networks-p116-c3",
+        "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+        "source_id": "book:strengthening-deep-neural-networks",
+        "page": 116
+      }
+    ],
+    "started_at": "2026-10-31T02:52:55.838820+00:00",
+    "ended_at": "2026-10-31T02:53:41.189463+00:00"
+  },
+  {
+    "answer_id": "A-d5277cef1c799650caefd61d55ca5b49",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:31:59.480302+00:00",
+    "ended_at": "2026-10-31T02:32:59.081890+00:00"
+  },
+  {
+    "answer_id": "A-0a0bce65d217b9b741a6a8d409432c8d",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T03:08:50.744785+00:00",
+    "ended_at": "2026-10-31T03:09:50.349746+00:00"
+  },
+  {
+    "answer_id": "A-7f59cfab3188d4ce60a839858d5b01e5",
+    "text": "Insufficient evidence to answer.",
+    "citations": [],
+    "started_at": "2026-10-31T02:43:11.357496+00:00",
+    "ended_at": "2026-10-31T02:44:10.964206+00:00"
+  },
+  {
+    "answer_id": "A-48afb11eb8628645e8779ce2f475cffb",
+    "text": "The architecture shown in Figure 3-7 is labelled as follows: the input layer has 784 neurons (one per pixel of the 28×28 monochrome Fashion‑MNIST image), each hidden layer has 56 neurons, and the output layer has 10 neurons (one per clothing class). Two hidden layers are drawn (each with 56 neurons), i.e., input → 56 → 56 → 10. I can confirm the neuron counts and the two hidden layers from the book text that introduces the figure (“Let’s assume there are two hidden layers, each with 56 neurons. The resulting network architecture is shown in Figure 3-7”; “The model will require 784 neurons in its input layer”; “there are 10 neurons in the output layer”). However, the figure image itself was not retrievable in the available evidence, so I cannot verify which specific output neuron is shaded lightest for the example image — that part is unsupported by the evidence I could inspect.",
+    "citations": [],
+    "started_at": "2026-10-31T02:47:53.831755+00:00",
+    "ended_at": "2026-10-31T02:48:33.027723+00:00"
+  }
+]

@@ -1,5 +1,19 @@
 # Active Work
 
+## FP P5Fx: figure search excluded (2026-10-31)
+
+Owner: Huy / coordinator. The dated, pinned exclusion preserves the unmet 20/24
+trial rule and verifies that default MCP/search routing offers no figure search.
+All 241 focused tests pass; no model call, bppc write or trial-directory change.
+The shell check's text gate is blocked by localhost permissions; permanent storage
+is pending, and the exhaustive occurrence audit was interrupted without a verdict.
+Original locators, separate page-linked reads, frozen approval and CPU proof pass.
+Main's merged file contents are prepared without conflicts, but the sandbox
+blocks real Git metadata updates. A verified merge-only bundle and coordinator
+commands are in [P5Fx findings](../research/FP/units/P5Fx-run.md).
+Unit changes remain uncommitted. Next: coordinator finalizes the merge and runs
+the still-required connected/representation stages; the original trial is unpassed.
+
 ## FP P5Lg: opt-in for idle KB servers (2026-10-31)
 
 Owner: coordinator / Gary. Implemented in `unit/fp-P5Lg`, uncommitted.

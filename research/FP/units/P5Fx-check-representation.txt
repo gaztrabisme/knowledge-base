@@ -1,0 +1,25 @@
+PENDING: text live gate: URLError: <urlopen error [Errno 1] Operation not permitted>
+PASS: 316 original asset hashes
+INFO: verified 25/165 mapped sources, 903 exact locators
+INFO: verified 50/165 mapped sources, 1861 exact locators
+INFO: verified 75/165 mapped sources, 2674 exact locators
+INFO: verified 100/165 mapped sources, 3714 exact locators
+INFO: verified 125/165 mapped sources, 4203 exact locators
+INFO: verified 150/165 mapped sources, 5169 exact locators
+PASS: every new locator opens the original and contains exact unique chunk text (5414 mapped)
+Traceback (most recent call last):
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 354, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 336, in main
+    run('occurrences and blob hashes',lambda:figure_gate(reader))
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 316, in run
+    try: fn()
+         ^^^^
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 336, in <lambda>
+    run('occurrences and blob hashes',lambda:figure_gate(reader))
+                                             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 207, in figure_gate
+    nearby=reader.db.execute('SELECT locator,text FROM nearby WHERE figure_id=? ORDER BY rowid',(record['figure_id'],)).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
