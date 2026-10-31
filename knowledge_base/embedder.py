@@ -37,6 +37,7 @@ EMBEDDING_REGISTRY: dict[str, dict] = {
 
 _DEFAULT_IDIOM = "jina-task"
 _MAX_CHARS = 8000
+GEMMA2_CHECKPOINT = "914f7f89142e33e77833254d9c9b90c3cef7303b"
 
 
 def base_model_id(model_id: str) -> str:
@@ -52,19 +53,24 @@ def model_idiom(model_id: str) -> str:
     return EMBEDDING_REGISTRY.get(model_id, {}).get("idiom", _DEFAULT_IDIOM)
 
 
-def load_model(model_id: str) -> "SentenceTransformer":
+def load_model(model_id: str, *, vision: bool = False, device: str | None = None) -> "SentenceTransformer":
     """Load a SentenceTransformer. trust_remote_code for Jina custom code (harmless
     for Qwen3/Gemma)."""
     from sentence_transformers import SentenceTransformer
     import os
     import torch
+    if vision and model_id != "google/embeddinggemma-2":
+        raise ValueError("vision requires the registered 768-dimensional Gemma model")
     if base_model_id(model_id) == "google/embeddinggemma-2":
+        config = {"audio_config": None}
+        if not vision:
+            config["vision_config"] = None
         model = SentenceTransformer(
             base_model_id(model_id),
-            revision="914f7f89142e33e77833254d9c9b90c3cef7303b",
-            device=os.environ.get("KB_DEVICE", "cuda" if torch.cuda.is_available() else "cpu"),
+            revision=GEMMA2_CHECKPOINT,
+            device=device or os.environ.get("KB_DEVICE", "cuda" if torch.cuda.is_available() else "cpu"),
             model_kwargs={"dtype": torch.float32, "attn_implementation": "sdpa"},
-            config_kwargs={"vision_config": None, "audio_config": None},
+            config_kwargs=config,
         ).eval()
         model.max_seq_length = 8192
         assert model.prompts["SearchQuery"] == "task: search result | query: "
@@ -74,9 +80,21 @@ def load_model(model_id: str) -> "SentenceTransformer":
         return SentenceTransformer(
             base_model_id(model_id), trust_remote_code=True,
             revision="6856e76bb72982e58de0620458a4e8b3614da340",
-            device=os.environ.get("KB_DEVICE", "cuda" if torch.cuda.is_available() else "cpu"),
+            device=device or os.environ.get("KB_DEVICE", "cuda" if torch.cuda.is_available() else "cpu"),
         )
-    return SentenceTransformer(base_model_id(model_id), trust_remote_code=True)
+    return SentenceTransformer(base_model_id(model_id), trust_remote_code=True, device=device)
+
+
+def encode_figure(model, image):
+    """M2's image-only input; caller must explicitly load Gemma with vision=True."""
+    import numpy as np
+    vector = np.asarray(model.encode({"image": image}, normalize_embeddings=True,
+                        convert_to_numpy=True, show_progress_bar=False), dtype=np.float32)
+    if vector.shape != (768,) or not np.isfinite(vector).all():
+        raise ValueError("invalid Gemma image vector")
+    if not np.isclose(np.linalg.norm(vector), 1, atol=1e-5):
+        raise ValueError("image vector is not normalized")
+    return vector
 
 
 def gemma2_text_encode(model, texts, is_query, batch_size):

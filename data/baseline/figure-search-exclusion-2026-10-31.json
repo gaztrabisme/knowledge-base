@@ -1,0 +1,151 @@
+{
+  "schema_version": "fp/figure-search-exclusion@1",
+  "approved_at": "2026-10-31",
+  "approved_by": "coordinator on Huy's delegation (2026-10-31)",
+  "decision": "Figure search is excluded from this release; the original frozen trial did not pass.",
+  "approval_source": {
+    "backend": "pi-mind",
+    "path": "wiki/decisions.md",
+    "date": "2026-10-31",
+    "entry": "Figure search left out of this release (coordinator on Huy's delegation, 2026-10-31)"
+  },
+  "frozen_rule": {
+    "questions": 24,
+    "per_book": 8,
+    "minimum_correct": 20,
+    "strictly_beats_control": true,
+    "invalid_locators": 0,
+    "remaining_disagreement_score": 0,
+    "reconciliation_rounds": 1,
+    "interval": "book-cluster bootstrap percentile 95%",
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20261015,
+    "render_scale": 2
+  },
+  "trial_passed": false,
+  "reason": "Four unscored attempts could not reach 20 of 24; mapped catalog text chunks lack original page mapping, so text hits cannot unlock pages.",
+  "attempts": [
+    {
+      "directory": "research/FP/units/P5F/trial-p5fd-1",
+      "answer_status": {
+        "sha256": "ed40b331060b490c637ad00515ef9da1c88f9d9c8723b1633ac3a0ddcd88dff0",
+        "bytes": 9026
+      },
+      "outcome_counts": {
+        "control": {
+          "complete": 0,
+          "budget_exhausted": 0,
+          "error": 24,
+          "timeout": 0
+        },
+        "treatment": {
+          "complete": 0,
+          "budget_exhausted": 0,
+          "error": 24,
+          "timeout": 0
+        }
+      },
+      "scored": false,
+      "trial_passed": false
+    },
+    {
+      "directory": "research/FP/units/P5F/trial-p5fd-2",
+      "answer_status": {
+        "sha256": "34bc219b23ba0509135b34d7b5655743af80686805b5779ffde473ed92ebb653",
+        "bytes": 9375
+      },
+      "outcome_counts": {
+        "control": {
+          "complete": 0,
+          "budget_exhausted": 16,
+          "error": 8,
+          "timeout": 0
+        },
+        "treatment": {
+          "complete": 0,
+          "budget_exhausted": 9,
+          "error": 14,
+          "timeout": 1
+        }
+      },
+      "scored": false,
+      "trial_passed": false
+    },
+    {
+      "directory": "research/FP/units/P5F/trial-p5fd-3",
+      "answer_status": {
+        "sha256": "0d0dd32babc197c2ecd501a0d49e17c9cda9a784e970d213226d95f190837f69",
+        "bytes": 9239
+      },
+      "outcome_counts": {
+        "control": {
+          "complete": 18,
+          "budget_exhausted": 0,
+          "error": 0,
+          "timeout": 6
+        },
+        "treatment": {
+          "complete": 16,
+          "budget_exhausted": 0,
+          "error": 0,
+          "timeout": 8
+        }
+      },
+      "scored": false,
+      "trial_passed": false
+    },
+    {
+      "directory": "research/FP/units/P5F/trial-p5fd-4",
+      "answer_status": {
+        "sha256": "f310ec91db4826450c686401d8948ff4c125efa52978f12873ec37ea051c764b",
+        "bytes": 9219
+      },
+      "outcome_counts": {
+        "control": {
+          "complete": 10,
+          "budget_exhausted": 0,
+          "error": 0,
+          "timeout": 14
+        },
+        "treatment": {
+          "complete": 9,
+          "budget_exhausted": 0,
+          "error": 0,
+          "timeout": 15
+        }
+      },
+      "scored": false,
+      "trial_passed": false
+    }
+  ],
+  "chunk_mapping": {
+    "source": "catalog.sqlite:chunks (catalog_io.connect, read-only)",
+    "counts": {
+      "total_chunks": 425307,
+      "chunks_without_page_mapping": 424004,
+      "status_counts": {
+        "drifted": 840,
+        "mapped": 424004,
+        "not found": 463
+      }
+    },
+    "definition": "chunks_without_page_mapping counts status='mapped' text locators of kind markdown-lines or legacy-chunk; the remaining 1,303 are drifted/not found, not evidence of page links.",
+    "generation_note": "The newer representation locator generation is separate from these frozen catalog counts."
+  },
+  "scope": {
+    "figure_search": "excluded by default; explicit opt-in callable remains available",
+    "retained_required_stages": [
+      "text live gate",
+      "original page/resource locators",
+      "occurrences and blob hashes",
+      "trial-subject page delivery",
+      "permanent storage",
+      "frozen trial and Gary approval",
+      "M2-four CPU image proof"
+    ],
+    "original_trial_bar_met": false,
+    "release_bar_changed": true,
+    "deferred": "Build chunk-to-page mapping and rerun the frozen figure trial in a later release."
+  },
+  "approval_binding_sha256": "aca110337d992b1e99545180bc35e5b2192548f1a28cf9f6021ab432e6079049"
+}

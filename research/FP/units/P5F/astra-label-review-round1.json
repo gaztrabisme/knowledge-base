@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6-astra",
+  "reconciliation_rounds": 1,
+  "reviews": [
+    {
+      "id": "P5F-UDL-02",
+      "verdict": "agree",
+      "reason": "Figure 8.10 on physical page 144 and its rectangle match; the approximately 50% noisy-panel peak near 75 hidden units, endpoint values, and fluctuating downward trend without label noise support all revised visual facts and the gold answer. Both supporting spans occur on the page, while the numerical errors and hidden-layer sizes require the plots.",
+      "pages_inspected": [
+        144
+      ]
+    },
+    {
+      "id": "P5F-UDL-08",
+      "verdict": "agree",
+      "reason": "Figure 20.13 on physical page 428 and its rectangle match; all five radii, the dashed/solid legend, the largest-radius training/test timings and approximately 25% test endpoint, and the smallest-radius behavior support the revised facts and gold answer. Both supporting spans occur on the page, but the curve count and numerical readings require the plot.",
+      "pages_inspected": [
+        428
+      ]
+    },
+    {
+      "id": "P5F-GDL-05",
+      "verdict": "agree",
+      "reason": "Figure 5-7 on physical page 161 and its rectangle match; the cube order, axis labels, three-channel full-height Group Norm block with one-cell N depth, and Instance/Batch Norm contrasts support all required facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the left-to-right order and three-column group size require the drawing.",
+      "pages_inspected": [
+        161
+      ]
+    },
+    {
+      "id": "P5F-GDL-06",
+      "verdict": "agree",
+      "reason": "Figure 6-8 on physical page 197 and its rectangle match; the 1/2/3/5 drop order, icons, input routing, box 4, both multiplication nodes and box 6 connections support all required facts and the gold answer. Both supporting spans occur on page 197, and the prose on pages 197-198 explains the operations without supplying the requested spatial arrangement.",
+      "pages_inspected": [
+        197,
+        198
+      ]
+    },
+    {
+      "id": "P5F-GDL-07",
+      "verdict": "agree",
+      "reason": "Figure 8-10 on physical page 274 and its rectangle match; the orange minimum near -5.2 at dimension 4 with blue near 1, the orange dip near -3.9 at dimension 25 with blue near -0.9, and the dimension-24 values support all revised facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the dimensions and values of the extrema require the plot.",
+      "pages_inspected": [
+        274
+      ]
+    },
+    {
+      "id": "P5F-SDNN-04",
+      "verdict": "agree",
+      "reason": "Figure 6-5 on physical page 125 and its rectangle match; the leftward arrow to the red-outlined adversarial triangle, downward arrow to the grey nonadversarial triangle, legend, and right-hand regions reaching the frame edges support all revised facts and the gold answer. Both supporting spans occur on the page, while the arrow directions and marker placements require the figure.",
+      "pages_inspected": [
+        125
+      ]
+    },
+    {
+      "id": "P5F-SDNN-05",
+      "verdict": "agree",
+      "reason": "Figure 6-13 on physical page 145 and its rectangle match; the 3 x 4 grid, initial 0.98 score, fourth-image 0.51 score, remaining 0.50 scores, and transition from an open sandal to sneaker-shaped shoes with noisy backgrounds support all revised facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the frame count, printed scores and shoe appearance require the figure.",
+      "pages_inspected": [
+        145
+      ]
+    },
+    {
+      "id": "P5F-SDNN-08",
+      "verdict": "agree",
+      "reason": "Figure 11-1 on physical page 232 and its rectangle match; the 81.4% Indian elephant, 71.1% tabby cat and 63.9% Indian elephant labels, reclining ginger cat facing left, and corresponding elephant-textured shape in panel c support all revised facts and the gold answer. Both supporting spans occur there after joining line-break hyphenation, while the percentages and depicted pose require the figure.",
+      "pages_inspected": [
+        232
+      ]
+    }
+  ]
+}

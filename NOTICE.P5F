@@ -1,0 +1,9 @@
+P5F PDF extraction adapts the owner's M2 pilot:
+/Users/GaryT/Documents/Work/tools/kbu-2026-10-07/M2/scripts/extract_pdfs.py
+and its Gemma image encoding idiom from scripts/embed_cpu.py (2026-10-10).
+Caption-fragment consolidation follows scripts/prepare_pool.py, without its
+retrieval-pool sampling or query generation.
+M2 is the private knowledge-base study, not an independently licensed third-party
+package. Retain this provenance when redistributing within the permitted scope.
+Changes: reusable generators, all pages, explicit ambiguous captions, scoped
+content-addressed blobs, source-bound occurrences and original EPUB support.

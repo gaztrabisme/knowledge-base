@@ -1,0 +1,75 @@
+{
+  "packet_sha256": "a79d3c568f5c8798494a793fb59724c069935a1131cf21979af685bed660bfdb",
+  "reconciliation_rounds": 1,
+  "answer_model": "qwen3.8-27b",
+  "endpoint": "http://192.168.1.17:8080/v1/chat/completions",
+  "randomization_seed": 20261021,
+  "text_collection": "developer_knowledge_v11",
+  "text_snapshot_sha256": "5759b19d51324fc99fd2ae59e0d9d8af3685e2daa5e4b201ee66b3f293e30642",
+  "text_qdrant_url": "http://127.0.0.1:6333",
+  "figure_index": {
+    "collection": "fp_gemma_images_p5f_978efe96a982",
+    "sha256": "383c7eb655cc67d59417c285caa1538a28de90397101c6d8ab92c442c84b39e0",
+    "receipt_sha256": "ec6fbffd69b28d98a316562e2a531371b1ef745677488cb133063da75d4e3412",
+    "generation_sha256": "2eed3e999cf9843b1e2520ef6db88b84785af737a5f83997e8aaf7ad88fda330",
+    "fingerprint": "978efe96a982c8483d174936b499751ad1c6ed30058d26bccabde88596f32a4f",
+    "mode": "sqlite",
+    "path": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/data/fp/trial-inputs/gpu-image-vectors.sqlite"
+  },
+  "embedding_gpu_window": "P5F-embed-2026-10-19",
+  "trial_gpu_window": "P-trial9-2026-10-31",
+  "representation_manifest": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/data/catalog-fp/representation.json",
+  "budgets": {
+    "text_search": 10,
+    "figure_search": 10,
+    "page_read": 10,
+    "figure_read": 12,
+    "seconds": 60
+  },
+  "question_order": [
+    "P5F-UDL-01",
+    "P5F-UDL-02",
+    "P5F-UDL-03",
+    "P5F-UDL-04",
+    "P5F-UDL-05",
+    "P5F-UDL-06",
+    "P5F-UDL-07",
+    "P5F-UDL-08",
+    "P5F-GDL-01",
+    "P5F-GDL-02",
+    "P5F-GDL-03",
+    "P5F-GDL-04",
+    "P5F-GDL-05",
+    "P5F-GDL-06",
+    "P5F-GDL-07",
+    "P5F-GDL-08",
+    "P5F-SDNN-01",
+    "P5F-SDNN-02",
+    "P5F-SDNN-03",
+    "P5F-SDNN-04",
+    "P5F-SDNN-05",
+    "P5F-SDNN-06",
+    "P5F-SDNN-07",
+    "P5F-SDNN-08"
+  ],
+  "answer_prompt_sha256": "0712f9b7d574dd9d37690800fe171c1191a3eab1ba0e405bd4c007af07c58e1c",
+  "state": "awaiting_blind_reviews",
+  "completed_arms": [
+    "control",
+    "treatment"
+  ],
+  "files": {
+    "gpu-receipt.json": "a19c82b2bd0640c94236c08582540a916bcb2f5a61b6815c5cda246af0c6f7fc",
+    "gpu-window.json": "431a915ecfc8598c2e0e52301d437d4deeeb2159567e7fbca0a603c93e4d245e",
+    "anonymous-answers.json": "5973c391daf80595aaed3b7da449e9086ffbc139218dc2eb1492d62b1f459df2",
+    "blind-key.json": "c3e5df14ef9d37ca27101e228bfeabab8752421a99b26e2a982a7c9d80032828",
+    "calls.jsonl": "9b45e588e5f85055d9afbfb24dd8d3c8ad24bf02b23a1a0054be3a9025e5206d",
+    "answer-prompt.txt": "0712f9b7d574dd9d37690800fe171c1191a3eab1ba0e405bd4c007af07c58e1c"
+  },
+  "audit_files": {
+    "model-calls.jsonl": "174940decdffed0d4079b65615e7124ab47de2c59a48cf2696f2593c1fb1cb08",
+    "tool-attempts.jsonl": "0e07b66b69373ad5833b6f83be4fdf2e2c32dbbd060451e6b65823d6f93c330e",
+    "answer-attempts.jsonl": "221eb5face3a8bcd14f250740b1a82c773a35c51dac4c064d13309d809e42287",
+    "answer-status.jsonl": "f310ec91db4826450c686401d8948ff4c125efa52978f12873ec37ea051c764b"
+  }
+}

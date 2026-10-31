@@ -1,0 +1,4 @@
+INFO: figure search exclusion record: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/data/baseline/figure-search-exclusion-2026-10-31.json
+PASS: default MCP tools and hybrid_search have no figure search: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F
+PASS: default MCP tools and hybrid_search have no figure search: /Users/GaryT/Documents/Work/tools/knowledge-base
+figure search: EXCLUDED, trial did not pass

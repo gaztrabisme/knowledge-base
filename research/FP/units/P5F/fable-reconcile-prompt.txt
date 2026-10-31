@@ -1,0 +1,370 @@
+You are the specified Fable 5.1 author for the P5F deep-learning figure trial. Read research/FP/units/P5F-trial.md. Use ONLY the three original PDFs listed in research/FP/units/P5F/originals.json (read-only). Do not read M2 queries, retrieval output, labels from other studies, wiki, Library, .cache, secrets, or modify files. You may render original PDF pages to /private/tmp for visual inspection using PyMuPDF and Read images. Inspect the actual figures, not just captions. 
+
+RECONCILIATION ROUND (the only one). The Codex Astra verifier marked the 8 questions below unresolved, with reasons. For each, re-inspect the original page and figure yourself, then either (a) correct the question, required_visual_facts, gold_answer, figures or supporting_spans so every claim is visibly true and the question needs the figure, keeping the same id and source, or (b) keep it unchanged if you can show from the rendered figure that the verifier is wrong, explaining why. Output only JSON: {"model":"claude-fable-5-1","round":1,"revisions":[{"id":...,"action":"revised"|"kept","rationale":...,"question":{<full question object>}}]}.
+
+[
+ {
+  "question": {
+   "id": "P5F-UDL-02",
+   "source_id": "book:understanding-deep-learning",
+   "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+   "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+   "question": "In the Understanding Deep Learning double-descent figure (Figure 8.10), for the MNIST-1D experiment with 15% label noise, roughly what peak test error is reached and at about what hidden layer size does the peak occur, and how does this differ from the no-label-noise panel beside it?",
+   "answer_pages": [
+    144
+   ],
+   "figures": [
+    {
+     "page": 144,
+     "printed_label": "Figure 8.10",
+     "rectangle": [
+      134,
+      137,
+      515,
+      478
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "Panel b (MNIST-1D 15% label noise): the orange test curve rises to a peak of about 50% error at the vertical dashed line, which sits at a hidden layer size of roughly 70 on an axis that runs 0 to 400.",
+    "Panel b: after the peak the test error falls again to about 35% at a hidden layer size of 400.",
+    "Panel a (no label noise): the orange test curve has no peak; it falls monotonically from about 70% to about 25% as hidden layer size grows, and the dashed line again sits near 70."
+   ],
+   "gold_answer": "With 15% label noise (panel b) the test error climbs to a peak of roughly 50% at the dashed line, around a hidden layer size of 70, and then falls back to about 35% by size 400. Without label noise (panel a) there is no such bump: the test error only decreases, from about 70% down to about 25%, with the dashed interpolation line in the same place near 70 hidden units.",
+   "supporting_spans": [
+    {
+     "page": 144,
+     "text": "The training error decreases to zero as the number of parameters approaches the number of training examples (vertical dashed line)."
+    },
+    {
+     "page": 144,
+     "text": "The test error shows the predicted bias/variance trade-off; it decreases as the capacity increases but then increases again as we near the point where the training data is exactly memorized. However, it subsequently decreases again and ultimately reaches a better performance level."
+    }
+   ],
+   "visually_dependent_reason": "The caption describes the qualitative rise and fall but gives no error percentages or hidden-layer sizes; the peak value, its position relative to the dashed line and the end values must be read off the plotted axes."
+  },
+  "astra_reason": "The noisy-panel peak and approximate endpoint values match, but the required claim that the no-noise test curve falls monotonically, repeated as \"only decreases\" in the gold answer, is false: panel a visibly contains repeated upward fluctuations. It has a decreasing overall trend without the pronounced double-descent bump, not a monotonic curve.",
+  "astra_pages_inspected": [
+   144
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-UDL-08",
+   "source_id": "book:understanding-deep-learning",
+   "source_revision": "sha256:0576f47fcf8cf4feb755655a459c19e92671b4062c63852d3be38037532b26e1",
+   "original_sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
+   "question": "In the Understanding Deep Learning grokking figure (Figure 20.13), how many initialization radii are plotted, and for the largest one roughly at what training step does the training error (dashed) collapse compared with the step at which the test error (solid) finally falls?",
+   "answer_pages": [
+    428
+   ],
+   "figures": [
+    {
+     "page": 428,
+     "printed_label": "Figure 20.13",
+     "rectangle": [
+      330,
+      280,
+      520,
+      400
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "Five curve pairs are labelled 2 x r_he, 4 x r_he, 6 x r_he, 8 x r_he and 10 x r_he; the legend marks dashed = Train, solid = Test; the x-axis is logarithmic from 100 to 100000 training steps.",
+    "For 10 x r_he (cyan): the dashed training curve drops from about 90% error to near zero between roughly 1,000 and 5,000 steps.",
+    "For 10 x r_he: the solid test curve stays near 90% until roughly 20,000-30,000 steps and only approaches about 10% by 100,000 steps.",
+    "For 2 x r_he (dark): the solid test curve sits near 10% error for the whole run while its dashed training curve is near zero."
+   ],
+   "gold_answer": "Five radii are plotted: 2, 4, 6, 8 and 10 times r_he. For 10 x r_he the dashed training error collapses to near zero at a few thousand steps (roughly between 1,000 and 5,000), whereas the solid test error stays near 90% until roughly 20,000-30,000 steps and only comes down toward about 10% near 100,000 steps, a lag of more than an order of magnitude on the log axis. The smallest radius, 2 x r_he, shows no such lag and sits at roughly 10% test error throughout.",
+   "supporting_spans": [
+    {
+     "page": 428,
+     "text": "\u21132 norm (radius) is considerably larger than is specified by He initialization, training takes longer (dashed lines), and generalization takes much longer (solid lines)."
+    },
+    {
+     "page": 428,
+     "text": "the time taken for the norm of the weights to decrease back to the Goldilocks zone."
+    }
+   ],
+   "visually_dependent_reason": "The caption states the qualitative lag but gives neither the number of radii nor any step counts; the labels 2x-10x r_he, the dashed/solid legend and the positions on the log axis are only in the plot."
+  },
+  "astra_reason": "The largest-radius cyan test curve ends at roughly 25% error at 100,000 steps, not about 10% as asserted in the required visual facts and gold answer. The five radii and delayed test-error decline are visible, but they do not support that claimed endpoint.",
+  "astra_pages_inspected": [
+   428
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-GDL-05",
+   "source_id": "book:generative-deep-learning",
+   "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+   "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+   "question": "In the Generative Deep Learning figure comparing four normalization methods as shaded cubes (Figure 5-7), which method's blue region spans the whole batch axis N for a single channel, and which method shades only a single column of the cube?",
+   "answer_pages": [
+    161
+   ],
+   "figures": [
+    {
+     "page": 161,
+     "printed_label": "Figure 5-7",
+     "rectangle": [
+      81,
+      200,
+      423,
+      294
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "Each cube has axes labelled H,W (vertical), C (front-left) and N (front-right).",
+    "Batch Norm: the blue slab is one channel wide (one column along C) but extends across the full N axis and full H,W.",
+    "Layer Norm: the blue slab spans all of C and all of H,W for one position on N.",
+    "Instance Norm: blue is a single vertical column (one C, one N, all H,W).",
+    "Group Norm: blue covers a group of a few adjacent channels for one N."
+   ],
+   "gold_answer": "Batch Norm is the one whose blue region runs across the whole N (batch) axis for a single channel. Instance Norm shades only a single column: one channel, one batch element, all spatial positions. (Layer Norm shades all channels for one batch element; Group Norm shades a block of a few channels for one batch element.)",
+   "supporting_spans": [
+    {
+     "page": 161,
+     "text": "Here, N is the batch axis, C is the channel axis, and (H, W) represent the spatial axes. The cube therefore represents the input tensor to the normalization layer. Pixels colored blue are normalized by the same mean and variance (calculated over the values of these pixels)."
+    }
+   ],
+   "visually_dependent_reason": "The text defines the axes but does not say which cube is shaded how; the extent of the blue region along N and C must be seen."
+  },
+  "astra_reason": "The visual facts and gold answer match, but the question is answerable from prose: physical page 72 defines batch normalization per channel across the batch, while page 161 defines instance normalization per channel and observation and explains the axes and blue shading. These descriptions identify Batch Norm and Instance Norm without inspecting the cubes.",
+  "astra_pages_inspected": [
+   72,
+   161
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-GDL-06",
+   "source_id": "book:generative-deep-learning",
+   "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+   "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+   "question": "In the Generative Deep Learning LSTM cell diagram (Figure 6-8), which numbered step sits on the cell-state line running from C_{t-1} to C_t, and which two products feed into it according to the wiring?",
+   "answer_pages": [
+    197
+   ],
+   "figures": [
+    {
+     "page": 197,
+     "printed_label": "Figure 6-8",
+     "rectangle": [
+      79,
+      59,
+      425,
+      395
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "The box numbered 4 sits on the horizontal C_{t-1} -> C_t line.",
+    "To its left on that line is a circled multiplication where f_t (from box 1, under the 'forget' icon) multiplies C_{t-1}.",
+    "From above, a second circled multiplication combines i_t (box 2) and C-tilde_t (box 3) and feeds down into box 4.",
+    "Boxes 5 and 6 sit on the branch to the right: o_t from box 5 enters box 6, which also takes the cell state and outputs h_t."
+   ],
+   "gold_answer": "Step 4 (C_t = f_t * C_{t-1} + i_t * C-tilde_t) is the box on the cell-state line. It receives the product of the forget-gate output f_t (step 1) with C_{t-1}, drawn as a circled x on the line to its left, and the product of the input-gate output i_t (step 2) with the candidate C-tilde_t (step 3), drawn as a circled x above it. Steps 5 and 6 then form h_t from o_t and the new cell state on the right-hand branch.",
+   "supporting_spans": [
+    {
+     "page": 197,
+     "text": "The resulting vector, ft, has a length equal to the number of units in the cell and contains values between 0 and 1 that determine how much of the previous cell state, Ct\u20131, should be retained."
+    },
+    {
+     "page": 197,
+     "text": "The hidden state is updated in six steps:"
+    }
+   ],
+   "visually_dependent_reason": "The text lists the six equations but not where each box sits in the diagram or how the multiplications are wired; the placement on the cell-state line and the two incoming products are only visible in the drawing."
+  },
+  "astra_reason": "The diagram and gold answer match, but numbered body-text item 4 on physical page 198 explicitly identifies the cell-state update and both products, with the other numbered items supplying the gate associations. The requested step and products are therefore answerable from the prose without the figure.",
+  "astra_pages_inspected": [
+   197,
+   198
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-GDL-07",
+   "source_id": "book:generative-deep-learning",
+   "source_revision": "sha256:3e6cb06f5709721f30ebae3a00a1bb0f179e2588923cd73d474a80b67b842a26",
+   "original_sha256": "94d3e8f43c55916ed1e4dd76e2e0e3023dd2dd294af373553da315aa9574eb74",
+   "question": "In the Generative Deep Learning plot of mu and log_var across the 32 latent dimensions of a World Models VAE observation (Figure 8-10), at which dimension does the orange log_var line reach its minimum and roughly what value is it, and what is the blue mu line doing at that same dimension?",
+   "answer_pages": [
+    274
+   ],
+   "figures": [
+    {
+     "page": 274,
+     "printed_label": "Figure 8-10",
+     "rectangle": [
+      79,
+      59,
+      425,
+      307
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "The orange log_var line dips to about -5.2 at dimension 4, the lowest point on the plot (y-axis runs from about -5 to 1).",
+    "At dimension 4 the blue mu line is near its maximum, about 1.0.",
+    "A second deep orange dip of about -3.9 occurs at dimension 24, where blue mu is about -1.7; most other dimensions have both lines near 0."
+   ],
+   "gold_answer": "log_var (orange) bottoms out at dimension 4, at about -5. At that same dimension mu (blue) is near its highest value, about 1. The next-deepest log_var dip is about -3.9 at dimension 24, where mu is about -1.7; elsewhere both lines hover near zero.",
+   "supporting_spans": [
+    {
+     "page": 274,
+     "text": "Figure 8-10. A plot of mu (blue line) and log_var (orange line) for each of the 32 dimensions of a particular observation"
+    },
+    {
+     "page": 274,
+     "text": "for example, z[4] controls the immediate left/right direction of the track nearest the car and z[7] controls the sharpness of the approaching left turn."
+    }
+   ],
+   "visually_dependent_reason": "The caption identifies the colours only; the location and depth of the minimum and the value of mu there must be read off the plotted lines and axes."
+  },
+  "astra_reason": "The main minimum at dimension 4 is correct, but the second-deepest orange dip, approximately -3.9, is at dimension 25, not dimension 24 as asserted in the required facts and gold answer. The blue value near -1.7 belongs to dimension 24, whereas blue is approximately -0.9 at dimension 25.",
+  "astra_pages_inspected": [
+   274
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-SDNN-04",
+   "source_id": "book:strengthening-deep-neural-networks",
+   "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+   "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+   "question": "In the Strengthening Deep Neural Networks figure illustrating the Fast Gradient Sign Method on linear versus nonlinear shirt-prediction landscapes (Figure 6-5), in which direction does the red FGSM arrow point in each panel, and what marker does it end on in each case?",
+   "answer_pages": [
+    125
+   ],
+   "figures": [
+    {
+     "page": 125,
+     "printed_label": "Figure 6-5",
+     "rectangle": [
+      79,
+      59,
+      425,
+      278
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "Left panel (linear gradients): the red arrow points left from the grey dot (original shirt image) and ends on a red triangle placed outside the dark 'Shirt classification area' boundary, i.e. an adversarial image.",
+    "Right panel (nonlinear gradients): the red arrow points straight down from the grey dot and ends on a grey triangle that is still inside the shirt classification area, i.e. a nonadversarial image.",
+    "Legend: red triangle = position of adversarial image; grey triangle = position of nonadversarial image; grey dot = original shirt image; red arrow = change due to FGSM; the right panel's dark region is an island around the dot."
+   ],
+   "gold_answer": "In the left (linear) panel the FGSM arrow points to the left and lands on a red triangle outside the shirt boundary, an adversarial example. In the right (nonlinear) panel the arrow points downward and lands on a grey triangle that remains inside the shirt classification area, so the step fails to produce an adversarial example; the nonlinear landscape has an enclosed dark island around the original point.",
+   "supporting_spans": [
+    {
+     "page": 125,
+     "text": "DNN models tend to have consistent gradients across the input space landscape, as shown in the figure on the left in Figure 6-5, rather than inconsistent gradients as shown on the right."
+    },
+    {
+     "page": 125,
+     "text": "The whole premise of the success of FGSM assumes that the steepness of the slope in a particular direction will be maintained."
+    }
+   ],
+   "visually_dependent_reason": "The text contrasts left and right but never states the arrow directions or which marker (red adversarial vs grey nonadversarial) each lands on; those are legend-coded in the figure."
+  },
+  "astra_reason": "The arrow directions and endpoint markers match, but the required fact and gold answer incorrectly describe the right-hand dark region as an enclosed island around the original point. The darkest region reaches the right frame edge, and the outlined shirt-classification area also extends to the right and bottom edges.",
+  "astra_pages_inspected": [
+   125
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-SDNN-05",
+   "source_id": "book:strengthening-deep-neural-networks",
+   "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+   "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+   "question": "In the Strengthening Deep Neural Networks figure showing the progress of a boundary attack on a Fashion-MNIST image (Figure 6-13), how many images are shown and in what grid, what sandal score is printed under the first image versus the later ones, and what object do the later images resemble?",
+   "answer_pages": [
+    145
+   ],
+   "figures": [
+    {
+     "page": 145,
+     "printed_label": "Figure 6-13",
+     "rectangle": [
+      79,
+      90,
+      425,
+      328
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "Twelve greyscale images arranged in 3 rows of 4.",
+    "The first (top-left) image is labelled 'Sandal,(0.98)' and looks like a strappy sandal on a white background.",
+    "The remaining images are labelled 'Sandal,(0.50)' except the fourth, which reads 'Sandal,(0.51)'.",
+    "From the second row on, the images clearly look like a sneaker/trainer (a solid shoe with laces) rather than a sandal, with faint speckled noise in the background."
+   ],
+   "gold_answer": "Twelve images in a 3 x 4 grid. The starting image is labelled Sandal with score 0.98; every later image is labelled Sandal with about 0.50 (one reads 0.51). The later images look like a sneaker, the original class the attack moves toward, while still being scored as a sandal at the 0.5 boundary.",
+   "supporting_spans": [
+    {
+     "page": 145,
+     "text": "Figure 6-13. The boundary attack begins with an image from the target class and gradually moves it closer to the original"
+    },
+    {
+     "page": 145,
+     "text": "The boundary attack is a very powerful attack able to effectively create adversarial input. However, it is likely to take thousands of iterations, and each iteration may involve several queries to the DNN."
+    }
+   ],
+   "visually_dependent_reason": "The caption describes the attack but not the number of frames, the printed scores or what the images depict; those come only from the image grid and its labels."
+  },
+  "astra_reason": "The 3 x 4 grid and all printed scores match, and the later images resemble sneakers, but the required visual assertion that they show a shoe with laces cannot be verified from the pixelated source figure. The laces are not visually distinguishable, so not every required visual fact is supported.",
+  "astra_pages_inspected": [
+   145
+  ]
+ },
+ {
+  "question": {
+   "id": "P5F-SDNN-08",
+   "source_id": "book:strengthening-deep-neural-networks",
+   "source_revision": "sha256:5e3304d6c08fc20396c81dfde9c9768afa90650cde2b2022403b0e8ff7f52e30",
+   "original_sha256": "6e1f47efa6156b9ca77ec17de19db057acc8e25247dfd033b9ec5188e844debd",
+   "question": "In the Strengthening Deep Neural Networks figure reproducing the texture-versus-shape experiment with a cat and elephant skin (Figure 11-1), what classification percentages are printed under the three images, and which image is a cat silhouette filled with elephant-skin texture?",
+   "answer_pages": [
+    232
+   ],
+   "figures": [
+    {
+     "page": 232,
+     "printed_label": "Figure 11-1",
+     "rectangle": [
+      79,
+      235,
+      425,
+      371
+     ]
+    }
+   ],
+   "required_visual_facts": [
+    "Under (a) Texture image: '81.4% Indian elephant'.",
+    "Under (b) Content image: '71.1% tabby cat'.",
+    "Under (c) Texture-shape cue conflict: '63.9% Indian elephant'.",
+    "Image (c), on the right, shows the outline of the same sitting ginger cat from (b) but rendered in grey wrinkled elephant-skin texture; (a) is pure elephant skin and (b) is the ginger tabby cat on white."
+   ],
+   "gold_answer": "The printed results are 81.4% Indian elephant for (a) the elephant-skin texture image, 71.1% tabby cat for (b) the content image of a ginger cat, and 63.9% Indian elephant for (c) the cue-conflict image. Image (c), on the right, is the cat's shape filled with the grey wrinkled elephant-skin texture, and ResNet50 still calls it an Indian elephant.",
+   "supporting_spans": [
+    {
+     "page": 232,
+     "text": "Figure 11-1 from the paper illustrates how ResNet50 makes a classification biased toward texture when presented with an image where the texture and shape conflict."
+    },
+    {
+     "page": 232,
+     "text": "Figure 11-1. ResNet50 classification of elephant skin (a), a cat (b), and a cat with elephant skin texture cues (c) (from Geirhos et al. 2019)"
+    }
+   ],
+   "visually_dependent_reason": "The percentages exist only as text inside the image and the appearance of panel (c) can only be verified by looking at it; neither caption nor body text gives the numbers."
+  },
+  "astra_reason": "The three percentages, classes and cue-conflict panel match, but the required visual facts describe the ginger cat as sitting. Panel b actually shows a reclining cat with its forelegs extended, and panel c preserves that reclining shape, so not every required visual fact is true.",
+  "astra_pages_inspected": [
+   232
+  ]
+ }
+]

@@ -59,6 +59,31 @@ class CatalogCases(unittest.TestCase):
             self.assertEqual(read['locator']['page_mapping'],'not found')
             self.assertTrue(read['metadata']['errors'])
 
+    def test_sidecar_read_and_hit_attach_figures_only_to_exact_text(self):
+        from knowledge_base.figures import FigureReader
+        loc=dict(kind='pdf-page',page=2,page_label=None,width=600,height=800,rotation=0,
+                 coordinate_system='top-left-points',rectangle=None)
+        db=sqlite3.connect(self.root/'generation.sqlite')
+        db.execute('CREATE TABLE locators(chunk_id,source_id,locator,status,content_sha256)')
+        db.execute('CREATE TABLE figures(figure_id,source_id,page_key,privacy_scope,record)')
+        db.execute('INSERT INTO locators VALUES (?,?,?,?,?)',('test-p0-c0','book:test',json.dumps(loc,sort_keys=True,separators=(',',':')),'mapped',self.sha))
+        record=dict(figure_id='figure:test',source_id='book:test',source_revision='sha256:original',blob_sha256='a'*64,
+                    occurrence=dict(caption='Figure 1',caption_status='linked',locator=loc))
+        db.execute('INSERT INTO figures VALUES (?,?,?,?,?)',('figure:test','book:test','2','owner-private',json.dumps(record)))
+        db.commit();db.close()
+        pointer=self.root/'representation.json'
+        pointer.write_text(json.dumps(dict(home=str(self.root),database='generation.sqlite',
+            sha256=hashlib.sha256((self.root/'generation.sqlite').read_bytes()).hexdigest())))
+        with EvidenceReader(self.root/'catalog.sqlite',self.root,representation=pointer) as reader:
+            read=reader.read(chunk_id='test-p0-c0')
+            self.assertEqual(read['locator'],loc)
+            self.assertEqual(read['schema_version'],'mind/evidence-read@2')
+            self.assertEqual(read['figures'][0]['figure_occurrence_id'],'figure:test')
+            hit=reader.figures.enrich_hit({},chunk_id='test-p0-c0',source_id='book:test',content_sha256=self.sha,privacy_scope='owner-private')
+            self.assertEqual(hit['figures'],read['figures'])
+            with self.assertRaises(ValueError):
+                reader.figures.enrich_hit({},chunk_id='test-p0-c0',source_id='book:test',content_sha256='changed',privacy_scope='owner-private')
+
     def test_redirect_record_resolves(self):
         with self.reader() as reader:
             self.assertEqual(reader.read(chunk_id='older-id')['content_sha256'],self.sha)

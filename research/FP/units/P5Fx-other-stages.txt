@@ -1,0 +1,11 @@
+PASS: page delivery/read route for every trial-subject figure page (464 pages, 642 occurrences)
+STAGE COMPLETE: trial-subject page delivery
+PENDING: generated database/blobs must be transferred and reverified in main data/fp
+STAGE COMPLETE: frozen trial and Gary approval
+PASS: M2-four CPU image-embedding correctness proof
+STAGE COMPLETE: M2-four CPU image proof
+INFO: figure search exclusion record: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/data/baseline/figure-search-exclusion-2026-10-31.json
+PASS: default MCP tools and hybrid_search have no figure search: /Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F
+PASS: default MCP tools and hybrid_search have no figure search: /Users/GaryT/Documents/Work/tools/knowledge-base
+figure search: EXCLUDED, trial did not pass
+STAGE COMPLETE: figure search release exclusion

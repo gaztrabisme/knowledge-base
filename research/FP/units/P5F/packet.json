@@ -1,0 +1,26 @@
+{
+  "files": {
+    "astra-label-prompt.txt": "699ec57b385a3c2cecff65ed79b28f647cba07133018c6be44433d3558ac0bc8",
+    "astra-label-raw.txt": "f44a41692b6426494b050e7916d62c4946ea33181f59bf1cab1d5a5276366496",
+    "astra-label-review.json": "cc131bc60e053f6eb40f3adfc72385ccd906fdb98a5de676805d5399e8336db5",
+    "author-prompt.txt": "4d7da92c83c2c808216368e1eda913b849714a8646b29645c2c1b4c8174469d1",
+    "fable-author.txt": "7c4a4a8fb8c2f8dd797ffc019e4c66ee74c67befcd3c7e35fe35e16f2a915e73",
+    "originals.json": "e3d137d2bfbc89e733b800a01df430e324b6ce1174f555ad618073fa158c7df9",
+    "questions-labels.json": "d721a8e1853f9f55803753b590bf6586abc3fc3d8b9d3d84344cd9a8898544e4"
+  },
+  "protocol_sha256": "afc8e856634123e8cf4cf3e5854e13ace376e18abcc481ef64b4e667d3d19ccf",
+  "rule": {
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20261015,
+    "interval": "book-cluster bootstrap percentile 95%",
+    "invalid_locators": 0,
+    "minimum_correct": 20,
+    "per_book": 8,
+    "questions": 24,
+    "reconciliation_rounds": 1,
+    "remaining_disagreement_score": 0,
+    "render_scale": 2,
+    "strictly_beats_control": true
+  },
+  "schema_version": "fp/figure-trial-packet@1"
+}

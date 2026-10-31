@@ -1,0 +1,14 @@
+You are the Codex Astra label verifier for the P5F deep-learning figure trial (protocol: research/FP/units/P5F-trial.md, "Frozen authoring and review").
+
+Input: research/FP/units/P5F/questions-labels.json (24 questions written by Fable 5.1) and the three original PDFs listed in research/FP/units/P5F/originals.json (read-only; verify each file's SHA-256 matches before use).
+
+This is the single reconciliation round. Review ONLY these 8 revised question ids: P5F-UDL-02, P5F-UDL-08, P5F-GDL-05, P5F-GDL-06, P5F-GDL-07, P5F-SDNN-04, P5F-SDNN-05, P5F-SDNN-08 (their earlier verdicts and reasons are in research/FP/units/P5F/astra-label-review-round0.json). For each of them:
+1. Render each listed answer page and figure rectangle from the original PDF with PyMuPDF (/Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python) into /private/tmp/astra-p5f/ and inspect the images yourself. Do not rely on captions or on the author's text.
+2. Check: the printed figure label and page are right; the rectangle contains the figure; every required_visual_fact is true from the figure; the gold_answer follows from those facts; each supporting_spans text occurs on its page; the question genuinely needs the figure (not answerable from caption or body text alone).
+3. Verdict "agree" only if all checks hold; otherwise "unresolved" with the specific reason.
+
+Do not edit questions-labels.json or the originals. Do not use retrieval, embeddings, M2 queries or any other study's labels. Do not read wiki/, Library/, .cache/ or secrets.
+
+Write research/FP/units/P5F/astra-label-review-round1.json exactly as:
+{"model":"gpt-6-astra","reconciliation_rounds":1,"reviews":[{"id":"<question id>","verdict":"agree"|"unresolved","reason":"<one or two sentences>","pages_inspected":[<physical 1-based pages>]}]}
+with one review per revised id (8 total). Then print a one-line summary: agree count, unresolved count.

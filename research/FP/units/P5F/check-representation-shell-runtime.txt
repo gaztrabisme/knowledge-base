@@ -1,0 +1,50 @@
+PENDING: text live gate: URLError: <urlopen error [Errno 1] Operation not permitted>
+Traceback (most recent call last):
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 268, in <module>
+    if __name__=='__main__':
+                 ^^^^^^
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 245, in main
+    reader=FigureReader(pointer)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 229, in run
+    def run(name,fn):
+             ^^^^
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 245, in <lambda>
+    reader=FigureReader(pointer)
+                                 
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/scripts/fp/check_representation.py", line 89, in locator_gate
+    units.extend(original_units(path))
+  File "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P5F/knowledge_base/figure_sources.py", line 59, in original_units
+    yield pdf_locator(page, number), page.get_text('text', sort=True)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 12151, in get_text
+    return utils.get_text(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/utils.py", line 521, in get_text
+    return get_sorted_text(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/utils.py", line 254, in get_sorted_text
+    ltext = line_text(totalbox, line)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/utils.py", line 210, in line_text
+    lrect |= r  # update line bbox
+    ^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 14642, in __or__
+    return r.include_rect(x)
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 14711, in include_rect
+    r = Rect(r)
+        ^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 14613, in __init__
+    x0, y0, x1, y1 = util_make_rect( *args, p0=p0, p1=p1, x0=x0, y0=y0, x1=x1, y1=y1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 24046, in util_make_rect
+    ret_x0, ret_y0, ret_x1, ret_y1 = handle_args()
+                                     ^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 24029, in handle_args
+    ret = make_tuple( arg)
+          ^^^^^^^^^^^^^^^^
+  File "/Users/GaryT/miniconda3/lib/python3.11/site-packages/pymupdf/__init__.py", line 24001, in make_tuple
+    def make_tuple( a):
+
+KeyboardInterrupt
