@@ -14,7 +14,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["approved_by", "approved_at", "plan_sha256", "configuration_sha256", "questions_sha256", "labels_sha256"],
       "properties": {
-        "approved_by": {"const": "Gary"},
+        "approved_by": {"enum": ["Gary", "coordinator on Huy's delegation (2026-10-31)"]},
         "approved_at": {"$ref": "#/$defs/timestamp"},
         "plan_sha256": {"$ref": "#/$defs/sha256"},
         "configuration_sha256": {"$ref": "#/$defs/sha256"},

@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["blind_id", "round", "category", "credit", "claims", "scope_qualifications", "arm_guess", "uncertainty", "gold_error", "initial_sha256", "peer_notes_sha256"],
+  "properties": {
+    "blind_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "round": {"type": "integer", "enum": [0, 1]},
+    "category": {"type": "string", "enum": ["wrong", "unsupported", "supported", "partial", "abstained"]},
+    "credit": {"type": "integer", "enum": [0, 1]},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["claim_id", "verdict", "evidence_locators", "note"],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "verdict": {"type": "string", "enum": ["supported", "wrong", "unsupported", "missing"]},
+          "evidence_locators": {"type": "array", "items": {"type": "string"}},
+          "note": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "scope_qualifications": {"type": "array", "items": {"type": "string"}},
+    "arm_guess": {"type": "string", "enum": ["ordinary", "extended", "uncertain"]},
+    "uncertainty": {"type": "string", "minLength": 1},
+    "gold_error": {"enum": [false, true]},
+    "initial_sha256": {"type": "string"},
+    "peer_notes_sha256": {"type": "string"}
+  }
+}

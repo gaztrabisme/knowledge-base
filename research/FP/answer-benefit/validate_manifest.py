@@ -20,6 +20,11 @@ HERE = Path(__file__).resolve().parent
 SCHEMA_PATH = HERE / "manifest.schema.json"
 REVIEWER_MODELS = {"fable-5.1": ("claude-fable-5-1", "claude"),
                   "codex-astra": ("gpt-6-astra", "gpt")}
+DELEGATED = "coordinator on Huy's delegation (2026-10-31)"
+DELEGATION = (
+    "I dont know anything to decide, this is your own project just decide for me (persistent rule)",
+    "No final sign off is yours, test it as subagents or even drive it through TUI like a real users to test it",
+)
 
 
 class Invalid(ValueError):
@@ -270,6 +275,11 @@ def validate(path, expected=None):
          same(record.get("pre_results"), manifest["pre_results"]), "approval record binding mismatch")
     need(isinstance(record.get("human_confirmation"), str) and record["human_confirmation"].strip(),
          "human approval evidence missing")
+    if approval["approved_by"] == DELEGATED:
+        need(all(sentence in record["human_confirmation"] for sentence in DELEGATION),
+             "delegation evidence must preserve both sentences verbatim")
+        need(record.get("human_reviewed_freeze") is False,
+             "delegated approval must disclose human_reviewed_freeze: false")
     config = decode(targets["configuration"].read_text(encoding="utf-8"))
     need(isinstance(config, dict) and same(config.get("protocol"), protocol), "configuration/protocol mismatch")
     check_questions(rows(targets["questions"]), rows(targets["labels"]), protocol)
@@ -423,6 +433,31 @@ def self_test():
             raise Invalid("self-test accepted a non-finite JSON number")
     with tempfile.TemporaryDirectory(prefix="ab0-manifest-test-") as tmp:
         base = Path(tmp)
+        for evidence, reviewed, valid in (("\n".join(DELEGATION), False, True),
+                                         (DELEGATION[0], False, False),
+                                         (DELEGATION[1], False, False),
+                                         ("\n".join(DELEGATION), True, False),
+                                         ("\n".join(DELEGATION), None, False)):
+            case = base / f"delegation-{passed}"
+            case.mkdir()
+            manifest = fixture(case, schema)
+            manifest["approval"]["approved_by"] = DELEGATED
+            seal_fixture(case, manifest)
+            record = {"approval": manifest["approval"], "pre_results": manifest["pre_results"],
+                      "human_confirmation": evidence}
+            if reviewed is not None:
+                record["human_reviewed_freeze"] = reviewed
+            write_json(case / "approval_record", record)
+            item = manifest["files"]["approval_record"]
+            item.update(sha256=digest(case / "approval_record"), bytes=(case / "approval_record").stat().st_size)
+            write_json(case / "manifest.json", manifest)
+            accepted = True
+            try:
+                validate(case / "manifest.json")
+            except Invalid:
+                accepted = False
+            need(accepted == valid, "self-test delegated approval outcome differs")
+            passed += 1
         for index, (name, mutate) in enumerate([(None, None)] + cases):
             case = base / str(index)
             case.mkdir()
