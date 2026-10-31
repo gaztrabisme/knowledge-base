@@ -1,0 +1,48 @@
+{
+  "schema_version": "fp/gitignore-amendment@1",
+  "approved_by": "coordinator on Huy's delegation (2026-10-30)",
+  "approved_at": "2026-10-30",
+  "baseline": {
+    "location": {
+      "backend": "repo",
+      "path": "data/baseline/baseline.json"
+    },
+    "sha256": "6074b5d0cb8a85fc57191aab83eacb12eeebce407ba205f6d8fcb0e9232ea879",
+    "bytes": 141323
+  },
+  "contracts_lock": {
+    "sha256": "d67a3fdfd61d628d8079940cd600cc87e41c88b81c461dbb7fb05bd73ba3131f",
+    "bytes": 53155
+  },
+  "evidence": "Unit P1g5: Huy authorizes the exact reviewed .gitignore changes made by other sessions of the same owner; no baseline policy change.",
+  "source_revision": "c848985146390dafc962815802b5c528801e50c4",
+  "approved_revision": "a88491aae48e430ac220fce9270332be0bad59df",
+  "source_commits": [
+    {
+      "revision": "aec5a58bcb3dd24ad0d5922e2ac324601e983541",
+      "date": "2026-10-22",
+      "change": "Ignore .cache/ and Library/ local caches."
+    },
+    {
+      "revision": "a88491aae48e430ac220fce9270332be0bad59df",
+      "date": "2026-10-27",
+      "change": "Ignore derived data/wiki/ files; retain directory and roots.txt exceptions."
+    }
+  ],
+  "file": {
+    "location": {
+      "backend": "repo",
+      "path": ".gitignore"
+    },
+    "before": {
+      "sha256": "5c9a03431526a74d314131f4553d2da5a808496d128ebe864cc11859575fae43",
+      "bytes": 2055
+    },
+    "after": {
+      "sha256": "bafd5394337061e93e59f9aa410d1e5ad1feecae6d19dea33dee04a86e311180",
+      "bytes": 2290
+    }
+  },
+  "supersedes_field": "Only the exact .gitignore artifact fingerprint; no other artifact or verification policy.",
+  "approval_binding_sha256": "def1563c9f5116a636d564bae6df0ad76b5fe67131eeab69c80e8fe7d49bc3a3"
+}

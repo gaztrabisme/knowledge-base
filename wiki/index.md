@@ -36,6 +36,7 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 
 ## Quick Links
 
+- [P1g5 baseline amendment](../research/FP/units/P1g5-run.md) — exact reviewed `.gitignore` and checker fingerprints, frozen inventory preserved; 97 tests and connected Mac/bppc gate pass using the pinned runtime.
 - [P6x supported C078 review](../research/FP/units/P6x-run.md) — reviewed/accepted cited support for positives; full required-unit review for no-support/incomplete; 36 saved fixtures pass read-only; 180 graph tests pass, eight relay setups blocked by sandbox loopback.
 - [P6w scoped graph review](../research/FP/units/P6w-run.md) — five-tool pending/rejected trust probes and disposition counts; 174 graph tests pass, eight relay setups blocked by sandbox loopback; P6x corrects its literal known-present full-scope prerequisite.
 - [P6v merged graph acceptance](../research/FP/units/P6v-run.md) — exact two-run receipt binding, per-run and combined caps, historical receipt auditing; 161 tests pass, eight relay setups blocked by sandbox loopback permissions; prepared coordinator command, no model call.
