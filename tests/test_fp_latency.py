@@ -1,4 +1,8 @@
-"""Offline P5L contracts: no model loads, live searches, or host probes."""
+"""Offline P5L contracts: no model loads, live searches, or host probes.
+
+KB workers refuse by default; an explicit opt-in allows only those at or below
+the Python RSS threshold and records the policy/count in each health snapshot.
+"""
 import contextlib
 import io
 import importlib.util
@@ -278,7 +282,7 @@ class LatencyTests(unittest.TestCase):
         self.assertEqual({t['pid'] for t in health_checks.find_gpu_tenants(inventory)},
                          {100, 101, 102, 103})
 
-    def test_other_kb_server_can_hold_mps_and_is_never_allowlisted(self):
+    def test_other_kb_server_can_hold_mps_and_is_refused_by_default(self):
         for command in ['-m knowledge_base.server', 'knowledge_base/server.py',
                         '/tools/knowledge_base/search.py']:
             for rss in [100, 10485760]:
@@ -287,6 +291,111 @@ class LatencyTests(unittest.TestCase):
                     self.assertEqual(tenants, [{'pid': 42, 'kind': 'KB model worker'}])
                     with self.assertRaisesRegex(check.Refusal, 'GPU tenant present'):
                         health_checks.require_quiet({'free_percent': 80, 'gpu_tenants': tenants})
+
+    def test_allow_idle_kb_servers_passes_at_or_below_python_rss_threshold(self):
+        for command in ['-m knowledge_base.server', 'knowledge_base/server.py',
+                        '/tools/knowledge_base/search.py']:
+            for rss, threshold in [(100, 4), (4194304, 4), (10485760, 10)]:
+                with self.subTest(command=command, rss=rss, threshold=threshold):
+                    tenants = health_checks.find_gpu_tenants(
+                        f'42 {rss} /usr/bin/python {command}\n',
+                        python_rss_gb=threshold, allow_idle_kb_servers=True)
+                    self.assertEqual(tenants, [])
+                    health_checks.require_quiet({'free_percent': 80, 'gpu_tenants': tenants})
+
+    def test_allow_idle_kb_servers_refuses_above_python_rss_threshold(self):
+        for command in ['-m knowledge_base.server', 'knowledge_base/server.py',
+                        '/tools/knowledge_base/search.py']:
+            for rss, threshold in [(4194305, 4), (2097153, 2), (524289, .5)]:
+                with self.subTest(command=command, rss=rss, threshold=threshold):
+                    tenants = health_checks.find_gpu_tenants(
+                        f'42 {rss} /usr/bin/python {command}\n',
+                        python_rss_gb=threshold, allow_idle_kb_servers=True)
+                    self.assertEqual(tenants, [{'pid': 42, 'kind': 'KB model worker'}])
+                    with self.assertRaisesRegex(check.Refusal, 'GPU tenant present'):
+                        health_checks.require_quiet({'free_percent': 80, 'gpu_tenants': tenants})
+
+    def test_allow_idle_kb_servers_keeps_every_other_tenant_rule(self):
+        inventory = ('1 100 /opt/homebrew/bin/omlx-server\n'
+                     '2 100 /usr/bin/python -m torch.distributed.run train.py\n'
+                     '3 100 /usr/bin/python train.py\n'
+                     '4 100 /usr/bin/python -m mlx_lm.server\n'
+                     '5 100 /usr/local/bin/ollama serve\n'
+                     '6 100 /usr/local/bin/llama-server\n'
+                     '7 100 /Applications/LM Studio.app/Contents/llmster\n'
+                     '8 4194305 /usr/bin/python worker.py\n'
+                     '9 100 /usr/bin/python /other/worktree/scripts/fp/check_latency.py\n'
+                     '10 10485760 /usr/bin/python -m mcp.server\n')
+        for loaded, loading in [(1, 0), (0, 1)]:
+            with self.subTest(loaded=loaded, loading=loading), \
+                    patch.object(health_checks, 'read_omlx_status',
+                                 return_value={'models_loaded': loaded, 'models_loading': loading}):
+                default_tenants = health_checks.find_gpu_tenants(inventory)
+                tenants = health_checks.find_gpu_tenants(inventory, allow_idle_kb_servers=True)
+                self.assertEqual(tenants, default_tenants)
+                self.assertEqual({t['pid'] for t in tenants}, set(range(1, 10)))
+                for tenant in tenants:
+                    with self.subTest(kind=tenant['kind']), \
+                            self.assertRaisesRegex(check.Refusal, 'GPU tenant present'):
+                        health_checks.require_quiet({'free_percent': 80, 'gpu_tenants': [tenant]})
+
+    def test_receipt_records_idle_kb_policy_and_allowed_count_in_both_health_snapshots(self):
+        for allow in [False, True]:
+            inventory = '10 100 /usr/bin/python -m mcp.server --api-key SECRET\n'
+            if allow:
+                inventory += '11 100 /usr/bin/python -m knowledge_base.server --api-key SECRET\n'
+            after = inventory + ('12 4194304 /usr/bin/python knowledge_base/server.py\n' if allow else '')
+            with self.subTest(allow=allow), \
+                    patch.object(health_checks.sys, 'platform', 'darwin'), \
+                    patch.object(health_checks.subprocess, 'run', side_effect=[
+                        SimpleNamespace(stdout='System-wide memory free percentage: 80%\n'),
+                        SimpleNamespace(stdout=inventory),
+                        SimpleNamespace(stdout='System-wide memory free percentage: 80%\n'),
+                        SimpleNamespace(stdout=after)]):
+                code, receipt, _ = self.run_fake([1] * 438, health=lambda:
+                    health_checks.mac_health(allow_idle_kb_servers=allow))
+            self.assertEqual(code, 0)
+            for key, count in [('health_before', 1), ('health_after', 2)]:
+                self.assertIs(receipt[key]['allow_idle_kb_servers'], allow)
+                self.assertEqual(receipt[key]['kb_servers_allowed'], count if allow else 0)
+                self.assertEqual(receipt[key]['gpu_tenants'], [])
+            self.assertNotIn('SECRET', json.dumps(receipt))
+            self.assertNotIn('--api-key', json.dumps(receipt))
+
+    def test_refused_receipt_counts_only_kb_servers_allowed_by_opt_in(self):
+        inventory = ('11 100 /usr/bin/python -m knowledge_base.server --api-key SECRET\n'
+                     '12 4194305 /usr/bin/python knowledge_base/server.py --api-key SECRET\n'
+                     '13 100 /usr/bin/python train.py --api-key SECRET\n')
+        for allow, pids, count in [(False, {11, 12, 13}, 0), (True, {12, 13}, 1)]:
+            with self.subTest(allow=allow), \
+                    patch.object(health_checks.sys, 'platform', 'darwin'), \
+                    patch.object(health_checks.subprocess, 'run', side_effect=[
+                        SimpleNamespace(stdout='System-wide memory free percentage: 80%\n'),
+                        SimpleNamespace(stdout=inventory)]):
+                code, receipt, source = self.run_fake([1] * 438, health=lambda:
+                    health_checks.mac_health(allow_idle_kb_servers=allow))
+            self.assertEqual(code, 2)
+            self.assertEqual(receipt['status'], 'REFUSED')
+            self.assertIs(receipt['health_before']['allow_idle_kb_servers'], allow)
+            self.assertEqual(receipt['health_before']['kb_servers_allowed'], count)
+            self.assertEqual({t['pid'] for t in receipt['health_before']['gpu_tenants']}, pids)
+            self.assertNotIn('SECRET', json.dumps(receipt))
+            self.assertNotIn('--api-key', json.dumps(receipt))
+            source.assert_not_called()
+
+    def test_main_passes_idle_kb_opt_in_and_rss_threshold_to_all_health_checks(self):
+        for options, allow in [([], False), (['--allow-idle-kb-servers'], True)]:
+            with self.subTest(allow=allow), \
+                    patch('sys.argv', ['check_latency.py', '--python-rss-gb', '2', *options]), \
+                    patch.object(check, 'LiveTimingSource') as live, \
+                    patch.object(check, 'run_check', return_value=0) as run, \
+                    patch.object(check, 'mac_health') as health:
+                self.assertEqual(check.main(), 0)
+                health_source = run.call_args.kwargs['health_source']
+                health_source()
+                health.assert_called_once_with(python_rss_gb=2, allow_idle_kb_servers=allow)
+                self.assertIs(live.call_args.kwargs['health_source'], health_source)
+                live.return_value.close.assert_called_once_with()
 
     def test_only_this_checker_pid_is_exempt_from_gpu_guard(self):
         for target in [str(health_checks.CHECKER), '/other/worktree/scripts/fp/check_latency.py',

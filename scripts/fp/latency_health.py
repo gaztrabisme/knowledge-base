@@ -8,7 +8,10 @@ known MCP/tooling launch identities: subagent-mcp, pyright,
 multiprocessing.resource_tracker and MCP servers. RSS is a no-sudo proxy for GPU
 model residency, not device attribution; ps supplies KiB, converted using 1024.
 Allowlisting inspects launch identity, never arbitrary prompts or arguments.
-Other KB servers are conservative tenants: they can now retain an MPS reranker.
+Other KB servers are conservative tenants: they can retain an MPS reranker.
+The latency checker's --allow-idle-kb-servers opt-in allows KB workers only at
+or below the Python RSS threshold. Health snapshots record the opt-in and count
+of allowed KB servers; all other tenant rules remain unchanged.
 """
 import argparse
 import json
@@ -80,11 +83,20 @@ def read_omlx_status():
                       'GPU occupancy is unknown') from None
 
 
-def find_gpu_tenants(output, *, python_rss_gb=DEFAULT_PYTHON_RSS_GB):
+def find_gpu_tenants(output, *, python_rss_gb=DEFAULT_PYTHON_RSS_GB,
+                     allow_idle_kb_servers=False):
+    tenants, _ = _gpu_tenant_inventory(output, python_rss_gb=python_rss_gb,
+                                      allow_idle_kb_servers=allow_idle_kb_servers)
+    return tenants
+
+
+def _gpu_tenant_inventory(output, *, python_rss_gb, allow_idle_kb_servers):
+    """Return tenants and the allowed KB count from one scan, without argv."""
     if (isinstance(python_rss_gb, bool) or not isinstance(python_rss_gb, (int, float))
             or not math.isfinite(python_rss_gb) or python_rss_gb <= 0):
         raise Refusal('Python RSS threshold must be a positive finite number of GiB')
     tenants = []
+    kb_servers_allowed = 0
     process_count = 0
     omlx_status = None
     for line in output.splitlines():
@@ -155,6 +167,10 @@ def find_gpu_tenants(output, *, python_rss_gb=DEFAULT_PYTHON_RSS_GB):
                 continue
         for kind, pattern in TENANTS.items():
             if re.search(pattern, identity, re.IGNORECASE):
+                if (kind == 'KB model worker' and allow_idle_kb_servers
+                        and rss_kib <= python_rss_gb * 1024 ** 2):
+                    kb_servers_allowed += 1
+                    break
                 if kind == 'omlx':
                     if omlx_status is None:
                         omlx_status = read_omlx_status()
@@ -168,10 +184,10 @@ def find_gpu_tenants(output, *, python_rss_gb=DEFAULT_PYTHON_RSS_GB):
                 tenants.append({'pid': int(parts[0]), 'kind': 'Python worker (possible GPU tenant)'})
     if not process_count:
         raise Refusal('GPU tenant process inventory is unreadable')
-    return tenants
+    return tenants, kb_servers_allowed
 
 
-def mac_health(*, python_rss_gb=DEFAULT_PYTHON_RSS_GB):
+def mac_health(*, python_rss_gb=DEFAULT_PYTHON_RSS_GB, allow_idle_kb_servers=False):
     if sys.platform != 'darwin':
         raise Refusal('this gate requires the Mac and memory_pressure')
     try:
@@ -183,9 +199,15 @@ def mac_health(*, python_rss_gb=DEFAULT_PYTHON_RSS_GB):
         raise Refusal('cannot read memory_pressure or GPU tenant process inventory') from None
     if not processes.stdout.strip():
         raise Refusal('GPU tenant process inventory is empty')
-    return {'free_percent': parse_memory_pressure(memory.stdout),
-            'gpu_tenants': find_gpu_tenants(processes.stdout, python_rss_gb=python_rss_gb),
-            'gpu_guard': f'loaded/loading oMLX; named model workers; unlisted Python RSS > {python_rss_gb:g} GiB'}
+    free_percent = parse_memory_pressure(memory.stdout)
+    tenants, kb_servers_allowed = _gpu_tenant_inventory(
+        processes.stdout, python_rss_gb=python_rss_gb,
+        allow_idle_kb_servers=allow_idle_kb_servers)
+    guard = f'loaded/loading oMLX; named model workers; unlisted Python RSS > {python_rss_gb:g} GiB'
+    if allow_idle_kb_servers:
+        guard += f'; KB workers allowed at RSS <= {python_rss_gb:g} GiB'
+    return {'free_percent': free_percent, 'gpu_tenants': tenants, 'gpu_guard': guard,
+            'allow_idle_kb_servers': allow_idle_kb_servers, 'kb_servers_allowed': kb_servers_allowed}
 
 
 def require_quiet(health):
