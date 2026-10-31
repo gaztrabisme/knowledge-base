@@ -1,0 +1,13 @@
+Inputs: scope=/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P6g/research/FP/units/P6-scope.md; run=None; database=None; C078=None
+PASS: frozen profile asset hashes and copied prompt/adapter provenance
+....................                                                     [100%]
+20 passed in 6.56s
+PASS: software/schema/quarantine/contract and synthetic C078 regression tests
+PENDING: Curator selection of 14 answer-benefit works, exact catalog revisions and ordered unit locators is not present in this checkout.
+PENDING: Confirm which three deep-learning trial books and selected units; the candidates below are not an authorization.
+PENDING: Coordinator verification that the pinned CLI/provider enforces the single-request token envelope; record its evidence before freezing.
+PENDING: Final token cap requires the selected units; approve the resulting frozen scope SHA-256 before any extraction.
+PENDING: Gary approval SHA-256 of exact frozen P6-scope.md
+PENDING: coordinator Haiku extraction receipt with per-unit tokens under approved cap
+PENDING: built graph with exact catalog quotes and recorded semantic review
+PENDING: 12 known-present + 12 independently checked no-support labels + 12 incomplete-scope source probes

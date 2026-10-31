@@ -1,0 +1,5 @@
+Command: UV_CACHE_DIR=/private/tmp/P6l-uv-cache uv run pytest -q tests -k graph
+Result: exit 0
+41 passed, 236 deselected, 5 warnings in 21.17s
+Warnings: existing import deprecations for SwigPyPacked, SwigPyObject and swigvarlink.
+accept-graph.sh was not run.

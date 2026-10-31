@@ -1,0 +1,14 @@
+{
+  "schema_version": "fp/graph-scope-approval@1",
+  "date": "2026-10-20",
+  "approver": "coordinator on Gary's delegation",
+  "scope_file": "research/FP/units/P6-scope-v3-attested.md",
+  "approved_scope": "bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf",
+  "profile_sha256": "f6d96d1afec5f75c7f54c07f9b76bc12b37ef2a4d7b18fbee68f5a6a2e94c3f7",
+  "token_cap": 6141862,
+  "source_count": 17,
+  "unit_count": 631,
+  "evidence_record": "research/FP/units/P6m-live-attestation.json sha256:969cb92763acdee19ca6a064543a1117e78b15e878f4d4b0e5d27cb7f460e175",
+  "authority": "Gary's Unit P6n instruction and pi-mind/wiki/decisions.md, 2026-10-20, Graph transport bound; scope approval delegated to coordinator",
+  "scope_of_approval": "This exact frozen v3 scope under the existing total cap; execution is prepared only in P6n."
+}

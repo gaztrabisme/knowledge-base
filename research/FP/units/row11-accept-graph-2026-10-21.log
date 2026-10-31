@@ -1,0 +1,14 @@
+Inputs: scopes=[PosixPath('research/FP/units/P6-scope-v3-attested.md'), PosixPath('research/FP/units/P6q-scope-v5.md')]; approvals=['bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf', 'fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed']; runs=[PosixPath('data/fp/graph/P6n-v3/run'), PosixPath('data/fp/graph/P6q-v5/run')]; database=data/fp/graph/P6q-v5/graph.duckdb; C078=data/fp/graph/P6u/c078-live/fixtures.json; catalog=/Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite
+PASS: research/FP/units/P6-scope-v3-attested.md: fp-graph-profile/v3 frozen profile asset hashes and copied prompt/adapter provenance
+PASS: research/FP/units/P6q-scope-v5.md: fp-graph-profile/v5 frozen profile asset hashes and copied prompt/adapter provenance
+.................................................                        [100%]
+49 passed in 15.16s
+PASS: software/schema/quarantine/contract and synthetic C078 regression tests
+PASS: data/fp/graph/P6n-v3/run: profile-v3.json; scope approval, complete run membership and per-unit/total token cap (3,986,330 / 6,141,862)
+PASS: data/fp/graph/P6q-v5/run: profile-v5.json; scope approval, complete run membership and per-unit/total token cap (1,331,093 / 2,155,532)
+PASS: exact build scope/run binding; combined 5,317,423 / 6,141,862 tokens
+PASS: 30 actual graph tool/evidence contract instances
+PASS: 36 independently labeled C078 source fixtures
+PASS: scoped semantic review; C078 cited support accepted/reviewed; no-support/incomplete required assertions reviewed; five v1 tools, 240 calls over 24 pending/rejected assertions; decision: pi-mind/wiki/decisions.md, 2026-10-20, "Graph review, absence rule, re-extraction"
+STATED LIMIT: semantic assertions reviewed=34, accepted=20, rejected=14, pending=595, total=629; pending/rejected assertions remain untrusted; endpoint probes are a bounded sample
+PASS: 20 trusted exact quotes reopened through catalog

@@ -1,0 +1,44 @@
+{
+  "c078_calls": 0,
+  "c078_run": "data/fp/graph/P6t/c078-dry-run-final",
+  "c078_tokens_charged": 0,
+  "candidate_counts": {
+    "candidate_definition": "one alias-absent topic/APPLIED_TO request per registered frozen scope; multi-book scopes count in each constituent book",
+    "candidates": 67,
+    "certifiable_after_review_candidates": 18,
+    "clean_candidates": 26,
+    "frozen_scopes": 67,
+    "requested": 12,
+    "selected": 12,
+    "shortfall": 0
+  },
+  "database_before_sha256": "1fb3e4666ca077dc4d5ba59ff2dd26edbd55e1440944f9b01a7b81751470ce97",
+  "graph_tests": {
+    "blocker": "PermissionError: [Errno 1] Operation not permitted at loopback server binding in unchanged relay fixture",
+    "command": "uv run pytest -q tests -k graph",
+    "deselected": 236,
+    "exit_code": 1,
+    "new_p6t_tests_passed": 15,
+    "passed": 130,
+    "seconds": 126.79,
+    "setup_errors": 8,
+    "warnings": 5
+  },
+  "independent_model_review": "deferred: user no-model-call instruction",
+  "prerequisite_estimate": {
+    "estimated_initial_tokens": 594000,
+    "initial_calls": 18,
+    "initial_calls_per_assertion": 2,
+    "method": "measured 33,000 tokens per reviewer call; two initial calls per assertion; excludes repairs/reconciliation and is not a bound",
+    "tokens_per_reviewer_call": 33000
+  },
+  "prerequisite_ids_match": true,
+  "runbook_shell_syntax": "all shell blocks passed bash -n; live commands not executed",
+  "unchanged": {
+    "data/fp/graph/P6q-v5/graph.duckdb": true,
+    "data/fp/graph/P6s/c078-live/candidates.json": true,
+    "data/fp/graph/P6s/c078-live/run.json": true,
+    "research/FP/units/P6-scope-v3-attested.md": true,
+    "research/FP/units/P6q-scope-v5.md": true
+  }
+}

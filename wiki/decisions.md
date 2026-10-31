@@ -796,3 +796,85 @@ Reusable infra: `scripts/gpu_sweep.sh` (unattended index→eval driver for candi
 **Decision:** Keep downloads on the standard library and use `httpx` only for the multipart snapshot upload. Its iterator request body streams the snapshot; the common `requests` `files=` path buffers the whole file.
 **Dependency exception:** Declare `opencc-python-reimplemented` because full philosophy search imports `OpenCC` and raises without it. Keep pytest in uv's dev dependency group so the documented project test command uses the project environment.
 **Evidence:** `tests/test_editions.py`, and live dry-run point counts.
+
+## Organized mind: product brief and design approved (2026-10-14)
+**Decision:** Huy approved the organized-mind product brief and design spec as a whole ("Approve as whole", relayed by the pi-mind conductor session). Documents: `data/intake/kbu-2026-10-07/product-brief.md`, `design-spec.md`.
+**Open choices:** 13 of 14 answered (log.md, 2026-10-14). 1: pi-mind is one repo for the harness side (extension, bundle server, memory server, plan-goal); the knowledge base and archive keep their own repos, joined by one shared interface and one installer. 2: this Mac hosts the memory writer and all infrastructure; bppc hosts only the LLM engine. 3–9, 11–14: as recommended (4–7, 11–13 via "Ok to rest"). 10 (speed acceptance ratio) stays open until query latency is measured on the Mac.
+**Related:** embedding switch to embeddinggemma-2 at 768 dims on today's chunk files, pending the M1c re-gate; graph extraction to be tested with LFM2.5-24B-A2B (unit M4).
+
+## Technical search switched to embeddinggemma-2, v11 (2026-10-16)
+**Decision:** Huy approved the switch if the Mac gate passed (2026-10-15) and then "Merge and switch" (2026-10-16). `developer_knowledge` now points to `developer_knowledge_v11`: embeddinggemma-2, 768 dimensions, pinned checkpoint 914f7f89, built from the 2026-10-15 chunk files. Code on main at 2b35da9 (switch) and 6ebedf1 (test fix); not pushed.
+**Evidence:** `data/bench/gate-v11.md` and `gate-v11.json`. Mac CPU gate: hard NDCG@10 0.7360 vs v10 0.7391 (−0.0031, limit 0.010), hard recall@10 0.9521 both (limit 0.005), sanity recall@10 0.933 (minimum 0.80). Mac query embedding median 78–98 ms vs Jina 138–168 ms, peak 2.4 GB vs 4.1 GB.
+**Kept separate:** philosophy search stays on Jina v5 (its collection is 1024-dimensional) and loads its own model.
+**Labels:** 8 PostgreSQL gate labels were remapped by text overlap after re-chunking; p140 is unmapped (M1c report).
+**Rollback:** point `developer_knowledge` back to `developer_knowledge_v10` (kept), set `KB_EMBEDDING_MODEL=jinaai/jina-embeddings-v5-text-small-retrieval` for the MCP server (or revert 2b35da9), and restart the KB MCP servers.
+**Choice 10** (speed acceptance) has its evidence: Gemma's median is about 0.5–0.6× Jina's, with lower p95 and memory. The choice itself remains Huy's.
+
+## [2026-10-20] FP P6k: environment controls are partial mitigation only
+
+**Owner:** coordinator / Gary. **Status:** offline measurement complete;
+profile proposal awaits coordinator decision, no extraction approval.
+
+**Context:** P6j disproved the pinned single-request claim. P6k measured eight
+environment sets across its same ten local scenarios. Every set retains an
+admitted double-dispatch witness, and every oversized fixture reaches the
+provider. The 3072 call is a notification classifier; stream replacement and
+output/thinking continuations have distinct owners.
+
+**Decision:** Retain false / PENDING coordinator and the frozen bytes. Propose
+only partial profile controls (essential traffic + disable nonstream fallback)
+for review; require a separately versioned shared dispatch budget and adapter
+input pre-check before claiming bounded transport. The proposed
+2.5× combined M3 Qwen / serialized-byte floor + 50k reserve is a conservative
+policy, not certified Anthropic token counting.
+
+**Rejected approaches:** A turn/retry flag alone, nonessential/telemetry flags
+alone, or their fallback/disable-thinking combinations as proof of one request;
+the provider logs contain counterexamples. A 1M M3-source threshold alone also
+fails the fixture's measured byte-token basis. No generic absence proof is
+claimed for arbitrary environment changes.
+
+**Evidence:** [P6k report](../research/FP/units/P6k-dispatch.md), eight reconciled
+provider logs and checks, 80 cases / 114 dispatches; graph tests 24 passed. No
+cloud model request. All unit changes remain uncommitted.
+
+
+## [2026-10-20] FP P6q: per-unit reserve and C078 standing text limits
+
+**Owner:** coordinator / Gary. **Authority:** Gary's Unit P6q instruction and
+pi-mind's dated “Graph review, absence rule, re-extraction” decision, read at its
+source (`pi-mind/wiki/decisions.md`, 2026-10-20).
+
+**Context:** V4's flat 2,128,000-token reservation nearly consumes the fixed
+2,155,532 remaining cap before each invocation. The pre-check already supplies
+a smaller conservative byte-token upper bound for each unit. C078's earlier
+all-omissions rule also blocks text absence on the standing gaps every unit has.
+
+**Decision:** V5 reserves twice the unit's admitted input bound plus 64,000 output
+tokens per dispatch; the relay enforces that same unit bound on every full body,
+including continuations. Preserve two dispatches, recorded-usage-only release,
+unknown-usage/crash stopping, and next-unit cap admission. Refreeze the same 188
+units and same cap; record coordinator approval on Gary's delegation for the new
+exact hash. Historical v3/v4 profiles/scopes/accounting remain archived and auditable.
+
+C078 may pass a no-support case after independent full-text review of every
+required original. Copy the six exact standing omissions to
+`case_result.stated_limits`; preserve the original certificate. Any additional
+omission or incomplete processing/review still gives unknown, and incomplete
+probes still use `ledger_overrides`. The exception is in C078's reviewed-label
+path, leaving general graph-tool coverage certificate semantics intact.
+
+**Rejected approaches:** Shrinking reservations while retaining a global 1M-byte
+continuation allowance (unreserved input could escape); enlarging the cap or
+changing membership; ignoring all omissions or matching gaps by substring;
+deriving independent source labels from a graph/string miss. No new dependency
+or new provider-tokenizer measurement is needed.
+
+**Evidence:** [P6q handoff](../research/FP/units/P6q-run.md),
+[scope approval](../research/FP/units/P6q-approval.json),
+[sizing](../research/FP/units/P6q-sizing.json),
+[local dispatch checks](../research/FP/units/P6q-dispatch-checks.json),
+[graph suite](../research/FP/units/P6q-graph-tests.txt). Reservations are
+236,918–251,998; at 6,400 recorded tokens per unit all 188 fit, with 1,203,200
+charged. Graph suite: 93 passed / 236 deselected. No cloud model request or
+production extraction/build; changes uncommitted.

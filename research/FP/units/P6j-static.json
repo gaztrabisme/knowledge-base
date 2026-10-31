@@ -1,0 +1,285 @@
+{
+  "schema_version": "fp-P6j-static/v1",
+  "cli_sha256": "d2da3b003dc08b88b7230469014fe3e1dc6fe94bc8f648e89b34175d30269370",
+  "method": "Read the pinned Mach-O bytes; byte offsets refer to that complete file.",
+  "limitations": "Call-site inventory includes bundled SDKs and other providers; it is not an exhaustive reachability proof. Runtime counterexamples already disprove the bound.",
+  "excerpts": [
+    {
+      "label": "provider_route",
+      "byte_offset": 216561790,
+      "excerpt": "function Nw(e,r,n){switch(e){case\"bedrock\":return process.env.ANTHROPIC_BEDROCK_BASE_URL||`https://bedrock-runtime.${$s(r,n)}.amazonaws.com`;case\"mantle\":return process.env.ANTHROPIC_BEDROCK_MANTLE_BASE_URL||`https://bedrock-mantle.${$s(r,n)}.api.aws`;case\"anthropicAws\":return process.env.ANTHROPIC_AWS_BASE_URL||`https://aws-external-anthropic.${Zht()}.api.aws`;case\"anthropicGoogleCloud\":return a.ANTHROPIC_GOOGLE_CLOUD_BASE_URL||\"https://claude.googleapis.com\";case\"vertex\":return process.env.ANTHROPIC_VERTEX_BASE_URL||Obt(wye(r));case\"foundry\":return Tl();case\"gateway\":return Br()?.url;case\"firstParty\":return process.env.ANTHROPIC_BASE_URL||ln().BASE_API_URL}}function $s(e,r){let n=VJ(a.ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION);if(e&&n&&lht()){let s=VE();if(s!==et()&&Ke(e,{identity:!0})===Ke(s,{identity:!0}))return n}return r??Zht()}function"
+    },
+    {
+      "label": "client_sdk_options",
+      "byte_offset": 216552218,
+      "excerpt": "async function JU({apiKey:e,maxRetries:r,model:n,fetchOverride:s,source:h,querySource:b=h,requestClass:y,agentContext:w,promptId:E,permissionContext:P,toolNames:D=[],classifierJudgesServedCall:T,credentials:O,storageV5:R,signal:I,clock:H=zd}){let Y=process.env.CLAUDE_CODE_CONTAINER_ID,K=process.env.CLAUDE_CODE_REMOTE_SESSION_ID,W=process.env.CLAUDE_AGENT_SDK_CLIENT_APP,V=EHe()?a.CLAUDE_CODE_SESSION_ORIGIN:void 0,Q=Qp(w)?void 0:w,X=CVn(),re=X?wjs(h,w,y):void 0,te=X?Ejs(h,w):void 0,ie={userTurn:h!==\"side_query\"&&Sjs(b)&&hW()===void 0&&Y_()===void 0&&(w.agentType===\"main\"||w.isBackgroundAgent===!1)},ee=tNt(),le=await ym({querySource:b,permissionContext:P,toolNames:D,classifierJudgesServedCall:T}),be={...Wl(),...ee,...e$(),...Y&&{\"x-claude-remote-container-id\":Y},...K&&{\"x-claude-remote-session-id\":K},...V&&{[XHr]:V},...W&&{\"x-client-app\":W},...Q?.agentId&&{\"x-claude-code-agent-id\":iFr(Q.agentId)},...Q?.parentAgentId&&{\"x-claude-code-parent-agent-id\":iFr(Q.parentAgentId)},...re&&{[a$t]:re},...te&&{[qHr]:iFr(te)},...X&&E!==void 0&&Vt(E)!==null&&{[YHr]:E}};if(t(`[API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: ${!!process.env.ANTHROPIC_CUSTOM_HEADERS}, has Authorization header: ${!!ee.Authorization}`,{level:\"verbose\"}),a.CLAUDE_CODE_ADDITIONAL_PROTECTION)be[\"x-anthropic-additional-protection\"]=\"true\";if(Pe()===\"gateway\"&&!Br()&&!pet()){if(md())throw rdn(\"Cloud gateway\");throw new ZLt(\"Not signed in to the Cloud gateway \\u2014 run /login.\",\"signin_required\")}let ze=await ble({credentials:O,storageV5:R}),Ze=Nn(),rr=GKn({anthropicAuthEnabled:wl(),oauthScopes:Ze?.scopes}),Bt=null;if(!rr&&!Br())Bt=await Fw(be,we());await eGe();let ve=Yw(s,h,wd(n),R,H),De=wd(n);if(KXe(De),Fs().once(\"provider_route\"))g(\"provider_route\");let wr=De===\"bedrock\"||De===\"mantle\"?await K0():void 0,on=Pm()?.body_idle_timeout,qe={defaultHeaders:be,maxRetries:r,timeout:mOr()??600000,dangerouslyAllowBrowser:!0,fetchOptions:ra({forAnthropicAPI:!0,hasBodyIdleWatchdog:hOr(De),bodyIdleTimeout:typeof on===\"boolean\"?on:void 0,url:Nw(De,n,wr)}),...ve&&{fetch:ve},...KI};if(De===\"gateway\"){await oq();let oe=Br();if(!oe||zzo()&&!ndn())throw oe?.unpinned?new ZLt(\"Cloud gateway token expired \\u2014 refresh ANTHROPIC_AUTH_TOKEN and restart.\",\"token_expired\"):new ZLt(KFt,\"session_expired\");let{rest"
+    },
+    {
+      "label": "context_override",
+      "byte_offset": 215280121,
+      "excerpt": "function Iv(){if(Ne(process.env.DISABLE_COMPACT)){let e=a.CLAUDE_CODE_MAX_CONTEXT_TOKENS;if(e!==void 0&&e>0)return e}return}function IMo(e,n){return zjt()&&Iv()===void 0&&Dv(e"
+    },
+    {
+      "label": "output_control",
+      "byte_offset": 215281927,
+      "excerpt": "function pht(e){let n=gle(e);return rWe(\"CLAUDE_CODE_MAX_OUTPUT_TOKENS\",process.env.CLAUDE_CODE_MAX_OUTPUT_TOKENS,n.default,n.upperLimit).effective}function cWs(e){let n=Ke(e);return Mc(e,n)??Nv(e,n)??_l(n)?.max_output_t"
+    },
+    {
+      "label": "turn_control",
+      "byte_offset": 212051867,
+      "excerpt": "function X5s(e){if(e!==void 0)return e;let n=process.env.CLAUDE_CODE_MAX_TURNS?.trim();if(!n)return;let r=i2(n);if(!Number.isInteger(r)||r<=0)throw Error(`CLAUDE_CODE_MAX_TURNS must be a positive integer; got \"${n}\"`);return r}function J5s(e){let n=Number(e);return isNaN(n)||n<=0?void 0:n}function i(e){let n=process.argv.indexOf"
+    },
+    {
+      "label": "retry_default_override",
+      "byte_offset": 224223194,
+      "excerpt": "function Btt(){let e=T4(),n=a.CLAUDE_CODE_MAX_RETRIES;if(n!==void 0&&n>=0){if(n>Ctt&&!e){if(Fs().once(\"max_retries_clamp_warning\"))t(`CLAUDE_CODE_MAX_RETRIES=${n} clamped to ${Ctt}`,{level:\"warn\"});return Ctt}return n}return e?sVr:rVr}function AVr(e){return e.maxRetries??Btt()}var PVr=1800000,Ptt=20000,MVr=600000;function OVr(e){let n=Mtt(e);if(n){let r=parseInt(n,10);if(!isNaN(r))return r*1000}re"
+    },
+    {
+      "label": "http_and_stream_decisions",
+      "byte_offset": 224224134,
+      "excerpt": "function DVr({status:e,fallbackModelCouldHelp:n},r,s){if(e===529)return Utt(r,s,void 0);if(e===429&&s.persistent)return{decision:\"retry\",counts:r};if(n&&s.hasFallbackModel)return{decision:\"useFallbackModel\",counts:r};if(e===408||e===409||e===429||e>=500)return UD(r,s);if(e===404&&!r.triedWithoutStreaming)return FCe(r,s,!0);return{decision:\"fail\",counts:r}}function NVr({cause:e,progress:n,stopReasonReceived:r,outlastedNonStreamingTimeout:s},h,y,b){let w={decision:\"fail\",counts:h},H={decision:\"keepPartial\",counts:h},K=FCe(h,y,b);if(e===\"denied\")return w;if(e===\"outputFiltered\")return(n===\"nothing\"||n===\"started\")&&!r?LH(\"outputFiltered\",y.maxOutputFiltered,h,y,w):w;if(n===\"output\")return e===\"badRequest\"||e===\"unknown\"?w:H;if(n===\"thinkingOnly\")switch(e){case\"stalled\":return r?H:LH(\"stalls\",1,h,y,H);case\"connectionLost\":case\"suspended\":case\"truncated\":case\"malformed\":return r?H:LH(\"afterThinkingOnly\",2,h,y,H);case\"serverError\":case\"timedOut\":if(r)return w;if(y.hasFallbackModel&&!y.persistent)return{decision:\"useFallbackModel\",counts:h};return LH(\"afterThinkingOnly\",e===\"timedOut\"?1:2,h,y,w);case\"overloaded\":return r?w:Utt(h,y,b);case\"badRequest\":case\"unknown\":return w}switch(e){case\"overloaded\":return n===\"partialOutput\"?FCe({...h,overloaded:h.overloaded+1},y,b):Utt(h,y,b);case\"stalled\":return n===\"nothing\"?LH(\"stalls\",1,h,y,K):K;case\"truncated\":return r?K:LH(\"truncations\",1,h,y,K);case\"suspended\":if(r)return K;return n===\"partialOutput\"?UD(h,y,K):tRn(h,y,K);case\"connectionLost\":return r?K:UD(h,y,K);case\"serverError\":return s&&!r&&n!==\"partialOutput\"?LH(\"afterThinkingOnly\",2,h,y,K):K;case\"timedOut\":case\"malformed\":case\"badRequest\":case\"unknown\":return K}}function Utt(e,n,r){let s={...e,overloaded:e.overloaded+1},h=r!==void 0,y=h?FCe(s,n,r):{decision:\"fail\",counts:s},b={decision:\"retry\",counts:s};if(n.background&&!n.persistent)return h&&n.hasFallbackModel?{decision:\"useFallbackModel\",counts:s}:y;if(s.overloaded<n.maxOverloaded)return n.persistent?b:UD(s,n,y);if(n.hasFa"
+    },
+    {
+      "label": "retry_without_streaming",
+      "byte_offset": 224226564,
+      "excerpt": "function FCe(e,n,r){if(!r)return{decision:\"fail\",counts:e};if(e.triedWithoutStreaming&&e.retries>=n.maxRetries)return{decision:\"fail\",counts:e};return{decision:\"retryWithoutStreaming\",counts:{...e,retries:Math.min(e.retries+1,n.maxRetries),triedWithoutStreaming:!0}}}var LVr=2;function nRn(e){return k(\"tengu_tidy_c"
+    },
+    {
+      "label": "nonstreaming_dispatch",
+      "byte_offset": 224240892,
+      "excerpt": "let tt=await Q.beta.messages.create({...Ce,stream:!1},{signal:AbortSignal.any([n.signal,Ge.signal]),timeout:b,...Object.keys(Ie).length>0&&{headers:Ie}}).withResponse();ERn(tt.response);let ot=XVr(tt.data);if(ot!==tt.data)t(\"Non-streaming fallback: parsed a JSON body served under a non-JSON content-type\"),J(\"info\",\"cli_nonstreaming_fallback_text_body_parsed\");if(!c2t(ot))throw new iX({data:ot,status:tt.response?.status,headers:tt.response?.headers,originating:y});let vt=tt.response?.headers;if(n.lowPriorityWait)kVn(n.lowPriorityWait);if(vt){let mt=Dxo(vt,n.model,(gf(n.model)||qk(n.model))&&(ot.usage?.input_tokens??0)+(ot.usage?.cache_read_input_tokens??0)+(ot.usage?.cache_creation_input_tokens??0)>cz,w.now(),be,e.storageV5);if(mt&&e.queryTracking)e.queryTracking.billedToUsageCredits=mt.overageInUse===!0}let st=Net(ot.stop_details);{let mt=ot.stop_details;if(mt&&\"fallback_credit_token\"in mt)delete mt.fallback_credit_token}return{message:ot,requestId:z9e(tt.request_id,vt),headers:vt,creditCode:st}}catch(tt){let ot=Ve(tt)&&Ge.signal.aborted&&!n.signal.aborted?new fT:tt;if(ot instanceof "
+    },
+    {
+      "label": "streaming_dispatch",
+      "byte_offset": 224327391,
+      "excerpt": "let fp=await $l.beta.messages.create({...bg,...af!==void 0&&{fallback_credit_token:af},stream:!0},{signal:h,...Object.keys(Ju).length>0&&{headers:Ju}}).withResponse().catch((bl)=>{throw UM(),bl});if(hm(\"query_response_headers_received\"),Va=z9e(fp.request_id,fp.response?.headers),sk=fp.response,MU=_e.now(),F6(Va,fp.response?.headers,!1),wR=fp.response&&{status:fp.response.status,headers:fp.response.headers,latencyMs:Math.round(_e.monotonicNow()-Uh)},ERn(wR),af!==void 0)i(\"tengu_rotunda_pennant_credit_echoed\",{mint_request_id:ye(Q.fallbackCreditMintRequestId),mint_model:wt(Q.fallbackCreditMintModel),request_id:ye(Va),client_request_id:ye(f_),mo"
+    },
+    {
+      "label": "side_query_dispatch",
+      "byte_offset": 222409038,
+      "excerpt": "return Lo.beta.messages.create(ko,{signal:V,...K!==void 0&&{timeout:K},...qr!==null&&{maxRetries:0},...Object.keys(fs).length>0&&{headers:fs}}).catch((Or)=>{let ia=UVn(Or);if(ia)$Vn(vt,ia);if(ko.output_config?.effort!==void 0&&zz(Or)){_hn(vt),t(`[effort] model ${vt} rejected output_config.effort (side query); latching unsupported and retrying without it.`,{level:\"warn\"}),i(\"tengu_effort_unsupported_retry\",{model:wt(vt)});let{effort:Ks,...Di}=ko.output_config,{output_config:sa,betas:as,...$s}=ko,Fi=as?.filter((vo)=>vo!==V7e.header);return ko={...$s,...Object.keys(Di).length>0&&{output_config:Di},...Fi!==void 0&&Fi.length>0&&{betas:Fi}},Xr(Lo)}if(Kt&&!(Ie!==void 0&&(\"output_config\"in Ie))&&ko.output_config?.format!==void 0&&Vz(Or)){e_e(vt),t(`[structured-outputs] model ${vt} rejected output_config.format (side query); latching unsupported and retrying without it.`,{level:\"warn\"}),i(\"tengu_structured_outputs_unsupported_retry\",{model:wt(vt)});let{format:Ks,...Di}=ko.output_config,{output_config:sa,betas:as,...$s}=ko,Fi=Yt?as?.filter((vo)=>vo!==Rle.header):as;return ko={...$s,...Object.keys(Di).length>0&&{output_config:Di},...Fi!==void 0&&Fi.length>0&&{betas:Fi}},Xr(Lo)}if(e.resendWithoutRefusedContext1m&&ko.betas?.includes(lE.header)&&!pge(wd(vt))&&(Aye(Or)||L$(Or))){let{betas:Ks,...Di}=ko,sa=Ks.filter((as)=>as!==lE.header);return ko={...Di,...sa.length>0&&{betas:sa}},Xr(Lo).then((as)=>($Hr(vt),as))}if(Iz(Or,wd(vt))){let Ks=Or.error!==null&&typeof Or.error===\"object\"?Or.error:{};throw new Mt(Or.status,{...Ks,message:NKt(Or.message)},void 0,Or.headers)}if(e.querySource!==\"model"
+    },
+    {
+      "label": "provider_counter",
+      "byte_offset": 221588016,
+      "excerpt": "let K=await JU({maxRetries:1,model:y,source:\"count_tokens\",toolNames:BVn(h,e),agentContext:Cl(),credentials:s?.credentials}),V=b.filter((_e)=>SUt.has(_e)),Q=await K.beta.messages.countTokens({model:FI(y),messages:e.length>0?e:[{role:\"user\",content:\"foo\"}],tools:h,...O0e(V),...w&&{thinking:YHe(y)}});if(typeof Q.input_tokens!==\"number\")return null;return Q.input_tokens}catch(y){if(t(`countTokens API call failed: ${y instanceof Error?y.message:String(y)}`,{level:\"error\"}),Br()&&y instanceof Mt&&y.status===501)return dbo(e,n,s?.credentials).catch((b)=>(t(`gateway sample count failed: ${String(b)}`,{level:\"error\"}),null));return null}})}async function dbo(e,n,r){e=tBe(e);let s=HOt(n);return VHe(e,s,async()=>{let h=FOt(e),y=a.CLAUDE_CODE_USE_VERTEX&&wye(VE())===\"global\",b=h&&(a.CLAUDE_CODE_USE_B"
+    },
+    {
+      "label": "counter_inference_fallback",
+      "byte_offset": 221588656,
+      "excerpt": "async function dbo(e,n,r){e=tBe(e);let s=HOt(n);return VHe(e,s,async()=>{let h=FOt(e),y=a.CLAUDE_CODE_USE_VERTEX&&wye(VE())===\"global\",b=h&&(a.CLAUDE_CODE_USE_BEDROCK||a.CLAUDE_CODE_USE_VERTEX),w=y||b?ple(Lm()):VE(),H=await JU({maxRetries:1,model:w,source:\"count_tokens\",toolNames:BVn(s,e),agentContext:Cl(),credentials:r}),K=$Ot(e),V=K.length>0?K:[{role:\"user\",content:\"count\"}],_e=Ite(w).filter((Ie)=>SUt.has(Ie)),Se=(await H.beta.messages.create({model:FI(w),max_tokens:h?LOt:1,messages:V,tools:s.length>0?s:void 0,...O0e(_e),...h&&{thinking:YHe(w)}})).usage,be=Se.input_tokens;if(typeof be!==\"number\")return null;let Re=Se.cache_creation_input_tokens||0,Ce=Se.cache_read_input_tokens||0;return be+Re+Ce})}function Lg(e,n){let r=0;for(let s of e)r+=ubo(s,n);return r}function ubo(e,n){if((e.type===\"assistant\"||e.type===\"user\"||e.type===\"api_system\")&&e.message?.content)return HK(e.message?.content,n);if(e.type===\"attachment\"&&e.attachment){let r=JHe({uuid:e.uuid,attachment:e.attachment,rendere"
+    },
+    {
+      "label": "local_token_estimate",
+      "byte_offset": 217070854,
+      "excerpt": "function Kc(e,n=4){if(typeof e!==\"string\")return 0;return Math.round(e.length/n)}function Ks(e){switch(e){case\"json\":case\"jsonl\":case\"jsonc\":return 2;default:return 4}}function Oft(e,n){return Kc(e,Ks(n))}function bLt(e){return Kc(_(e))}function HK(e,n){if(!e)return 0;if(typeof e===\"string\")return Kc(e,n);if(!Array.isArray(e))return 0;let s=0;for(let r of e)s+=Xzn(r,n);return s}function Xzn(e,n){if(typeof e===\"string\")return Kc(e,n);if(!Rd(e))return 0;if(e.type===\"text\")return Kc(e.text,n);if(e.type===\"document\"&&\"source\"in e&&typeof e.source===\"object\"&&e.source!==null){let s=e.source;if(s.type===\"text\"){let r=e.title?.split(\".\").pop()?.toLowerCase()??\"\",h=Ks(r);return Kc(s.data,n===void 0?h:Math.min(n,h))}if(s.type===\"content\"){if(typeof s.content===\"string\")return Kc(s.content,n);if(Array.isArray(s.content))return HK(s.content.filter((r)=>typeof r===\"object\"&&r!==null),n)}}if(e.type===\"image\"||e.type===\"document\")return 2000;if(e.type===\"tool_result\")return HK(e.content,n);if(e.type===\"tool_use\")return Kc(e.name+_(e.input??{}),n);if(e.type===\"thinking\")return Kc(e.thinking,n);if(e.type===\"redacted_thinking\")return Kc(e.data,n);return Kc(_(e),n)}import{join as za}from\"path\";var Jzn=\"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educ"
+    },
+    {
+      "label": "conversation_token_estimate",
+      "byte_offset": 221589365,
+      "excerpt": "function Lg(e,n){let r=0;for(let s of e)r+=ubo(s,n);return r}function ubo(e,n){if((e.type===\"assistant\"||e.type===\"user\"||e.type===\"api_system\")&&e.message?.content)return HK(e.message?.content,n);if(e.type===\"attachment\"&&e.attachment){let r=JHe({uuid:e.uuid,attachment:e.attachment,rendered:e.rendered}),s=0;for(let h of r)s+=HK(h.message.content,n);return s}return 0}async function cbo({model:e,configuredModel:n,messages:r,tools:s,betas:h,containsThinking:y}){try{let b=await PBs(),w=wln(e)?e:awa"
+    },
+    {
+      "label": "auto_compact_guard",
+      "byte_offset": 216611704,
+      "excerpt": "function uh(){return Boolean(Ne(process.env.DISABLE_COMPACT)||a.DISABLE_AUTO_COMPACT)}function Xp(){if(uh())return!1;return Ss(\"autoCompactEnabled\",!0).value}function Pmt(){return Ss(\"idleCompaction\","
+    },
+    {
+      "label": "nonstreaming_timeout_retries",
+      "byte_offset": 224208892,
+      "excerpt": "let qn,un=a.CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES??(T4()&&r.failedStreamOutlastedTimeout?cVr:void 0);if(un!==void 0&&r.nonStreamingTimeoutMs!==void 0&&on instanceof fT&&h.now()-zn>=r.nonStreamingTimeoutMs*uVr){if(ke>=un)throw m(\"api_request\",\"api_request_nonstreaming_timeout_exhausted\"),new Oc(on,y);ke++,qn=un-ke}let Un=await r.onError?.(on);if(Un&&!mt.has(Un)){mt.add(Un);let Fr=Att(on,y.model);if(Fr?.noResponse){Dt=!0;let Lo=zEn(Fr,tn,s,Re.count);r.onRetryStatus?.({kind:\"retrying\",error:Fr,attempt:tn,maxRetries:Lo,retryInMs:0,deadline:h.now()}),yield nV(Fr,0,tn,Lo,\"request_retry\")}tn--;continue}let so=tOr(on,{markedAtDispatch:gt,querySource:r.querySource,wait:Ht});if(so!==null){Dt=!0,r.o"
+    }
+  ],
+  "call_site_inventory": [
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 216398328,
+      "excerpt": "arams.messages;if(w[w.length-1].role===\"assistant\"){let P=w[w.length-1];if(Array.isArray(P.content)){let D=P.content.filter((T)=>T.type!==\"tool_use\");if(D.length===0)w.pop();else P.content=D}}let E=await this.client.beta.messages.create({model:b,messages:[...w,{role:\"user\",content:[{type:\"text\",text:y}]}],max_tokens:_e(this,me,\"f\").params.max_tokens},{signal:_e(this,Qe,\"f\").signal,headers:M([_e(this,Qe,\"f\").headers,En(\"compaction\")])});if(E.content[0]?.type!==\"text\")throw new Zn(\"Expected text response for compaction\");return _e(this,xe,\"m\",Na).call(this),Dn(this,pr,null,\"f\"),_e(this,me,\"f\").params.messages=[{role:\"user\",content:Md(E.content)}],!0},Symbol.asyncIterator)](){var r;if(_e(this,W"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 216402242,
+      "excerpt": "(n){if(n.stream)Dn(this,cr,this.client.beta.messages.stream({...n},_e(this,Qe,\"f\")),\"f\"),Dn(this,je,_e(this,cr,\"f\").finalMessage(),\"f\"),_e(this,je,\"f\").catch(()=>{}),yield _e(this,cr,\"f\");else Dn(this,je,this.client.beta.messages.create({...n,stream:!1},_e(this,Qe,\"f\")),\"f\"),yield _e(this,je,\"f\")},Da=async function*(n){za(_e(this,me,\"f\").params);let{max_iterations:s,compactionControl:h,...b}=_e(this,me,\"f\").params,y=Ng(b);Dn(this,st,{status:\"in_flight\"},\"f\"),Dn(this,At,void 0,\"f\");let w=_e(this,je,\"f\");try{yield*_e(this,xe,\"m\",Ua).call(this,{...y,compaction:n});let E=await _e(this,je,\"f\");if(E.content.some((P)=>P.type===\"compaction\"&&P.content))_e(this,xe,\"m\",Na).call(this),_e(this,me,\"f\").p"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 216593514,
+      "excerpt": "||e.utilization!==void 0&&e.resets_at!==void 0}async function th(e,r,n){let s=await JU({maxRetries:0,model:e,source:\"quota_check\",agentContext:Cl(),credentials:r}),h=[{role:\"user\",content:\"quota\"}],b=Ite(e);return s.beta.messages.create({model:FI(e),max_tokens:1,messages:h,metadata:nje(),...O0e(b)},{signal:n}).asResponse()}async function vFs(e,r,n){await th(e,r,n)}function TS(e,r,n){for(let[s]of Ct){if(n&&s===\"five_hour\")continue;let h=e[s];if(h?.surpassedThreshold!==void 0)return{status:\"allowed_warning\",resetsAt:h.resets_at,rateLimitType:s,utilization:h.utilization,unifiedRateLimitFallbackAvailable:r,isUsingOverage:!1,surpassedThreshold:h.surpassedThreshold}}return null}function CS(e,r,n){"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 221589088,
+      "excerpt": "E(),H=await JU({maxRetries:1,model:w,source:\"count_tokens\",toolNames:BVn(s,e),agentContext:Cl(),credentials:r}),K=$Ot(e),V=K.length>0?K:[{role:\"user\",content:\"count\"}],_e=Ite(w).filter((Ie)=>SUt.has(Ie)),Se=(await H.beta.messages.create({model:FI(w),max_tokens:h?LOt:1,messages:V,tools:s.length>0?s:void 0,...O0e(_e),...h&&{thinking:YHe(w)}})).usage,be=Se.input_tokens;if(typeof be!==\"number\")return null;let Re=Se.cache_creation_input_tokens||0,Ce=Se.cache_read_input_tokens||0;return be+Re+Ce})}function Lg(e,n){let r=0;for(let s of e)r+=ubo(s,n);return r}function ubo(e,n){if((e.type===\"assistant\"||e.type===\"user\"||e.type===\"api_system\")&&e.message?.content)return HK(e.message?.content,n);if(e.t"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 222409052,
+      "excerpt": "As,As!==null)t(`[dispatch] sent ${Yh}=${As} (side query)`);yo++,Ao=performance.now(),WHt(Ko),Ko=pge()?RGo():void 0,tkr(zo,{attempt:yo,clientRequestId:Ko});let fs={...As!==null&&{[Yh]:As},...Ko&&{[Eve]:Ko}};return Lo.beta.messages.create(ko,{signal:V,...K!==void 0&&{timeout:K},...qr!==null&&{maxRetries:0},...Object.keys(fs).length>0&&{headers:fs}}).catch((Or)=>{let ia=UVn(Or);if(ia)$Vn(vt,ia);if(ko.output_config?.effort!==void 0&&zz(Or)){_hn(vt),t(`[effort] model ${vt} rejected output_config.effort (side query); latching unsupported and retrying without it.`,{level:\"warn\"}),i(\"tengu_effort_unsupported_retry\",{model:wt(vt)});let{effort:Ks,...Di}=ko.output_config,{output_config:sa,betas:as,...$"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 224235800,
+      "excerpt": "n!0;try{let h=r7e(),y=Ite(h),b=await ywn(RCe(()=>JU({apiKey:e,maxRetries:3,model:h,source:\"verify_api_key\",agentContext:Cl(),credentials:r,storageV5:s}),async(w)=>{let H=[{role:\"user\",content:\"test\"}];return await w.beta.messages.create({model:FI(h),max_tokens:1,messages:H,temperature:1,...O0e(y),metadata:nje(),...aq()}),!0},{maxRetries:2,model:h,credentials:r,storageV5:s}));return g(\"api_key_verify\"),b}catch(h){let y=h;if(h instanceof Oc)y=h.originalError;if(y instanceof Z5&&y.isUserSupplied&&y.header===\"X-Api-Key\"&&y.source!==\"ANTHROPIC_CUSTOM_HEADERS\"||y instanceof Error&&y.message.includes('{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"}}'))return t("
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 224240911,
+      "excerpt": "pactedKindForWire,e.compactionRequestKindForWire),TRn(Ie,e.prevToolDurationsForWire),n.stampDispatchHeader?.(Ie,Ma()&&YYe());let Ge=new AbortController,Xe=w.setTimeout(()=>Ge.abort(),b,{unref:!0});try{let tt=await Q.beta.messages.create({...Ce,stream:!1},{signal:AbortSignal.any([n.signal,Ge.signal]),timeout:b,...Object.keys(Ie).length>0&&{headers:Ie}}).withResponse();ERn(tt.response);let ot=XVr(tt.data);if(ot!==tt.data)t(\"Non-streaming fallback: parsed a JSON body served under a non-JSON content-type\"),J(\"info\",\"cli_nonstreaming_fallback_text_body_parsed\");if(!c2t(ot))throw new iX({data:ot,status:tt.response?.status,headers:tt.response?.headers,originating:y});let vt=tt.response?.headers;if("
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 224327411,
+      "excerpt": "af!==void 0)zN=void 0,qoe=!0;if(EA=gS(),f_!==void 0)pFs(f_,{escalated:dft.count>0}),qOs(f_,performance.now());if(Qo(Q.querySource)===\"main\")setTimeout(Ivn,0);setTimeout(NAo,0,Q.querySource,Q.agentId);let fp=await $l.beta.messages.create({...bg,...af!==void 0&&{fallback_credit_token:af},stream:!0},{signal:h,...Object.keys(Ju).length>0&&{headers:Ju}}).withResponse().catch((bl)=>{throw UM(),bl});if(hm(\"query_response_headers_received\"),Va=z9e(fp.request_id,fp.response?.headers),sk=fp.response,MU=_e.now(),F6(Va,fp.response?.headers,!1),wR=fp.response&&{status:fp.response.status,headers:fp.response.headers,latencyMs:Math.round(_e.monotonicNow()-Uh)},ERn(wR),af!==void 0)i(\"tengu_rotunda_pennant_cr"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 237292001,
+      "excerpt": "(/^Bearer (.+)$/i)?.[1]??g,defaultHeaders:{...n,...e$(),Authorization:g,...bUt()}},...!e&&d,...!e&&f&&{providerChainResolver:hle(\"Bedrock\").providerChainResolver},...!e&&!f&&{providerChainResolver:y7(l)}})}return await k.messages.create(dut(r)),{accessible:!0}}catch(s){if(s?.status===429)return{accessible:!0};return{accessible:!1,error:s}}}\nexport{doi,coi,uoi,XIn,bYs,zur};\n\u0000// @bun @bytecode\n// Claude Code is a Beta product per Anthropic's Commercial Terms of Service.\n// By using Claude Code, you agree that all code acceptance or rejection decisions you make,\n// and the associated conversations in context, constitute Feedback under Anthropic's Commercial Terms,\n// and may be used to improve "
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 237306828,
+      "excerpt": "(e),n=o?M0e():void 0;return await uOe(new s({region:r,googleAuth:g,maxRetries:0,defaultHeaders:{...Tae(),...pOe(o?{wireAuthorization:n}:!1)},...KI,timeout:8000,fetchOptions:d({url:a.ANTHROPIC_VERTEX_BASE_URL||Obt(r)})})).messages.create(dut(e)),{accessible:!0}}catch(s){if(s?.status===429)return{accessible:!0};return{accessible:!1,error:s}}}function y(e){let s=Go[e].vertex;return s!==null&&KPe(s)}export{z as checkVertexDefaultAvailability,W as findVertexUpgradeCandidates,x as probeVertexModel,j as rememberVertexModelAccess,Y as seedEnvDefaultForUserPin};\n\u0000// @bun @bytecode\n// Claude Code is a Beta product per Anthropic's Commercial Terms of Service.\n// By using Claude Code, you agree that all"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 238820091,
+      "excerpt": "3]!==d||t[24]!==v)I=r(n,{children:[\"  \",u,l,\"\\u2192 \",d,\" \",v]}),t[22]=l,t[23]=d,t[24]=v,t[25]=I;else I=t[25];return I}async function Tbn(x,o,m){let p;try{p=await x()}catch(k){return{ok:!1,reason:m(k)}}try{return await p.messages.create({model:Pt(o),max_tokens:1,messages:[{role:\"user\",content:\".\"}]}),{ok:!0}}catch(k){let t=k?.status;if(t===401)return{ok:!1,reason:\"auth\"};if(t===403)return{ok:!1,reason:\"permission\"};if(t===400||t===404)return{ok:!1,reason:\"model\"};if(t===429)return{ok:!0};if(t===void 0)return{ok:!1,reason:\"network\"};return{ok:!1,reason:\"other\"}}}\nexport{S6e,dp,xc,MN,cEt,Tbn};\n\u0000// @bun @bytecode\n// Claude Code is a Beta product per Anthropic's Commercial Terms of Service.\n// B"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 240756495,
+      "excerpt": "!c?.ok)continue;let u=await l.countTokens?.(c.model,{...s,max_tokens:typeof e.max_tokens===\"number\"?e.max_tokens:1,...e.thinking!==void 0&&{thinking:e.thinking}});if(typeof u===\"number\")return u;try{return(await l.client.messages.create({...s,model:c.model,max_tokens:1,stream:!1})).usage.input_tokens}catch{}}return Math.ceil(_(s).length/4)}function Fy(e){return zB.includes(e)}function Rk(e){let t=M0o(e),n=qFt(t),i=n?t.slice(n.length+1):t;return wln(i)?i:null}function By(e,t){let n=Z0(e),i=e.toLowerCase();return t.find((r)=>r.id.toLowerCase()===i||n!==null&&Z0(r.id)===n)}function Bi(e){let t=e.replace(/[^\\x20-\\x7e]/g,\"\");return t.length>128?`${t.slice(0,128)}...`:t}function Dk(e,t){if(!e.mode"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 240781139,
+      "excerpt": "se.json({input_tokens:H});return Xt(501,\"not_supported\",\"count_tokens is not available on this Bedrock upstream\",c,{\"x-should-retry\":\"false\"})}try{switch(e){case\"/v1/messages\":{if(m.stream){let{data:j,response:K}=await i.messages.create({...m,stream:!0},O).withResponse();return $u(new Response(WB(j,{requestId:c,wireModel:u}),{headers:LB}),K.headers)}let{data:M,response:U}=await i.messages.create(m,O).withResponse();return $u(Response.json(u!==void 0?{...M,model:u}:M),U.headers)}case\"/v1/messages/count_tokens\":{let{data:M,response:U}=await i.messages.countTokens(m,O).withResponse();return $u(Response.json(M),U.headers)}}}catch(M){if(M instanceof Mt){let U=M.status??500,j=b&&M instanceof fT?` "
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 240781301,
+      "excerpt": "/v1/messages\":{if(m.stream){let{data:j,response:K}=await i.messages.create({...m,stream:!0},O).withResponse();return $u(new Response(WB(j,{requestId:c,wireModel:u}),{headers:LB}),K.headers)}let{data:M,response:U}=await i.messages.create(m,O).withResponse();return $u(Response.json(u!==void 0?{...M,model:u}:M),U.headers)}case\"/v1/messages/count_tokens\":{let{data:M,response:U}=await i.messages.countTokens(m,O).withResponse();return $u(Response.json(M),U.headers)}}}catch(M){if(M instanceof Mt){let U=M.status??500,j=b&&M instanceof fT?` (timeouts.upstream_ttfb_ms: ${l})`:\"\",K=M.cause instanceof Error?`${M.message} (cause: ${M.cause.name}: ${ne(M.cause.message,1000)})`:M.message;br(\"warn\",`${n} up"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 247631546,
+      "excerpt": "&&{apiKey:f.match(/^Bearer (.+)$/i)?.[1]??f,defaultHeaders:{...d,...e$(),Authorization:f}},...!l&&g,...!l&&A&&{providerChainResolver:hle(\"Mantle\").providerChainResolver},...!l&&!A&&{providerChainResolver:y7(u)}})}await s.messages.create(dut(e))}export{z as checkMantleDefaultAvailability};\n\u0000// @bun @bytecode\n// Claude Code is a Beta product per Anthropic's Commercial Terms of Service.\n// By using Claude Code, you agree that all code acceptance or rejection decisions you make,\n// and the associated conversations in context, constitute Feedback under Anthropic's Commercial Terms,\n// and may be used to improve Anthropic's products, including training models.\n// You are responsible for reviewing "
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264957697,
+      "excerpt": "lient.beta.files.upload(file=Path(\"report.pdf\"))\nprint(f\"File ID: {uploaded.id}\")\nprint(f\"Size: {uploaded.size_bytes} bytes\")\n```\n\n---\n\n## Use a File in Messages\n\n### PDF / Text Document\n\n```python\nresponse = client.beta.messages.create(\n    model=\"{{OPUS_ID}}\",\n    max_tokens=16000,\n    messages=[{\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"text\", \"text\": \"Summarize the key findings in this report.\"},\n            {\n                \"type\": \"document\",\n                \"source\": {\"type\": \"file\", \"file_id\": uploaded.id},\n                \"title\": \"Q4 Report\",           # optional\n                \"citations\": {\"enabled\": True}   # optional, enables citations\n            }\n"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264958471,
+      "excerpt": "nse.content:\n    if block.type == \"text\":\n        print(block.text)\n```\n\n### Image\n\n```python\nimage_file = client.beta.files.upload(\n    file=(\"photo.png\", open(\"photo.png\", \"rb\"), \"image/png\"),\n)\n\nresponse = client.beta.messages.create(\n    model=\"{{OPUS_ID}}\",\n    max_tokens=16000,\n    messages=[{\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"text\", \"text\": \"What's in this image?\"},\n            {\n                \"type\": \"image\",\n                \"source\": {\"type\": \"file\", \"file_id\": image_file.id}\n            }\n        ]\n    }],\n    betas=[\"files-api-2025-04-14\"],\n)\n```\n\n---\n\n## Manage Files\n\n### List Files\n\nIterate the list result directly - the SDK auto-paginates acro"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264960234,
+      "excerpt": "ns using the same file_id\nquestions = [\n    \"What are the key terms and conditions?\",\n    \"What is the termination clause?\",\n    \"Summarize the payment schedule.\",\n]\n\nfor question in questions:\n    response = client.beta.messages.create(\n        model=\"{{OPUS_ID}}\",\n        max_tokens=16000,\n        messages=[{\n            \"role\": \"user\",\n            \"content\": [\n                {\"type\": \"text\", \"text\": question},\n                {\n                    \"type\": \"document\",\n                    \"source\": {\"type\": \"file\", \"file_id\": uploaded.id}\n                }\n            ]\n        }],\n        betas=[\"files-api-2025-04-14\"],\n    )\n    print(f\"\\nQ: {question}\")\n    text = next((b.text for b in "
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264961654,
+      "excerpt": "ort ConsoleSpanExporter, SimpleSpanProcessor\n\nprovider = TracerProvider()\nprovider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))\ntrace.set_tracer_provider(provider)\n\nclient = Anthropic()\nmessage = client.messages.create(\n    model=\"{{OPUS_ID}}\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],\n)\n```\n\n## Configure the SDK\n\n```python\n# Use a specific tracer provider and record content.\nclient = Anthropic(\n    open_telemetry={\"tracer_provider\": provider, \"traces\": {\"content_mode\": \"content\"}}\n)\n\n# Turn spans off for one client.\nquiet_client = Anthropic(open_telemetry=False)\n\n# Conversation ID for one call. with_options() returns a copy of the cl"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264962316,
+      "excerpt": "ith_options() returns a copy of the client and\n# REPLACES the whole option, so start from client.open_telemetry.\nmessage = client.with_options(\n    open_telemetry={**client.open_telemetry, \"conversation_id\": \"conv_42\"}\n).messages.create(\n    model=\"{{OPUS_ID}}\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],\n)\n```\n\n## Connect API spans to your own traces\n\nCall the SDK from inside one of your own spans, so your span contains the SDK span, which contains the API span.\n\n```python\nfrom opentelemetry import trace\n\ntracer = trace.get_tracer(\"my-service\")\n\nwith tracer.start_as_current_span(\"summarize_issues\"):\n    client.beta.sessions.events.send(\n        session."
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264996532,
+      "excerpt": "DK\n\n```ruby\nclient = Anthropic::Client.new(open_telemetry: {tracer_provider: OpenTelemetry.tracer_provider, traces: {content_mode: :content}})\nquiet_client = Anthropic::Client.new(open_telemetry: false)\n\nmessage = client.messages.create(\n  model: \"{{OPUS_ID}}\",\n  max_tokens: 1024,\n  messages: [{role: \"user\", content: \"Hello, Claude\"}],\n  request_options: {open_telemetry: {conversation_id: \"conv_42\"}}\n)\n```\n\n## Connect API spans to your own traces\n\nCall the SDK from inside one of your own spans, so your span contains the SDK span, which contains the API span.\n\n```ruby\ntracer.in_span(\"summarize_issues\") do\n  # ... send the session event ...\nend\n```\n\nThe Ruby method for sending session events i"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264997758,
+      "excerpt": "thropic\"\n\n# Default (uses ANTHROPIC_API_KEY env var)\nclient = Anthropic::Client.new\n\n# Explicit API key\nclient = Anthropic::Client.new(api_key: \"your-api-key\")\n```\n\n---\n\n## Basic Message Request\n\n```ruby\nmessage = client.messages.create(\n  model: :\"{{OPUS_ID}}\",\n  max_tokens: 16000,\n  messages: [\n    { role: \"user\", content: \"What is the capital of France?\" }\n  ]\n)\n# content is an array of polymorphic block objects (TextBlock, ThinkingBlock,\n# ToolUseBlock, ...). .type is a Symbol - compare with :text, not \"text\".\n# .text raises NoMethodError on non-TextBlock entries.\nmessage.content.each do |block|\n  puts block.text if block.type == :text\nend\n```\n\n---\n\n## Extended Thinking\n\n> **Fable 5, {{O"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264999253,
+      "excerpt": "ccepted only at effort `high` or lower; pairing it with `xhigh`/`max` returns a 400.\n> **Older models:** Use `thinking: { type: \"enabled\", budget_tokens: N }` (must be < `max_tokens`, min 1024).\n\n```ruby\nmessage = client.messages.create(\n  model: :\"{{OPUS_ID}}\",\n  max_tokens: 16000,\n  thinking: { type: \"adaptive\" },\n  messages: [{ role: \"user\", content: \"Solve: 27 * 453\" }]\n)\n\nmessage.content.each do |block|\n  case block.type\n  when :thinking then puts \"Thinking: #{block.thinking}\"\n  when :text then puts \"Response: #{block.text}\"\n  end\nend\n```\n\n---\n\n## Prompt Caching\n\n`system_:` (trailing underscore - avoids shadowing `Kernel#system`) takes an array of text blocks; set `cache_control` on the"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 264999917,
+      "excerpt": "t blocks; set `cache_control` on the last block. Plain hashes work via the `OrHash` type alias. For placement patterns and the silent-invalidator audit checklist, see `shared/prompt-caching.md`.\n\n```ruby\nmessage = client.messages.create(\n  model: :\"{{OPUS_ID}}\",\n  max_tokens: 16000,\n  system_: [\n    { type: \"text\", text: long_system_prompt, cache_control: { type: \"ephemeral\" } }\n  ],\n  messages: [{ role: \"user\", content: \"Summarize the key points\" }]\n)\n```\n\nFor 1-hour TTL: `cache_control: { type: \"ephemeral\", ttl: \"1h\" }`. There's also a top-level `cache_control:` on `messages.create` that auto-places on the last cacheable block.\n\nVerify hits via `message.usage.cache_creation_input_tokens` /"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265001614,
+      "excerpt": "ation.md` -> Migrating to {{FABLE_NAME}} -> `refusal` stop reason.\n\n---\n\n## Beta Features\n\n`betas:` is only valid on `client.beta.messages.create`, not the non-beta path.\n\n### Task budgets\n\n```ruby\nresponse = client.beta.messages.create(\n  model: :\"{{OPUS_ID}}\",\n  max_tokens: 16000,\n  output_config: { task_budget: { type: :tokens, total: 64_000 } },\n  tools: [...],\n  messages: [...],\n  betas: [\"task-budgets-2026-03-13\"]\n)\n```\n\n---\n\n## Error Type\n\n`APIStatusError` exposes a `.type` field for programmatic error classification:\n\n```ruby\nbegin\n  client.messages.create(...)\nrescue Anthropic::Errors::APIStatusError => e\n  puts e.type  # :rate_limit_error, :overloaded_error, etc.\nend\n```\n\u0000# Streami"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265001948,
+      "excerpt": "otal: 64_000 } },\n  tools: [...],\n  messages: [...],\n  betas: [\"task-budgets-2026-03-13\"]\n)\n```\n\n---\n\n## Error Type\n\n`APIStatusError` exposes a `.type` field for programmatic error classification:\n\n```ruby\nbegin\n  client.messages.create(...)\nrescue Anthropic::Errors::APIStatusError => e\n  puts e.type  # :rate_limit_error, :overloaded_error, etc.\nend\n```\n\u0000# Streaming - Ruby\n\n## Streaming\n\n```ruby\nstream = client.messages.stream(\n  model: :\"{{OPUS_ID}}\",\n  max_tokens: 64000,\n  messages: [{ role: \"user\", content: \"Write a haiku\" }]\n)\n\nstream.text.each { |text| print(text) }\n```\n\n---\n\n\u0000\u0000#\u0000 \u0000T\u0000o\u0000o\u0000l\u0000 \u0000U\u0000s\u0000e\u0000 \u0000-\u0000 \u0000R\u0000u\u0000b\u0000y\u0000\n\u0000\n\u0000F\u0000o\u0000r\u0000 \u0000c\u0000o\u0000n\u0000c\u0000e\u0000p\u0000t\u0000u\u0000a\u0000l\u0000 \u0000o\u0000v\u0000e\u0000r\u0000v\u0000i\u0000e\u0000w\u0000 \u0000(\u0000t\u0000o\u0000o\u0000l\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000i\u0000"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265064447,
+      "excerpt": " in `shared/live-sources.md` |\n| PHP | `composer require anthropic-ai/sdk aws/aws-sdk-php` | See SDK repo in `shared/live-sources.md` |\n\nAfter construction, **use the client exactly as you would `Anthropic()`** - `client.messages.create(...)`, `client.beta.sessions.*`, etc., with bare model IDs.\n\n```python\nfrom anthropic import AnthropicAWS\n\nclient = AnthropicAWS()  # region + workspace_id from env; see below\nclient.messages.create(\n    model=\"{{OPUS_ID}}\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\n```\n\n---\n\n## Required configuration\n\nTwo values must be available (constructor args or environment) - **there is no default fallback** for either:\n\n| Value | Env "
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265064646,
+      "excerpt": "hropic()`** - `client.messages.create(...)`, `client.beta.sessions.*`, etc., with bare model IDs.\n\n```python\nfrom anthropic import AnthropicAWS\n\nclient = AnthropicAWS()  # region + workspace_id from env; see below\nclient.messages.create(\n    model=\"{{OPUS_ID}}\",\n    max_tokens=1024,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\n```\n\n---\n\n## Required configuration\n\nTwo values must be available (constructor args or environment) - **there is no default fallback** for either:\n\n| Value | Env var | Notes |\n|---|---|---|\n| AWS region | `AWS_REGION` | Required. Unlike `AnthropicBedrock`, there is no `us-east-1` fallback. |\n| Workspace ID | `ANTHROPIC_AWS_WORKSPACE_ID` | Required. Routes req"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265170716,
+      "excerpt": " the report need.\n * `ctx.model` and `ctx.variant` are the CLI args; use them to pick the model\n * and (for hillclimb) the harness/prompt under test.\n */\nasync function runCase(input, ctx) {\n  // const res = await client.messages.create({ model: ctx.model, ... });\n  // return {\n  //   output: res.content.at(-1).text,      // or a file you wrote, an HTML page, ...\n  //   transcript: [...],                     // Turn[] - see SCHEMA.md\n  //   model: res.model, usage: res.usage, stop_reason: res.stop_reason,\n  //   // optional, for model-graded cost: judge_model, judge_usage\n  //   // optional, per-turn artifacts: attachments: [{kind, ref, alt}]\n  // };\n  throw new Error('TODO: runCase');\n}\n\n/*"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265606479,
+      "excerpt": "2025-04-14\"],\n});\n\nconsole.log(`File ID: ${uploaded.id}`);\nconsole.log(`Size: ${uploaded.size_bytes} bytes`);\n```\n\n---\n\n## Use a File in Messages\n\n### PDF / Text Document\n\n```typescript\nconst response = await client.beta.messages.create({\n  model: \"{{OPUS_ID}}\",\n  max_tokens: 16000,\n  messages: [\n    {\n      role: \"user\",\n      content: [\n        { type: \"text\", text: \"Summarize the key findings in this report.\" },\n        {\n          type: \"document\",\n          source: { type: \"file\", file_id: uploaded.id },\n          title: \"Q4 Report\",\n          citations: { enabled: true },\n        },\n      ],\n    },\n  ],\n  betas: [\"files-api-2025-04-14\"],\n});\n\nconsole.log(response.content[0].text);\n```\n"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265608507,
+      "excerpt": "anProcessor(new ConsoleSpanExporter())],\n});\n// register() also installs the context manager, which lets SDK spans nest under your spans.\nprovider.register();\n\nconst client = new Anthropic();\nconst message = await client.messages.create({\n  model: \"{{OPUS_ID}}\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: \"Hello, Claude\" }],\n});\n```\n\n## Configure the SDK\n\n```typescript\nconst client = new Anthropic({\n  openTelemetry: { tracerProvider: provider, traces: { contentMode: \"content\" } },\n});\nconst quietClient = new Anthropic({ openTelemetry: false });\n\n// Conversation ID in the request options of one call.\nconst message = await client.messages.create(\n  { model: \"{{OPUS_ID}}\", max_tok"
+    },
+    {
+      "marker": ".messages.create(",
+      "byte_offset": 265608936,
+      "excerpt": "try: { tracerProvider: provider, traces: { contentMode: \"content\" } },\n});\nconst quietClient = new Anthropic({ openTelemetry: false });\n\n// Conversation ID in the request options of one call.\nconst message = await client.messages.create(\n  { model: \"{{OPUS_ID}}\", max_tokens: 1024, messages: [{ role: \"user\", content: \"Hello, Claude\" }] },\n  { openTelemetry: { conversationId: \"conv_42\" } },\n);\n```\n\n## Connect API spans to your own traces\n\nCall the SDK from inside one of your own spans, so your span contains the SDK span, which contains the API span.\n\n```typescript\nimport { trace } from \"@opentelemetry/api\";\n\nconst tracer = trace.getTracer(\"my-service\");\n\nawait tracer.startActiveSpan(\"summarize"
+    },
+    {
+      "marker": ".messages.stream(",
+      "byte_offset": 216402065,
+      "excerpt": "typeof n===\"string\"?n:n.name;_e(this,zr,\"f\").set(s,null),_e(this,mr,\"f\").push({type:\"removal\",name:s})}}then(r,n){return this.runUntilDone().then(r,n)}}return Ua=async function*(n){if(n.stream)Dn(this,cr,this.client.beta.messages.stream({...n},_e(this,Qe,\"f\")),\"f\"),Dn(this,je,_e(this,cr,\"f\").finalMessage(),\"f\"),_e(this,je,\"f\").catch(()=>{}),yield _e(this,cr,\"f\");else Dn(this,je,this.client.beta.messages.create({...n,stream:!1},_e(this,Qe,\"f\")),\"f\"),yield _e(this,je,\"f\")},Da=async function*(n){za(_e(this,me,\"f\").params);let{max_iterations:s,compactionControl:h,...b}=_e(this,me,\"f\").params,y=Ng(b);Dn(this,st,{status:\"in_flight\"},\"f\"),Dn(this,At,void 0,\"f\");let w=_e(this,je,\"f\");try{yield*_e(th"
+    },
+    {
+      "marker": ".messages.stream(",
+      "byte_offset": 265002142,
+      "excerpt": "n:\n\n```ruby\nbegin\n  client.messages.create(...)\nrescue Anthropic::Errors::APIStatusError => e\n  puts e.type  # :rate_limit_error, :overloaded_error, etc.\nend\n```\n\u0000# Streaming - Ruby\n\n## Streaming\n\n```ruby\nstream = client.messages.stream(\n  model: :\"{{OPUS_ID}}\",\n  max_tokens: 64000,\n  messages: [{ role: \"user\", content: \"Write a haiku\" }]\n)\n\nstream.text.each { |text| print(text) }\n```\n\n---\n\n\u0000\u0000#\u0000 \u0000T\u0000o\u0000o\u0000l\u0000 \u0000U\u0000s\u0000e\u0000 \u0000-\u0000 \u0000R\u0000u\u0000b\u0000y\u0000\n\u0000\n\u0000F\u0000o\u0000r\u0000 \u0000c\u0000o\u0000n\u0000c\u0000e\u0000p\u0000t\u0000u\u0000a\u0000l\u0000 \u0000o\u0000v\u0000e\u0000r\u0000v\u0000i\u0000e\u0000w\u0000 \u0000(\u0000t\u0000o\u0000o\u0000l\u0000 \u0000d\u0000e\u0000f\u0000i\u0000n\u0000i\u0000t\u0000i\u0000o\u0000n\u0000s\u0000,\u0000 \u0000t\u0000o\u0000o\u0000l\u0000 \u0000c\u0000h\u0000o\u0000i\u0000c\u0000e\u0000,\u0000 \u0000t\u0000i\u0000p\u0000s\u0000)\u0000,\u0000 \u0000s\u0000e\u0000e\u0000 \u0000[\u0000s\u0000h\u0000a\u0000r\u0000e\u0000d\u0000/\u0000t\u0000o\u0000o\u0000l\u0000-\u0000u\u0000s\u0000e\u0000-\u0000c\u0000o\u0000n\u0000c\u0000e\u0000p\u0000t\u0000s\u0000.\u0000m\u0000d\u0000]\u0000(\u0000.\u0000.\u0000/\u0000.\u0000.\u0000/\u0000s\u0000h\u0000a\u0000r\u0000e\u0000d\u0000/\u0000t\u0000o\u0000o\u0000l\u0000-\u0000u\u0000s\u0000e\u0000-\u0000c\u0000o\u0000n\u0000c\u0000e\u0000p\u0000t\u0000s\u0000.\u0000m\u0000d\u0000)\u0000.\u0000\n\u0000"
+    },
+    {
+      "marker": ".messages.countTokens(",
+      "byte_offset": 221588185,
+      "excerpt": "s:b.filter((_e)=>SUt.has(_e)),containsThinking:w});let K=await JU({maxRetries:1,model:y,source:\"count_tokens\",toolNames:BVn(h,e),agentContext:Cl(),credentials:s?.credentials}),V=b.filter((_e)=>SUt.has(_e)),Q=await K.beta.messages.countTokens({model:FI(y),messages:e.length>0?e:[{role:\"user\",content:\"foo\"}],tools:h,...O0e(V),...w&&{thinking:YHe(y)}});if(typeof Q.input_tokens!==\"number\")return null;return Q.input_tokens}catch(y){if(t(`countTokens API call failed: ${y instanceof Error?y.message:String(y)}`,{level:\"error\"}),Br()&&y instanceof Mt&&y.status===501)return dbo(e,n,s?.credentials).catch((b)=>(t(`gateway sample count failed: ${String(b)}`,{level:\"error\"}),null));return null}})}async fun"
+    },
+    {
+      "marker": ".messages.countTokens(",
+      "byte_offset": 240755727,
+      "excerpt": "tem,messages:e.messages,tools:e.tools};for(let l of t){if(l.kind===\"sdk\"&&l.provider===\"bedrock\")continue;let c=o?ri(o,l,n,i):null;if(!c?.ok)continue;let u={...s,model:c.model};try{if(l.kind===\"sdk\")return(await l.client.messages.countTokens(u)).input_tokens;let p=new Headers({\"content-type\":\"application/json\",\"anthropic-version\":\"2023-06-01\"});Nk(p,l),Uk(p,l,r),await l.applyAuth(p);let h=`${l.baseUrl.replace(/\\/$/,\"\")}/v1/messages/count_tokens`,m=await(l.fetch??Ba)(h,{method:\"POST\",headers:p,body:_(u),...ra({url:h}),timeout:!1,signal:AbortSignal.timeout(1e4)});if(!m.ok)continue;let y=await m.json();if(typeof y.input_tokens===\"number\")return y.input_tokens}catch{}}for(let l of t){if(l.kind!="
+    },
+    {
+      "marker": ".messages.countTokens(",
+      "byte_offset": 240781465,
+      "excerpt": ",{headers:LB}),K.headers)}let{data:M,response:U}=await i.messages.create(m,O).withResponse();return $u(Response.json(u!==void 0?{...M,model:u}:M),U.headers)}case\"/v1/messages/count_tokens\":{let{data:M,response:U}=await i.messages.countTokens(m,O).withResponse();return $u(Response.json(M),U.headers)}}}catch(M){if(M instanceof Mt){let U=M.status??500,j=b&&M instanceof fT?` (timeouts.upstream_ttfb_ms: ${l})`:\"\",K=M.cause instanceof Error?`${M.message} (cause: ${M.cause.name}: ${ne(M.cause.message,1000)})`:M.message;br(\"warn\",`${n} upstream ${U} request_id=${c??\"-\"}: ${gf(K)}${j}`);let H=Xt(U,Du(U),QB(U,M,r),c);return Ru.set(H,{errorType:M.headers?.get(\"x-amzn-errortype\")??void 0,message:M.messa"
+    },
+    {
+      "marker": ".messages.countTokens(",
+      "byte_offset": 265586419,
+      "excerpt": "nthropic\n\nclient = Anthropic()\nresp = client.messages.count_tokens(\n    model=\"{{OPUS_ID}}\",\n    messages=[{\"role\": \"user\", \"content\": open(\"CLAUDE.md\").read()}],\n)\nprint(resp.input_tokens)\n```\n\nTypeScript: `await client.messages.countTokens({model, messages})` ->\n`.input_tokens`. See `{lang}/claude-api/README.md` for other SDKs.\n\n## CLI\n\n```sh\nant messages count-tokens --model {{OPUS_ID}} \\\n  --message '{role: user, content: \"@./CLAUDE.md\"}' \\\n  --transform input_tokens -r\n```\n\n## Diffing a file across two versions\n\nThe endpoint is stateless - count each version separately and subtract:\n\n```python\nfrom anthropic import Anthropic\nimport subprocess\n\nclient = Anthropic()\ndef count(text: str) -"
+    }
+  ]
+}

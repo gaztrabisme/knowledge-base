@@ -1,0 +1,443 @@
+.................................EEEEEEEE............................... [ 66%]
+.....................................                                    [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_graph_relay_preserves_bytes_auth_and_atomically_caps_parallel_dispatches _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700aabee90>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_checks_full_wire_body_at_equality_and_latches_refusal _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700c526990>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_refuses_redirects_that_could_escape_the_counting_path _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700c4f8110>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_refuses_unbounded_output_and_invalid_json[{bad] _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700c58d490>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":64001}] _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700c4b6b10>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":true}] _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700ab0da90>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_persistence_failure_prevents_upstream_effect _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700c527550>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+_ ERROR at setup of test_graph_relay_exit_joins_handler_before_returning_final_receipt _
+
+    @pytest.fixture
+    def upstream():
+        class Requests(list):
+            before_append = None
+            redirect = False
+            def append(self, value):
+                if self.before_append:
+                    self.before_append()
+                super().append(value)
+        seen = Requests()
+    
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                seen.append((self.path, self.rfile.read(int(self.headers['Content-Length'])),
+                             self.headers.get('Authorization'), self.headers.get('x-api-key')))
+                self.send_response(302 if seen.redirect else 200)
+                if seen.redirect:
+                    self.send_header('Location', 'http://127.0.0.1:1/v1/messages')
+                self.send_header('Content-Length', '2')
+                self.end_headers()
+                self.wfile.write(b'{}')
+    
+>       server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fp_graph_relay.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:456: in __init__
+    self.server_bind()
+/Users/GaryT/miniconda3/lib/python3.11/http/server.py:136: in server_bind
+    socketserver.TCPServer.server_bind(self)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <http.server.ThreadingHTTPServer object at 0x700c4f9610>
+
+    def server_bind(self):
+        """Called by constructor to bind the socket.
+    
+        May be overridden.
+    
+        """
+        if self.allow_reuse_address and hasattr(socket, "SO_REUSEADDR"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if self.allow_reuse_port and hasattr(socket, "SO_REUSEPORT"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+>       self.socket.bind(self.server_address)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/Users/GaryT/miniconda3/lib/python3.11/socketserver.py:472: PermissionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:241
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_preserves_bytes_auth_and_atomically_caps_parallel_dispatches
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_checks_full_wire_body_at_equality_and_latches_refusal
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_redirects_that_could_escape_the_counting_path
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{bad]
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":64001}]
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_refuses_unbounded_output_and_invalid_json[{"max_tokens":true}]
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_persistence_failure_prevents_upstream_effect
+ERROR tests/test_fp_graph_relay.py::test_graph_relay_exit_joins_handler_before_returning_final_receipt
+101 passed, 236 deselected, 5 warnings, 8 errors in 121.71s (0:02:01)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

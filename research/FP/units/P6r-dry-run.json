@@ -1,0 +1,122 @@
+{
+  "c078": {
+    "blocked_cases": 11,
+    "calls": [],
+    "counts": {
+      "incomplete": 12,
+      "known-present": 0,
+      "no-support": 12
+    },
+    "estimate": {
+      "estimated_initial_tokens": 245886,
+      "estimated_maximum_tokens": 587772,
+      "initial_calls": 48,
+      "maximum_calls": 96,
+      "method": "ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; excludes CLI hidden context/reasoning and is not a bound",
+      "packets": 24
+    },
+    "shortfalls": {
+      "known-present": 12
+    },
+    "state": "dry-run",
+    "tokens_charged": 0
+  },
+  "database": "data/fp/graph/P6q-v5/graph.duckdb",
+  "database_sha256": "27d13dd4588225a4abe0a02ad83155fe6c3cc31a75d7b3b74472a70f925d99ae",
+  "database_unchanged": true,
+  "graph_counts": {
+    "assertions": 629,
+    "extractions": 819,
+    "reviews": 0,
+    "trusted_assertions": 0,
+    "units": 631
+  },
+  "negative_cli_checks": [
+    {
+      "exit_code": 1,
+      "fault": "missing",
+      "output_created": false,
+      "script": "graph_review.py"
+    },
+    {
+      "exit_code": 1,
+      "extra_scope": "research/FP/units/P6p-scope-v4.md",
+      "fault": "extra",
+      "output_created": false,
+      "script": "graph_review.py"
+    },
+    {
+      "exit_code": 1,
+      "fault": "missing",
+      "output_created": false,
+      "script": "graph_c078.py"
+    },
+    {
+      "exit_code": 1,
+      "extra_scope": "research/FP/units/P6p-scope-v4.md",
+      "fault": "extra",
+      "output_created": false,
+      "script": "graph_c078.py"
+    }
+  ],
+  "review": {
+    "books": {
+      "book:ai-powered-search": 4,
+      "book:build-reasoning-model": 4,
+      "book:building-applications-ai-agents": 4,
+      "book:building-reliable-ai-systems": 4,
+      "book:designing-llm-applications": 4,
+      "book:domain-specific-small-language-models": 3,
+      "book:generative-ai-in-action": 3,
+      "book:generative-deep-learning": 4,
+      "book:hands-on-large-language-models": 4,
+      "book:hands-on-rag-production": 4,
+      "book:illustrated-guide-ai-agents": 3,
+      "book:llms-in-production": 4,
+      "book:natural-language-processing-transformers": 3,
+      "book:strengthening-deep-neural-networks": 4,
+      "book:transformers-in-action": 4,
+      "book:understanding-deep-learning": 4
+    },
+    "calls": [],
+    "estimate": {
+      "estimated_initial_tokens": 599778,
+      "estimated_maximum_tokens": 1439556,
+      "initial_calls": 120,
+      "maximum_calls": 240,
+      "method": "ceil(UTF-8 prompt bytes / 4) + 1000 output tokens per call; re-grade adds two 1000-token verdicts per prompt; excludes CLI hidden context/reasoning and is not a bound",
+      "packets": 60
+    },
+    "manifest": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P6g/data/fp/graph/P6r/review-spread-60/packets.json#sha256=4cdc62836b8e4c8496e4142acd926d6baa47eacac65613742d5895fb3857dcdf",
+    "packet_hashes_reopened": 60,
+    "predicates": {
+      "APPLIED_TO": 18,
+      "ASSUMES": 2,
+      "EXPLAINS": 4,
+      "IMPLEMENTS": 5,
+      "PREREQUISITE_OF": 1,
+      "RECOMMENDS_AGAINST": 1,
+      "USES": 29
+    },
+    "reversed_scope_order_identical": true,
+    "seed": 0,
+    "selection": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P6g/data/fp/graph/P6r/review-spread-60/selection.json#sha256=3044b332b29e98fa1a60dcaa722f4d4b72e30e7a876841c71875c3dc957606e1",
+    "state": "dry-run",
+    "tokens_charged": 0
+  },
+  "schema_version": "fp-p6r-dry-run-checks/v1",
+  "scope_sha256s": [
+    "bac9e15b66bb6500be3e8806657c619118dae720cd552741b383628aaef8fecf",
+    "fea96d9f4e0a13f0313ffaa0ec26b6fb0c5147b55f8f822724ed21bb0a5a70ed"
+  ],
+  "validation": {
+    "blocker": "unchanged relay fixture cannot bind 127.0.0.1 under sandbox: PermissionError [Errno 1]",
+    "command": "UV_CACHE_DIR=/private/tmp/p6r-uv-cache UV_OFFLINE=1 uv run pytest -q tests -k graph",
+    "deselected": 236,
+    "exit_code": 1,
+    "new_p6r_cases_passed": 16,
+    "output": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/P6g/research/FP/units/P6r-graph-tests.txt#sha256=e28828ad54de640fe55fb4c52073c9504a5e70c643225d44f37090c0d19723d1",
+    "passed": 101,
+    "setup_errors": 8
+  }
+}

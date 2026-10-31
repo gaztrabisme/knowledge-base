@@ -1,0 +1,58 @@
+{
+  "schema_version": "fp/reranker-device-amendment@1",
+  "approved_by": "coordinator on Gary's delegation (2026-10-21)",
+  "approved_at": "2026-10-21",
+  "evidence": "Unit P5Lf; pi-mind/wiki/decisions.md 2026-10-21, Query speed, chosen (Gary): keep Ettin/50 candidates, move reranker to Mac GPU with CPU fallback; median limit 1800 ms.",
+  "baseline": {
+    "location": {
+      "backend": "repo",
+      "path": "data/baseline/baseline.json"
+    },
+    "sha256": "6074b5d0cb8a85fc57191aab83eacb12eeebce407ba205f6d8fcb0e9232ea879",
+    "bytes": 141323
+  },
+  "source_revision": "c848985146390dafc962815802b5c528801e50c4",
+  "changes": {
+    "reranker_model": "cross-encoder/ettin-reranker-150m-v1",
+    "candidates": 50,
+    "device_before": "CrossEncoder auto-selection, overridden by KB_DEVICE",
+    "device_after": "mps when torch.backends.mps.is_available(), else cpu",
+    "override": "KB_RERANK_DEVICE",
+    "fallback": "MPS load or inference failure: CPU for process lifetime, one warning",
+    "embedding_device": "unchanged"
+  },
+  "files": [
+    {
+      "location": {
+        "backend": "repo",
+        "path": "knowledge_base/config.py"
+      },
+      "before": {
+        "git_blob": "4db09389dab7956cc877930eb85e476dab99c060",
+        "sha256": "181479814d5ea8f787da5f36208038161872d608a1021a09b1f8c8c49283d74d",
+        "bytes": 32334
+      },
+      "after": {
+        "sha256": "6d82a98650b938a0c2a75f8abb1c2218d3f38a6a3295cf2aea802c07a523db48",
+        "bytes": 32538
+      }
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "knowledge_base/search.py"
+      },
+      "before": {
+        "git_blob": "c7873e1c4fa6565ff39f160338d03eec51725f11",
+        "sha256": "cd03e1dd8af764fa3e2b03c5956f05b1159275236e36ceb1684276212dc01660",
+        "bytes": 10017
+      },
+      "after": {
+        "sha256": "b2000693846b93c3ddb54abdc8e646e95f9c5c98d03ca56aba139ded8bebce47",
+        "bytes": 11104
+      }
+    }
+  ],
+  "supersedes_field": "Only the current protected config.py/search.py hashes and reranker-device policy named here. Frozen baseline, embedding device/model, ranking inputs, 50 candidates, cutoff, data and control results remain unchanged.",
+  "approval_binding_sha256": "1382cc793bc1a4be6fcd8697e4c48904e29cf8b80c60cc0eda068ded416c0ed8"
+}

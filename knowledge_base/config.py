@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+import torch
+
 from .embedder import model_dim
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +51,10 @@ LM_STUDIO_BASE_URL = "http://localhost:1234/v1"
 LM_STUDIO_MODEL = "qwen3.6-35b-a3b-mlx"
 BM25_MODEL = "Qdrant/bm25"
 RERANKER_MODEL = "cross-encoder/ettin-reranker-150m-v1"
+# Independent of KB_DEVICE, which continues to control embedding placement.
+RERANKER_DEVICE = os.environ.get(
+    "KB_RERANK_DEVICE", "mps" if torch.backends.mps.is_available() else "cpu"
+)
 
 RERANKER_SCORE_FLOOR = 4.0
 RERANKER_MIN_RESULTS = 3

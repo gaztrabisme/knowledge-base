@@ -1508,6 +1508,14 @@
     {
       "location": {
         "backend": "repo",
+        "path": "data/baseline/mac-machine-amendment-2026-10-19.json"
+      },
+      "sha256": "434bdfcd4b4efa424761de27f69bd53f502800f77b21de4d3114b7b9a7e9f16a",
+      "bytes": 1929
+    },
+    {
+      "location": {
+        "backend": "repo",
         "path": "data/baseline/pi-inputs-v1.json"
       },
       "sha256": "2b9f98ff34fb4a15dea07b55e94fe0b445975a7aba15e5ef320e1155906eb254",
@@ -1520,6 +1528,14 @@
       },
       "sha256": "a46830e39bb44568435e169e3c61de66291127c2f5c6e6b724f623d14de7fa22",
       "bytes": 4768
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "data/baseline/reranker-device-amendment-2026-10-21.json"
+      },
+      "sha256": "2edf697f2715077dbeac704e724ccd9de3190614416afcad87a6dd86699b74f9",
+      "bytes": 2286
     },
     {
       "location": {
@@ -1540,6 +1556,22 @@
     {
       "location": {
         "backend": "repo",
+        "path": "data/bench/latency-limit-2026-10-16.json"
+      },
+      "sha256": "7d25afa6af87c54f1f0e17477a4cbc9382d320d6b82c80aecf33ad2ac6e2fd6e",
+      "bytes": 2301
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "data/bench/latency-limit-2026-10-21.json"
+      },
+      "sha256": "2e5811b890fdd8147975d9920f0c2d6a68d22b4263f9352aa2c5d00b5186bfaf",
+      "bytes": 2231
+    },
+    {
+      "location": {
+        "backend": "repo",
         "path": "scripts/fp/baseline_io.py"
       },
       "sha256": "82cd2586ea67bb9339b666d538fa0397d588ee697d9ac59f250915ebe75fac7e",
@@ -1550,8 +1582,8 @@
         "backend": "repo",
         "path": "scripts/fp/baseline_runtime.py"
       },
-      "sha256": "66235beee872b24d6d9a7a373965a115e3894758d3220438e1c881db66d8d63c",
-      "bytes": 1340
+      "sha256": "434664a135a4e457d4e2e92f3de0a3122315f4fc396d7bc9095a946cf5796483",
+      "bytes": 1489
     },
     {
       "location": {
@@ -1604,10 +1636,18 @@
     {
       "location": {
         "backend": "repo",
+        "path": "scripts/fp/check-latency.sh"
+      },
+      "sha256": "57508f9463614793fcfa62176fa099990d9e309c91b925ba5dbd782a9f3ceff6",
+      "bytes": 731
+    },
+    {
+      "location": {
+        "backend": "repo",
         "path": "scripts/fp/check_baseline.py"
       },
-      "sha256": "48a348aafc45499522c20d840dbd35e9f4134ec89138bab461c468f8f1f9fafa",
-      "bytes": 9964
+      "sha256": "5af875f0d140757594d9f03fa200d3974dbb11cf9d02670fc0b9bafefaf4630e",
+      "bytes": 10936
     },
     {
       "location": {
@@ -1620,6 +1660,14 @@
     {
       "location": {
         "backend": "repo",
+        "path": "scripts/fp/check_latency.py"
+      },
+      "sha256": "6fd31d3a28126bba230d16c2fd4ed2e54d205f504d86147f936de57840d11775",
+      "bytes": 16410
+    },
+    {
+      "location": {
+        "backend": "repo",
         "path": "scripts/fp/frozen_control_evidence.py"
       },
       "sha256": "08b21c7f60db9fc6e51a2cdf8e3e0b7f0e820a833c52ac5bb032601484efa883",
@@ -1628,10 +1676,18 @@
     {
       "location": {
         "backend": "repo",
+        "path": "scripts/fp/latency_health.py"
+      },
+      "sha256": "c2602cc22d83dc5294d1f6ac6e2bcd89f8ded1a2edd387bca6a772a13bf1b232",
+      "bytes": 10458
+    },
+    {
+      "location": {
+        "backend": "repo",
         "path": "scripts/fp/refresh_contract_lock.py"
       },
-      "sha256": "b6c2b2bc34b97397c8198053139df6b20c364d7b3ece6ef5ea21e5a53b868d5d",
-      "bytes": 2396
+      "sha256": "c3f113da95dd7373c7c6cfb072491088f4725ec1307305987153a450e77880b9",
+      "bytes": 2758
     },
     {
       "location": {
@@ -1652,6 +1708,14 @@
     {
       "location": {
         "backend": "repo",
+        "path": "scripts/fp/reranker_amendment.py"
+      },
+      "sha256": "874e500139b85c75793e611ce9bbe7d239924c444658e09df66cc2030d730d8a",
+      "bytes": 2261
+    },
+    {
+      "location": {
+        "backend": "repo",
         "path": "scripts/fp/run-python.sh"
       },
       "sha256": "c36458d15ba49554d125d7fc9d5801de11d851a47149ea88ce8de8ca5959283e",
@@ -1662,8 +1726,8 @@
         "backend": "repo",
         "path": "scripts/fp/serving_amendment.py"
       },
-      "sha256": "8f089e03e1b3af8822c3296f05d64bdb27de67a5473500208dff76ff73680088",
-      "bytes": 4816
+      "sha256": "da588b9123b4179f64276cc9da7de55e58ecc3918970ef42dd8471c2426e4820",
+      "bytes": 5947
     },
     {
       "location": {
@@ -1678,8 +1742,8 @@
         "backend": "repo",
         "path": "tests/fp_baseline_cases.py"
       },
-      "sha256": "bc6a2b942dc7a4e2f2c42cd1a793b4db27fb7c6281e046e264a868b05dbc3650",
-      "bytes": 38016
+      "sha256": "1c52b11f71325aae98ee43e8bcc2df45aa5cbda020e5f150ff4e46dc8345394e",
+      "bytes": 50223
     },
     {
       "location": {
@@ -1688,6 +1752,22 @@
       },
       "sha256": "128ee58c377f458cdd94ba0e28cb9949929db8b9a750043802ea5832b8613714",
       "bytes": 970
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "tests/test_fp_latency.py"
+      },
+      "sha256": "7ea24486b5cd47a7dc620c9e5cd98ff6f8b71dbcf9cb8218a2c36f5f4c921810",
+      "bytes": 46234
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "tests/test_reranker_device.py"
+      },
+      "sha256": "738efee0002f9b4bdca7cba7fd7c9a60cb3bbba48a76823ebba4b2a00a25250d",
+      "bytes": 7420
     }
   ]
 }

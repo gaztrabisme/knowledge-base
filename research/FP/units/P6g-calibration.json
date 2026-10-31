@@ -1,0 +1,33 @@
+{
+  "run_id": "20261016T161252Z-haiku-d113ee31",
+  "model_reported": [
+    "claude-haiku-5-5"
+  ],
+  "units_sha256": "c0a1232e58f8e182ef195a002e64cda47425a7e877ff532834d19aae3c426158",
+  "by_medium": {
+    "book": {
+      "units": 12,
+      "source_tokens": 11976,
+      "tokens_in": 40332,
+      "tokens_out": 33115
+    },
+    "course": {
+      "units": 12,
+      "source_tokens": 11903,
+      "tokens_in": 38611,
+      "tokens_out": 25204
+    },
+    "paper": {
+      "units": 12,
+      "source_tokens": 7928,
+      "tokens_in": 36724,
+      "tokens_out": 44980
+    },
+    "code": {
+      "units": 12,
+      "source_tokens": 41408,
+      "tokens_in": 87192,
+      "tokens_out": 49175
+    }
+  }
+}
