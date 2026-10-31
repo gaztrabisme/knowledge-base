@@ -95,6 +95,10 @@ def build(checked, configuration, pins, output):
             copy_file(C.HOME / name, targets[role])
         copy_file(C.HOME / 'amendment-AB8.md', output / 'method/amendment-AB8.md')
         config['amendments'] = [C.artifact(output / 'method/amendment-AB8.md', output)]
+        from scripts.fp import ab_live as L
+        if L.enabled(config):
+            copy_file(C.HOME / 'amendment-AB9.md', output / 'method/amendment-AB9.md')
+            config['amendments'].append(C.artifact(output / 'method/amendment-AB9.md', output))
         prompts = []
         for lane in V.reviewer_records(config['protocol']):
             for item in [*lane['prompt_files'], lane['output_schema']]:
@@ -123,11 +127,16 @@ def build(checked, configuration, pins, output):
         implementation = output / 'implementation'
         for path in sorted((C.ROOT / 'scripts/fp').glob('ab_*.py')):
             copy_file(path, implementation / 'scripts/fp' / path.name)
+        for path in sorted((C.ROOT / 'scripts/fp').glob('ab_*.mjs')):
+            copy_file(path, implementation / 'scripts/fp' / path.name)
         copy_file(C.ROOT / 'scripts/fp/check-answer-benefit.sh', implementation / 'scripts/fp/check-answer-benefit.sh')
+        copy_file(C.ROOT / 'scripts/fp/ab_run_study.sh', implementation / 'scripts/fp/ab_run_study.sh')
+        dependencies = ['jsonschema', 'attrs', 'jsonschema-specifications', 'referencing', 'rpds-py']
+        if L.enabled(config):
+            dependencies += ['jinja2', 'regex', 'tiktoken']
         S.write_once(implementation / 'runtime.json', dict(python=config['protocol']['execution']['python_version'],
                      node=subprocess.check_output(['node', '--version'], text=True).strip(),
-                     dependencies={name: importlib.metadata.version(name) for name in
-                                   ('jsonschema', 'attrs', 'jsonschema-specifications', 'referencing', 'rpds-py')}))
+                     dependencies={name: importlib.metadata.version(name) for name in dependencies}))
         targets['analysis_implementation'] = output / 'analysis-implementation.json'
         S.write_once(targets['analysis_implementation'], dict(files=[C.artifact(p, output) for p in sorted(
             implementation.rglob('*')) if p.is_file()]))
@@ -187,7 +196,7 @@ def main():
             digest = register(args.manifest, args.receipt, args.expected_sha256)
         print('Freeze approved by the coordinator on delegation (2026-10-31).')
         print('manifest_sha256=' + digest)
-    except (ValueError, OSError, KeyError, TypeError):
+    except (ValueError, OSError, KeyError, TypeError, ImportError):
         parser.exit(1, 'AB8 freeze refused: invalid, changed or incomplete inputs (no contents echoed).\n')
 
 

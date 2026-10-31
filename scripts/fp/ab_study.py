@@ -19,7 +19,7 @@ ORDINARY = ('search', 'search_book', 'read_chunk', 'get_chapter', 'list_books',
             'read_metadata', 'source_list', 'source_read', 'mind_status')
 ADDED = ('graph_subgraph', 'graph_evidence', 'graph_who_tried', 'coverage', 'coverage_gaps')
 LANES = ('fable-5.1', 'codex-astra')
-FAILURES = ('timeout', 'crash', 'tool_limit', 'output_limit', 'blank', 'backend_failure', 'budget_exhausted')
+FAILURES = ('timeout', 'crash', 'tool_limit', 'output_limit', 'output_cap_reached', 'blank', 'backend_failure', 'budget_exhausted')
 
 
 def now():
@@ -139,6 +139,12 @@ def runtime_check(config):
     C.require(config['protocol']['maximum_lookup_losses'] == 0, 'lookup allowance differs')
     C.require(config.get('memory_writes') is False and config.get('image_reads') == 0 and
               config.get('hyde_passage') == '', 'write/image/search isolation configuration differs')
+    if 'generation_policy' in config:
+        from scripts.fp import ab_live as L
+        policy = config['generation_policy']
+        C.require(L.enabled(config) and policy['sampling'] == dict(temperature=0, top_p=1.0, top_k=1, seed=42) and
+                  config['protocol']['execution']['model_seed'] == 42 and policy['reasoning_limit_seconds'] == 600 and
+                  policy['default_output_limit'] is None, 'AB9 generation policy differs from amendment')
     for arm in ARMS:
         names = [t['function']['name'] for t in config['tools'][arm]]
         C.require(len(names) == len(set(names)) and set(names) == set(ORDINARY + (ADDED if arm == 'treatment' else ())),

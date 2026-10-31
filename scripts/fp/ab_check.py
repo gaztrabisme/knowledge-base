@@ -10,6 +10,7 @@ from scripts.fp import ab_analysis as A
 from scripts.fp import ab_answers as R
 from scripts.fp import ab_score as G
 from scripts.fp import ab_study as S
+from scripts.fp import ab_live as L
 from scripts.fp.ab_study import C, V
 
 
@@ -63,7 +64,7 @@ def check_pins(manifest_path, manifest, config):
                           correct_unknowns=12, invalid_locators=0, silent_truncation=False), 'graph/C078 prerequisite gate failed')
 
 
-def check_answers(questions, answers_path, config, digest, registered, counter):
+def check_answers(questions, answers_path, config, digest, registered, counter, *, native=None):
     answers_path = Path(answers_path)
     C.require(C.load(answers_path / 'schedule.json') == S.schedule(questions), 'schedule differs')
     terminal_paths = list(answers_path.glob('records/*/terminal.json'))
@@ -105,7 +106,8 @@ def check_answers(questions, answers_path, config, digest, registered, counter):
             request = C.load(request_path)
             after(request['at'], registered)
             expected = R.payload(config, qmap[row['qid']], row['arm'], expected_messages)
-            expected['max_tokens'] = 1024 - generated
+            if not L.enabled(config):
+                expected['max_tokens'] = 1024 - generated
             C.require(request['payload'] == expected, 'model prompt/settings, tool schemas or session history differ')
             response_path = request_path.with_name(f'{index:02}-response.json')
             if not response_path.exists():
@@ -116,7 +118,19 @@ def check_answers(questions, answers_path, config, digest, registered, counter):
             response = C.load(response_path)
             after(response['at'], registered)
             body = response['payload']
-            generated += body['usage']['completion_tokens']
+            if L.enabled(config):
+                C.require(native is not None, 'native output/context tokenizer required')
+                content = body['choices'][0]['message'].get('content') or ''
+                C.require(body['usage']['answer_tokens'] == native(content), 'visible output counter differs')
+                context = native.context(request['payload'], body['native_input']['context_limit'])
+                C.require(context == body['native_input'] and context['input_tokens'] + 1032 <= context['context_limit'],
+                          'native full context proof differs')
+                generated += body['usage']['answer_tokens']
+                if body.get('output_cap_reached'):
+                    C.require(body.get('stream_closed_at_cap') is True and record['status'] == 'output_cap_reached',
+                              'output cap cancellation/status differs')
+            else:
+                generated += body['usage']['completion_tokens']
             C.require(generated <= 1024, 'output cap exceeded')
             choice = body['choices'][0]
             assistant = choice['message']
@@ -233,13 +247,50 @@ def audit_answer_inputs(manifest_path, expected, receipt_path, answers_path, *, 
               model_seed=manifest['protocol']['execution']['model_seed']), 'effective generation settings differ')
     C.require(all(admission.get(k) is True for k in ('renderer_parity', 'cumulative_accounting', 'unique_binding',
                   'no_bypass', 'native_context_both_arms', 'source_model_adapter_pins', 'sandbox_isolation',
-                  'reviewer_isolation', 'relay_preserves_generation')), 'preflight/isolation/pin requirement unproved')
-    # Current relay cannot truthfully satisfy relay_preserves_generation. No override exists in CLI.
+                  'reviewer_isolation')), 'preflight/isolation/pin requirement unproved')
+    native = None
+    if L.enabled(config):
+        C.require(admission['generation_policy'] == config['generation_policy'] and
+                  admission.get('engine_sampling_verified') is True and admission.get('visible_output_cap_verified') is True,
+                  'AB9 sampling/stream-cap proof missing')
+        context_limit = L.validate_status(admission['engine_status'], config)
+        messages = [r['choices'][0]['message'] for r in admission['repeat_outputs']]
+        C.require(len(messages) == 2 and messages[0] == messages[1] and
+                  admission['repeat_outputs'][0].get('reasoning_content', '') ==
+                  admission['repeat_outputs'][1].get('reasoning_content', '') and messages[0].get('content') and
+                  not messages[0].get('tool_calls') and admission['repeat_outputs_match'] is True,
+                  'preflight output mismatch')
+        C.require(admission['repeat_request'] == R.payload(config,
+            dict(wording='Synthetic pre-flight. Return exactly AB9-PROBE. Do not call tools.'), 'treatment') and
+            not any(r.get('output_cap_reached') for r in admission['repeat_outputs']), 'preflight request/cap differs')
+        preflight_start = C.load(Path(answers_path) / 'preflight-start.json')
+        after(preflight_start['at'], registration['registered_at'])
+        C.require(preflight_start['manifest_sha256'] == digest and
+                  S.time_value(preflight_start['at']) < S.time_value(admission['at']), 'preflight chronology differs')
+        for arm in S.ARMS:
+            C.require(admission['tool_lists'][arm] == config['tools'][arm], 'preflight tool schemas differ')
+        C.require({d['name'] for d in admission['control_graph_denials']} == set(S.ADDED) and all(
+            any(e['code'] == 'permission' for e in d['response']['_meta']['mind']['errors'])
+            for d in admission['control_graph_denials']), 'control graph denial proof differs')
+        native = L.freeze_native(Path(manifest_path).resolve().parent, config)
+        prepared_contexts = config['native_context_preparation']
+        C.require({p['arm'] for p in prepared_contexts} == set(S.ARMS) and len(prepared_contexts) == 2,
+                  'pre-freeze context proof missing')
+        for proof in prepared_contexts:
+            actual = native.context(R.capacity_request(config, proof['arm']), proof['context_limit'])
+            C.require({k: v for k, v in proof.items() if k != 'arm'} == actual and
+                      actual['input_tokens'] + 1032 <= actual['context_limit'], 'pre-freeze native context differs')
+        for session in Path(answers_path).glob('sessions/*/start.json'):
+            row = C.load(session)
+            after(row['at'], registration['registered_at'])
+            C.require(L.validate_status(row['engine_status'], config) == context_limit, 'session engine context drift')
+    else:
+        C.require(admission.get('relay_preserves_generation') is True, 'legacy generation proof missing')
     if not allow_synthetic:
         C.require(config.get('live_settings_conflict') is False, 'unresolved relay settings conflict')
         S.verify_inventory(Path(answers_path), admission['proof_inventory'])
     counter = counter or tokenizer(config)
-    answers, reads = check_answers(questions, answers_path, config, digest, registration['registered_at'], counter)
+    answers, reads = check_answers(questions, answers_path, config, digest, registration['registered_at'], counter, native=native)
     authority = C.load(Path(answers_path) / 'authority-deliveries.json')
     C.require(authority['manifest_sha256'] == digest and authority['deliveries'] == reads and
               authority['unaccounted_deliveries'] == 0, 'authority delivery audit differs or reads are missing')
