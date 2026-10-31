@@ -23,6 +23,10 @@ C078_STANDING_GAPS = frozenset({
 })
 PARTIAL_REVIEW_DECISION = ('pi-mind/wiki/decisions.md, 2026-10-20, '
                            '"Graph review, absence rule, re-extraction"')
+DEFAULT_RUN = REPO / 'data/fp/graph/P6y/run'
+DEFAULT_DATABASE = REPO / 'data/fp/graph/P6y/graph.duckdb'
+DEFAULT_FIXTURES = REPO / 'data/fp/graph/P6y/c078-live/fixtures.json'
+DEFAULT_APPROVAL = REPO / 'research/FP/units/P6y-approval.json'
 
 
 def c078_result(tools, case):
@@ -350,15 +354,30 @@ def main():
     parser.add_argument('--scope', type=Path, action='append', help='repeat with matching approval/run by position')
     parser.add_argument('--approved-scope', action='append')
     parser.add_argument('--run', type=Path, action='append')
-    parser.add_argument('--database', type=Path)
-    parser.add_argument('--c078-fixtures', type=Path)
+    parser.add_argument('--database', type=Path, default=DEFAULT_DATABASE)
+    parser.add_argument('--c078-fixtures', type=Path, default=DEFAULT_FIXTURES)
     parser.add_argument('--catalog', type=Path)
     parser.add_argument('--skip-software-tests', action='store_true', help='diagnosis only; cannot produce PASS')
     args = parser.parse_args()
     paths = args.scope or [DEFAULT_SCOPE]
-    approvals, directories = args.approved_scope or [], args.run or []
+    approvals = args.approved_scope or []
+    directories = args.run or ([DEFAULT_RUN] if args.scope is None else [])
+    # Defaults use an actual recorded approval, never a digest invented from the
+    # current file. Historical/custom scopes still require explicit approvals.
+    approval_error = None
+    if args.scope is None and args.approved_scope is None:
+        try:
+            approval = json.loads(DEFAULT_APPROVAL.read_text())
+            if ((REPO / approval['scope_file']).resolve() != DEFAULT_SCOPE.resolve()
+                    or not approval.get('approved_by') or not approval.get('reason')):
+                raise ValueError('default scope approval record is incomplete')
+            approvals = [approval['approved_scope']]
+        except (OSError, ValueError, KeyError) as exc:
+            approval_error = str(exc)
     print(f'Inputs: scopes={paths}; approvals={approvals}; runs={directories}; database={args.database}; C078={args.c078_fixtures}; catalog={args.catalog}', flush=True)
     failures, pending = [], []
+    if approval_error:
+        pending.append('recorded P6y scope approval: ' + approval_error)
     scopes, receipts = [], []
     if ((approvals and len(approvals) != len(paths))
             or (directories and len(directories) != len(paths))
@@ -387,8 +406,7 @@ def main():
         pending.append('offline software/schema/quarantine/C078 regression tests')
     else:
         result = subprocess.run([sys.executable, '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
-                                 'tests/test_fp_graph.py', 'tests/test_fp_graph_job.py',
-                                 'tests/test_fp_graph_transport.py', 'tests/test_fp_graph_relay.py'], cwd=REPO)
+                                 *[str(p.relative_to(REPO)) for p in sorted((REPO / 'tests').glob('test_fp_graph*.py'))]], cwd=REPO)
         if result.returncode:
             failures.append('offline graph regression/contract tests failed (see output)')
         else:
@@ -398,6 +416,9 @@ def main():
     elif not failures and len(scopes) == len(paths) and approvals:
         try:
             for scope, approval, directory in zip(scopes, approvals, directories):
+                if not (directory / 'run.json').exists():
+                    pending.append('complete extraction receipt: ' + str(directory / 'run.json'))
+                    continue
                 receipt = audit_run(directory, scope, approval)
                 receipts.append(receipt)
                 print(f"PASS: {directory}: {scope['profile_file']}; scope approval, complete run membership and per-unit/total token cap ({receipt['tokens_charged']:,} / {scope['token_cap']:,})")
@@ -405,7 +426,7 @@ def main():
             failures.append(str(exc))
     else:
         pending.append('valid frozen scope/approval before extraction receipt can be accepted')
-    if not args.database:
+    if not args.database or not args.database.exists():
         pending.append('built graph with exact catalog quotes and recorded semantic review')
     elif not failures and len(receipts) == len(paths):
         try:
@@ -420,7 +441,7 @@ def main():
                     raise ValueError('no trusted assertions; nonempty exact-quote gate required')
                 count = validate_live_contracts(store, reader, ordered[0])
                 print(f'PASS: {count} actual graph tool/evidence contract instances')
-                if args.c078_fixtures:
+                if args.c078_fixtures and args.c078_fixtures.exists():
                     count = c078(args.c078_fixtures, GraphTools(store, reader), scope_binding(approvals))
                     print(f'PASS: {count} independently labeled C078 source fixtures')
                     counts, sampled, calls = audit_review_boundary(store, reader)
@@ -431,7 +452,7 @@ def main():
             failures.append(str(exc))
     elif not failures:
         pending.append('all approved scope/run receipts before graph acceptance')
-    if not args.c078_fixtures:
+    if not args.c078_fixtures or not args.c078_fixtures.exists():
         pending.append('12 known-present + 12 independently checked no-support labels + 12 incomplete-scope source probes')
     for value in failures:
         print('FAIL: ' + value)

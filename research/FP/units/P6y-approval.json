@@ -1,0 +1,25 @@
+{
+  "schema_version": "fp/graph-scope-approval@1",
+  "date": "2026-10-31",
+  "approved_by": "coordinator on Huy's delegation (2026-10-31)",
+  "reason": "The original data was lost when the git-ignored unit worktree was removed.",
+  "scope_file": "research/FP/units/P6y-scope.md",
+  "approved_scope": "614b5b57b87b82d50c72bbee908f1e432253c45894f62a057ab658b829b14d38",
+  "selection_sha256": "614b41dc94d9d526d3174484887ee0b0141982431a1e3f522803ee44973aacc5",
+  "profile_sha256": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+  "token_cap": 6141862,
+  "unit_count": 631,
+  "source_count": 17,
+  "authority": "Unit G1 instruction; existing 6,141,862-token cap; one full v5 rebuild",
+  "transport_bound_review": {
+    "reviewer": "coordinator on Huy's delegation (2026-10-31)",
+    "profile_sha256": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+    "evidence_record": "research/FP/units/P6q-dispatch-checks.json sha256:4c935b5b3534d37ed8d310cf2886e9408e68e25ca273b2118ffc6b1f09ba7051",
+    "invocation_bound_verified": true,
+    "per_unit_input_bound_verified": true,
+    "max_dispatches_per_invocation": 2,
+    "single_request_bound_verified": false,
+    "historical_subscription_attestation": "research/FP/units/P6m-live-attestation.json sha256:969cb92763acdee19ca6a064543a1117e78b15e878f4d4b0e5d27cb7f460e175",
+    "basis": "Unchanged v5 prompt/transport/accounting; recorded P6q bounds plus recomputed admissions for every full-scope original. Output safety patch pinned separately in scope.py."
+  }
+}

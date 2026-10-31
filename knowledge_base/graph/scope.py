@@ -8,12 +8,16 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parents[1]
-DEFAULT_SCOPE = REPO / 'research/FP/units/P6-scope-v3.md'
+DEFAULT_SCOPE = REPO / 'research/FP/units/P6y-scope.md'
 APPROVED_TOKEN_CAP = 6_141_862
 # These two offline utilities evolved after the v5 run. Preserve their approved
 # bytes without changing the approved profile/scope or unpinning extraction code.
 V5_AUDIT_ARCHIVE_SHA256 = 'd5b1ddcb5d82d628a52866c2a74b46595929c457c05f8b10c4448748551aeb5e'
 V5_AUDIT_ASSETS = frozenset({'accept.py', 'scope.py'})
+# Safety-only output/default changes preserve original v5 bytes AND pin every
+# current replacement. Prompt, transport, model and accounting are unchanged.
+V5_OUTPUT_ARCHIVE_SHA256 = 'd08cb11e53a8a070a577fb798a88c4fd1c8289bcc6e97c961ad308cb75f13fef'
+V5_OUTPUT_PINS = {'build.py': '54c25ff12c60fc9e7592737eceb75c1b337233e25e23bd12b20f404c554eb236', 'cli.py': 'ec8b7da46dbdc977352148fc3f1d19750d48cbb14d8608ff57c72200713a4d3a', 'extract.py': '080af6d6670ca91638528c57a82db4c04ddbb18388747e47582204dd646f4efe', 'outputs.py': 'a9786d7a5b7d4823959351c952d40cda97de4e69737c1d7aeecbe7b62c1b7746'}
 
 
 def profile_path(scope):
@@ -126,7 +130,8 @@ def verify_profile(scope, *, historical=False):
                     raise ValueError('historical profile asset changed: ' + name)
     else:
         actual_files = {str(p.relative_to(PACKAGE)) for p in PACKAGE.rglob('*') if p.suffix in ('.py','.sql','.txt')}
-        if actual_files != set(profile['files_sha256']):
+        additions = {'outputs.py'} if path.name == 'profile-v5.json' else set()
+        if actual_files != set(profile['files_sha256']) | additions:
             raise ValueError('profile package membership differs')
         archived = {}
         if path.name == 'profile-v5.json':
@@ -137,6 +142,16 @@ def verify_profile(scope, *, historical=False):
                 if sorted(assets.namelist()) != sorted(V5_AUDIT_ASSETS):
                     raise ValueError('v5 audit utility archive membership differs')
                 archived = {name: hashlib.sha256(assets.read(name)).hexdigest() for name in V5_AUDIT_ASSETS}
+            archive = PACKAGE / 'profile-v5-output-assets.zip'
+            if sha(archive) != V5_OUTPUT_ARCHIVE_SHA256:
+                raise ValueError('v5 output safety archive differs')
+            with zipfile.ZipFile(archive) as assets:
+                if set(assets.namelist()) != set(V5_OUTPUT_PINS) - additions:
+                    raise ValueError('v5 output safety archive membership differs')
+                archived.update({name: hashlib.sha256(assets.read(name)).hexdigest() for name in assets.namelist()})
+            for name, expected in V5_OUTPUT_PINS.items():
+                if sha(PACKAGE / name) != expected:
+                    raise ValueError('v5 output safety asset changed: ' + name)
         for name, expected in profile['files_sha256'].items():
             target = (PACKAGE / name).resolve()
             if not target.is_relative_to(PACKAGE) or (archived[name] if name in archived else sha(target)) != expected:

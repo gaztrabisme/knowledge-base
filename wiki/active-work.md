@@ -1,5 +1,19 @@
 # Active Work
 
+## FP G1 / P6y full graph rebuild (2026-10-31)
+
+Owner: coordinator / Huy. Full original 17-source / 631-unit membership is frozen
+under v5 with the 6,141,862-token cap and delegated exact-hash approval. Real
+catalog dry run and synthetic run/audit make zero model calls. Final graph suite:
+198 passed, eight unchanged relay setups blocked by sandbox loopback permissions.
+Extraction/build
+now refuse linked-worktree outputs unless the exact root is declared disposable.
+Next: coordinator reviews the uncommitted changes, runs graph tests outside the
+loopback-restricted sandbox, then uses the main-checkout extraction/build/review/
+acceptance sequence. New graph IDs need scoped semantic review; source labels
+can transfer only with surviving independent proof and unchanged originals.
+[Findings and commands](../research/FP/units/G1-run.md).
+
 ## FP P1g6: reviewed merged-main baseline tools (2026-10-31)
 
 Owner: Huy / coordinator. Exact, dated approvals cover the three P5Lg files

@@ -11,6 +11,7 @@ import tempfile
 from .scope import DEFAULT_SCOPE, PACKAGE, canonical, load_scope, sha, verify_profile
 from .vendor import m6c_adapter
 from .transport import DISPATCH_BASIS, DispatchRelay, input_admission, invocation_reserve
+from .outputs import guard_output
 
 
 def persist(path, value):
@@ -90,13 +91,9 @@ def execute(prompt, text, profile, *, record_dispatches=None):
         return result
 
 
-def run(scope_path, approved_scope, output, reader, *, executor=None):
-    """One durable admission reservation at a time; no hidden restart/retry requests.
-
-    A crash after reservation leaves that unit unresolved and halts resume. Missing
-    usage conservatively consumes the full reserve and stops. Exceeding the
-    declared envelope is an acceptance failure, never a silent cap increase.
-    """
+def preflight(scope_path, approved_scope, output, reader, *, disposable_worktree=None):
+    """No output or model call: validate approval, profile and every original."""
+    guard_output(output, disposable_worktree=disposable_worktree)
     if not approved_scope:
         raise ValueError('--approved-scope is required')
     scope = load_scope(scope_path, approved_scope)
@@ -111,6 +108,13 @@ def run(scope_path, approved_scope, output, reader, *, executor=None):
         texts[u['unit_id']] = ev['content']
         if input_admission(prompt, ev['content']) != scope['input_admissions'][u['unit_id']]:
             raise ValueError('frozen per-unit input admission differs from original')
+    return scope, profile, prompt, texts
+
+
+def run(scope_path, approved_scope, output, reader, *, executor=None, disposable_worktree=None):
+    """Durable per-unit reservations; unresolved effects never automatically retry."""
+    scope, profile, prompt, texts = preflight(scope_path, approved_scope, output, reader,
+                                            disposable_worktree=disposable_worktree)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     with (output / '.lock').open('a') as lock:
@@ -193,13 +197,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scope', type=Path, default=DEFAULT_SCOPE)
     parser.add_argument('--approved-scope', required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path, default=PACKAGE.parents[1] / 'data/fp/graph/P6y/run')
+    parser.add_argument('--disposable-worktree', type=Path, help='explicit exact linked root; output may be lost on removal')
+    parser.add_argument('--dry-run', action='store_true', help='validate every original and admission; no output or model call')
     parser.add_argument('--catalog', type=Path)
     args = parser.parse_args()
     # Approval preflight must not depend on reader availability.
     load_scope(args.scope, args.approved_scope)
     with EvidenceReader(args.catalog) as reader:
-        receipt = run(args.scope, args.approved_scope, args.output, reader)
+        if args.dry_run:
+            scope, profile, _, _ = preflight(args.scope, args.approved_scope, args.output, reader,
+                                            disposable_worktree=args.disposable_worktree)
+            binary = shutil.which('claude')
+            if binary is None or sha(Path(binary).resolve()) != profile['cli_sha256']:
+                raise ValueError('Haiku CLI executable changed; select the exact v5-pinned binary before extraction')
+            print(canonical(dict(state='dry-run', scope_sha256=args.approved_scope,
+                                 output=str(args.output.resolve()), units=len(scope['units']),
+                                 profile=profile['schema_version'], token_cap=scope['token_cap'],
+                                 cli_sha256=profile['cli_sha256'], model_calls=0)))
+            return 0
+        receipt = run(args.scope, args.approved_scope, args.output, reader,
+                      disposable_worktree=args.disposable_worktree)
     print(canonical({k: receipt[k] for k in ('state','tokens_charged','token_cap')}))
     return 0 if receipt['state'] == 'complete' else 2
 

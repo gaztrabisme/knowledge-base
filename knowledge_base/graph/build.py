@@ -10,6 +10,7 @@ from .retry import REASON, RETRY_CAP, RETRY_COUNT
 from .scope import load_scope, sha, verify_profile
 from .store import GraphStore, digest, encoded
 from .vendor.m3_validator import validate
+from .outputs import guard_output
 
 
 def quote_only(raw, text):
@@ -20,9 +21,10 @@ def quote_only(raw, text):
     return not errors and any(not q['verified'] for q in quotes)
 
 
-def build_runs(scope_paths, approvals, runs, database, *, catalog=None, reader=None):
+def build_runs(scope_paths, approvals, runs, database, *, catalog=None, reader=None, disposable_worktree=None):
     """All receipts are audited before staging; source runs/databases stay read-only."""
-    database = Path(database)
+    database = guard_output(database, disposable_worktree=disposable_worktree)
+    guard_output(database.with_name(database.name + '.building'), disposable_worktree=disposable_worktree)
     if database.exists():
         raise ValueError('new graph path required; no existing generation is overwritten')
     staging = database.with_name(database.name + '.building')

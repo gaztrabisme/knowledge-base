@@ -1,0 +1,2587 @@
+{
+  "unit_count": 631,
+  "token_cap": 6141862,
+  "reservation_min": 234296,
+  "reservation_max": 252170,
+  "every_reservation_fits": true,
+  "guarantee_at_full_envelope_cap": 153074272,
+  "method": "ceil(recorded run charged tokens / run unit count), assigned to each frozen unit; max(sum prior usage + next reserve, final charged total). Aggregate-derived means, NOT recovered per-unit measurements.",
+  "recorded_v3": {
+    "tokens": 3986330,
+    "units": 631
+  },
+  "recorded_v5_retry": {
+    "tokens": 1331093,
+    "units": 188
+  },
+  "evidence": "research/FP/units/row11-accept-graph-2026-10-21.log and P6q-run.md",
+  "actual_per_unit_usage": "not found in tracked files; raw run/usage records lost",
+  "v3_start_end_timestamps": "not found in tracked files; no measured wall-clock estimate available",
+  "limitation": "Forecasts cannot guarantee completion. Worst-case cumulative envelope is the sum of reserves; no cap expansion is approved. Stop/reconcile if actual next reservation cannot fit.",
+  "scenarios": {
+    "v3_mean": {
+      "tokens_per_unit": 6318,
+      "estimated_charged": 3986658,
+      "smallest_cap_for_scenario": 4218984,
+      "all_units_fit": true
+    },
+    "v5_retry_mean": {
+      "tokens_per_unit": 7081,
+      "estimated_charged": 4468111,
+      "smallest_cap_for_scenario": 4699674,
+      "all_units_fit": true
+    },
+    "v5_retry_mean_plus_25_percent": {
+      "tokens_per_unit": 8851,
+      "estimated_charged": 5584981,
+      "smallest_cap_for_scenario": 5814774,
+      "all_units_fit": true
+    },
+    "old_two_run_total_spread_over_full_scope": {
+      "tokens_per_unit": 8427,
+      "estimated_charged": 5317437,
+      "smallest_cap_for_scenario": 5547654,
+      "all_units_fit": true
+    }
+  },
+  "units": [
+    {
+      "unit_id": "hands-on-large-language-models-p59",
+      "tokens_reserved": 250844
+    },
+    {
+      "unit_id": "hands-on-large-language-models-p87",
+      "tokens_reserved": 242510
+    },
+    {
+      "unit_id": "hands-on-large-language-models-p91",
+      "tokens_reserved": 242600
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p34",
+      "tokens_reserved": 246100
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p82",
+      "tokens_reserved": 243034
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p122",
+      "tokens_reserved": 245872
+    },
+    {
+      "unit_id": "natural-language-processing-transformers-p170",
+      "tokens_reserved": 244468
+    },
+    {
+      "unit_id": "transformers-in-action-p26",
+      "tokens_reserved": 251928
+    },
+    {
+      "unit_id": "transformers-in-action-p69",
+      "tokens_reserved": 243464
+    },
+    {
+      "unit_id": "transformers-in-action-p104",
+      "tokens_reserved": 248044
+    },
+    {
+      "unit_id": "build-reasoning-model-p38",
+      "tokens_reserved": 247812
+    },
+    {
+      "unit_id": "build-reasoning-model-p65",
+      "tokens_reserved": 246188
+    },
+    {
+      "unit_id": "build-reasoning-model-p106",
+      "tokens_reserved": 249610
+    },
+    {
+      "unit_id": "build-reasoning-model-p107",
+      "tokens_reserved": 238536
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p20",
+      "tokens_reserved": 246458
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p32",
+      "tokens_reserved": 244426
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p109",
+      "tokens_reserved": 244464
+    },
+    {
+      "unit_id": "domain-specific-small-language-models-p127",
+      "tokens_reserved": 242764
+    },
+    {
+      "unit_id": "hands-on-rag-production-p48",
+      "tokens_reserved": 251814
+    },
+    {
+      "unit_id": "hands-on-rag-production-p80",
+      "tokens_reserved": 246780
+    },
+    {
+      "unit_id": "hands-on-rag-production-p91",
+      "tokens_reserved": 245266
+    },
+    {
+      "unit_id": "hands-on-rag-production-p103",
+      "tokens_reserved": 245592
+    },
+    {
+      "unit_id": "ai-powered-search-p48",
+      "tokens_reserved": 243074
+    },
+    {
+      "unit_id": "ai-powered-search-p103",
+      "tokens_reserved": 246030
+    },
+    {
+      "unit_id": "ai-powered-search-p155",
+      "tokens_reserved": 242834
+    },
+    {
+      "unit_id": "ai-powered-search-p227",
+      "tokens_reserved": 248448
+    },
+    {
+      "unit_id": "designing-llm-applications-p35",
+      "tokens_reserved": 243186
+    },
+    {
+      "unit_id": "designing-llm-applications-p104",
+      "tokens_reserved": 242796
+    },
+    {
+      "unit_id": "designing-llm-applications-p183",
+      "tokens_reserved": 245436
+    },
+    {
+      "unit_id": "generative-ai-in-action-p37",
+      "tokens_reserved": 245250
+    },
+    {
+      "unit_id": "generative-ai-in-action-p111",
+      "tokens_reserved": 246110
+    },
+    {
+      "unit_id": "generative-ai-in-action-p150",
+      "tokens_reserved": 245594
+    },
+    {
+      "unit_id": "generative-ai-in-action-p216",
+      "tokens_reserved": 251796
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p33",
+      "tokens_reserved": 247068
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p84",
+      "tokens_reserved": 246126
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p85",
+      "tokens_reserved": 238730
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p135",
+      "tokens_reserved": 246798
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p166",
+      "tokens_reserved": 250958
+    },
+    {
+      "unit_id": "building-applications-ai-agents-p167",
+      "tokens_reserved": 241774
+    },
+    {
+      "unit_id": "illustrated-guide-ai-agents-p36",
+      "tokens_reserved": 243254
+    },
+    {
+      "unit_id": "illustrated-guide-ai-agents-p84",
+      "tokens_reserved": 248586
+    },
+    {
+      "unit_id": "illustrated-guide-ai-agents-p134",
+      "tokens_reserved": 251176
+    },
+    {
+      "unit_id": "llms-in-production-p56",
+      "tokens_reserved": 245068
+    },
+    {
+      "unit_id": "llms-in-production-p113",
+      "tokens_reserved": 247700
+    },
+    {
+      "unit_id": "llms-in-production-p159",
+      "tokens_reserved": 245020
+    },
+    {
+      "unit_id": "llmops-p37",
+      "tokens_reserved": 245112
+    },
+    {
+      "unit_id": "llmops-p111",
+      "tokens_reserved": 243452
+    },
+    {
+      "unit_id": "llmops-p135",
+      "tokens_reserved": 246022
+    },
+    {
+      "unit_id": "llmops-p136",
+      "tokens_reserved": 239502
+    },
+    {
+      "unit_id": "building-reliable-ai-systems-p32",
+      "tokens_reserved": 248744
+    },
+    {
+      "unit_id": "building-reliable-ai-systems-p94",
+      "tokens_reserved": 249000
+    },
+    {
+      "unit_id": "building-reliable-ai-systems-p164",
+      "tokens_reserved": 250260
+    },
+    {
+      "unit_id": "understanding-deep-learning-p0",
+      "tokens_reserved": 247334
+    },
+    {
+      "unit_id": "understanding-deep-learning-p1",
+      "tokens_reserved": 246348
+    },
+    {
+      "unit_id": "understanding-deep-learning-p2",
+      "tokens_reserved": 234296
+    },
+    {
+      "unit_id": "understanding-deep-learning-p3",
+      "tokens_reserved": 250368
+    },
+    {
+      "unit_id": "understanding-deep-learning-p4",
+      "tokens_reserved": 242844
+    },
+    {
+      "unit_id": "understanding-deep-learning-p5",
+      "tokens_reserved": 251954
+    },
+    {
+      "unit_id": "understanding-deep-learning-p6",
+      "tokens_reserved": 238806
+    },
+    {
+      "unit_id": "understanding-deep-learning-p7",
+      "tokens_reserved": 246102
+    },
+    {
+      "unit_id": "understanding-deep-learning-p8",
+      "tokens_reserved": 242020
+    },
+    {
+      "unit_id": "understanding-deep-learning-p9",
+      "tokens_reserved": 248364
+    },
+    {
+      "unit_id": "understanding-deep-learning-p10",
+      "tokens_reserved": 238732
+    },
+    {
+      "unit_id": "understanding-deep-learning-p11",
+      "tokens_reserved": 248606
+    },
+    {
+      "unit_id": "understanding-deep-learning-p12",
+      "tokens_reserved": 248268
+    },
+    {
+      "unit_id": "understanding-deep-learning-p13",
+      "tokens_reserved": 248300
+    },
+    {
+      "unit_id": "understanding-deep-learning-p14",
+      "tokens_reserved": 239362
+    },
+    {
+      "unit_id": "understanding-deep-learning-p15",
+      "tokens_reserved": 242820
+    },
+    {
+      "unit_id": "understanding-deep-learning-p16",
+      "tokens_reserved": 242830
+    },
+    {
+      "unit_id": "understanding-deep-learning-p17",
+      "tokens_reserved": 240358
+    },
+    {
+      "unit_id": "understanding-deep-learning-p18",
+      "tokens_reserved": 243516
+    },
+    {
+      "unit_id": "understanding-deep-learning-p19",
+      "tokens_reserved": 247692
+    },
+    {
+      "unit_id": "understanding-deep-learning-p20",
+      "tokens_reserved": 241158
+    },
+    {
+      "unit_id": "understanding-deep-learning-p21",
+      "tokens_reserved": 247196
+    },
+    {
+      "unit_id": "understanding-deep-learning-p22",
+      "tokens_reserved": 245102
+    },
+    {
+      "unit_id": "understanding-deep-learning-p23",
+      "tokens_reserved": 237942
+    },
+    {
+      "unit_id": "understanding-deep-learning-p24",
+      "tokens_reserved": 249724
+    },
+    {
+      "unit_id": "understanding-deep-learning-p25",
+      "tokens_reserved": 248960
+    },
+    {
+      "unit_id": "understanding-deep-learning-p26",
+      "tokens_reserved": 242444
+    },
+    {
+      "unit_id": "understanding-deep-learning-p27",
+      "tokens_reserved": 249182
+    },
+    {
+      "unit_id": "understanding-deep-learning-p28",
+      "tokens_reserved": 238962
+    },
+    {
+      "unit_id": "understanding-deep-learning-p29",
+      "tokens_reserved": 244690
+    },
+    {
+      "unit_id": "understanding-deep-learning-p30",
+      "tokens_reserved": 245912
+    },
+    {
+      "unit_id": "understanding-deep-learning-p31",
+      "tokens_reserved": 242046
+    },
+    {
+      "unit_id": "understanding-deep-learning-p32",
+      "tokens_reserved": 244080
+    },
+    {
+      "unit_id": "understanding-deep-learning-p33",
+      "tokens_reserved": 238334
+    },
+    {
+      "unit_id": "understanding-deep-learning-p34",
+      "tokens_reserved": 248426
+    },
+    {
+      "unit_id": "understanding-deep-learning-p35",
+      "tokens_reserved": 249076
+    },
+    {
+      "unit_id": "understanding-deep-learning-p36",
+      "tokens_reserved": 234300
+    },
+    {
+      "unit_id": "understanding-deep-learning-p37",
+      "tokens_reserved": 243668
+    },
+    {
+      "unit_id": "understanding-deep-learning-p38",
+      "tokens_reserved": 244828
+    },
+    {
+      "unit_id": "understanding-deep-learning-p39",
+      "tokens_reserved": 246404
+    },
+    {
+      "unit_id": "understanding-deep-learning-p40",
+      "tokens_reserved": 242130
+    },
+    {
+      "unit_id": "understanding-deep-learning-p41",
+      "tokens_reserved": 245074
+    },
+    {
+      "unit_id": "understanding-deep-learning-p42",
+      "tokens_reserved": 234894
+    },
+    {
+      "unit_id": "understanding-deep-learning-p43",
+      "tokens_reserved": 249300
+    },
+    {
+      "unit_id": "understanding-deep-learning-p44",
+      "tokens_reserved": 246408
+    },
+    {
+      "unit_id": "understanding-deep-learning-p45",
+      "tokens_reserved": 239314
+    },
+    {
+      "unit_id": "understanding-deep-learning-p46",
+      "tokens_reserved": 249714
+    },
+    {
+      "unit_id": "understanding-deep-learning-p47",
+      "tokens_reserved": 242916
+    },
+    {
+      "unit_id": "understanding-deep-learning-p48",
+      "tokens_reserved": 238966
+    },
+    {
+      "unit_id": "understanding-deep-learning-p49",
+      "tokens_reserved": 247080
+    },
+    {
+      "unit_id": "understanding-deep-learning-p50",
+      "tokens_reserved": 239038
+    },
+    {
+      "unit_id": "understanding-deep-learning-p51",
+      "tokens_reserved": 246762
+    },
+    {
+      "unit_id": "understanding-deep-learning-p52",
+      "tokens_reserved": 242038
+    },
+    {
+      "unit_id": "understanding-deep-learning-p53",
+      "tokens_reserved": 235020
+    },
+    {
+      "unit_id": "understanding-deep-learning-p54",
+      "tokens_reserved": 251566
+    },
+    {
+      "unit_id": "understanding-deep-learning-p55",
+      "tokens_reserved": 247590
+    },
+    {
+      "unit_id": "understanding-deep-learning-p56",
+      "tokens_reserved": 241630
+    },
+    {
+      "unit_id": "understanding-deep-learning-p57",
+      "tokens_reserved": 240800
+    },
+    {
+      "unit_id": "understanding-deep-learning-p58",
+      "tokens_reserved": 246498
+    },
+    {
+      "unit_id": "understanding-deep-learning-p59",
+      "tokens_reserved": 240224
+    },
+    {
+      "unit_id": "understanding-deep-learning-p60",
+      "tokens_reserved": 248272
+    },
+    {
+      "unit_id": "understanding-deep-learning-p61",
+      "tokens_reserved": 250286
+    },
+    {
+      "unit_id": "understanding-deep-learning-p62",
+      "tokens_reserved": 238332
+    },
+    {
+      "unit_id": "understanding-deep-learning-p63",
+      "tokens_reserved": 239432
+    },
+    {
+      "unit_id": "understanding-deep-learning-p64",
+      "tokens_reserved": 250002
+    },
+    {
+      "unit_id": "understanding-deep-learning-p65",
+      "tokens_reserved": 251314
+    },
+    {
+      "unit_id": "understanding-deep-learning-p66",
+      "tokens_reserved": 238306
+    },
+    {
+      "unit_id": "understanding-deep-learning-p67",
+      "tokens_reserved": 246940
+    },
+    {
+      "unit_id": "understanding-deep-learning-p68",
+      "tokens_reserved": 241088
+    },
+    {
+      "unit_id": "understanding-deep-learning-p69",
+      "tokens_reserved": 249604
+    },
+    {
+      "unit_id": "understanding-deep-learning-p70",
+      "tokens_reserved": 251118
+    },
+    {
+      "unit_id": "understanding-deep-learning-p71",
+      "tokens_reserved": 247148
+    },
+    {
+      "unit_id": "understanding-deep-learning-p72",
+      "tokens_reserved": 249292
+    },
+    {
+      "unit_id": "understanding-deep-learning-p73",
+      "tokens_reserved": 240714
+    },
+    {
+      "unit_id": "understanding-deep-learning-p74",
+      "tokens_reserved": 244394
+    },
+    {
+      "unit_id": "understanding-deep-learning-p75",
+      "tokens_reserved": 244166
+    },
+    {
+      "unit_id": "understanding-deep-learning-p76",
+      "tokens_reserved": 240746
+    },
+    {
+      "unit_id": "understanding-deep-learning-p77",
+      "tokens_reserved": 242618
+    },
+    {
+      "unit_id": "understanding-deep-learning-p78",
+      "tokens_reserved": 248294
+    },
+    {
+      "unit_id": "understanding-deep-learning-p79",
+      "tokens_reserved": 249742
+    },
+    {
+      "unit_id": "understanding-deep-learning-p80",
+      "tokens_reserved": 241054
+    },
+    {
+      "unit_id": "understanding-deep-learning-p81",
+      "tokens_reserved": 245194
+    },
+    {
+      "unit_id": "understanding-deep-learning-p82",
+      "tokens_reserved": 249098
+    },
+    {
+      "unit_id": "understanding-deep-learning-p83",
+      "tokens_reserved": 242658
+    },
+    {
+      "unit_id": "understanding-deep-learning-p84",
+      "tokens_reserved": 243166
+    },
+    {
+      "unit_id": "understanding-deep-learning-p85",
+      "tokens_reserved": 248240
+    },
+    {
+      "unit_id": "understanding-deep-learning-p86",
+      "tokens_reserved": 250624
+    },
+    {
+      "unit_id": "understanding-deep-learning-p87",
+      "tokens_reserved": 241756
+    },
+    {
+      "unit_id": "understanding-deep-learning-p88",
+      "tokens_reserved": 246758
+    },
+    {
+      "unit_id": "understanding-deep-learning-p89",
+      "tokens_reserved": 247518
+    },
+    {
+      "unit_id": "understanding-deep-learning-p90",
+      "tokens_reserved": 251716
+    },
+    {
+      "unit_id": "understanding-deep-learning-p91",
+      "tokens_reserved": 248456
+    },
+    {
+      "unit_id": "understanding-deep-learning-p92",
+      "tokens_reserved": 239726
+    },
+    {
+      "unit_id": "understanding-deep-learning-p93",
+      "tokens_reserved": 234768
+    },
+    {
+      "unit_id": "understanding-deep-learning-p94",
+      "tokens_reserved": 245672
+    },
+    {
+      "unit_id": "understanding-deep-learning-p95",
+      "tokens_reserved": 244002
+    },
+    {
+      "unit_id": "understanding-deep-learning-p96",
+      "tokens_reserved": 250618
+    },
+    {
+      "unit_id": "understanding-deep-learning-p97",
+      "tokens_reserved": 248354
+    },
+    {
+      "unit_id": "understanding-deep-learning-p98",
+      "tokens_reserved": 238578
+    },
+    {
+      "unit_id": "understanding-deep-learning-p99",
+      "tokens_reserved": 248420
+    },
+    {
+      "unit_id": "understanding-deep-learning-p100",
+      "tokens_reserved": 239680
+    },
+    {
+      "unit_id": "understanding-deep-learning-p101",
+      "tokens_reserved": 244358
+    },
+    {
+      "unit_id": "understanding-deep-learning-p102",
+      "tokens_reserved": 249236
+    },
+    {
+      "unit_id": "understanding-deep-learning-p103",
+      "tokens_reserved": 246374
+    },
+    {
+      "unit_id": "understanding-deep-learning-p104",
+      "tokens_reserved": 250918
+    },
+    {
+      "unit_id": "understanding-deep-learning-p105",
+      "tokens_reserved": 241136
+    },
+    {
+      "unit_id": "understanding-deep-learning-p106",
+      "tokens_reserved": 237840
+    },
+    {
+      "unit_id": "understanding-deep-learning-p107",
+      "tokens_reserved": 238276
+    },
+    {
+      "unit_id": "understanding-deep-learning-p108",
+      "tokens_reserved": 251998
+    },
+    {
+      "unit_id": "understanding-deep-learning-p109",
+      "tokens_reserved": 247790
+    },
+    {
+      "unit_id": "understanding-deep-learning-p110",
+      "tokens_reserved": 243964
+    },
+    {
+      "unit_id": "understanding-deep-learning-p111",
+      "tokens_reserved": 244386
+    },
+    {
+      "unit_id": "understanding-deep-learning-p112",
+      "tokens_reserved": 242466
+    },
+    {
+      "unit_id": "understanding-deep-learning-p113",
+      "tokens_reserved": 244134
+    },
+    {
+      "unit_id": "understanding-deep-learning-p114",
+      "tokens_reserved": 243912
+    },
+    {
+      "unit_id": "understanding-deep-learning-p115",
+      "tokens_reserved": 240484
+    },
+    {
+      "unit_id": "understanding-deep-learning-p116",
+      "tokens_reserved": 245300
+    },
+    {
+      "unit_id": "understanding-deep-learning-p117",
+      "tokens_reserved": 243370
+    },
+    {
+      "unit_id": "understanding-deep-learning-p118",
+      "tokens_reserved": 247196
+    },
+    {
+      "unit_id": "understanding-deep-learning-p119",
+      "tokens_reserved": 249732
+    },
+    {
+      "unit_id": "understanding-deep-learning-p120",
+      "tokens_reserved": 239500
+    },
+    {
+      "unit_id": "understanding-deep-learning-p121",
+      "tokens_reserved": 237994
+    },
+    {
+      "unit_id": "understanding-deep-learning-p122",
+      "tokens_reserved": 247958
+    },
+    {
+      "unit_id": "understanding-deep-learning-p123",
+      "tokens_reserved": 247596
+    },
+    {
+      "unit_id": "understanding-deep-learning-p124",
+      "tokens_reserved": 241008
+    },
+    {
+      "unit_id": "understanding-deep-learning-p125",
+      "tokens_reserved": 246922
+    },
+    {
+      "unit_id": "understanding-deep-learning-p126",
+      "tokens_reserved": 251782
+    },
+    {
+      "unit_id": "understanding-deep-learning-p127",
+      "tokens_reserved": 243554
+    },
+    {
+      "unit_id": "understanding-deep-learning-p128",
+      "tokens_reserved": 245058
+    },
+    {
+      "unit_id": "understanding-deep-learning-p129",
+      "tokens_reserved": 248696
+    },
+    {
+      "unit_id": "understanding-deep-learning-p130",
+      "tokens_reserved": 243860
+    },
+    {
+      "unit_id": "understanding-deep-learning-p131",
+      "tokens_reserved": 245080
+    },
+    {
+      "unit_id": "understanding-deep-learning-p132",
+      "tokens_reserved": 234334
+    },
+    {
+      "unit_id": "understanding-deep-learning-p133",
+      "tokens_reserved": 244308
+    },
+    {
+      "unit_id": "understanding-deep-learning-p134",
+      "tokens_reserved": 247232
+    },
+    {
+      "unit_id": "understanding-deep-learning-p135",
+      "tokens_reserved": 247666
+    },
+    {
+      "unit_id": "understanding-deep-learning-p136",
+      "tokens_reserved": 247530
+    },
+    {
+      "unit_id": "understanding-deep-learning-p137",
+      "tokens_reserved": 240250
+    },
+    {
+      "unit_id": "understanding-deep-learning-p138",
+      "tokens_reserved": 242524
+    },
+    {
+      "unit_id": "understanding-deep-learning-p139",
+      "tokens_reserved": 251704
+    },
+    {
+      "unit_id": "understanding-deep-learning-p140",
+      "tokens_reserved": 235868
+    },
+    {
+      "unit_id": "understanding-deep-learning-p141",
+      "tokens_reserved": 243642
+    },
+    {
+      "unit_id": "understanding-deep-learning-p142",
+      "tokens_reserved": 249618
+    },
+    {
+      "unit_id": "understanding-deep-learning-p143",
+      "tokens_reserved": 243996
+    },
+    {
+      "unit_id": "understanding-deep-learning-p144",
+      "tokens_reserved": 248804
+    },
+    {
+      "unit_id": "understanding-deep-learning-p145",
+      "tokens_reserved": 244634
+    },
+    {
+      "unit_id": "understanding-deep-learning-p146",
+      "tokens_reserved": 242852
+    },
+    {
+      "unit_id": "understanding-deep-learning-p147",
+      "tokens_reserved": 245932
+    },
+    {
+      "unit_id": "understanding-deep-learning-p148",
+      "tokens_reserved": 246256
+    },
+    {
+      "unit_id": "understanding-deep-learning-p149",
+      "tokens_reserved": 246816
+    },
+    {
+      "unit_id": "understanding-deep-learning-p150",
+      "tokens_reserved": 239190
+    },
+    {
+      "unit_id": "understanding-deep-learning-p151",
+      "tokens_reserved": 244600
+    },
+    {
+      "unit_id": "understanding-deep-learning-p152",
+      "tokens_reserved": 243092
+    },
+    {
+      "unit_id": "understanding-deep-learning-p153",
+      "tokens_reserved": 243586
+    },
+    {
+      "unit_id": "understanding-deep-learning-p154",
+      "tokens_reserved": 244002
+    },
+    {
+      "unit_id": "understanding-deep-learning-p155",
+      "tokens_reserved": 246460
+    },
+    {
+      "unit_id": "understanding-deep-learning-p156",
+      "tokens_reserved": 247462
+    },
+    {
+      "unit_id": "understanding-deep-learning-p157",
+      "tokens_reserved": 244914
+    },
+    {
+      "unit_id": "understanding-deep-learning-p158",
+      "tokens_reserved": 243028
+    },
+    {
+      "unit_id": "understanding-deep-learning-p159",
+      "tokens_reserved": 248162
+    },
+    {
+      "unit_id": "understanding-deep-learning-p160",
+      "tokens_reserved": 237672
+    },
+    {
+      "unit_id": "understanding-deep-learning-p161",
+      "tokens_reserved": 247816
+    },
+    {
+      "unit_id": "understanding-deep-learning-p162",
+      "tokens_reserved": 243060
+    },
+    {
+      "unit_id": "understanding-deep-learning-p163",
+      "tokens_reserved": 243126
+    },
+    {
+      "unit_id": "understanding-deep-learning-p164",
+      "tokens_reserved": 248624
+    },
+    {
+      "unit_id": "understanding-deep-learning-p165",
+      "tokens_reserved": 239842
+    },
+    {
+      "unit_id": "understanding-deep-learning-p166",
+      "tokens_reserved": 238938
+    },
+    {
+      "unit_id": "understanding-deep-learning-p167",
+      "tokens_reserved": 244936
+    },
+    {
+      "unit_id": "understanding-deep-learning-p168",
+      "tokens_reserved": 246580
+    },
+    {
+      "unit_id": "understanding-deep-learning-p169",
+      "tokens_reserved": 239148
+    },
+    {
+      "unit_id": "understanding-deep-learning-p170",
+      "tokens_reserved": 243680
+    },
+    {
+      "unit_id": "understanding-deep-learning-p171",
+      "tokens_reserved": 243538
+    },
+    {
+      "unit_id": "understanding-deep-learning-p172",
+      "tokens_reserved": 244190
+    },
+    {
+      "unit_id": "understanding-deep-learning-p173",
+      "tokens_reserved": 243760
+    },
+    {
+      "unit_id": "understanding-deep-learning-p174",
+      "tokens_reserved": 245964
+    },
+    {
+      "unit_id": "understanding-deep-learning-p175",
+      "tokens_reserved": 242762
+    },
+    {
+      "unit_id": "understanding-deep-learning-p176",
+      "tokens_reserved": 243136
+    },
+    {
+      "unit_id": "understanding-deep-learning-p177",
+      "tokens_reserved": 248290
+    },
+    {
+      "unit_id": "understanding-deep-learning-p178",
+      "tokens_reserved": 237690
+    },
+    {
+      "unit_id": "understanding-deep-learning-p179",
+      "tokens_reserved": 234316
+    },
+    {
+      "unit_id": "understanding-deep-learning-p180",
+      "tokens_reserved": 247034
+    },
+    {
+      "unit_id": "understanding-deep-learning-p181",
+      "tokens_reserved": 237934
+    },
+    {
+      "unit_id": "understanding-deep-learning-p182",
+      "tokens_reserved": 244656
+    },
+    {
+      "unit_id": "understanding-deep-learning-p183",
+      "tokens_reserved": 241042
+    },
+    {
+      "unit_id": "understanding-deep-learning-p184",
+      "tokens_reserved": 249116
+    },
+    {
+      "unit_id": "understanding-deep-learning-p185",
+      "tokens_reserved": 241444
+    },
+    {
+      "unit_id": "understanding-deep-learning-p186",
+      "tokens_reserved": 248888
+    },
+    {
+      "unit_id": "understanding-deep-learning-p187",
+      "tokens_reserved": 244260
+    },
+    {
+      "unit_id": "understanding-deep-learning-p188",
+      "tokens_reserved": 245690
+    },
+    {
+      "unit_id": "understanding-deep-learning-p189",
+      "tokens_reserved": 239594
+    },
+    {
+      "unit_id": "understanding-deep-learning-p190",
+      "tokens_reserved": 238534
+    },
+    {
+      "unit_id": "understanding-deep-learning-p191",
+      "tokens_reserved": 250266
+    },
+    {
+      "unit_id": "understanding-deep-learning-p192",
+      "tokens_reserved": 244244
+    },
+    {
+      "unit_id": "understanding-deep-learning-p193",
+      "tokens_reserved": 250064
+    },
+    {
+      "unit_id": "understanding-deep-learning-p194",
+      "tokens_reserved": 237456
+    },
+    {
+      "unit_id": "understanding-deep-learning-p195",
+      "tokens_reserved": 238778
+    },
+    {
+      "unit_id": "understanding-deep-learning-p196",
+      "tokens_reserved": 246810
+    },
+    {
+      "unit_id": "understanding-deep-learning-p197",
+      "tokens_reserved": 246520
+    },
+    {
+      "unit_id": "understanding-deep-learning-p198",
+      "tokens_reserved": 250582
+    },
+    {
+      "unit_id": "understanding-deep-learning-p199",
+      "tokens_reserved": 238010
+    },
+    {
+      "unit_id": "understanding-deep-learning-p200",
+      "tokens_reserved": 245496
+    },
+    {
+      "unit_id": "understanding-deep-learning-p201",
+      "tokens_reserved": 245758
+    },
+    {
+      "unit_id": "understanding-deep-learning-p202",
+      "tokens_reserved": 248588
+    },
+    {
+      "unit_id": "understanding-deep-learning-p203",
+      "tokens_reserved": 241140
+    },
+    {
+      "unit_id": "understanding-deep-learning-p204",
+      "tokens_reserved": 244532
+    },
+    {
+      "unit_id": "understanding-deep-learning-p205",
+      "tokens_reserved": 234320
+    },
+    {
+      "unit_id": "understanding-deep-learning-p206",
+      "tokens_reserved": 251168
+    },
+    {
+      "unit_id": "understanding-deep-learning-p207",
+      "tokens_reserved": 248116
+    },
+    {
+      "unit_id": "understanding-deep-learning-p208",
+      "tokens_reserved": 241384
+    },
+    {
+      "unit_id": "understanding-deep-learning-p209",
+      "tokens_reserved": 245390
+    },
+    {
+      "unit_id": "understanding-deep-learning-p210",
+      "tokens_reserved": 247238
+    },
+    {
+      "unit_id": "understanding-deep-learning-p211",
+      "tokens_reserved": 240908
+    },
+    {
+      "unit_id": "understanding-deep-learning-p212",
+      "tokens_reserved": 241420
+    },
+    {
+      "unit_id": "understanding-deep-learning-p213",
+      "tokens_reserved": 241508
+    },
+    {
+      "unit_id": "understanding-deep-learning-p214",
+      "tokens_reserved": 241454
+    },
+    {
+      "unit_id": "understanding-deep-learning-p215",
+      "tokens_reserved": 248632
+    },
+    {
+      "unit_id": "understanding-deep-learning-p216",
+      "tokens_reserved": 247316
+    },
+    {
+      "unit_id": "understanding-deep-learning-p217",
+      "tokens_reserved": 244550
+    },
+    {
+      "unit_id": "understanding-deep-learning-p218",
+      "tokens_reserved": 247428
+    },
+    {
+      "unit_id": "understanding-deep-learning-p219",
+      "tokens_reserved": 241940
+    },
+    {
+      "unit_id": "understanding-deep-learning-p220",
+      "tokens_reserved": 238210
+    },
+    {
+      "unit_id": "understanding-deep-learning-p221",
+      "tokens_reserved": 248622
+    },
+    {
+      "unit_id": "understanding-deep-learning-p222",
+      "tokens_reserved": 247170
+    },
+    {
+      "unit_id": "understanding-deep-learning-p223",
+      "tokens_reserved": 238078
+    },
+    {
+      "unit_id": "understanding-deep-learning-p224",
+      "tokens_reserved": 245810
+    },
+    {
+      "unit_id": "understanding-deep-learning-p225",
+      "tokens_reserved": 245602
+    },
+    {
+      "unit_id": "understanding-deep-learning-p226",
+      "tokens_reserved": 241276
+    },
+    {
+      "unit_id": "understanding-deep-learning-p227",
+      "tokens_reserved": 243714
+    },
+    {
+      "unit_id": "understanding-deep-learning-p228",
+      "tokens_reserved": 243588
+    },
+    {
+      "unit_id": "understanding-deep-learning-p229",
+      "tokens_reserved": 243674
+    },
+    {
+      "unit_id": "understanding-deep-learning-p230",
+      "tokens_reserved": 243360
+    },
+    {
+      "unit_id": "understanding-deep-learning-p231",
+      "tokens_reserved": 243746
+    },
+    {
+      "unit_id": "understanding-deep-learning-p232",
+      "tokens_reserved": 243862
+    },
+    {
+      "unit_id": "understanding-deep-learning-p233",
+      "tokens_reserved": 243962
+    },
+    {
+      "unit_id": "understanding-deep-learning-p234",
+      "tokens_reserved": 243424
+    },
+    {
+      "unit_id": "understanding-deep-learning-p235",
+      "tokens_reserved": 243522
+    },
+    {
+      "unit_id": "understanding-deep-learning-p236",
+      "tokens_reserved": 243620
+    },
+    {
+      "unit_id": "understanding-deep-learning-p237",
+      "tokens_reserved": 243648
+    },
+    {
+      "unit_id": "understanding-deep-learning-p238",
+      "tokens_reserved": 244224
+    },
+    {
+      "unit_id": "understanding-deep-learning-p239",
+      "tokens_reserved": 243388
+    },
+    {
+      "unit_id": "understanding-deep-learning-p240",
+      "tokens_reserved": 243632
+    },
+    {
+      "unit_id": "understanding-deep-learning-p241",
+      "tokens_reserved": 243676
+    },
+    {
+      "unit_id": "understanding-deep-learning-p242",
+      "tokens_reserved": 243728
+    },
+    {
+      "unit_id": "understanding-deep-learning-p243",
+      "tokens_reserved": 243552
+    },
+    {
+      "unit_id": "understanding-deep-learning-p244",
+      "tokens_reserved": 243448
+    },
+    {
+      "unit_id": "understanding-deep-learning-p245",
+      "tokens_reserved": 243834
+    },
+    {
+      "unit_id": "understanding-deep-learning-p246",
+      "tokens_reserved": 243650
+    },
+    {
+      "unit_id": "understanding-deep-learning-p247",
+      "tokens_reserved": 243600
+    },
+    {
+      "unit_id": "understanding-deep-learning-p248",
+      "tokens_reserved": 243726
+    },
+    {
+      "unit_id": "understanding-deep-learning-p249",
+      "tokens_reserved": 243516
+    },
+    {
+      "unit_id": "understanding-deep-learning-p250",
+      "tokens_reserved": 243658
+    },
+    {
+      "unit_id": "understanding-deep-learning-p251",
+      "tokens_reserved": 243656
+    },
+    {
+      "unit_id": "understanding-deep-learning-p252",
+      "tokens_reserved": 243390
+    },
+    {
+      "unit_id": "understanding-deep-learning-p253",
+      "tokens_reserved": 243550
+    },
+    {
+      "unit_id": "understanding-deep-learning-p254",
+      "tokens_reserved": 243644
+    },
+    {
+      "unit_id": "understanding-deep-learning-p255",
+      "tokens_reserved": 243722
+    },
+    {
+      "unit_id": "understanding-deep-learning-p256",
+      "tokens_reserved": 243464
+    },
+    {
+      "unit_id": "understanding-deep-learning-p257",
+      "tokens_reserved": 243800
+    },
+    {
+      "unit_id": "understanding-deep-learning-p258",
+      "tokens_reserved": 243526
+    },
+    {
+      "unit_id": "understanding-deep-learning-p259",
+      "tokens_reserved": 243510
+    },
+    {
+      "unit_id": "understanding-deep-learning-p260",
+      "tokens_reserved": 244056
+    },
+    {
+      "unit_id": "understanding-deep-learning-p261",
+      "tokens_reserved": 243630
+    },
+    {
+      "unit_id": "understanding-deep-learning-p262",
+      "tokens_reserved": 243596
+    },
+    {
+      "unit_id": "understanding-deep-learning-p263",
+      "tokens_reserved": 243850
+    },
+    {
+      "unit_id": "understanding-deep-learning-p264",
+      "tokens_reserved": 243802
+    },
+    {
+      "unit_id": "understanding-deep-learning-p265",
+      "tokens_reserved": 243416
+    },
+    {
+      "unit_id": "understanding-deep-learning-p266",
+      "tokens_reserved": 243546
+    },
+    {
+      "unit_id": "understanding-deep-learning-p267",
+      "tokens_reserved": 243736
+    },
+    {
+      "unit_id": "understanding-deep-learning-p268",
+      "tokens_reserved": 243838
+    },
+    {
+      "unit_id": "understanding-deep-learning-p269",
+      "tokens_reserved": 243676
+    },
+    {
+      "unit_id": "understanding-deep-learning-p270",
+      "tokens_reserved": 243344
+    },
+    {
+      "unit_id": "understanding-deep-learning-p271",
+      "tokens_reserved": 243904
+    },
+    {
+      "unit_id": "understanding-deep-learning-p272",
+      "tokens_reserved": 243658
+    },
+    {
+      "unit_id": "understanding-deep-learning-p273",
+      "tokens_reserved": 243538
+    },
+    {
+      "unit_id": "understanding-deep-learning-p274",
+      "tokens_reserved": 243470
+    },
+    {
+      "unit_id": "understanding-deep-learning-p275",
+      "tokens_reserved": 238028
+    },
+    {
+      "unit_id": "generative-deep-learning-p0",
+      "tokens_reserved": 237936
+    },
+    {
+      "unit_id": "generative-deep-learning-p1",
+      "tokens_reserved": 234924
+    },
+    {
+      "unit_id": "generative-deep-learning-p2",
+      "tokens_reserved": 238210
+    },
+    {
+      "unit_id": "generative-deep-learning-p3",
+      "tokens_reserved": 242282
+    },
+    {
+      "unit_id": "generative-deep-learning-p4",
+      "tokens_reserved": 240416
+    },
+    {
+      "unit_id": "generative-deep-learning-p5",
+      "tokens_reserved": 245132
+    },
+    {
+      "unit_id": "generative-deep-learning-p6",
+      "tokens_reserved": 244120
+    },
+    {
+      "unit_id": "generative-deep-learning-p7",
+      "tokens_reserved": 245936
+    },
+    {
+      "unit_id": "generative-deep-learning-p8",
+      "tokens_reserved": 237582
+    },
+    {
+      "unit_id": "generative-deep-learning-p9",
+      "tokens_reserved": 244274
+    },
+    {
+      "unit_id": "generative-deep-learning-p10",
+      "tokens_reserved": 244786
+    },
+    {
+      "unit_id": "generative-deep-learning-p11",
+      "tokens_reserved": 239308
+    },
+    {
+      "unit_id": "generative-deep-learning-p12",
+      "tokens_reserved": 238488
+    },
+    {
+      "unit_id": "generative-deep-learning-p13",
+      "tokens_reserved": 245900
+    },
+    {
+      "unit_id": "generative-deep-learning-p14",
+      "tokens_reserved": 243026
+    },
+    {
+      "unit_id": "generative-deep-learning-p15",
+      "tokens_reserved": 238642
+    },
+    {
+      "unit_id": "generative-deep-learning-p16",
+      "tokens_reserved": 234618
+    },
+    {
+      "unit_id": "generative-deep-learning-p17",
+      "tokens_reserved": 242046
+    },
+    {
+      "unit_id": "generative-deep-learning-p18",
+      "tokens_reserved": 238296
+    },
+    {
+      "unit_id": "generative-deep-learning-p19",
+      "tokens_reserved": 240620
+    },
+    {
+      "unit_id": "generative-deep-learning-p20",
+      "tokens_reserved": 234728
+    },
+    {
+      "unit_id": "generative-deep-learning-p21",
+      "tokens_reserved": 240294
+    },
+    {
+      "unit_id": "generative-deep-learning-p22",
+      "tokens_reserved": 249434
+    },
+    {
+      "unit_id": "generative-deep-learning-p23",
+      "tokens_reserved": 241762
+    },
+    {
+      "unit_id": "generative-deep-learning-p24",
+      "tokens_reserved": 238622
+    },
+    {
+      "unit_id": "generative-deep-learning-p25",
+      "tokens_reserved": 241278
+    },
+    {
+      "unit_id": "generative-deep-learning-p26",
+      "tokens_reserved": 235510
+    },
+    {
+      "unit_id": "generative-deep-learning-p27",
+      "tokens_reserved": 248592
+    },
+    {
+      "unit_id": "generative-deep-learning-p28",
+      "tokens_reserved": 249968
+    },
+    {
+      "unit_id": "generative-deep-learning-p29",
+      "tokens_reserved": 238314
+    },
+    {
+      "unit_id": "generative-deep-learning-p30",
+      "tokens_reserved": 246504
+    },
+    {
+      "unit_id": "generative-deep-learning-p31",
+      "tokens_reserved": 238188
+    },
+    {
+      "unit_id": "generative-deep-learning-p32",
+      "tokens_reserved": 234982
+    },
+    {
+      "unit_id": "generative-deep-learning-p33",
+      "tokens_reserved": 241792
+    },
+    {
+      "unit_id": "generative-deep-learning-p34",
+      "tokens_reserved": 238422
+    },
+    {
+      "unit_id": "generative-deep-learning-p35",
+      "tokens_reserved": 234892
+    },
+    {
+      "unit_id": "generative-deep-learning-p36",
+      "tokens_reserved": 239374
+    },
+    {
+      "unit_id": "generative-deep-learning-p37",
+      "tokens_reserved": 242128
+    },
+    {
+      "unit_id": "generative-deep-learning-p38",
+      "tokens_reserved": 239236
+    },
+    {
+      "unit_id": "generative-deep-learning-p39",
+      "tokens_reserved": 243468
+    },
+    {
+      "unit_id": "generative-deep-learning-p40",
+      "tokens_reserved": 243034
+    },
+    {
+      "unit_id": "generative-deep-learning-p41",
+      "tokens_reserved": 234706
+    },
+    {
+      "unit_id": "generative-deep-learning-p42",
+      "tokens_reserved": 249034
+    },
+    {
+      "unit_id": "generative-deep-learning-p43",
+      "tokens_reserved": 239664
+    },
+    {
+      "unit_id": "generative-deep-learning-p44",
+      "tokens_reserved": 239402
+    },
+    {
+      "unit_id": "generative-deep-learning-p45",
+      "tokens_reserved": 237110
+    },
+    {
+      "unit_id": "generative-deep-learning-p46",
+      "tokens_reserved": 239298
+    },
+    {
+      "unit_id": "generative-deep-learning-p47",
+      "tokens_reserved": 238298
+    },
+    {
+      "unit_id": "generative-deep-learning-p48",
+      "tokens_reserved": 236372
+    },
+    {
+      "unit_id": "generative-deep-learning-p49",
+      "tokens_reserved": 238702
+    },
+    {
+      "unit_id": "generative-deep-learning-p50",
+      "tokens_reserved": 237552
+    },
+    {
+      "unit_id": "generative-deep-learning-p51",
+      "tokens_reserved": 239666
+    },
+    {
+      "unit_id": "generative-deep-learning-p52",
+      "tokens_reserved": 234784
+    },
+    {
+      "unit_id": "generative-deep-learning-p53",
+      "tokens_reserved": 239456
+    },
+    {
+      "unit_id": "generative-deep-learning-p54",
+      "tokens_reserved": 239240
+    },
+    {
+      "unit_id": "generative-deep-learning-p55",
+      "tokens_reserved": 238082
+    },
+    {
+      "unit_id": "generative-deep-learning-p56",
+      "tokens_reserved": 241074
+    },
+    {
+      "unit_id": "generative-deep-learning-p57",
+      "tokens_reserved": 247424
+    },
+    {
+      "unit_id": "generative-deep-learning-p58",
+      "tokens_reserved": 248720
+    },
+    {
+      "unit_id": "generative-deep-learning-p59",
+      "tokens_reserved": 234692
+    },
+    {
+      "unit_id": "generative-deep-learning-p60",
+      "tokens_reserved": 238152
+    },
+    {
+      "unit_id": "generative-deep-learning-p61",
+      "tokens_reserved": 237548
+    },
+    {
+      "unit_id": "generative-deep-learning-p62",
+      "tokens_reserved": 234476
+    },
+    {
+      "unit_id": "generative-deep-learning-p63",
+      "tokens_reserved": 237392
+    },
+    {
+      "unit_id": "generative-deep-learning-p64",
+      "tokens_reserved": 234880
+    },
+    {
+      "unit_id": "generative-deep-learning-p65",
+      "tokens_reserved": 234922
+    },
+    {
+      "unit_id": "generative-deep-learning-p66",
+      "tokens_reserved": 242310
+    },
+    {
+      "unit_id": "generative-deep-learning-p67",
+      "tokens_reserved": 238500
+    },
+    {
+      "unit_id": "generative-deep-learning-p68",
+      "tokens_reserved": 238028
+    },
+    {
+      "unit_id": "generative-deep-learning-p69",
+      "tokens_reserved": 238370
+    },
+    {
+      "unit_id": "generative-deep-learning-p70",
+      "tokens_reserved": 238022
+    },
+    {
+      "unit_id": "generative-deep-learning-p71",
+      "tokens_reserved": 234740
+    },
+    {
+      "unit_id": "generative-deep-learning-p72",
+      "tokens_reserved": 249066
+    },
+    {
+      "unit_id": "generative-deep-learning-p73",
+      "tokens_reserved": 239804
+    },
+    {
+      "unit_id": "generative-deep-learning-p74",
+      "tokens_reserved": 239480
+    },
+    {
+      "unit_id": "generative-deep-learning-p75",
+      "tokens_reserved": 240136
+    },
+    {
+      "unit_id": "generative-deep-learning-p76",
+      "tokens_reserved": 239320
+    },
+    {
+      "unit_id": "generative-deep-learning-p77",
+      "tokens_reserved": 243240
+    },
+    {
+      "unit_id": "generative-deep-learning-p78",
+      "tokens_reserved": 239620
+    },
+    {
+      "unit_id": "generative-deep-learning-p79",
+      "tokens_reserved": 234622
+    },
+    {
+      "unit_id": "generative-deep-learning-p80",
+      "tokens_reserved": 241098
+    },
+    {
+      "unit_id": "generative-deep-learning-p81",
+      "tokens_reserved": 245024
+    },
+    {
+      "unit_id": "generative-deep-learning-p82",
+      "tokens_reserved": 242874
+    },
+    {
+      "unit_id": "generative-deep-learning-p83",
+      "tokens_reserved": 242478
+    },
+    {
+      "unit_id": "generative-deep-learning-p84",
+      "tokens_reserved": 240814
+    },
+    {
+      "unit_id": "generative-deep-learning-p85",
+      "tokens_reserved": 241136
+    },
+    {
+      "unit_id": "generative-deep-learning-p86",
+      "tokens_reserved": 238528
+    },
+    {
+      "unit_id": "generative-deep-learning-p87",
+      "tokens_reserved": 238302
+    },
+    {
+      "unit_id": "generative-deep-learning-p88",
+      "tokens_reserved": 239580
+    },
+    {
+      "unit_id": "generative-deep-learning-p89",
+      "tokens_reserved": 237396
+    },
+    {
+      "unit_id": "generative-deep-learning-p90",
+      "tokens_reserved": 242568
+    },
+    {
+      "unit_id": "generative-deep-learning-p91",
+      "tokens_reserved": 249006
+    },
+    {
+      "unit_id": "generative-deep-learning-p92",
+      "tokens_reserved": 234586
+    },
+    {
+      "unit_id": "generative-deep-learning-p93",
+      "tokens_reserved": 237954
+    },
+    {
+      "unit_id": "generative-deep-learning-p94",
+      "tokens_reserved": 236810
+    },
+    {
+      "unit_id": "generative-deep-learning-p95",
+      "tokens_reserved": 239168
+    },
+    {
+      "unit_id": "generative-deep-learning-p96",
+      "tokens_reserved": 238796
+    },
+    {
+      "unit_id": "generative-deep-learning-p97",
+      "tokens_reserved": 240676
+    },
+    {
+      "unit_id": "generative-deep-learning-p98",
+      "tokens_reserved": 240014
+    },
+    {
+      "unit_id": "generative-deep-learning-p99",
+      "tokens_reserved": 235144
+    },
+    {
+      "unit_id": "generative-deep-learning-p100",
+      "tokens_reserved": 245084
+    },
+    {
+      "unit_id": "generative-deep-learning-p101",
+      "tokens_reserved": 237228
+    },
+    {
+      "unit_id": "generative-deep-learning-p102",
+      "tokens_reserved": 234814
+    },
+    {
+      "unit_id": "generative-deep-learning-p103",
+      "tokens_reserved": 238824
+    },
+    {
+      "unit_id": "generative-deep-learning-p104",
+      "tokens_reserved": 238924
+    },
+    {
+      "unit_id": "generative-deep-learning-p105",
+      "tokens_reserved": 243460
+    },
+    {
+      "unit_id": "generative-deep-learning-p106",
+      "tokens_reserved": 247528
+    },
+    {
+      "unit_id": "generative-deep-learning-p107",
+      "tokens_reserved": 234836
+    },
+    {
+      "unit_id": "generative-deep-learning-p108",
+      "tokens_reserved": 236918
+    },
+    {
+      "unit_id": "generative-deep-learning-p109",
+      "tokens_reserved": 238506
+    },
+    {
+      "unit_id": "generative-deep-learning-p110",
+      "tokens_reserved": 234868
+    },
+    {
+      "unit_id": "generative-deep-learning-p111",
+      "tokens_reserved": 242656
+    },
+    {
+      "unit_id": "generative-deep-learning-p112",
+      "tokens_reserved": 239040
+    },
+    {
+      "unit_id": "generative-deep-learning-p113",
+      "tokens_reserved": 238222
+    },
+    {
+      "unit_id": "generative-deep-learning-p114",
+      "tokens_reserved": 245932
+    },
+    {
+      "unit_id": "generative-deep-learning-p115",
+      "tokens_reserved": 243816
+    },
+    {
+      "unit_id": "generative-deep-learning-p116",
+      "tokens_reserved": 242190
+    },
+    {
+      "unit_id": "generative-deep-learning-p117",
+      "tokens_reserved": 239490
+    },
+    {
+      "unit_id": "generative-deep-learning-p118",
+      "tokens_reserved": 238560
+    },
+    {
+      "unit_id": "generative-deep-learning-p119",
+      "tokens_reserved": 234904
+    },
+    {
+      "unit_id": "generative-deep-learning-p120",
+      "tokens_reserved": 242578
+    },
+    {
+      "unit_id": "generative-deep-learning-p121",
+      "tokens_reserved": 236496
+    },
+    {
+      "unit_id": "generative-deep-learning-p122",
+      "tokens_reserved": 242094
+    },
+    {
+      "unit_id": "generative-deep-learning-p123",
+      "tokens_reserved": 247994
+    },
+    {
+      "unit_id": "generative-deep-learning-p124",
+      "tokens_reserved": 245422
+    },
+    {
+      "unit_id": "generative-deep-learning-p125",
+      "tokens_reserved": 243374
+    },
+    {
+      "unit_id": "generative-deep-learning-p126",
+      "tokens_reserved": 234674
+    },
+    {
+      "unit_id": "generative-deep-learning-p127",
+      "tokens_reserved": 245626
+    },
+    {
+      "unit_id": "generative-deep-learning-p128",
+      "tokens_reserved": 242636
+    },
+    {
+      "unit_id": "generative-deep-learning-p129",
+      "tokens_reserved": 238012
+    },
+    {
+      "unit_id": "generative-deep-learning-p130",
+      "tokens_reserved": 240970
+    },
+    {
+      "unit_id": "generative-deep-learning-p131",
+      "tokens_reserved": 239134
+    },
+    {
+      "unit_id": "generative-deep-learning-p132",
+      "tokens_reserved": 242854
+    },
+    {
+      "unit_id": "generative-deep-learning-p133",
+      "tokens_reserved": 238564
+    },
+    {
+      "unit_id": "generative-deep-learning-p134",
+      "tokens_reserved": 242944
+    },
+    {
+      "unit_id": "generative-deep-learning-p135",
+      "tokens_reserved": 240476
+    },
+    {
+      "unit_id": "generative-deep-learning-p136",
+      "tokens_reserved": 238780
+    },
+    {
+      "unit_id": "generative-deep-learning-p137",
+      "tokens_reserved": 239534
+    },
+    {
+      "unit_id": "generative-deep-learning-p138",
+      "tokens_reserved": 241454
+    },
+    {
+      "unit_id": "generative-deep-learning-p139",
+      "tokens_reserved": 235932
+    },
+    {
+      "unit_id": "generative-deep-learning-p140",
+      "tokens_reserved": 237070
+    },
+    {
+      "unit_id": "generative-deep-learning-p141",
+      "tokens_reserved": 234480
+    },
+    {
+      "unit_id": "generative-deep-learning-p142",
+      "tokens_reserved": 238352
+    },
+    {
+      "unit_id": "generative-deep-learning-p143",
+      "tokens_reserved": 239164
+    },
+    {
+      "unit_id": "generative-deep-learning-p144",
+      "tokens_reserved": 234954
+    },
+    {
+      "unit_id": "generative-deep-learning-p145",
+      "tokens_reserved": 246492
+    },
+    {
+      "unit_id": "generative-deep-learning-p146",
+      "tokens_reserved": 235588
+    },
+    {
+      "unit_id": "generative-deep-learning-p147",
+      "tokens_reserved": 239362
+    },
+    {
+      "unit_id": "generative-deep-learning-p148",
+      "tokens_reserved": 238750
+    },
+    {
+      "unit_id": "generative-deep-learning-p149",
+      "tokens_reserved": 239458
+    },
+    {
+      "unit_id": "generative-deep-learning-p150",
+      "tokens_reserved": 237012
+    },
+    {
+      "unit_id": "generative-deep-learning-p151",
+      "tokens_reserved": 237710
+    },
+    {
+      "unit_id": "generative-deep-learning-p152",
+      "tokens_reserved": 234670
+    },
+    {
+      "unit_id": "generative-deep-learning-p153",
+      "tokens_reserved": 240402
+    },
+    {
+      "unit_id": "generative-deep-learning-p154",
+      "tokens_reserved": 241320
+    },
+    {
+      "unit_id": "generative-deep-learning-p155",
+      "tokens_reserved": 235758
+    },
+    {
+      "unit_id": "generative-deep-learning-p156",
+      "tokens_reserved": 246774
+    },
+    {
+      "unit_id": "generative-deep-learning-p157",
+      "tokens_reserved": 238888
+    },
+    {
+      "unit_id": "generative-deep-learning-p158",
+      "tokens_reserved": 236854
+    },
+    {
+      "unit_id": "generative-deep-learning-p159",
+      "tokens_reserved": 240218
+    },
+    {
+      "unit_id": "generative-deep-learning-p160",
+      "tokens_reserved": 238672
+    },
+    {
+      "unit_id": "generative-deep-learning-p161",
+      "tokens_reserved": 238516
+    },
+    {
+      "unit_id": "generative-deep-learning-p162",
+      "tokens_reserved": 236116
+    },
+    {
+      "unit_id": "generative-deep-learning-p163",
+      "tokens_reserved": 235130
+    },
+    {
+      "unit_id": "generative-deep-learning-p164",
+      "tokens_reserved": 238972
+    },
+    {
+      "unit_id": "generative-deep-learning-p165",
+      "tokens_reserved": 240802
+    },
+    {
+      "unit_id": "generative-deep-learning-p166",
+      "tokens_reserved": 237490
+    },
+    {
+      "unit_id": "generative-deep-learning-p167",
+      "tokens_reserved": 242256
+    },
+    {
+      "unit_id": "generative-deep-learning-p168",
+      "tokens_reserved": 234638
+    },
+    {
+      "unit_id": "generative-deep-learning-p169",
+      "tokens_reserved": 239228
+    },
+    {
+      "unit_id": "generative-deep-learning-p170",
+      "tokens_reserved": 234484
+    },
+    {
+      "unit_id": "generative-deep-learning-p171",
+      "tokens_reserved": 239906
+    },
+    {
+      "unit_id": "generative-deep-learning-p172",
+      "tokens_reserved": 237194
+    },
+    {
+      "unit_id": "generative-deep-learning-p173",
+      "tokens_reserved": 235002
+    },
+    {
+      "unit_id": "generative-deep-learning-p174",
+      "tokens_reserved": 239436
+    },
+    {
+      "unit_id": "generative-deep-learning-p175",
+      "tokens_reserved": 238810
+    },
+    {
+      "unit_id": "generative-deep-learning-p176",
+      "tokens_reserved": 238672
+    },
+    {
+      "unit_id": "generative-deep-learning-p177",
+      "tokens_reserved": 245228
+    },
+    {
+      "unit_id": "generative-deep-learning-p178",
+      "tokens_reserved": 234772
+    },
+    {
+      "unit_id": "generative-deep-learning-p179",
+      "tokens_reserved": 237702
+    },
+    {
+      "unit_id": "generative-deep-learning-p180",
+      "tokens_reserved": 237300
+    },
+    {
+      "unit_id": "generative-deep-learning-p181",
+      "tokens_reserved": 247380
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p0",
+      "tokens_reserved": 237406
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p1",
+      "tokens_reserved": 234814
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p2",
+      "tokens_reserved": 242426
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p3",
+      "tokens_reserved": 244774
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p4",
+      "tokens_reserved": 241030
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p5",
+      "tokens_reserved": 242766
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p6",
+      "tokens_reserved": 240688
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p7",
+      "tokens_reserved": 238712
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p8",
+      "tokens_reserved": 237610
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p9",
+      "tokens_reserved": 244316
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p10",
+      "tokens_reserved": 235012
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p11",
+      "tokens_reserved": 245034
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p12",
+      "tokens_reserved": 238360
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p13",
+      "tokens_reserved": 241154
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p14",
+      "tokens_reserved": 238720
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p15",
+      "tokens_reserved": 240620
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p16",
+      "tokens_reserved": 234576
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p17",
+      "tokens_reserved": 244356
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p18",
+      "tokens_reserved": 241488
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p19",
+      "tokens_reserved": 234936
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p20",
+      "tokens_reserved": 244030
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p21",
+      "tokens_reserved": 248778
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p22",
+      "tokens_reserved": 242514
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p23",
+      "tokens_reserved": 238212
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p24",
+      "tokens_reserved": 247748
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p25",
+      "tokens_reserved": 248622
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p26",
+      "tokens_reserved": 238778
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p27",
+      "tokens_reserved": 247482
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p28",
+      "tokens_reserved": 246466
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p29",
+      "tokens_reserved": 238248
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p30",
+      "tokens_reserved": 234690
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p31",
+      "tokens_reserved": 245088
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p32",
+      "tokens_reserved": 236904
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p33",
+      "tokens_reserved": 250220
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p34",
+      "tokens_reserved": 237366
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p35",
+      "tokens_reserved": 239996
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p36",
+      "tokens_reserved": 238354
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p37",
+      "tokens_reserved": 241962
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p38",
+      "tokens_reserved": 243518
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p39",
+      "tokens_reserved": 238086
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p40",
+      "tokens_reserved": 234734
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p41",
+      "tokens_reserved": 234808
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p42",
+      "tokens_reserved": 239984
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p43",
+      "tokens_reserved": 246170
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p44",
+      "tokens_reserved": 248994
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p45",
+      "tokens_reserved": 237174
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p46",
+      "tokens_reserved": 238420
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p47",
+      "tokens_reserved": 249034
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p48",
+      "tokens_reserved": 246286
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p49",
+      "tokens_reserved": 237560
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p50",
+      "tokens_reserved": 247508
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p51",
+      "tokens_reserved": 245586
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p52",
+      "tokens_reserved": 238512
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p53",
+      "tokens_reserved": 234782
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p54",
+      "tokens_reserved": 248192
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p55",
+      "tokens_reserved": 245496
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p56",
+      "tokens_reserved": 244190
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p57",
+      "tokens_reserved": 242724
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p58",
+      "tokens_reserved": 234748
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p59",
+      "tokens_reserved": 246200
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p60",
+      "tokens_reserved": 248304
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p61",
+      "tokens_reserved": 238672
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p62",
+      "tokens_reserved": 244626
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p63",
+      "tokens_reserved": 246834
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p64",
+      "tokens_reserved": 237856
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p65",
+      "tokens_reserved": 241974
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p66",
+      "tokens_reserved": 243234
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p67",
+      "tokens_reserved": 234826
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p68",
+      "tokens_reserved": 250112
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p69",
+      "tokens_reserved": 240824
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p70",
+      "tokens_reserved": 242858
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p71",
+      "tokens_reserved": 240568
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p72",
+      "tokens_reserved": 237462
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p73",
+      "tokens_reserved": 234652
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p74",
+      "tokens_reserved": 239642
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p75",
+      "tokens_reserved": 240172
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p76",
+      "tokens_reserved": 240118
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p77",
+      "tokens_reserved": 248640
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p78",
+      "tokens_reserved": 237508
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p79",
+      "tokens_reserved": 249082
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p80",
+      "tokens_reserved": 244924
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p81",
+      "tokens_reserved": 239500
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p82",
+      "tokens_reserved": 240186
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p83",
+      "tokens_reserved": 243998
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p84",
+      "tokens_reserved": 252170
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p85",
+      "tokens_reserved": 238424
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p86",
+      "tokens_reserved": 234552
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p87",
+      "tokens_reserved": 237840
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p88",
+      "tokens_reserved": 246128
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p89",
+      "tokens_reserved": 240702
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p90",
+      "tokens_reserved": 236932
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p91",
+      "tokens_reserved": 242728
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p92",
+      "tokens_reserved": 235062
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p93",
+      "tokens_reserved": 251740
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p94",
+      "tokens_reserved": 240372
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p95",
+      "tokens_reserved": 240602
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p96",
+      "tokens_reserved": 251272
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p97",
+      "tokens_reserved": 240370
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p98",
+      "tokens_reserved": 239476
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p99",
+      "tokens_reserved": 237560
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p100",
+      "tokens_reserved": 239080
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p101",
+      "tokens_reserved": 243270
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p102",
+      "tokens_reserved": 248358
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p103",
+      "tokens_reserved": 250692
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p104",
+      "tokens_reserved": 240030
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p105",
+      "tokens_reserved": 247240
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p106",
+      "tokens_reserved": 248518
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p107",
+      "tokens_reserved": 244334
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p108",
+      "tokens_reserved": 239804
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p109",
+      "tokens_reserved": 251054
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p110",
+      "tokens_reserved": 240540
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p111",
+      "tokens_reserved": 245566
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p112",
+      "tokens_reserved": 234962
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p113",
+      "tokens_reserved": 239038
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p114",
+      "tokens_reserved": 244318
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p115",
+      "tokens_reserved": 235054
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p116",
+      "tokens_reserved": 242340
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p117",
+      "tokens_reserved": 239616
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p118",
+      "tokens_reserved": 240376
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p119",
+      "tokens_reserved": 236580
+    },
+    {
+      "unit_id": "strengthening-deep-neural-networks-p120",
+      "tokens_reserved": 238644
+    }
+  ],
+  "offline_execution": {
+    "state": "complete",
+    "units": 631,
+    "tokens_charged": 4468111,
+    "model_calls": 0,
+    "executor": "in-process fake with v5 aggregate-derived mean; not real extraction"
+  },
+  "scope_sha256": "614b5b57b87b82d50c72bbee908f1e432253c45894f62a057ab658b829b14d38",
+  "profile_sha256": "c374ca2bbbb267cf8c8064d1f205c1ea5a054d3053b99355469db0fca260c52b",
+  "selection_sha256": "614b41dc94d9d526d3174484887ee0b0141982431a1e3f522803ee44973aacc5",
+  "catalog": "/Users/GaryT/Documents/Work/tools/knowledge-base/data/fp/catalog.sqlite",
+  "source_tokens": 662382,
+  "original_frozen_membership_equal": true,
+  "original_selection_sha256": "fc6b06d846f61e8a3cfda825844bcf56a4ee49a643a4342e2d5898846593cbb1"
+}
