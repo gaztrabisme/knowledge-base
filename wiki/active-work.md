@@ -1,5 +1,17 @@
 # Active Work
 
+## FP P5Lg: opt-in for idle KB servers (2026-10-31)
+
+Owner: coordinator / Gary. Implemented in `unit/fp-P5Lg`, uncommitted.
+`--allow-idle-kb-servers` allows only KB workers at or below the configured Python
+RSS threshold. Default KB refusal and every other tenant rule remain intact;
+health snapshots record the opt-in and allowed count without process arguments.
+All 81 focused tests and 108 subtests pass using the requested main-checkout
+interpreter. The shell wrapper already forwards arguments and is unchanged.
+[Findings and coordinator command](../research/FP/units/P5Lg-run.md).
+Next: coordinator runs the live latency check on a quiet Mac. No model call,
+live check, main-checkout write, commit, merge, or push occurred in this unit.
+
 ## FP P1g5: exact reviewed baseline amendment (2026-10-30)
 
 Owner: Huy / coordinator. The connected baseline gate passes using Python

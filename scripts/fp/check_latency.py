@@ -2,6 +2,8 @@
 
 Exit 0: median <= Gary's limit; 1: slower; 2: incomplete/refused/invalid run.
 Tests inject timings and metadata; importing this module loads no ML libraries.
+KB servers refuse by default; --allow-idle-kb-servers allows only those at or
+below --python-rss-gb. Each health snapshot records that opt-in and allowed count.
 """
 import argparse
 import hashlib
@@ -313,8 +315,11 @@ def main():
                         help='wall-clock budget including setup/warmup (default: 2400); expiry exits 2')
     parser.add_argument('--python-rss-gb', type=float, default=DEFAULT_PYTHON_RSS_GB,
                         help='generic Python tenant RSS threshold in GiB (default: 4)')
+    parser.add_argument('--allow-idle-kb-servers', action='store_true',
+                        help='allow KB servers at or below --python-rss-gb; other tenants still refuse')
     args = parser.parse_args()
-    health_source = partial(mac_health, python_rss_gb=args.python_rss_gb)
+    health_source = partial(mac_health, python_rss_gb=args.python_rss_gb,
+                            allow_idle_kb_servers=args.allow_idle_kb_servers)
     live = LiveTimingSource(health_source=health_source)
     try:
         return run_check(args.receipt, timing_source=live.measure,
