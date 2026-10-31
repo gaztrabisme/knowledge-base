@@ -1,0 +1,219 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "qid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wording": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "qid",
+              "wording"
+            ]
+          },
+          "label": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "expected_state": {
+                "enum": [
+                  "answer",
+                  "no_support",
+                  "unknown"
+                ]
+              },
+              "required_atomic_claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "direction": {
+                      "type": "string"
+                    },
+                    "negated": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    },
+                    "conditions": {
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "unit_id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "passage_id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "char_start": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "char_end": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "quote": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "unit_id",
+                          "passage_id",
+                          "char_start",
+                          "char_end",
+                          "quote"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "claim_id",
+                    "text",
+                    "direction",
+                    "negated",
+                    "conditions",
+                    "evidence"
+                  ]
+                },
+                "minItems": 0
+              },
+              "acceptable_alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "unit_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "passage_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "char_start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "char_end": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "quote": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "unit_id",
+                    "passage_id",
+                    "char_start",
+                    "char_end",
+                    "quote"
+                  ]
+                },
+                "minItems": 0
+              },
+              "scope_qualifications": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "limitations"
+                ]
+              }
+            },
+            "required": [
+              "expected_state",
+              "required_atomic_claims",
+              "acceptable_alternatives",
+              "evidence",
+              "scope_qualifications"
+            ]
+          }
+        },
+        "required": [
+          "question",
+          "label"
+        ]
+      },
+      "minItems": 1
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "qid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "qid",
+          "reason"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "items",
+    "resolutions"
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "answers_or_labels_generated": false,
+  "artifact_path_base": "repository root",
+  "authoring_artifacts": [
+    {
+      "bytes": 18818,
+      "path": "data/fp/ab4/dry-author-verified/slots.json",
+      "sha256": "98ed7ce67b9f02608959ecd256ce85d16526774a1dd20a3d53a6f104d25595a2"
+    },
+    {
+      "bytes": 22990,
+      "path": "data/fp/ab4/dry-author-verified/scope-ledger.json",
+      "sha256": "54078b74556671c00128138285acc5ec729a61fc5e25d0d8b75de484b511ba6d"
+    },
+    {
+      "bytes": 69,
+      "path": "data/fp/ab4/dry-author-verified/materialization.json",
+      "sha256": "8f887ebaf604a690e840444aa992e1a3f4ec6112b51d70878ee1aeff646328ee"
+    }
+  ],
+  "authoring_contract": {
+    "audit": "materialization.json; per-qid filled fields/values and slot/scope/item hashes; raw model output retained separately",
+    "authored": "question.qid/wording; label state, claims, alternatives, limitations; evidence unit/passage, offsets and exact quote",
+    "harness_filled": "question class/scope/full units/sources/revisions/requirement set/origin/group; label qid/group/scope/processing basis; evidence source/revision/locator/hash",
+    "legacy_replay": "Exact pre-AB4 schema only; validate full legacy records unchanged, never normalize rejected old output.",
+    "validation": "Materialize from assigned slot, scope ledger and preserved originals, then run unchanged complete-item evidence/state/scope gates.",
+    "version": "fp-ab4/v1"
+  },
+  "authoring_status": {
+    "authored_items": 0,
+    "batch_caps": {
+      "expected_output_tokens": 20000,
+      "output_tokens_per_question": 10000,
+      "questions": 3,
+      "source_packet_bytes": 60000
+    },
+    "budget": {
+      "cap": 4000000,
+      "prior_tokens_charged": 353421,
+      "remaining_before_run": 3646579
+    },
+    "dry_gap_prompt_caveat": "Actual gap-question prompts also contain task/requirement outputs; dry prompts carry a dependency marker. No labels or tasks invented.",
+    "estimates": {
+      "high_output_tokens_per_question": 9225.333333333334,
+      "high_output_total_estimated_tokens": 1829760,
+      "input_tokens_per_question": 6022.666666666667,
+      "measurements": [
+        {
+          "input_tokens": 33863,
+          "ordinal": 1,
+          "output_tokens": 39744,
+          "questions": 6
+        },
+        {
+          "input_tokens": 33881,
+          "ordinal": 2,
+          "output_tokens": 27992,
+          "questions": 6
+        },
+        {
+          "input_tokens": 40664,
+          "ordinal": 3,
+          "output_tokens": 55352,
+          "questions": 6
+        }
+      ],
+      "method": "Observed author calls: sum(input + cache creation + cache read)/sum(actual question counts), and mean/max output tokens per actual question, including thinking. Task/check roles use the same author proxy, not measured task/Astra rates. AB4 retains legacy full-record rates without claiming savings from omitted metadata or thinking. Linear scaling, no repair allowance or upper-bound guarantee.",
+      "output_tokens_per_question": 6838.222222222223,
+      "roles": {
+        "author": {
+          "calls": 48,
+          "estimated_tokens": 1234656,
+          "high_output_estimated_tokens": 1463808,
+          "slot_deliveries": 96
+        },
+        "tasks": {
+          "calls": 12,
+          "estimated_tokens": 308664,
+          "high_output_estimated_tokens": 365952,
+          "slot_deliveries": 24
+        }
+      },
+      "total_estimated_tokens": 1543320
+    },
+    "measurements": [
+      {
+        "input_tokens": 33863,
+        "ordinal": 1,
+        "output_tokens": 39744,
+        "questions": 6
+      },
+      {
+        "input_tokens": 33881,
+        "ordinal": 2,
+        "output_tokens": 27992,
+        "questions": 6
+      },
+      {
+        "input_tokens": 40664,
+        "ordinal": 3,
+        "output_tokens": 55352,
+        "questions": 6
+      }
+    ],
+    "model_calls": 0,
+    "planned_authoring_calls": 60,
+    "question_batches": 48,
+    "reused_items": 0,
+    "source_counts": {
+      "preserved_parents": 52,
+      "units": 48,
+      "works": 14
+    },
+    "state": "dry-run",
+    "task_batches": 12
+  },
+  "checked_artifacts": [],
+  "checker_contract": {
+    "audit": "materialization.json reviews: raw/materialized response hashes, filled field paths/values and quote corrections; raw review.json/stdout retained",
+    "authored": "packet hash; verdicts/reasons; claim and scope checks; evidence passage_id/quote and offset hints",
+    "codex_schema_gate": "ab_codex_schema.validate at every Codex argv emission, including format repairs and rechecks",
+    "harness_filled": "evidence unit_id/source_id/revision/locator/content_sha256 and quote positions from preserved passage_id",
+    "quote_rule": "Same AB5 exact-first, whitespace-only, nearest-start/earlier-tie rule as authoring.",
+    "version": "fp-ab6/v1"
+  },
+  "composition_decision": "Gary 2026-10-20; books only (AB2 task instruction)",
+  "composition_table": [
+    {
+      "available_basis": "independent works eligible for confirmatory use (common text in v10 and the catalog, figure-trial and M3-exposed works removed, editions collapsed); 321 works / 322 IDs under the declared clean-witness restriction",
+      "available_source_ids": 323,
+      "available_works": 322,
+      "medium": "book",
+      "selected_units": 48,
+      "selected_works": 14,
+      "target_units": 12,
+      "target_works": 2
+    },
+    {
+      "available_source_ids": 0,
+      "available_works": 0,
+      "medium": "course",
+      "selected_units": 0,
+      "selected_works": 0,
+      "target_units": 12,
+      "target_works": 2
+    },
+    {
+      "available_source_ids": 0,
+      "available_works": 0,
+      "medium": "paper",
+      "selected_units": 0,
+      "selected_works": 0,
+      "target_units": 12,
+      "target_works": 8
+    },
+    {
+      "available_source_ids": 0,
+      "available_works": 0,
+      "medium": "repository",
+      "selected_units": 0,
+      "selected_works": 0,
+      "target_units": 12,
+      "target_works": 2
+    }
+  ],
+  "curation_sha256": "f2616be711c69e3e370f9df05d650cfd7400de3e8018fcaa2f49b6b872c95733",
+  "dry_run_artifacts": [
+    {
+      "bytes": 8481,
+      "path": "research/FP/answer-benefit/ab2/held-out-draft.json",
+      "sha256": "47f6efafc6cac3783952b61d8624b4b6cbb3b181b55e842a59b9510579f61460"
+    },
+    {
+      "bytes": 22990,
+      "path": "research/FP/answer-benefit/ab2/scope-ledger.json",
+      "sha256": "54078b74556671c00128138285acc5ec729a61fc5e25d0d8b75de484b511ba6d"
+    }
+  ],
+  "grouping": {
+    "assignment": "all 14 works and neighboring sections held-out test; external calibration only",
+    "natural_work_groups": 14,
+    "state": "pending all 96 authored dependencies"
+  },
+  "input_bindings": [
+    {
+      "bytes": 38870,
+      "path": "research/FP/answer-benefit/PLAN.md",
+      "sha256": "0c19868a06fd9d24ddee34b647eb11d51be42f033e2d1330c0257f81babb1fb2"
+    },
+    {
+      "bytes": 4254,
+      "path": "research/FP/answer-benefit/APPROVAL.md",
+      "sha256": "a3da8b42a0c88cbde846b0001d4cf350bad44c8800224343aada73a822e08496"
+    },
+    {
+      "bytes": 993,
+      "path": "research/FP/answer-benefit/plan-approval-2026-10-15.json",
+      "sha256": "f04a343d87e6e8bcabcd441721cd9d16d9314a0ef9201eb42c88f87f5740990a"
+    },
+    {
+      "bytes": 94570,
+      "path": "research/FP/answer-benefit/curation/source-curator.json",
+      "sha256": "f2616be711c69e3e370f9df05d650cfd7400de3e8018fcaa2f49b6b872c95733"
+    },
+    {
+      "bytes": 8728,
+      "path": "research/FP/answer-benefit/manifest.schema.json",
+      "sha256": "16c5bf6d7d3d169aa74e21a3f20b38d2eb90050b835fc47fc69aa953749ec5e3"
+    },
+    {
+      "bytes": 30964,
+      "path": "research/FP/answer-benefit/validate_manifest.py",
+      "sha256": "4758b706c51d14c03d6d00fccb30c9f44b8878a7175697ef30db45a217c1e9a7"
+    }
+  ],
+  "label_status": {
+    "accepted": 0,
+    "budget": {
+      "cap": 4000000,
+      "prior_tokens_charged": 353421,
+      "remaining_before_run": 3646579
+    },
+    "dry_template_caveat": "Real check prompts add question/label/task outputs; estimate excludes unknown output bytes. No fake study labels were created.",
+    "estimates": {
+      "high_output_tokens_per_question": 9225.333333333334,
+      "high_output_total_estimated_tokens": 1463808,
+      "input_tokens_per_question": 6022.666666666667,
+      "measurements": [
+        {
+          "input_tokens": 33863,
+          "ordinal": 1,
+          "output_tokens": 39744,
+          "questions": 6
+        },
+        {
+          "input_tokens": 33881,
+          "ordinal": 2,
+          "output_tokens": 27992,
+          "questions": 6
+        },
+        {
+          "input_tokens": 40664,
+          "ordinal": 3,
+          "output_tokens": 55352,
+          "questions": 6
+        }
+      ],
+      "method": "Observed author calls: sum(input + cache creation + cache read)/sum(actual question counts), and mean/max output tokens per actual question, including thinking. Task/check roles use the same author proxy, not measured task/Astra rates. AB4 retains legacy full-record rates without claiming savings from omitted metadata or thinking. Linear scaling, no repair allowance or upper-bound guarantee.",
+      "output_tokens_per_question": 6838.222222222223,
+      "roles": {
+        "check": {
+          "calls": 48,
+          "estimated_tokens": 1234656,
+          "high_output_estimated_tokens": 1463808,
+          "slot_deliveries": 96
+        }
+      },
+      "total_estimated_tokens": 1234656
+    },
+    "issues": [],
+    "maximum_calls_including_one_repair": 288,
+    "maximum_semantic_calls": {
+      "astra_rechecks": 48,
+      "fable_reconciliation": 48,
+      "initial_astra": 48
+    },
+    "model_calls": 0,
+    "planned_initial_check_calls": 48,
+    "state": "dry-run",
+    "unresolved": 96
+  },
+  "lanes": [
+    {
+      "cli_version": "2.1.303 (Claude Code)",
+      "command": "claude -p --model claude-fable-5-1 --tools \"\"",
+      "effective_settings": "fresh isolated cwd; no session reuse; no graph/answer access; provider sampling/thinking defaults unless CLI arguments specify otherwise",
+      "model_family": "claude",
+      "model_id": "claude-fable-5-1",
+      "output_schema": {
+        "bytes": 5799,
+        "path": "research/FP/answer-benefit/ab2/schemas/author.json",
+        "sha256": "420bf91944697b9aa35f8eb26da37074ec2534a26cc33331aa39b504ab9e4afb"
+      },
+      "prompt_files": [
+        {
+          "bytes": 3216,
+          "path": "research/FP/answer-benefit/ab2/prompts/author.txt",
+          "sha256": "745fb6c7cc67a831470bc0a60f52effafb9f2528e24f7a1cb24e710334e4ffa7"
+        }
+      ],
+      "role": "question_author"
+    },
+    {
+      "cli_version": "2.1.303 (Claude Code)",
+      "command": "claude -p --model claude-fable-5-1 --tools \"\"",
+      "effective_settings": "fresh isolated cwd; no session reuse; no graph/answer access; provider sampling/thinking defaults unless CLI arguments specify otherwise",
+      "model_family": "claude",
+      "model_id": "claude-fable-5-1",
+      "output_schema": {
+        "bytes": 3519,
+        "path": "research/FP/answer-benefit/ab2/schemas/tasks.json",
+        "sha256": "15cf7e13de99ecf1a70bccb9127e345b7064ddec24a59d5afba6904085c61b2b"
+      },
+      "prompt_files": [
+        {
+          "bytes": 1132,
+          "path": "research/FP/answer-benefit/ab2/prompts/tasks.txt",
+          "sha256": "74d012cf7d7aa371c068514bd5ec37f0c7fcf60703e6a9328feb8002d98fdcfd"
+        }
+      ],
+      "role": "gap_task_author"
+    },
+    {
+      "cli_version": "2.1.303 (Claude Code)",
+      "command": "claude -p --model claude-fable-5-1 --tools \"\"",
+      "effective_settings": "fresh isolated cwd; no session reuse; no graph/answer access; provider sampling/thinking defaults unless CLI arguments specify otherwise",
+      "model_family": "claude",
+      "model_id": "claude-fable-5-1",
+      "output_schema": {
+        "bytes": 6263,
+        "path": "research/FP/answer-benefit/ab2/schemas/reconcile.json",
+        "sha256": "07f7e2b0e5a9c3e28a630bce98f340080306264907fc77f4b7f2eec1cf9c28f5"
+      },
+      "prompt_files": [
+        {
+          "bytes": 1768,
+          "path": "research/FP/answer-benefit/ab2/prompts/reconcile.txt",
+          "sha256": "23b7c5515dbe68e4a9665ac9808e5040b057706d5c0120f2e2bf07c0c652fc5f"
+        }
+      ],
+      "role": "label_reconciler"
+    },
+    {
+      "cli_version": "codex-cli 0.160.1",
+      "command": "codex exec -m gpt-6-astra -c model_reasoning_effort=xhigh -s read-only",
+      "effective_settings": "fresh isolated cwd; no session reuse; no graph/answer access; provider sampling/thinking defaults unless CLI arguments specify otherwise",
+      "model_family": "gpt",
+      "model_id": "gpt-6-astra",
+      "output_schema": {
+        "bytes": 4507,
+        "path": "research/FP/answer-benefit/ab2/schemas/check.json",
+        "sha256": "a66b2163a78459f3706cca3b9b1e07b4a218a24be48887c6c83242d4ba2d02a0"
+      },
+      "prompt_files": [
+        {
+          "bytes": 2713,
+          "path": "research/FP/answer-benefit/ab2/prompts/check.txt",
+          "sha256": "f05881f13705140b2ce8a8372afd003eaf4165fa988744c01b6e8563d511b0a1"
+        }
+      ],
+      "role": "label_checker"
+    }
+  ],
+  "narrower_claim": "Purposive 48-unit, 14-book AI-engineering pilot under two independent model reviewers; no cross-medium or library-wide claim.",
+  "original_target": {
+    "units_per_medium": 12,
+    "works": {
+      "book": 2,
+      "course": 2,
+      "paper": 8,
+      "repository": 2
+    }
+  },
+  "outstanding": [
+    "Generate and independently check all 96 labels in a separately authorized run.",
+    "Bind graph/extraction code freeze receipt before labels are revealed to builders; no graph output to these lanes.",
+    "Pin answer checkpoint/runtime, gateway, baseline, analysis, scoring prompts and final approval/registration.",
+    "Record explicit external development/calibration inventory and verify work/group disjointness."
+  ],
+  "pre_results": {
+    "answers_generated": false,
+    "retrieval_run": false,
+    "scores_seen": false
+  },
+  "protocol_artifacts": [
+    {
+      "bytes": 3216,
+      "path": "research/FP/answer-benefit/ab2/prompts/author.txt",
+      "sha256": "745fb6c7cc67a831470bc0a60f52effafb9f2528e24f7a1cb24e710334e4ffa7"
+    },
+    {
+      "bytes": 2713,
+      "path": "research/FP/answer-benefit/ab2/prompts/check.txt",
+      "sha256": "f05881f13705140b2ce8a8372afd003eaf4165fa988744c01b6e8563d511b0a1"
+    },
+    {
+      "bytes": 1768,
+      "path": "research/FP/answer-benefit/ab2/prompts/reconcile.txt",
+      "sha256": "23b7c5515dbe68e4a9665ac9808e5040b057706d5c0120f2e2bf07c0c652fc5f"
+    },
+    {
+      "bytes": 1132,
+      "path": "research/FP/answer-benefit/ab2/prompts/tasks.txt",
+      "sha256": "74d012cf7d7aa371c068514bd5ec37f0c7fcf60703e6a9328feb8002d98fdcfd"
+    },
+    {
+      "bytes": 5799,
+      "path": "research/FP/answer-benefit/ab2/schemas/author.json",
+      "sha256": "420bf91944697b9aa35f8eb26da37074ec2534a26cc33331aa39b504ab9e4afb"
+    },
+    {
+      "bytes": 4507,
+      "path": "research/FP/answer-benefit/ab2/schemas/check.json",
+      "sha256": "a66b2163a78459f3706cca3b9b1e07b4a218a24be48887c6c83242d4ba2d02a0"
+    },
+    {
+      "bytes": 8097,
+      "path": "research/FP/answer-benefit/ab2/schemas/item.json",
+      "sha256": "8fa14741c49e0dbec4d84d9487f2e197e30afa2de1d8a714c1bbf8f89779b40e"
+    },
+    {
+      "bytes": 6263,
+      "path": "research/FP/answer-benefit/ab2/schemas/reconcile.json",
+      "sha256": "07f7e2b0e5a9c3e28a630bce98f340080306264907fc77f4b7f2eec1cf9c28f5"
+    },
+    {
+      "bytes": 3519,
+      "path": "research/FP/answer-benefit/ab2/schemas/tasks.json",
+      "sha256": "15cf7e13de99ecf1a70bccb9127e345b7064ddec24a59d5afba6904085c61b2b"
+    }
+  ],
+  "schema_compatibility_verification": {
+    "current_draft": {
+      "bytes": 61070,
+      "path": "data/fp/ab6/dry-check-verified/freeze-packet-draft.json",
+      "sha256": "2f20b7bc5d1a202e6c5b18e3b2433b9068784cd6729d2e30c0f2715e9ab14c78"
+    },
+    "historical_reports": "Existing authoring_status/label_status and AB4 dry bindings are historical; current AB6 draft and verification are linked here.",
+    "no_model_calls": true,
+    "retained_items_unchanged": 74,
+    "task_sets_unchanged": 2,
+    "unit": "AB6",
+    "verification": {
+      "bytes": 147553,
+      "path": "data/fp/ab6/verification.json",
+      "sha256": "ff17d91a73f5e683958b54f02ea324dba8cf204cc987f5b43316b6afea0600d4"
+    }
+  },
+  "schema_version": "fp-ab2-freeze-draft/v1",
+  "selected": {
+    "preserved_parents": 52,
+    "units": 48,
+    "works": {
+      "book": 14
+    }
+  },
+  "shortfall_ledger": [
+    {
+      "action": "none selected",
+      "available": 0,
+      "effect": "No claim about course-sourced evidence.",
+      "medium": "course",
+      "reason": "No course is archived in the v10 snapshot or the phase 2 catalog (all 338 registry kinds are `book`). The archive core exists but holds no course.",
+      "target": "2 works, 12 lesson segments"
+    },
+    {
+      "action": "none selected",
+      "available": 0,
+      "effect": "No claim about paper-sourced evidence or paper-to-book relations.",
+      "medium": "paper",
+      "reason": "No paper is archived in v10 or the catalog. M3's six arXiv papers exist only as M3 cached excerpts, are not in the common text snapshot, and are M3-exposed.",
+      "target": "8 works, 12 paper spans"
+    },
+    {
+      "action": "none selected",
+      "available": 0,
+      "effect": "No claim about code-sourced evidence or implementation-to-claim relations across media.",
+      "medium": "repository",
+      "reason": "No repository is archived in v10 or the catalog; M3's repository inventories are not common text.",
+      "target": "2 works, 12 files"
+    },
+    {
+      "action": "14 works, 48 sections (6 works x 4 units, 8 works x 3 units; quota by count of clean body-text candidates)",
+      "available": "322 independent works (323 source IDs) eligible for confirmatory use; 321 (322) under the declared clean-witness restriction; 28 usable in the AI-engineering domain",
+      "effect": "All 48 units are one medium; medium is a constant, not a factor. Cross-book relations within AI engineering remain testable.",
+      "medium": "book",
+      "reason": "Closest feasible composition that keeps 48 units, 14 works and 14 natural source groups (minimum 8) using only eligible books in one domain.",
+      "target": "2 works, 12 sections"
+    },
+    {
+      "action": "replaced book:essential-graphrag and book:ai-engineering-huyen",
+      "available": "28 of 30 AI-engineering works",
+      "effect": "No overlap with M3's 48-unit sample; M3's extraction review cannot leak into test gold.",
+      "medium": "book",
+      "reason": "Both were M3's book snapshots; PLAN.md requires disclosure and replacement for a confirmatory claim.",
+      "target": "independent, unexposed sources"
+    },
+    {
+      "action": "replaced book:agentic-design-patterns with book:domain-specific-small-language-models; restricted book:hands-on-large-language-models to ordinals <= 93; replaced hands-on-rag-production-p120 with p80",
+      "available": "see body_candidates per work",
+      "effect": "The books still carry these defects. Each of the 48 selected units was checked heading-against-text in this round; none lies in a stale or repeated-heading run. The round-0 statement that selected units avoided known heading defects was wrong for p120 and is withdrawn.",
+      "medium": "book",
+      "reason": "In v10 the Gulli book's heading paths are code-comment fragments throughout (e.g. '--- Execution ---'). Hands-On LLMs repeats 'Merge DPO LoRA and SFT model (part N) (part M)' with duplicated line ranges after ordinal ~150. Hands-On RAG for Production carries a stale-heading run at ordinals 110-157: every parent is labelled 'How LLM-as-a-Judge Works (part N)' although the text runs through the rest of chapter 6 and all of chapter 7; the round-0 unit p120 (chapter 7 tool-calling and MCP text) lay inside that run and is replaced.",
+      "target": "sections with intact headings"
+    },
+    {
+      "action": "10 round-0 units whose own topic continued into the next parent were resolved: 6 replaced by a parent in the same work whose section is complete (natural-language-processing-transformers-p167 -> p170, domain-specific-small-language-models-p71 -> p20, hands-on-rag-production-p120 -> p80, building-applications-ai-agents-p36 -> p33, llmops-p31 -> p37, llmops-p109 -> p111); 4 extended by exactly one continuation parent with an explicit scope bound (build-reasoning-model-p106 + p107, building-applications-ai-agents-p84 + p85, building-applications-ai-agents-p166 + p167, llmops-p135 + p136)",
+      "available": "v10 parents are cut with section overlap, and PDF heading placement sometimes puts a heading before the end of the previous subsection, so a subsection can straddle two parents",
+      "effect": "Every unit's claims now end inside its read scope. The leading sentences of each parent (overlap from the preceding section) and, in the extended units, the trailing opening of the next section are outside the unit's claims and are named in scope_bound. The 4 continuation parents stay in the same held-out test work group; they are never calibration material.",
+      "medium": "book",
+      "reason": "Source checker findings, reconciliation round. Replacement was preferred where the continuation parent mostly belongs to a different section; extension where the continuation is short and completes the unit's own section, or closes it at a chapter boundary.",
+      "target": "units whose enclosing section is complete within the read scope"
+    },
+    {
+      "action": "locators copied from the catalog chunks table",
+      "available": "markdown-lines for 47 primary units and 3 continuation parents; legacy-chunk (opens by chunk id) for building-applications-ai-agents-p33 and the continuation parent building-applications-ai-agents-p167",
+      "effect": "Citations resolve to frozen text spans, not printed pages or editions.",
+      "medium": "all",
+      "reason": "The catalog records no PDF/EPUB page mapping, edition or publication date for any source (reason `not found`); two selected parents have no markdown-line mapping either.",
+      "target": "page or lesson locators"
+    },
+    {
+      "action": "none here (source selection only)",
+      "available": "unknown",
+      "effect": "Before any no-support label, the question-writing unit must build the processing/read-review ledger over every required unit (PLAN.md section 2) and preserve the unknowns; a known supporting span in a continuation parent can never be withheld to make a negative.",
+      "medium": "all",
+      "reason": "Catalog parse and extraction states are `pending` for every selected source, with unknown counts; inventory_complete and archive/index completion do not establish parse or extraction completion. Frozen parent membership alone is not a completely processed scope.",
+      "target": "completely processed scope for coverage no-support labels"
+    },
+    {
+      "action": "none (read-only unit)",
+      "available": "validate_manifest.py and manifest.schema.json still enforce 2/2/8/2 works and 12 units per medium",
+      "effect": "Freeze is impossible until Gary approves this composition and the plan and schema constants are revised.",
+      "medium": "all",
+      "reason": "PLAN.md section 1: a changed composition must be explicit in the approved plan and schema constants before freeze.",
+      "target": "validator composition constants"
+    }
+  ],
+  "status": "DRAFT: Gary final freeze approval still required"
+}

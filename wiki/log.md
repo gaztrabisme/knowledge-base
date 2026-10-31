@@ -650,3 +650,28 @@ rerun where binding is permitted. Full acceptance and independent model review
 remain with the coordinator.
 [P6x handoff](../research/FP/units/P6x-run.md),
 [full graph-test output](../research/FP/units/P6x-graph-tests.txt).
+### 2026-10-21 — FP AB2 source-only question/reference harness
+
+- Added Fable author/task packets, fresh Astra checking batches, one Fable reconciliation and Astra recheck, bounded calls/tokens, one output repair, exact evidence contracts, transitive source grouping and whole-work holdout. No model calls or graph-output reads; main checkout read-only.
+- Books-only composition decision (Gary 2026-10-20) is explicit in PLAN.md and manifest schema v3; historical approval hashes retained. Dry run reopens 48 curated units / 52 parents / 294,086 characters. Initial plan: 25 Fable + 20 Astra calls; approximately 2.57M planning tokens including assumed future record sizes, with Astra explicitly a proxy.
+- Verification: 100 relevant pytest tests, 66 offline manifest self-checks, Ruff and whitespace checks passed. Actual fake pipeline JSONL passes the manifest validator. Final labels and freeze approval remain pending. Commands, assumptions, gate tailoring and retained draft artifacts: research/FP/answer-benefit/AB2-run.md. Changes uncommitted in unit/fp-AB1.
+
+### 2026-10-21 — FP AB4 harness-owned scope metadata
+
+- Replaced question-author/reconciliation metadata repetition with an authored-only contract. The harness fills full scope/slot/evidence metadata and records field values plus slot/scope/item hashes in materialization.json. Exact spans, authored state/claims, full no-support scope, prior gap tasks and completed-item schemas remain strict. Saved pre-AB4 records replay unchanged under their exact old schema; no rejected legacy records were normalized into acceptance.
+- Model-free real dry run: 48 author + 12 task + 48 initial checker calls planned; zero model calls made, no study records fabricated. All 353,421 prior tokens remain charged. Kept the conservative 3,131,397–3,646,989 cumulative estimate without claiming unmeasured thinking-token savings. Updated draft freeze bindings and exact later live commands in research/FP/answer-benefit/AB3-run.md.
+- Verification: 144 relevant pytest tests, 66 manifest self-checks, Ruff and whitespace checks passed. Work is uncommitted in unit/fp-AB1; main checkout read-only. Model review omitted under Gary's explicit no-model-call constraint. Owner: Gary.
+
+### 2026-10-21 — FP AB5 source-span recovery and reservation overruns
+
+- Harness-owned quote positions use exact substring or whitespace-only matching, nearest the model's start hint, with model/harness values and rules audited. Fixed the bounded-negated-absence witness mismatch in 0033/0043 without weakening positive answer claims. Preserved source passage identity, full-scope and exact reopening gates.
+- Guarded real CLI dry runs make zero model/subprocess calls and recover 8 distinct missing pairs: 74 retained, 22 gap-review still missing, both saved task sets reused. All 66 previously accepted pairs and all 340 files across live AB4/AB2 sources remain unchanged. Rejected 0031's fabricated quote remains rejected; a valid 0030 version covers its qid.
+- Role reservations: 120,000 author/reconcile, 200,000 tasks, 3,000,000 checks from saved AB1/P5F Astra usage. Valid reservation overruns continue below the cumulative 4,000,000 cap; prior 2,062,116 remains charged. Pending author/task mean estimate 1,508,776; max-observed 2,201,177. Historical tool-using Astra checking proxy does not fit the remaining balance; no smaller tool-free usage rate is claimed. Findings and exact commands: research/FP/answer-benefit/AB5-run.md. Changes uncommitted; owner Gary.
+- Verification: 165 relevant pytest tests (22 AB5), 66 manifest self-checks, Ruff and whitespace checks pass. Final guarded replay equals the saved real CLI resume receipt; source hashes and freeze artifact bindings pass. Model-backed independent review omitted under the explicit no-model-call instruction.
+
+
+### 2026-10-21 — FP AB6 Codex strict schema compatibility
+
+- Fixed the API-rejected checker schema by returning only passage/quote/offset evidence hints. The shared materializer fills and audits unit/source/revision/locator/hash with the AB5 quote rule; raw output survives. Native Codex argv emission now rejects invalid strict objects and keywords outside the documented harness subset before launch, including repair/recheck paths. Claude schema bytes and accepted outputs are unchanged.
+- Guarded real CLI dry runs under data/fp/ab6 make zero attempted subprocess/model calls. All 74 pairs and both task sets match AB5 byte-for-byte; all 1,128 files under read-only AB2/AB4/AB5 and the main catalog hash are unchanged. Versioned/generated freeze drafts bind checker schema a66b2163a78459f3706cca3b9b1e07b4a218a24be48887c6c83242d4ba2d02a0; AB5 live commands use fresh AB6 outputs.
+- Verification: 185 relevant pytest tests (20 AB6), 66 manifest checks, Ruff and whitespace checks pass. A portable regression fixture preserves the exact rejected-schema error; a native fake transport checks every emitted schema across initial, repair and recheck calls. Findings, keyword policy and artifact evidence: research/FP/answer-benefit/AB6-run.md. Changes uncommitted; owner Gary. Model-based review omitted under the no-model-call instruction.

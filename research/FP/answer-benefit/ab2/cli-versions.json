@@ -1,0 +1,6 @@
+{
+  "claude": "2.1.303 (Claude Code)",
+  "codex": "codex-cli 0.160.1",
+  "recorded_on": "2026-10-21",
+  "method": "claude --version; codex --version (local version queries only)"
+}

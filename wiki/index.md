@@ -55,6 +55,14 @@ PREVIOUS (v6.4 gate-audit round: **audited the golden gate itself — overall gr
 - [P6k environment dispatch probe](../research/FP/units/P6k-dispatch.md) — eight offline passes; controls suppress classifier/stream replacement, but continuations and oversized input still violate the bound.
 - [P6j offline dispatch verification](../research/FP/units/P6j-dispatch.md) — bound fails in six of ten local scenarios; extraction remains pending.
 - [P6i bounded graph freeze](../research/FP/units/P6i-report.md) — 17 books, 631 parents; scope/cap frozen offline, transport-bound evidence pending.
+- [FP AB6 Codex strict schemas](../research/FP/answer-benefit/AB6-run.md) — 2026-10-21: checker metadata materialization, schema guard, unchanged 74 items/two task sets and zero-call dry runs.
+
+- [FP AB5 quote recovery and role budgets](../research/FP/answer-benefit/AB5-run.md) — 2026-10-21: re-derived source spans recover 8 missing items; 74/96 retained; real dry run and budget shortfall, with no model calls.
+
+- [FP AB3 recovery and AB4 scope materialization](../research/FP/answer-benefit/AB3-run.md) — 2026-10-21: authored-only model contract, audited harness metadata, strict resume, and measured dry plan; no model calls.
+
+- [FP AB2 harness and dry run](../research/FP/answer-benefit/AB2-run.md) — Source-only question/reference preparation, independent label checks, fake-command tests and model-free cost planning.
+
 - [Active Work](active-work.md) — Current work in progress.
 - [v8 Technical Shelf Intake](v8-technical-shelf.md) — Intake status, validation, and the hard-link blocker.
 - [v9 C2 Intake Report](../data/intake/v9-C2-report.md) — 29-book audit, repaired front matter, parent/child totals, and acceptance evidence.

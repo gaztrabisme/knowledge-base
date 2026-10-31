@@ -327,6 +327,47 @@ retest, coordinator attestation and Gary's exact scope-hash approval.
 Historical evidence: [P6i](../research/FP/units/P6i-report.md),
 [P6j](../research/FP/units/P6j-dispatch.md),
 [P6k](../research/FP/units/P6k-dispatch.md).
+## FP AB6 checker schema compatibility
+
+**Status 2026-10-21:** Implemented in the AB1 worktree; uncommitted. Codex
+checker/recheck evidence now selects passage/quote/offset hints; the harness
+fills and audits unit/source/revision/locator/hash. A strict schema guard runs
+at every native Codex argv boundary. Claude contracts remain unchanged.
+Guarded real dry runs make zero attempted subprocess/model calls; all 74 real
+pairs and both task sets match AB5 byte-for-byte, and all 1,128 files in the
+read-only AB2/AB4/AB5 directories remain unchanged. New schema hash and receipts
+are bound in the freeze draft; live commands now target fresh AB6 folders.
+See [AB6-run.md](../research/FP/answer-benefit/AB6-run.md). Next: separately
+authorized remaining authoring and checker budget decision, followed by
+dependency closure and final freeze. Owner: Gary; reviewed 2026-10-21.
+
+## FP AB5 question/reference harness
+
+**Status 2026-10-21:** Implemented in the AB1 worktree; uncommitted. The guarded
+real dry run made zero subprocess/model calls. Re-derived exact/whitespace-only
+source spans recover 8 distinct missing items (6 relational, 2 coverage), keeping
+all 66 previously accepted pairs unchanged: **74/96 retained**, with only 22
+gap-review questions missing. Both saved task sets are reused. The two atomic
+witness failures were a harness mismatch for negated bounded absence claims;
+positive answer witnesses and full-scope absence checks stay strict.
+
+Reservations are author/reconcile 120,000, tasks 200,000 and check 3,000,000,
+the last from the maximum saved AB1/P5F Astra total. A reservation overrun keeps
+valid output and continues unless cumulative actual charge exceeds the cap.
+Resume retains **2,062,116** prior tokens against **4,000,000**, leaving
+**1,937,884**. The 11 author + 10 task calls have a mean estimate of 1,508,776
+tokens, leaving 429,108 for checking; their max-observed scenario exceeds the
+balance. The historical tool-using Astra proxy for 48 checks does not fit, and
+the measured checker reservation prevents even its first call at this balance.
+No comparable tool-free checking rate is known. The cap remains unchanged.
+
+[Findings, estimates, verification and exact live commands](../research/FP/answer-benefit/AB5-run.md).
+Verification: **165 pytest tests**, **66 manifest self-checks**, Ruff and
+whitespace checks pass. All real dry-run source hashes and freeze bindings pass.
+Next: separately authorized remaining authoring, and a defensible checker
+budget decision based on comparable usage evidence; then dependency closure,
+calibration inventory and final freeze. Model-backed review was omitted under
+Gary's explicit no-model-call instruction. Owner: Gary; last reviewed 2026-10-21.
 
 ## Philosophy phase B: rest of the Falun Dafa archive
 **Status:** Built and gated 2026-10-01. **Not promoted:** the gate failed conditions (b), (c) and (f) ([gate report](../data/bench/gate-philosophy-b.md)). The decision is Gary's. Goal file: [2026-09-30-philosophy-phase-b](goals/2026-09-30-philosophy-phase-b.md).

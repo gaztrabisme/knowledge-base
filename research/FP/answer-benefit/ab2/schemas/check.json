@@ -1,0 +1,173 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "packet_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "qid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verdict": {
+            "enum": [
+              "accept",
+              "revise"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "unsupported",
+                    "ambiguous"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "passage_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "char_start": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "char_end": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "passage_id",
+                      "char_start",
+                      "char_end",
+                      "quote"
+                    ]
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "claim_id",
+                "verdict",
+                "reason",
+                "evidence"
+              ]
+            },
+            "minItems": 0
+          },
+          "scope_check": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scope_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "complete": {
+                "enum": [
+                  true,
+                  false
+                ]
+              },
+              "checked_passage_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "qualifications": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "scope_id",
+              "complete",
+              "checked_passage_ids",
+              "qualifications"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "passage_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "char_start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "char_end": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "quote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "passage_id",
+                "char_start",
+                "char_end",
+                "quote"
+              ]
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "qid",
+          "verdict",
+          "reason",
+          "claim_checks",
+          "scope_check",
+          "evidence"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "packet_sha256",
+    "findings"
+  ]
+}

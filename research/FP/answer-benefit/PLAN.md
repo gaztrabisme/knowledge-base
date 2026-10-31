@@ -53,8 +53,8 @@ The original diversity target remains visible; an alternative is a proposal,
 never an automatic substitution or evidence of the missing medium's benefit.
 The final composition and shortfall ledger go to Gary in the final freeze packet.
 Any changed composition must be explicit in the approved plan and matching schema
-constants before freeze; this version's validator still enforces the original
-48-unit/14-work composition. Never silently substitute M3's sample, change v10,
+constants before freeze; the original AB0f validator enforced the original
+48-unit/14-work composition (see the dated AB2 amendment below). Never silently substitute M3's sample, change v10,
 reduce diversity or count unavailable sources as absent. A shared text supplement
 requires an explicitly approved, pinned comparator in that packet before questions
 are frozen; acquiring or archiving missing works belongs to another unit.
@@ -526,3 +526,53 @@ behind a pinned model ID; record provider revisions when available. Any supporte
 benefit claim must say **"under two independent model reviewers"**, name the
 frozen lanes and scope, and report agreement rates, remaining disagreements and
 these limits. It does not establish benefit under human judgement.
+
+## AB2 composition amendment — Gary's 2026-10-20 decision
+
+The AB2 instruction records Gary's decision to use **books only** from the
+accepted AB1 curation: **14 works, 48 units (52 preserved parents including
+continuations)**. The original target in section 1 remains the diversity
+baseline. The selected composition is 14 books / 48 book units and zero courses,
+papers or repositories; their shortfalls and consequences remain in
+`curation/source-curator.json` and the final freeze packet. This is a purposive
+AI-engineering book pilot, with no cross-medium or library-wide benefit claim.
+Manifest schema v3 changes only the composition constants to this decision.
+The 2026-10-15 approval JSON retains the original plan/sheet hashes as historical
+evidence; it does not approve a later freeze or this amended plan's new hash.
+
+AB2 implements source-only packet preparation and independent label review.
+Its 2026-10-21 dry run uses **no model calls**, generates no study questions,
+labels or answers, and does not read graph output. The executable harness uses
+fresh isolated batch processes, one format repair per output, one Fable semantic
+reconciliation and a fresh Astra recheck. Scope completion refers explicitly to
+enumerated preserved-original text reads. Pending catalog parse/extraction and
+omitted modalities remain qualifications; no whole-book or library absence is
+inferred. All selected works, editions, translations and neighboring sections
+are held out; development/calibration use separate works/groups. Closure is
+computed over all 96 authored question/reference dependencies before unresolved
+items are excluded; fewer than eight groups or missing classes blocks freeze.
+The freeze packet stays a draft pending independently checked labels and Gary's
+final approval before any answers. Exact commands and estimates: [AB2-run.md](AB2-run.md).
+
+## AB7 label-check resume amendment — 2026-10-31
+
+approved_by: "coordinator on Huy's delegation (2026-10-31)"
+
+The independent label checker supports explicit `--resume-from` into a new
+output directory. It verifies previous artifact, packet, item and review hashes
+and replays the saved review records before carrying accepted decisions and
+working items forward. Previous outputs remain read-only. Accepted qids are
+not resent, including accepted siblings in an unresolved batch. The cumulative
+token ledger continues from the previous checker run's total, including its
+inherited author charges. A prompt-size failure leaves that batch unresolved
+and permits later batches to run; the cumulative token cap remains a hard stop.
+
+Under section 2's source-text rewrite or replacement rule, a qid still disputed
+after its first reconciliation may receive one further Fable rewrite or
+replacement and a fresh independent Astra recheck on explicit resume. Record
+the round number and reason. Two semantic reconciliation rounds are the limit
+across the run lineage; a further dispute stays unresolved and prevents freeze.
+The existing prompts, schemas, fresh isolated processes and Astra blinding
+remain in force. Closure uses all 96 working items and complete checked outputs
+retain the ordinary downstream file format, with per-qid run provenance in the
+review summary. This amendment does not approve a freeze or answer generation.

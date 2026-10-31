@@ -1,0 +1,241 @@
+{
+  "authoring": {
+    "authored_items": 0,
+    "dry_gap_prompt_caveat": "Actual gap-question prompts also contain task/requirement outputs; dry prompts carry a dependency marker. No labels or tasks invented.",
+    "estimates": {
+      "anchor_prompt_bytes": 2537,
+      "anchor_prompt_sha256": "3753aec14c7f32bca5b304391d2df20ad01e594406b613c0559a5a8ce0eb806d",
+      "astra_calls": 0,
+      "astra_proxy_tokens": 0,
+      "fable_calls": 25,
+      "fable_estimated_tokens": 1305133,
+      "method": "Gary-reported project observation: Fable ~33000 total tokens/call including CLI context and thinking. Anchor to measured AB1 source-curator-prompt.txt UTF-8 bytes. Estimate = 33000 + max(0, ceil((new prompt bytes - anchor bytes)/4)). Astra uses the SAME proxy (not a measured Astra rate). Not an upper bound; output length/reasoning/provider context drift.",
+      "prompt_bytes": 1983919,
+      "total_estimated_tokens": 1305133
+    },
+    "model_calls": 0,
+    "planned_authoring_calls": 25,
+    "question_batches": 20,
+    "source_counts": {
+      "preserved_parents": 52,
+      "units": 48,
+      "works": 14
+    },
+    "state": "dry-run",
+    "task_batches": 5
+  },
+  "base_commit": "013b640",
+  "branch": "unit/fp-AB1",
+  "calls": {
+    "all_batches_disputed_astra": 40,
+    "all_batches_disputed_fable": 45,
+    "all_batches_disputed_total": 85,
+    "initial_astra": 20,
+    "initial_fable": 25,
+    "initial_total": 45,
+    "maximum_including_one_repair": 170
+  },
+  "checking": {
+    "accepted": 0,
+    "dry_template_caveat": "Real check prompts add question/label/task outputs; estimate excludes unknown output bytes. No fake study labels were created.",
+    "estimates": {
+      "anchor_prompt_bytes": 2537,
+      "anchor_prompt_sha256": "3753aec14c7f32bca5b304391d2df20ad01e594406b613c0559a5a8ce0eb806d",
+      "astra_calls": 20,
+      "astra_proxy_tokens": 1043129,
+      "fable_calls": 0,
+      "fable_estimated_tokens": 0,
+      "method": "Gary-reported project observation: Fable ~33000 total tokens/call including CLI context and thinking. Anchor to measured AB1 source-curator-prompt.txt UTF-8 bytes. Estimate = 33000 + max(0, ceil((new prompt bytes - anchor bytes)/4)). Astra uses the SAME proxy (not a measured Astra rate). Not an upper bound; output length/reasoning/provider context drift.",
+      "prompt_bytes": 1583223,
+      "total_estimated_tokens": 1043129
+    },
+    "issues": [],
+    "maximum_calls_including_one_repair": 120,
+    "maximum_semantic_calls": {
+      "astra_rechecks": 20,
+      "fable_reconciliation": 20,
+      "initial_astra": 20
+    },
+    "model_calls": 0,
+    "planned_initial_check_calls": 20,
+    "state": "dry-run",
+    "unresolved": 96
+  },
+  "estimates": {
+    "all_disputed_all_repaired_source_only_proxy": 8869040,
+    "all_disputed_source_only_proxy": 4434520,
+    "ceiling_caveat": "Reconciliation prompts include unknown label/finding bytes; reasoning can vary. Stop on hard call/token/prompt reservations regardless of proxy.",
+    "prospective_record_allowance": {
+      "bytes_per_pair": 8000,
+      "bytes_per_task_set": 4000,
+      "extra_tokens": 220000,
+      "initial_tokens_with_allowance": 2568262,
+      "note": "Planning assumptions for not-yet-written records: pair records enter checking once; task sets enter gap authoring and checking. Not measured model output, not a bound."
+    },
+    "source_only_initial_tokens": 2348262
+  },
+  "graph_output_read": false,
+  "main_checkout_writes": false,
+  "model_calls": 0,
+  "prompt_measurements": [
+    {
+      "bytes": 77092,
+      "packet": "packets/00-author.json",
+      "role": "author",
+      "sha256": "bd862cde4083d4cc47a50d773b5d83c35cebbfb3d1cf331cc126d10814423e5f"
+    },
+    {
+      "bytes": 91786,
+      "packet": "packets/01-author.json",
+      "role": "author",
+      "sha256": "8d1b7b6e29c01e3360f5aa7b5d48785731cd57112bc4fd93e75540347a7c415e"
+    },
+    {
+      "bytes": 80962,
+      "packet": "packets/02-author.json",
+      "role": "author",
+      "sha256": "a6b7639c92d93d7417921f562babe2c86f6330df6ed5d96efff096788960553e"
+    },
+    {
+      "bytes": 92803,
+      "packet": "packets/03-author.json",
+      "role": "author",
+      "sha256": "46c1e4a1d9bb89c6956b97e1bf81832d5c68800b518c25e2fa3559e562414807"
+    },
+    {
+      "bytes": 55513,
+      "packet": "packets/04-author.json",
+      "role": "author",
+      "sha256": "12ebced95098849ff28d7413d98723d75a80e93616f03e479b78b7033b8b9dae"
+    },
+    {
+      "bytes": 77140,
+      "packet": "packets/05-author.json",
+      "role": "author",
+      "sha256": "7c37fd78a35daa3bf3a170404728e9493f455f5eda82afa4c70e6df8ff249548"
+    },
+    {
+      "bytes": 91834,
+      "packet": "packets/06-author.json",
+      "role": "author",
+      "sha256": "8a39ba9fef065aba5f18b049b7c1c1e67a62dfbe6112037f64b7ff64bc734794"
+    },
+    {
+      "bytes": 81010,
+      "packet": "packets/07-author.json",
+      "role": "author",
+      "sha256": "429a442ca8f1005beb36ff72a1c82f827eec80aa20ea2989e879613fafd509c4"
+    },
+    {
+      "bytes": 92835,
+      "packet": "packets/08-author.json",
+      "role": "author",
+      "sha256": "f87cafcc9b8212839d8a7eb9cd0837980bc1e35ec494b34ec3ed55490bb88080"
+    },
+    {
+      "bytes": 55529,
+      "packet": "packets/09-author.json",
+      "role": "author",
+      "sha256": "ec1bb5234dc16ca2176331a98b203b706822f0b535db13d39ec7bd1f807f6c42"
+    },
+    {
+      "bytes": 77128,
+      "packet": "packets/10-author.json",
+      "role": "author",
+      "sha256": "69ba22afbbbd3eb31091fd62224e0c99bf15157c792ee883c28288d707dfa22a"
+    },
+    {
+      "bytes": 91822,
+      "packet": "packets/11-author.json",
+      "role": "author",
+      "sha256": "b29ad94b5544de08011c6b3dd9afac19df8bf52be626452e1c6843a288c44034"
+    },
+    {
+      "bytes": 80998,
+      "packet": "packets/12-author.json",
+      "role": "author",
+      "sha256": "fc04c41466b67dac5ab3e68bb0c46f6376247efb87f9bdfa4ac039cca4916c47"
+    },
+    {
+      "bytes": 92823,
+      "packet": "packets/13-author.json",
+      "role": "author",
+      "sha256": "6980e1d4ffe87cca1fc5ce4123d00e57acae9ac8a0b96fa04640582ed69f1a19"
+    },
+    {
+      "bytes": 55529,
+      "packet": "packets/14-author.json",
+      "role": "author",
+      "sha256": "541a84ab19d82f06c27a56e7502bba43d6f69fbb4884696bf2793a83073671e6"
+    },
+    {
+      "bytes": 75440,
+      "packet": "packets/15-tasks.json",
+      "role": "tasks",
+      "sha256": "390db20486d772b8806b0eb6b8f439d491135242dd054d0d25b596e135d5ee83"
+    },
+    {
+      "bytes": 77485,
+      "packet": "packets/15-author.json",
+      "role": "author",
+      "sha256": "02f687c47cc6cbb1d9b952597f788ac85caf65c230b2dc5ea6c893650a3f680f"
+    },
+    {
+      "bytes": 90112,
+      "packet": "packets/16-tasks.json",
+      "role": "tasks",
+      "sha256": "968a751fc52c326dddeb744838cf55a8667453d7ddd39816a0e9ebb455e8f3c0"
+    },
+    {
+      "bytes": 92157,
+      "packet": "packets/16-author.json",
+      "role": "author",
+      "sha256": "57cdf8f02d4792a0d0b1243383532cd6a418cb122dee1bb88c3ed3244c60e6d4"
+    },
+    {
+      "bytes": 79258,
+      "packet": "packets/17-tasks.json",
+      "role": "tasks",
+      "sha256": "56e835796dabf78b1b940c3f48dd0a106712e5d74f9b8fe982f96c167eb03e7c"
+    },
+    {
+      "bytes": 81303,
+      "packet": "packets/17-author.json",
+      "role": "author",
+      "sha256": "f8c7788a66406901728cfb12e8c2ff248be9d88fdfa2aa474a16b2f8990b67e5"
+    },
+    {
+      "bytes": 91024,
+      "packet": "packets/18-tasks.json",
+      "role": "tasks",
+      "sha256": "62de880d970dd64d2ae638f44437be53a531700d195f14d049659373ab6536e8"
+    },
+    {
+      "bytes": 93069,
+      "packet": "packets/18-author.json",
+      "role": "author",
+      "sha256": "f8aa6badc5f0b0481870c23fb95ec67eb579deaad2b55f27cccf6b39a0b466bc"
+    },
+    {
+      "bytes": 53611,
+      "packet": "packets/19-tasks.json",
+      "role": "tasks",
+      "sha256": "f14fc567880dd1b4b03329711cf95f163d76d730acb2db7da3ddf177e70b9a5e"
+    },
+    {
+      "bytes": 55656,
+      "packet": "packets/19-author.json",
+      "role": "author",
+      "sha256": "e1ee963dc6e205685284afe8859e425e39401994c566ea943de122d42e34f167"
+    }
+  ],
+  "recorded_on": "2026-10-21",
+  "schema_version": "fp-ab2-dry-run/v1",
+  "source_text_characters": 294086,
+  "verification": {
+    "manifest_self_test": "66 passed",
+    "pytest": "100 passed (29 AB2 + 71 existing catalog/baseline)",
+    "ruff": "passed"
+  },
+  "worktree": "/Users/GaryT/Documents/Work/tools/knowledge-base-wt/AB1"
+}

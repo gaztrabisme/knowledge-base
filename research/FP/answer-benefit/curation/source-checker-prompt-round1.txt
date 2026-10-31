@@ -1,0 +1,17 @@
+You are the source_checker (Codex Astra) for the pre-registered answer-benefit study. Read research/FP/answer-benefit/PLAN.md (source composition and eligibility rules) and the curator's proposal research/FP/answer-benefit/curation/source-curator.json.
+
+Check, without modifying any existing file:
+1. Every selected work exists in BOTH the frozen common text snapshot (developer_knowledge_v10, release v10-fp-p1; see data/baseline/) and the phase 2 catalog (data/catalog-fp/), with the exact source_id and revision given.
+2. Every unit's locator opens through the catalog evidence reader (knowledge_base/evidence.py) at that revision, its content_sha256 matches, the ordinal membership is consistent, and the unit has enough enclosing context to interpret.
+3. No two works are editions/translations of one work; none of the three figure-trial books is used (book:understanding-deep-learning, book:generative-deep-learning, book:strengthening-deep-neural-networks).
+4. The composition table and shortfall ledger are accurate against the catalog inventory (count eligible works by medium yourself), and the stated narrower claim follows from the composition.
+5. The domain assignment is supported by the cited sources.
+
+Use /Users/GaryT/Documents/Work/tools/knowledge-base/.venv/bin/python for any code. Read-only on all existing files. Do not read wiki/, Library/, .cache/ or secrets. No retrieval experiments or embeddings.
+
+Write (see below):
+{"role":"source_checker","model_id":"gpt-6-astra","works":[{"source_id","verdict":"agree"|"unresolved","reason"}],"units":[{"unit_id","verdict","reason"}],"composition_verdict":"agree"|"unresolved","composition_reason":...,"eligible_counts_by_medium":{...}}
+then print a one-line summary of agree/unresolved counts.
+
+
+This is the single reconciliation round. The curator revised the proposal (research/FP/answer-benefit/curation/source-curator.json; round 0 and your earlier verdicts are in source-curator-round0.json and source-check-round0.json). Re-check ONLY the changed units ["natural-language-processing-transformers-p170", "build-reasoning-model-p106", "domain-specific-small-language-models-p20", "hands-on-rag-production-p80", "building-applications-ai-agents-p33", "building-applications-ai-agents-p84", "building-applications-ai-agents-p166", "llmops-p37", "llmops-p111", "llmops-p135"] (items 2 and 3 above) and the corrected composition table and shortfall ledger (item 4). Write research/FP/answer-benefit/curation/source-check-round1.json with the same format, listing only the re-checked units, plus composition_verdict and composition_reason.
