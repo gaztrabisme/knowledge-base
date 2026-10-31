@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "swift-1.5",
+    "qwen3.8-27b"
+  ],
+  "allowed_hosts": [
+    "172.30.90.2",
+    "127.0.0.1",
+    "localhost"
+  ],
+  "args": [
+    "--pack",
+    "/packs",
+    "--native",
+    "/models/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "--ple-gguf",
+    "/models/Swift-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+    "--expert-profile",
+    "/opt/strata/data/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.5",
+    "--mtp",
+    "/mtp/rt",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--kv-resident",
+    "32768"
+  ],
+  "cwd": "/opt/strata",
+  "exe": "/opt/strata/engine/strata",
+  "fit_max_tokens": true,
+  "gpu": 0,
+  "gpus_asked": true,
+  "host": "0.0.0.0",
+  "log": "/tmp/strata.log",
+  "model_name": "swift-1.5-iq3_s",
+  "open_browser": false,
+  "sampling": {
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "tokenizer": "/packs/tokenizer"
+}

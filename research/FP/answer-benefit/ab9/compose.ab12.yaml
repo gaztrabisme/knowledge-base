@@ -1,0 +1,14 @@
+services:
+  engine:
+    command: ["--engine", "strata", "--config", "/opt/sandbox/engine-ab12.json", "--host", "0.0.0.0", "--port", "8081"]
+    volumes:
+      - type: bind
+        source: ./engine-ab12.json
+        target: /opt/sandbox/engine-ab12.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./engine-status.py
+        target: /opt/ab9/engine-status.py
+        read_only: true
+        bind: {create_host_path: false}
