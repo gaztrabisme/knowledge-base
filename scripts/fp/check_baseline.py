@@ -13,7 +13,8 @@ from reranker_amendment import (AMENDMENT_NAME as RERANKER_AMENDMENT_NAME,
                                verify_reranker_amendment)
 from gitignore_amendment import (AMENDMENT_NAME as GITIGNORE_AMENDMENT_NAME,
                                 CHECKER_AMENDMENT_NAME, verify_checker_amendment,
-                                verify_gitignore_amendment)
+                                REVIEWED_AMENDMENT_NAME, REVIEWED_PATHS,
+                                verify_gitignore_amendment, verify_reviewed_amendment)
 
 
 def artifact_refs(value):
@@ -138,6 +139,8 @@ def check():
         ('repo', 'scripts/fp/check_baseline.py'): (BASE / CHECKER_AMENDMENT_NAME,
                                                 verify_checker_amendment),
     }
+    amendments.update({('repo', path): (BASE / REVIEWED_AMENDMENT_NAME, verify_reviewed_amendment)
+                       for path in REVIEWED_PATHS})
     seen = {}
     def verify(artifact, remote=None):
         location = artifact['location']

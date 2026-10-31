@@ -1,0 +1,75 @@
+{
+  "schema_version": "fp/reviewed-artifacts-amendment@1",
+  "approved_by": "coordinator on Huy's delegation (2026-10-31)",
+  "approved_at": "2026-10-31",
+  "baseline": {
+    "location": {
+      "backend": "repo",
+      "path": "data/baseline/baseline.json"
+    },
+    "sha256": "6074b5d0cb8a85fc57191aab83eacb12eeebce407ba205f6d8fcb0e9232ea879",
+    "bytes": 141323
+  },
+  "contracts_lock": {
+    "sha256": "d67a3fdfd61d628d8079940cd600cc87e41c88b81c461dbb7fb05bd73ba3131f",
+    "bytes": 53155
+  },
+  "source_revision": "9b69fc4c3ca7f8af5d09b9e8711c0688dfaefddf",
+  "evidence": "Unit P1g6: approve only reviewed P5Lg idle-KB-server opt-in artifacts from merged main; no baseline or verification policy change.",
+  "approved_revision": "d2c2bf3f0d6e45edb0ef1b04032467b989c80ff6",
+  "source_commits": [
+    {
+      "revision": "d2c2bf3f0d6e45edb0ef1b04032467b989c80ff6",
+      "date": "2026-10-31",
+      "reviewed_unit": "P5Lg",
+      "merged_by": "887b69b45ba7860db1b7d1c4a12a507861612ddc",
+      "change": "Explicit --allow-idle-kb-servers option and bounded RSS health checks; offline regression tests."
+    }
+  ],
+  "files": [
+    {
+      "location": {
+        "backend": "repo",
+        "path": "scripts/fp/check_latency.py"
+      },
+      "before": {
+        "sha256": "6fd31d3a28126bba230d16c2fd4ed2e54d205f504d86147f936de57840d11775",
+        "bytes": 16410
+      },
+      "after": {
+        "sha256": "e36e75d99b22365e3e80a0be89db753e9f589bcc50248ce344739bc31e181308",
+        "bytes": 16826
+      }
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "scripts/fp/latency_health.py"
+      },
+      "before": {
+        "sha256": "c2602cc22d83dc5294d1f6ac6e2bcd89f8ded1a2edd387bca6a772a13bf1b232",
+        "bytes": 10458
+      },
+      "after": {
+        "sha256": "0cb60e5e3d757c4ebe65960ede255230df587ad765648304b88ebc3af1c69d7e",
+        "bytes": 11687
+      }
+    },
+    {
+      "location": {
+        "backend": "repo",
+        "path": "tests/test_fp_latency.py"
+      },
+      "before": {
+        "sha256": "7ea24486b5cd47a7dc620c9e5cd98ff6f8b71dbcf9cb8218a2c36f5f4c921810",
+        "bytes": 46234
+      },
+      "after": {
+        "sha256": "1f3b5db9a36d8cecb57459c7dde85e0abbf7403fbed8294a00152c37abcb6db9",
+        "bytes": 53554
+      }
+    }
+  ],
+  "supersedes_field": "Only the listed exact artifact fingerprints; all other artifacts, versions, data and verification policies remain strict.",
+  "approval_binding_sha256": "9f4596383855c3051ab0161541f33ac0b46913c2575577edaddb0cf365a3bf2c"
+}

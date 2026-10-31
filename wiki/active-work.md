@@ -1,5 +1,16 @@
 # Active Work
 
+## FP P1g6: reviewed merged-main baseline tools (2026-10-31)
+
+Owner: Huy / coordinator. Exact, dated approvals cover the three P5Lg files
+from `d2c2bf3` (merge `887b69b`) and P1g6's checker integration. Both P1g5
+records and the frozen baseline/inventory remain unchanged. The real gate
+passes all local source/release hashes (91 schemas, 32 tool pairs, 341 fixtures)
+then stops at sandbox-denied local Qdrant access; SSH is also denied.
+All 109 focused tests pass; [findings and rerun command](../research/FP/units/P1g6-run.md).
+Next: coordinator runs the connected gate outside the sandbox with the pinned
+Python/jsonschema runtime. Changes remain uncommitted; no model call.
+
 ## FP P5Fx: figure search excluded (2026-10-31)
 
 Owner: Huy / coordinator. The dated, pinned exclusion preserves the unmet 20/24

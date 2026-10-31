@@ -1,4 +1,4 @@
-"""Exact P1g5 approvals and failure discrimination; no SSH, Qdrant or models."""
+"""Exact reviewed approvals and failure discrimination; no SSH, Qdrant or models."""
 import contextlib
 import copy
 import io
@@ -13,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/fp'))
 from baseline_io import BASE, ROOT, fingerprint, load
 from check_baseline import check
 from gitignore_amendment import (AMENDMENT_NAME, CHECKER_AMENDMENT_NAME,
+                                REVIEWED_AMENDMENT_NAME, REVIEWED_PATHS,
+                                verify_reviewed_amendment,
                                 verify_checker_amendment, verify_gitignore_amendment)
 from serving_amendment import approval_binding
 
@@ -25,6 +27,7 @@ class GitignoreAmendmentTests(unittest.TestCase):
     def setUp(self):
         self.record = load(BASE / AMENDMENT_NAME)
         self.checker_record = load(BASE / CHECKER_AMENDMENT_NAME)
+        self.reviewed_record = load(BASE / REVIEWED_AMENDMENT_NAME)
         self.lock = load(BASE / 'contracts-lock.json')
         self.artifacts = {item['location']['path']: item for item in self.lock['artifacts']}
 
@@ -34,7 +37,7 @@ class GitignoreAmendmentTests(unittest.TestCase):
                                       self.record if record is None else record)
 
     def local_check(self, error=LocalChecksComplete, regex=None):
-        # Leave real lock traversal, both new verifiers and the existing reranker
+        # Leave real lock traversal, exact verifiers and the existing reranker
         # verifier intact. Only external source/approval/target reads are stubbed.
         output = io.StringIO()
         with patch('check_baseline.verify_source'), patch('check_baseline.verify_pi_copies'), \
@@ -107,6 +110,7 @@ class GitignoreAmendmentTests(unittest.TestCase):
         for original, verifier, artifact in [
             (self.record, verify_gitignore_amendment, self.artifacts['.gitignore']),
             (self.checker_record, verify_checker_amendment, self.artifacts['scripts/fp/check_baseline.py']),
+            (self.reviewed_record, verify_reviewed_amendment, self.artifacts[REVIEWED_PATHS[0]]),
         ]:
             for path in leaves(original):
                 for rebound in [False, True]:
@@ -160,7 +164,7 @@ class GitignoreAmendmentTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             path.write_bytes((ROOT / 'scripts/fp/check_baseline.py').read_bytes() + b'\n')
             with patch('gitignore_amendment.ROOT', root):
-                with self.assertRaisesRegex(ValueError, 'P1g5 checker amendment approved scripts/fp/check_baseline.py'):
+                with self.assertRaisesRegex(ValueError, 'P1g6 checker amendment approved scripts/fp/check_baseline.py'):
                     verify_checker_amendment(self.artifacts['scripts/fp/check_baseline.py'], self.checker_record)
 
     def test_changed_frozen_baseline_or_inventory_fails(self):
@@ -175,12 +179,17 @@ class GitignoreAmendmentTests(unittest.TestCase):
                         (base / name).write_bytes(original + b'\n')
                         with self.assertRaisesRegex(ValueError, 'frozen (baseline|inventory)'):
                             self.verify()
+                        for artifact_path in REVIEWED_PATHS:
+                            with self.assertRaisesRegex(ValueError, 'frozen (baseline|inventory)'):
+                                verify_reviewed_amendment(self.artifacts[artifact_path], self.reviewed_record)
                         (base / name).write_bytes(original)
 
-    def test_integrated_checker_accepts_both_records_and_existing_reranker_hashes(self):
+    def test_integrated_checker_accepts_all_records_and_existing_reranker_hashes(self):
         output = self.local_check()
         self.assertIn('gitignore amendment approved by coordinator on Huy', output)
-        self.assertIn('P1g5 checker amendment approved by coordinator on Huy', output)
+        self.assertIn('P1g6 checker amendment approved by coordinator on Huy', output)
+        self.assertEqual(output.count('reviewed artifacts amendment approved by coordinator on Huy'),
+                         len(REVIEWED_PATHS))
         self.assertIn('reranker-device amendment approved', output)
         self.assertIn('local source/release hashes', output)
 
@@ -211,8 +220,8 @@ class GitignoreAmendmentTests(unittest.TestCase):
             self.local_check(ValueError, 'gitignore amendment approval binding')
 
     def test_integrated_checker_keeps_every_other_locked_artifact_strict(self):
-        # Move only one hash at a time: each unrelated locked artifact must still
-        # reach the ordinary strict verifier, before any external target read.
+        # Every locked before hash remains strict, including amended artifacts.
+        # Unrelated artifacts must reach the ordinary strict verifier.
         for original in self.lock['artifacts']:
             path = original['location']['path']
             if path in ['.gitignore', 'scripts/fp/check_baseline.py']:
@@ -226,7 +235,163 @@ class GitignoreAmendmentTests(unittest.TestCase):
                     return lock if location == BASE / 'contracts-lock.json' else load(location)
 
                 with patch('check_baseline.load', side_effect=altered_load):
-                    self.local_check(ValueError, 'missing/changed artifact: repo:')
+                    reason = ('reviewed artifacts amendment original' if path in REVIEWED_PATHS
+                              else 'missing/changed artifact: repo:')
+                    self.local_check(ValueError, reason)
+
+    def test_exact_reviewed_files_pass_without_mutating_inputs(self):
+        original = copy.deepcopy(self.reviewed_record)
+        frozen = {name: fingerprint(BASE / name) for name in ['baseline.json', 'contracts-lock.json']}
+        self.assertEqual(tuple(item['location']['path'] for item in original['files']), REVIEWED_PATHS)
+        self.assertEqual(original['approved_revision'], 'd2c2bf3f0d6e45edb0ef1b04032467b989c80ff6')
+        self.assertEqual(original['approved_by'], "coordinator on Huy's delegation (2026-10-31)")
+        for path in REVIEWED_PATHS:
+            with self.subTest(path=path), contextlib.redirect_stdout(io.StringIO()):
+                verify_reviewed_amendment(self.artifacts[path], self.reviewed_record)
+                approved = subprocess.check_output(['git', 'show', original['approved_revision'] + ':' + path],
+                                                   cwd=ROOT)
+                self.assertEqual((ROOT / path).read_bytes(), approved)
+        self.assertEqual(original, self.reviewed_record)
+        self.assertEqual(frozen, {name: fingerprint(BASE / name) for name in frozen})
+
+    def test_reviewed_other_content_including_same_size_and_original_commit_fails(self):
+        for path in REVIEWED_PATHS:
+            approved = (ROOT / path).read_bytes()
+            before = subprocess.check_output(['git', 'show', self.reviewed_record['source_revision'] + ':' + path],
+                                             cwd=ROOT)
+            variants = [b'', approved + b'\n', approved[:-1],
+                        bytes([approved[0] ^ 1]) + approved[1:], approved.replace(b'\n', b'\r\n'), before]
+            with tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / path
+                target.parent.mkdir(parents=True)
+                with patch('gitignore_amendment.ROOT', Path(folder)), contextlib.redirect_stdout(io.StringIO()):
+                    target.write_bytes(approved)
+                    verify_reviewed_amendment(self.artifacts[path], self.reviewed_record)
+                    for content in variants:
+                        with self.subTest(path=path, size=len(content)):
+                            target.write_bytes(content)
+                            with self.assertRaisesRegex(ValueError, 'reviewed artifacts amendment approved '):
+                                verify_reviewed_amendment(self.artifacts[path], self.reviewed_record)
+                    target.unlink()
+                    with self.assertRaises(FileNotFoundError):
+                        verify_reviewed_amendment(self.artifacts[path], self.reviewed_record)
+
+    def test_reviewed_symlinks_cannot_escape_even_with_approved_bytes(self):
+        for path in REVIEWED_PATHS:
+            with self.subTest(path=path), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder) / 'repo'
+                target = root / path
+                target.parent.mkdir(parents=True)
+                outside = Path(folder) / 'outside'
+                outside.write_bytes((ROOT / path).read_bytes())
+                target.symlink_to(outside)
+                with patch('gitignore_amendment.ROOT', root):
+                    with self.assertRaisesRegex(ValueError, 'symlink escapes configured root'):
+                        verify_reviewed_amendment(self.artifacts[path], self.reviewed_record)
+
+    def test_reviewed_missing_extra_reordered_and_expanded_scope_fail_when_rebound(self):
+        original = self.reviewed_record
+        variants = [{key: value for key, value in original.items() if key != 'files'},
+                    {**original, 'extra': 'unapproved'}, {**original, 'files': []},
+                    {**original, 'files': original['files'][:-1]},
+                    {**original, 'files': list(reversed(original['files']))},
+                    {**original, 'files': original['files'] + [self.record['file']]}]
+        for record in variants:
+            record['approval_binding_sha256'] = approval_binding(record)
+            with self.subTest(record=record), self.assertRaisesRegex(ValueError, 'approval binding'):
+                verify_reviewed_amendment(self.artifacts[REVIEWED_PATHS[0]], record)
+
+    def test_reviewed_rebound_record_cannot_approve_matching_unapproved_content(self):
+        for index, path in enumerate(REVIEWED_PATHS):
+            with self.subTest(path=path), tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / path
+                target.parent.mkdir(parents=True)
+                target.write_bytes((ROOT / path).read_bytes() + b'\n# unapproved\n')
+                record = copy.deepcopy(self.reviewed_record)
+                record['files'][index]['after'] = fingerprint(target)
+                record['approval_binding_sha256'] = approval_binding(record)
+                with patch('gitignore_amendment.ROOT', Path(folder)):
+                    with self.assertRaisesRegex(ValueError, 'approval binding'):
+                        verify_reviewed_amendment(self.artifacts[path], record)
+
+    def test_reviewed_different_locked_before_or_backend_fails(self):
+        for path in REVIEWED_PATHS:
+            original = self.artifacts[path]
+            for field, value in [('sha256', '0' * 64), ('bytes', original['bytes'] + 1),
+                                 ('location', {'backend': 'main-checkout', 'path': path})]:
+                with self.subTest(path=path, field=field):
+                    with self.assertRaisesRegex(ValueError, 'reviewed artifacts amendment (original|location)'):
+                        verify_reviewed_amendment({**original, field: value}, self.reviewed_record)
+
+    def test_reviewed_unlisted_paths_fail(self):
+        for path in ['.gitignore', 'scripts/fp/remote_probe.py', 'data/catalog-fp/representation.json',
+                     '../scripts/fp/check_latency.py', '/scripts/fp/check_latency.py']:
+            artifact = {**self.artifacts[REVIEWED_PATHS[0]], 'location': {'backend': 'repo', 'path': path}}
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'path scope'):
+                verify_reviewed_amendment(artifact, self.reviewed_record)
+
+    def test_reviewed_checks_both_committed_hash_and_byte_count(self):
+        # Change the Git reader's result, never the approved record or its digest.
+        from baseline_io import git_fingerprint
+        for path in REVIEWED_PATHS:
+            for state in ['original', 'approved']:
+                revision = self.reviewed_record['source_revision' if state == 'original' else 'approved_revision']
+                for field in ['sha256', 'bytes']:
+                    def altered_git(location, locations, commit):
+                        observed = git_fingerprint(location, locations, commit)
+                        if commit == revision:
+                            observed[field] = '0' * 64 if field == 'sha256' else observed[field] + 1
+                        return observed
+                    with self.subTest(path=path, state=state, field=field), \
+                         patch('gitignore_amendment.git_fingerprint', side_effect=altered_git):
+                        with self.assertRaisesRegex(ValueError, 'amendment ' + state + ' commit'):
+                            verify_reviewed_amendment(self.artifacts[path], self.reviewed_record)
+
+    def test_integrated_checker_rejects_missing_reviewed_record(self):
+        with patch('check_baseline.REVIEWED_AMENDMENT_NAME', 'not-approved.json'):
+            self.local_check(ValueError, 'missing/changed artifact: repo:scripts/fp/check_latency.py')
+
+    def test_integrated_checker_rejects_rebound_reviewed_record(self):
+        record = copy.deepcopy(self.reviewed_record)
+        record['source_commits'][0]['revision'] = '0' * 40
+        record['approval_binding_sha256'] = approval_binding(record)
+
+        def altered_load(path):
+            return record if path == BASE / REVIEWED_AMENDMENT_NAME else load(path)
+
+        with patch('check_baseline.load', side_effect=altered_load):
+            self.local_check(ValueError, 'reviewed artifacts amendment approval binding')
+
+    def test_integrated_checker_rejects_each_changed_reviewed_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in ['.gitignore', 'scripts/fp/check_baseline.py', *REVIEWED_PATHS]:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / path).read_bytes())
+            with patch('gitignore_amendment.ROOT', root):
+                for path in REVIEWED_PATHS:
+                    with self.subTest(path=path):
+                        target = root / path
+                        target.write_bytes((ROOT / path).read_bytes() + b'\n')
+                        self.local_check(ValueError, 'reviewed artifacts amendment approved ' + path)
+                        target.write_bytes((ROOT / path).read_bytes())
+
+    def test_previous_approval_records_are_preserved_and_old_checker_cannot_pass(self):
+        for name in [AMENDMENT_NAME, 'baseline-checker-amendment-2026-10-30.json']:
+            committed = subprocess.check_output(['git', 'show', '47ac41d:' + 'data/baseline/' + name], cwd=ROOT)
+            self.assertEqual((BASE / name).read_bytes(), committed)
+        old_record = load(BASE / 'baseline-checker-amendment-2026-10-30.json')
+        with self.assertRaisesRegex(ValueError, 'approval binding'):
+            verify_checker_amendment(self.artifacts['scripts/fp/check_baseline.py'], old_record)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            target = root / 'scripts/fp/check_baseline.py'
+            target.parent.mkdir(parents=True)
+            target.write_bytes(subprocess.check_output(['git', 'show', '47ac41d:scripts/fp/check_baseline.py'], cwd=ROOT))
+            with patch('gitignore_amendment.ROOT', root):
+                with self.assertRaisesRegex(ValueError, 'P1g6 checker amendment approved '):
+                    verify_checker_amendment(self.artifacts['scripts/fp/check_baseline.py'], self.checker_record)
 
 
 if __name__ == '__main__':

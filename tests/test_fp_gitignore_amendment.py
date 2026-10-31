@@ -1,4 +1,4 @@
-"""Run P1g5 cases under the same pinned runtime as the connected gate."""
+"""Run exact-approval cases under the connected gate's pinned runtime."""
 import ast
 import subprocess
 from pathlib import Path
@@ -11,7 +11,7 @@ TREE = ast.parse(CASES.read_text())
 CASE_IDS = [f'{cls.name}.{method.name}' for cls in TREE.body if isinstance(cls, ast.ClassDef)
             for method in cls.body if isinstance(method, ast.FunctionDef)
             and method.name.startswith('test_')]
-assert CASE_IDS, 'P1g5 case inventory must not be empty'
+assert CASE_IDS, 'exact-approval case inventory must not be empty'
 
 
 @pytest.mark.parametrize('case', CASE_IDS)
