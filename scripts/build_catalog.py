@@ -264,6 +264,11 @@ TAGS = [
     'critical-thinking',
     'communication',
     'media-ethics',
+    'economics',
+    'sustainability',
+    'system-dynamics',
+    'risk-uncertainty',
+    'decision-making',
 ]
 
 SCHEMA = {

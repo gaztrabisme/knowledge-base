@@ -1,0 +1,1981 @@
+{
+  "replace_existing": true,
+  "back_matter_anchor": "References",
+  "entries": [
+    {
+      "title": "Chapter 1: Learning in and about Complex Systems",
+      "level": 2,
+      "anchor": "Learning in"
+    },
+    {
+      "title": "1.1 Introduction",
+      "level": 3,
+      "anchor": "1.1 Introduction"
+    },
+    {
+      "title": "1.1.1 Policy Resistance, the Law of Unintended Consequences, and the Counterintuitive Behavior of Social Systems",
+      "level": 4,
+      "anchor": "1.1.1 Policy"
+    },
+    {
+      "title": "1.1.2 Causes of Policy Resistance",
+      "level": 4,
+      "anchor": "1.1.2 Causes"
+    },
+    {
+      "title": "1.1.3 Feedback",
+      "level": 4,
+      "anchor": "1.1.3 Feedback"
+    },
+    {
+      "title": "1.1.4 Process Point: The Meaning of Feedback",
+      "level": 4,
+      "anchor": "1.1.4 Process"
+    },
+    {
+      "title": "1.2 Learning Is a Feedback Process",
+      "level": 3,
+      "anchor": "1.2 Learning"
+    },
+    {
+      "title": "1.3 Barriers to Learning",
+      "level": 3,
+      "anchor": "1.3 Barriers"
+    },
+    {
+      "title": "1.3.1 Dynamic Complexity",
+      "level": 4,
+      "anchor": "1.3.1 Dynamic"
+    },
+    {
+      "title": "1.3.2 Limited Information",
+      "level": 4,
+      "anchor": "1.3.2 Limited"
+    },
+    {
+      "title": "1.3.3 Confounding Variables and Ambiguity",
+      "level": 4,
+      "anchor": "1.3.3 Confounding"
+    },
+    {
+      "title": "1.3.4 Bounded Rationality and the Misperceptions of Feedback",
+      "level": 4,
+      "anchor": "1.3.4 Bounded"
+    },
+    {
+      "title": "1.3.5 Flawed Cognitive Maps",
+      "level": 4,
+      "anchor": "1.3.5 Flawed"
+    },
+    {
+      "title": "1.3.6 Erroneous Inferences about Dynamics",
+      "level": 4,
+      "anchor": "1.3.6 Erroneous"
+    },
+    {
+      "title": "1.3.7 Unscientific Reasoning: Judgmental Errors and Biases",
+      "level": 4,
+      "anchor": "1.3.7 Unscientific"
+    },
+    {
+      "title": "1.3.8 Defensive Routines and Interpersonal Impediments to Learning",
+      "level": 4,
+      "anchor": "1.3.8 Defensive"
+    },
+    {
+      "title": "1.3.9 Implementation Failure",
+      "level": 4,
+      "anchor": "1.3.9 Implementation"
+    },
+    {
+      "title": "1.4 Requirements for Successful Learning in Complex Systems",
+      "level": 3,
+      "anchor": "1.4 Requirements"
+    },
+    {
+      "title": "1.4.1 Improving the Learning Process: Virtues of Virtual Worlds",
+      "level": 4,
+      "anchor": "1.4.1 Improving"
+    },
+    {
+      "title": "1.4.2 Pitfalls of Virtual Worlds",
+      "level": 4,
+      "anchor": "1.4.2 Pitfalls"
+    },
+    {
+      "title": "1.4.3 Why Simulation Is Essential",
+      "level": 4,
+      "anchor": "1.4.3 Why"
+    },
+    {
+      "title": "1.5 Summary",
+      "level": 3,
+      "anchor": "1.5 Summary"
+    },
+    {
+      "title": "Chapter 2: System Dynamics in Action",
+      "level": 2,
+      "anchor": "System Dynamics"
+    },
+    {
+      "title": "2.1 Applications of System Dynamics",
+      "level": 3,
+      "anchor": "2.1 Applications"
+    },
+    {
+      "title": "2.2 Automobile Leasing Strategy: Gone Today, Here Tomorrow",
+      "level": 3,
+      "anchor": "2.2 Automobile"
+    },
+    {
+      "title": "2.2.1 Dynamic Hypothesis",
+      "level": 4,
+      "anchor": "2.2.1 Dynamic"
+    },
+    {
+      "title": "2.2.2 Elaborating the Model",
+      "level": 4,
+      "anchor": "2.2.2 Elaborating"
+    },
+    {
+      "title": "2.2.3 Policy Analysis",
+      "level": 4,
+      "anchor": "2.2.3 Policy"
+    },
+    {
+      "title": "2.2.4 Impact and Follow-up",
+      "level": 4,
+      "anchor": "2.2.4 Impact"
+    },
+    {
+      "title": "2.3 On Time and Under Budget: The Dynamics of Project Management",
+      "level": 3,
+      "anchor": "2.3 On"
+    },
+    {
+      "title": "2.3.1 The Claim",
+      "level": 4,
+      "anchor": "2.3.1 The"
+    },
+    {
+      "title": "2.3.2 Initial Model Development",
+      "level": 4,
+      "anchor": "2.3.2 Initial"
+    },
+    {
+      "title": "2.3.3 Dynamic Hypothesis",
+      "level": 4,
+      "anchor": "2.3.3 Dynamic"
+    },
+    {
+      "title": "2.3.4 The Modeling Process",
+      "level": 4,
+      "anchor": "2.3.4 The"
+    },
+    {
+      "title": "2.3.5 Continuing Impact",
+      "level": 4,
+      "anchor": "2.3.5 Continuing"
+    },
+    {
+      "title": "2.4 Playing the Maintenance Game",
+      "level": 3,
+      "anchor": "2.4 Playing"
+    },
+    {
+      "title": "2.4.1 Dynamic Hypothesis",
+      "level": 4,
+      "anchor": "2.4.1 Dynamic"
+    },
+    {
+      "title": "2.4.2 The Implementation Challenge",
+      "level": 4,
+      "anchor": "2.4.2 The"
+    },
+    {
+      "title": "2.4.3 Results",
+      "level": 4,
+      "anchor": "2.4.3 Results"
+    },
+    {
+      "title": "2.4.4 Transferring the Learning: The Lima Experience",
+      "level": 4,
+      "anchor": "2.4.4 Transferring"
+    },
+    {
+      "title": "2.5 Summary: Principles for Successful Use of System Dynamics",
+      "level": 3,
+      "anchor": "2.5 Summary:"
+    },
+    {
+      "title": "Chapter 3: The Modeling Process",
+      "level": 2,
+      "anchor": "The Modeling"
+    },
+    {
+      "title": "3.1 The Purpose of Modeling: Managers as Organization Designers",
+      "level": 3,
+      "anchor": "3.1 The"
+    },
+    {
+      "title": "3.2 The Client and the Modeler",
+      "level": 3,
+      "anchor": "3.2 The"
+    },
+    {
+      "title": "3.3 Steps of the Modeling Process",
+      "level": 3,
+      "anchor": "3.3 Steps"
+    },
+    {
+      "title": "3.4 Modeling Is Iterative",
+      "level": 3,
+      "anchor": "3.4 Modeling"
+    },
+    {
+      "title": "3.5 Overview of the Modeling Process",
+      "level": 3,
+      "anchor": "3.5 Overview"
+    },
+    {
+      "title": "3.5.1 Problem Articulation: The Importance of Purpose",
+      "level": 4,
+      "anchor": "3.5.1 Problem"
+    },
+    {
+      "title": "3.5.2 Formulating a Dynamic Hypothesis",
+      "level": 4,
+      "anchor": "3.5.2 Formulating"
+    },
+    {
+      "title": "3.5.3 Formulating a Simulation Model",
+      "level": 4,
+      "anchor": "3.5.3 Formulating"
+    },
+    {
+      "title": "3.5.4 Testing",
+      "level": 4,
+      "anchor": "3.5.4 Testing"
+    },
+    {
+      "title": "3.5.5 Policy Design and Evaluation",
+      "level": 4,
+      "anchor": "3.5.5 Policy"
+    },
+    {
+      "title": "3.6 Summary",
+      "level": 3,
+      "anchor": "3.6 Summary"
+    },
+    {
+      "title": "Chapter 4: Structure and Behavior of Dynamic Systems",
+      "level": 2,
+      "anchor": "Structure and"
+    },
+    {
+      "title": "4.1 Fundamental Modes of Dynamic Behavior",
+      "level": 3,
+      "anchor": "4.1 Fundamental"
+    },
+    {
+      "title": "4.1.1 Exponential Growth",
+      "level": 4,
+      "anchor": "4.1.1 Exponential"
+    },
+    {
+      "title": "4.1.2 Goal Seeking",
+      "level": 4,
+      "anchor": "4.1.2 Goal"
+    },
+    {
+      "title": "4.1.3 Oscillation",
+      "level": 4,
+      "anchor": "4.1.3 Oscillation"
+    },
+    {
+      "title": "4.1.4 Process Point",
+      "level": 4,
+      "anchor": "4.1.4 Process"
+    },
+    {
+      "title": "4.2 Interactions of the Fundamental Modes",
+      "level": 3,
+      "anchor": "4.2 Interactions"
+    },
+    {
+      "title": "4.2.1 S-Shaped Growth",
+      "level": 4,
+      "anchor": "4.2.1 S-Shaped"
+    },
+    {
+      "title": "4.2.2 S-Shaped Growth with Overshoot",
+      "level": 4,
+      "anchor": "4.2.2 S-Shaped"
+    },
+    {
+      "title": "4.2.3 Overshoot and Collapse",
+      "level": 4,
+      "anchor": "4.2.3 Overshoot"
+    },
+    {
+      "title": "4.3 Other Modes of Behavior 127 *",
+      "level": 3,
+      "anchor": "4.3 Other"
+    },
+    {
+      "title": "4.3.1 Stasis, or Equilibrium",
+      "level": 4,
+      "anchor": "4.3.1 Stasis,"
+    },
+    {
+      "title": "4.3.2 Randomness",
+      "level": 4,
+      "anchor": "4.3.2 Randomness"
+    },
+    {
+      "title": "4.3.3 Chaos",
+      "level": 4,
+      "anchor": "4.3.3 Chaos"
+    },
+    {
+      "title": "4.4 Summary",
+      "level": 3,
+      "anchor": "4.4 Summary"
+    },
+    {
+      "title": "Chapter 5: Causal Loop Diagrams",
+      "level": 2,
+      "anchor": "Causal Loop"
+    },
+    {
+      "title": "5.1 Causal Diagram Notation",
+      "level": 3,
+      "anchor": "5.1 Causal"
+    },
+    {
+      "title": "5.2 Guidelines for Causal Loop Diagrams",
+      "level": 3,
+      "anchor": "5.2 Guidelines"
+    },
+    {
+      "title": "5.2.1 Causation versus Correlation",
+      "level": 4,
+      "anchor": "5.2.1 Causation"
+    },
+    {
+      "title": "5.2.2 Labeling Link Polarity",
+      "level": 4,
+      "anchor": "5.2.2 Labeling"
+    },
+    {
+      "title": "5.2.3 Determining Loop Polarity",
+      "level": 4,
+      "anchor": "5.2.3 Determining"
+    },
+    {
+      "title": "5.2.4 Name Your Loops",
+      "level": 4,
+      "anchor": "5.2.4 Name"
+    },
+    {
+      "title": "5.2.5 Indicate Important Delays in Causal Links",
+      "level": 4,
+      "anchor": "5.2.5 Indicate"
+    },
+    {
+      "title": "5.2.6 Variable Names",
+      "level": 4,
+      "anchor": "5.2.6 Variable"
+    },
+    {
+      "title": "5.2.7 Tips for Causal Loop Diagram Layout",
+      "level": 4,
+      "anchor": "5.2.7 Tipsfor"
+    },
+    {
+      "title": "5.2.8 Choose the Right Level of Aggregation",
+      "level": 4,
+      "anchor": "5.2.8 Choose"
+    },
+    {
+      "title": "5.2.9 Don't Put All the Loops into One Large Diagram",
+      "level": 4,
+      "anchor": "5.2.9 Don't"
+    },
+    {
+      "title": "5.2.10 Make the Goals of Negative Loops Explicit",
+      "level": 4,
+      "anchor": "5.2.10 Make"
+    },
+    {
+      "title": "5.2.11 Distinguish between Actual and Perceived Conditions",
+      "level": 4,
+      "anchor": "5.2.11 Distinguish"
+    },
+    {
+      "title": "5.3 Process Point: Developing Causal Diagrams from Interview Data",
+      "level": 3,
+      "anchor": "5.3 Process"
+    },
+    {
+      "title": "5.4 Conceptualization Case Study: Managing Your Workload",
+      "level": 3,
+      "anchor": "5.4 Conceptualization"
+    },
+    {
+      "title": "5.4.1 Problem Definition",
+      "level": 4,
+      "anchor": "5.4.1 Problem"
+    },
+    {
+      "title": "5.4.2 Identifying Key Variables",
+      "level": 4,
+      "anchor": "5.4.2 Identifying"
+    },
+    {
+      "title": "5.4.3 Developing the Reference Mode",
+      "level": 4,
+      "anchor": "5.4.3 Developing"
+    },
+    {
+      "title": "5.4.4 Developing the Causal Diagrams",
+      "level": 4,
+      "anchor": "5.4.4 Developing"
+    },
+    {
+      "title": "5.4.5 Limitations ofthe Causal Diagram",
+      "level": 4,
+      "anchor": "5.4.5 Limitations"
+    },
+    {
+      "title": "5.5 Adam Smith’s Invisible Hand and the Feedback Structure of Markets",
+      "level": 3,
+      "anchor": "5.5 Adam"
+    },
+    {
+      "title": "5.5.1 Market Failure, Adverse Selection, and the Death Spiral",
+      "level": 4,
+      "anchor": "5.5.1 Market"
+    },
+    {
+      "title": "5.6 Explaining Policy Resistance: Traffic Congestion",
+      "level": 3,
+      "anchor": "5.6 Explaining"
+    },
+    {
+      "title": "5.6.1 Mental Models of the Traffic Problem",
+      "level": 4,
+      "anchor": "5.6.1 Mental"
+    },
+    {
+      "title": "5.6.2 Compensating Feedback: The Response to Decreased Congestion",
+      "level": 4,
+      "anchor": "5.6.2 Compensating"
+    },
+    {
+      "title": "5.6.3 The Mass Transit Death Spiral",
+      "level": 4,
+      "anchor": "5.6.3 The"
+    },
+    {
+      "title": "5.6.4 Policy Analysis: The Impact of Technology",
+      "level": 4,
+      "anchor": "5.6.4 Policy"
+    },
+    {
+      "title": "5.6.5 Compensating Feedback: The Source of Policy Resistance",
+      "level": 4,
+      "anchor": "5.6.5 Compensating"
+    },
+    {
+      "title": "5.7 Summary",
+      "level": 3,
+      "anchor": "5.7 Summary"
+    },
+    {
+      "title": "Chapter 6: Stocks and Flows",
+      "level": 2,
+      "anchor": "Stocks and"
+    },
+    {
+      "title": "6.1 Stocks, Flows, and Accumulation",
+      "level": 3,
+      "anchor": "6.1 Stocks,"
+    },
+    {
+      "title": "6.1.1 Diagramming Notation for Stocks and Flows",
+      "level": 4,
+      "anchor": "6.1.1 Diagramming"
+    },
+    {
+      "title": "6.1.2 Mathematical Representation of Stocks and Flows",
+      "level": 4,
+      "anchor": "6.1.2 Mathematical"
+    },
+    {
+      "title": "6.1.3 The Contribution of Stocks to Dynamics",
+      "level": 4,
+      "anchor": "6.1.3 The"
+    },
+    {
+      "title": "6.2 Identifying Stocks and Flows",
+      "level": 3,
+      "anchor": "6.2 Identifying"
+    },
+    {
+      "title": "6.2.1 Units of Measure in Stock and Flow Networks",
+      "level": 4,
+      "anchor": "6.2.1 Units"
+    },
+    {
+      "title": "6.2.2 The Snapshot Test",
+      "level": 4,
+      "anchor": "6.2.2 The"
+    },
+    {
+      "title": "6.2.3 Conservation of Material in Stock and Flow Networks",
+      "level": 4,
+      "anchor": "6.2.3 Conservation"
+    },
+    {
+      "title": "6.2.4 State-Determined Systems",
+      "level": 4,
+      "anchor": "6.2.4 State-Determined"
+    },
+    {
+      "title": "6.2.5 Auxiliary Variables",
+      "level": 4,
+      "anchor": "6.2.5 Auxiliary"
+    },
+    {
+      "title": "6.2.6 Stocks Change Only through Their Rates",
+      "level": 4,
+      "anchor": "6.2.6 Stocks"
+    },
+    {
+      "title": "6.2.7 Continuous Time and Instantaneous Flows",
+      "level": 4,
+      "anchor": "6.2.7 Continuous"
+    },
+    {
+      "title": "6.2.8 Continuously Divisible versus Quantized Flows",
+      "level": 4,
+      "anchor": "6.2.8 Continuously"
+    },
+    {
+      "title": "6.2.9 Which Modeling Approach Should You Use?",
+      "level": 4,
+      "anchor": "6.2.9 Which"
+    },
+    {
+      "title": "6.2.10 Process Point: Portraying Stocks and Flows in Practice",
+      "level": 4,
+      "anchor": "6.2.10 Process"
+    },
+    {
+      "title": "6.3 Mapping Stocks and Flows",
+      "level": 3,
+      "anchor": "6.3 Mapping"
+    },
+    {
+      "title": "6.3.1 When Should Causal Loop Diagrams Show Stock and Flow Structure ?",
+      "level": 4,
+      "anchor": "6.3.1 When"
+    },
+    {
+      "title": "6.3.2 Aggregation in Stock and Flow Mapping",
+      "level": 4,
+      "anchor": "6.3.2 Aggregation"
+    },
+    {
+      "title": "6.3.3 Guidelines for Aggregation",
+      "level": 4,
+      "anchor": "6.3.3 Guidelinesfor"
+    },
+    {
+      "title": "6.3.4 System Dynamics in Action: Modeling Large-Scale Construction Projects",
+      "level": 4,
+      "anchor": "6.3.4 System"
+    },
+    {
+      "title": "6.3.5 Setting the Model Boundary: uChallenging the Clouds”",
+      "level": 4,
+      "anchor": "6.3.5 Setting"
+    },
+    {
+      "title": "6.3.6 System Dynamics in Action: Automobile Recycling",
+      "level": 4,
+      "anchor": "6.3.6 System"
+    },
+    {
+      "title": "6.4 Summary",
+      "level": 3,
+      "anchor": "6.4 Summary"
+    },
+    {
+      "title": "Chapter 7: Dynamics of Stocks and Flows",
+      "level": 2,
+      "anchor": "Dynamics of"
+    },
+    {
+      "title": "7.1 Relationship between Stocks and Flows",
+      "level": 3,
+      "anchor": "7.1 Relationship"
+    },
+    {
+      "title": "7.1.1 Static and Dynamic Equilibrium",
+      "level": 4,
+      "anchor": "7.1.1 Static"
+    },
+    {
+      "title": "7.1.2 Calculus without Mathematics",
+      "level": 4,
+      "anchor": "7.1.2 Calculus"
+    },
+    {
+      "title": "7.1.3 Graphical Integration",
+      "level": 4,
+      "anchor": "7.1.3 Graphical"
+    },
+    {
+      "title": "7.1.4 Graphical Differentiation",
+      "level": 4,
+      "anchor": "7.1.4 Graphical"
+    },
+    {
+      "title": "7.2 System Dynamics in Action: Global Warming",
+      "level": 3,
+      "anchor": "7.2 System"
+    },
+    {
+      "title": "7.3 System Dynamics in Action: The War on Drugs",
+      "level": 3,
+      "anchor": "7.3 System"
+    },
+    {
+      "title": "7.3.1 The Cocaine Epidemic after 1990",
+      "level": 4,
+      "anchor": "7.3.1 The"
+    },
+    {
+      "title": "7.4 Summary",
+      "level": 3,
+      "anchor": "7.4 Summary"
+    },
+    {
+      "title": "Chapter 8: Closing the Loop: Dynamics of Simple Structures",
+      "level": 2,
+      "anchor": "Closing the"
+    },
+    {
+      "title": "8.1 First-Order Systems",
+      "level": 3,
+      "anchor": "8.1 First-Order"
+    },
+    {
+      "title": "8.2 Positive Feedback and Exponential Growth",
+      "level": 3,
+      "anchor": "8.2 Positive"
+    },
+    {
+      "title": "8.2.1 Analytic Solutionfor the Linear First-Order System",
+      "level": 4,
+      "anchor": "8.2.1 Analytic"
+    },
+    {
+      "title": "8.2.2 Graphical Solution ofthe Linear First-Order Positive Feedback System",
+      "level": 4,
+      "anchor": "8.2.2 Graphical"
+    },
+    {
+      "title": "8.2.3 The Power of Positive Feedback: Doubling Times",
+      "level": 4,
+      "anchor": "8.2.3 The"
+    },
+    {
+      "title": "8.2.4 Misperceptions of Exponential Growth",
+      "level": 4,
+      "anchor": "8.2.4 Misperceptions"
+    },
+    {
+      "title": "8.2.5 Process Point: Overcoming Overconfidence",
+      "level": 4,
+      "anchor": "8.2.5 Process"
+    },
+    {
+      "title": "8.3 Negative Feedback and Exponential Decay",
+      "level": 3,
+      "anchor": "8.3 Negative"
+    },
+    {
+      "title": "8.3.1 Time Constants and Half-Fives",
+      "level": 4,
+      "anchor": "8.3.1 Time"
+    },
+    {
+      "title": "8.4 Multiple-Loop Systems",
+      "level": 3,
+      "anchor": "8.4 Multiple-Loop"
+    },
+    {
+      "title": "8.5 Nonlinear First-Order Systems: S-Shaped Growth",
+      "level": 3,
+      "anchor": "8.5 Nonlinear"
+    },
+    {
+      "title": "8.5.1 Formal Definition of Loop Dominance",
+      "level": 4,
+      "anchor": "8.5.1 Formal"
+    },
+    {
+      "title": "8.5.2 First-Order Systems Cannot Oscillate",
+      "level": 4,
+      "anchor": "8.5.2 First-Order"
+    },
+    {
+      "title": "8.6 Summary",
+      "level": 3,
+      "anchor": "8.6 Summary"
+    },
+    {
+      "title": "Chapter 9: S-Shaped Growth: Epidemics, Innovation Diffusion, and the Growth of New Products",
+      "level": 2,
+      "anchor": "S-Shaped Growth:"
+    },
+    {
+      "title": "9.1 Modeling S-Shaped Growth",
+      "level": 3,
+      "anchor": "9.1 Modeling"
+    },
+    {
+      "title": "9.1.1 Logistic Growth",
+      "level": 4,
+      "anchor": "9.1.1 Logistic"
+    },
+    {
+      "title": "9.1.2 Analytic Solution ofthe Logistic Equation",
+      "level": 4,
+      "anchor": "9.1.2 Analytic"
+    },
+    {
+      "title": "9.1.3 Other Common Growth Models",
+      "level": 4,
+      "anchor": "9.1.3 Other"
+    },
+    {
+      "title": "9.1.4 Testing the Logistic Model",
+      "level": 4,
+      "anchor": "9.1.4 Testing"
+    },
+    {
+      "title": "9.2 Dynamics of Disease: Modeling Epidemics",
+      "level": 3,
+      "anchor": "9.2 Dynamics"
+    },
+    {
+      "title": "9.2.1 A Simple Model of Infectious Disease",
+      "level": 4,
+      "anchor": "9.2.1 A"
+    },
+    {
+      "title": "9.2.2 Modeling Acute Infection: The SIR Model",
+      "level": 4,
+      "anchor": "9.2.2 Modeling"
+    },
+    {
+      "title": "9.2.3 Model Behavior: The Tipping Point",
+      "level": 4,
+      "anchor": "9.2.3 Model"
+    },
+    {
+      "title": "9.2.4 Immunization and the Eradication of Smallpox",
+      "level": 4,
+      "anchor": "9.2.4 Immunization"
+    },
+    {
+      "title": "9.2.5 Herd Immunity",
+      "level": 4,
+      "anchor": "9.2.5 Herd"
+    },
+    {
+      "title": "9.2.6 Moving Past the Tipping Point: Mad Cow Disease",
+      "level": 4,
+      "anchor": "9.2.6 Moving"
+    },
+    {
+      "title": "9.2.7 Modeling the HIV/AIDS Epidemic",
+      "level": 4,
+      "anchor": "9.2.7 Modeling"
+    },
+    {
+      "title": "9.3 Innovation Diffusion as Infection: Modeling New Ideas and New Products",
+      "level": 3,
+      "anchor": "9.3 Innovation"
+    },
+    {
+      "title": "9.3.1 The Logistic Model of Innovation Diffusion: Examples",
+      "level": 4,
+      "anchor": "9.3.1 The"
+    },
+    {
+      "title": "9.3.2 Process Point: Historical Fit and Model Validity",
+      "level": 4,
+      "anchor": "9.3.2 Process"
+    },
+    {
+      "title": "9.3.3 The Bass Diffusion Model",
+      "level": 4,
+      "anchor": "9.3.3 The"
+    },
+    {
+      "title": "9.3.4 Behavior ofthe Bass Model",
+      "level": 4,
+      "anchor": "9.3.4 Behavior"
+    },
+    {
+      "title": "9.3.5 Fad and Fashion: Modeling the Abandonment ofan Innovation",
+      "level": 4,
+      "anchor": "9.3.5 Fad"
+    },
+    {
+      "title": "9.3.6 Replacement Purchases",
+      "level": 4,
+      "anchor": "9.3.6 Replacement"
+    },
+    {
+      "title": "9.4 Summary",
+      "level": 3,
+      "anchor": "9.4 Summary"
+    },
+    {
+      "title": "Chapter 10: Path Dependence and Positive Feedback",
+      "level": 2,
+      "anchor": "Path Dependence"
+    },
+    {
+      "title": "10.1 Path Dependence",
+      "level": 3,
+      "anchor": "10.1 Path"
+    },
+    {
+      "title": "10.2 A Simple Model of Path Dependence: The Polya Process",
+      "level": 3,
+      "anchor": "10.2 A"
+    },
+    {
+      "title": "10.2.1 Generalizing the Model: Nonlinear Polya Processes",
+      "level": 4,
+      "anchor": "10.2.1 Generalizing"
+    },
+    {
+      "title": "10.3 Path Dependence in the Economy: VHS versus Betamax",
+      "level": 3,
+      "anchor": "10.3 Path"
+    },
+    {
+      "title": "10.4 Positive Feedback: The Engine of Corporate Growth",
+      "level": 3,
+      "anchor": "10.4 Positive"
+    },
+    {
+      "title": "10.4.1 Product Awareness",
+      "level": 4,
+      "anchor": "10.4.1 Product"
+    },
+    {
+      "title": "10.4.2 Unit Development Costs",
+      "level": 4,
+      "anchor": "10.4.2 Unit"
+    },
+    {
+      "title": "10.4.3 Price and Production Cost",
+      "level": 4,
+      "anchor": "10.4.3 Price"
+    },
+    {
+      "title": "10.4.4 Network Effects and Complementary Goods",
+      "level": 4,
+      "anchor": "10.4.4 Network"
+    },
+    {
+      "title": "10.4.5 Product Differentiation",
+      "level": 4,
+      "anchor": "10.4.5 Product"
+    },
+    {
+      "title": "10.4.6 New Product Development",
+      "level": 4,
+      "anchor": "10.4.6 New"
+    },
+    {
+      "title": "10.4.7 Market Power",
+      "level": 4,
+      "anchor": "10.4.7 Market"
+    },
+    {
+      "title": "10.4.8 Mergers and Acquisitions",
+      "level": 4,
+      "anchor": "10.4.8 Mergers"
+    },
+    {
+      "title": "10.4.9 Workforce Quality and Loyalty",
+      "level": 4,
+      "anchor": "10.4.9 Workforce"
+    },
+    {
+      "title": "10.4.10 The Cost of Capital",
+      "level": 4,
+      "anchor": "10.4.10 The"
+    },
+    {
+      "title": "10.4.11 The Rules of the Game",
+      "level": 4,
+      "anchor": "10.4.11 The"
+    },
+    {
+      "title": "10.4.12 Ambition and Aspirations",
+      "level": 4,
+      "anchor": "10.4.12 Ambition"
+    },
+    {
+      "title": "10.4.13 Creating Synergyfor Corporate Growth",
+      "level": 4,
+      "anchor": "10.4.13 Creating"
+    },
+    {
+      "title": "10.5 Positive Feedback, Increasing Returns, and Economic Growth",
+      "level": 3,
+      "anchor": "10.5 Positive"
+    },
+    {
+      "title": "10.6 Does the Economy Lock in to Inferior Technologies?",
+      "level": 3,
+      "anchor": "10.6 Does"
+    },
+    {
+      "title": "10.7 Limits to Lock In",
+      "level": 3,
+      "anchor": "10.7 Limits"
+    },
+    {
+      "title": "10.8 Modeling Path Dependence and Standards Formation",
+      "level": 3,
+      "anchor": "10.8 Modeling"
+    },
+    {
+      "title": "10.8.1 Model Structure",
+      "level": 4,
+      "anchor": "10.8.1 Model"
+    },
+    {
+      "title": "10.8.2 Model Behavior",
+      "level": 4,
+      "anchor": "10.8.2 Model"
+    },
+    {
+      "title": "10.8.3 Policy Implications",
+      "level": 4,
+      "anchor": "10.8.3 Policy"
+    },
+    {
+      "title": "10.9 Summary",
+      "level": 3,
+      "anchor": "10.9 Summary"
+    },
+    {
+      "title": "Chapter 11: Delays",
+      "level": 2,
+      "anchor": "Delays"
+    },
+    {
+      "title": "11.1 Delays: An Introduction",
+      "level": 3,
+      "anchor": "11.1 Delays:"
+    },
+    {
+      "title": "11.1.1 Defining Delays",
+      "level": 4,
+      "anchor": "11.1.1 Defining"
+    },
+    {
+      "title": "11.2 Material Delays: Structure and Behavior",
+      "level": 3,
+      "anchor": "11.2 Material"
+    },
+    {
+      "title": "11.2.1 What Is the Average Length of the Delay ?",
+      "level": 4,
+      "anchor": "11.2.1 What"
+    },
+    {
+      "title": "11.2.2 What Is the Distribution of the Output around the Average Delay Time?",
+      "level": 4,
+      "anchor": "11.2.2 What"
+    },
+    {
+      "title": "11.2.3 Pipeline Delay",
+      "level": 4,
+      "anchor": "11.2.3 Pipeline"
+    },
+    {
+      "title": "11.2.4 First-Order Material Delay",
+      "level": 4,
+      "anchor": "11.2.4 First-Order"
+    },
+    {
+      "title": "11.2.5 Higher-Order Material Delays",
+      "level": 4,
+      "anchor": "11.2.5 Higher-Order"
+    },
+    {
+      "title": "11.2.6 How Much Is in the Delay? Little s Law",
+      "level": 4,
+      "anchor": "11.2.6 How"
+    },
+    {
+      "title": "11.3 Information Delays: Structure and Behavior",
+      "level": 3,
+      "anchor": "11.3 Information"
+    },
+    {
+      "title": "11.3.1 Modeling Perceptions: Adaptive Expectations and Exponential Smoothing",
+      "level": 4,
+      "anchor": "11.3.1 Modeling"
+    },
+    {
+      "title": "11.3.2 Higher-Order Information Delays",
+      "level": 4,
+      "anchor": "11.3.2 Higher-Order"
+    },
+    {
+      "title": "11.4 Response to Variable Delay Times",
+      "level": 3,
+      "anchor": "11.4 Response"
+    },
+    {
+      "title": "11.4.1 Nonlinear Adjustment Times: Modeling Ratchet Effects",
+      "level": 4,
+      "anchor": "11.4.1 Nonlinear"
+    },
+    {
+      "title": "11.5 Estimating the Duration and Distribution of Delays",
+      "level": 3,
+      "anchor": "11.5 Estimating"
+    },
+    {
+      "title": "11.5.1 Estimating Delays When Numerical Data Are Available",
+      "level": 4,
+      "anchor": "11.5.1 Estimating"
+    },
+    {
+      "title": "11.5.2 Estimating Delays When Numerical Data Are Not Available",
+      "level": 4,
+      "anchor": "11.5.2 Estimating"
+    },
+    {
+      "title": "11.5.3 Process Point: Walk the Line",
+      "level": 4,
+      "anchor": "11.5.3 Process"
+    },
+    {
+      "title": "11.6 System Dynamics in Action: Forecasting Semiconductor Demand",
+      "level": 3,
+      "anchor": "11.6 System"
+    },
+    {
+      "title": "11.7 Mathematics of Delays: Koyck Lags and Erlang Distributions",
+      "level": 3,
+      "anchor": "11.7 Mathematics"
+    },
+    {
+      "title": "11.7.1 General Formulationfor Delays",
+      "level": 4,
+      "anchor": "11.7.1 General"
+    },
+    {
+      "title": "11.7.2 First-Order Delay",
+      "level": 4,
+      "anchor": "11.7.2 First-Order"
+    },
+    {
+      "title": "11.7.3 Higher-Order Delays",
+      "level": 4,
+      "anchor": "11.7.3 Higher-Order"
+    },
+    {
+      "title": "11.7.4 Relation of Material and Information Delays",
+      "level": 4,
+      "anchor": "11.7.4 Relation"
+    },
+    {
+      "title": "11.8 Summary",
+      "level": 3,
+      "anchor": "11.8 Summary"
+    },
+    {
+      "title": "Chapter 12: Coflows and Aging Chains",
+      "level": 2,
+      "anchor": "Coflows and"
+    },
+    {
+      "title": "12.1 Aging Chains",
+      "level": 3,
+      "anchor": "12.1 Aging"
+    },
+    {
+      "title": "12.1.1 General Structure of Aging Chains",
+      "level": 4,
+      "anchor": "12.1.1 General"
+    },
+    {
+      "title": "12.1.2 Example: Population and Infrastructure in Urban Dynamics",
+      "level": 4,
+      "anchor": "12.1.2 Example:"
+    },
+    {
+      "title": "12.1.3 Example: The Population Pyramid and the Demographic Transition",
+      "level": 4,
+      "anchor": "12.1.3 Example:"
+    },
+    {
+      "title": "12.1.4 Aging Chains and Population Inertia",
+      "level": 4,
+      "anchor": "12.1.4 Aging"
+    },
+    {
+      "title": "12.1.5 System Dynamics in Action: World Population and Economic Development",
+      "level": 4,
+      "anchor": "12.1.5 System"
+    },
+    {
+      "title": "12.1.6 Case Study: Growth and the Age Structure of Organizations",
+      "level": 4,
+      "anchor": "12.1.6 Case"
+    },
+    {
+      "title": "12.1.7 Promotion Chains and the Learning Curve",
+      "level": 4,
+      "anchor": "12.1.7 Promotion"
+    },
+    {
+      "title": "12.1.8 Mentoring and On-The-Job Training",
+      "level": 4,
+      "anchor": "12.1.8 Mentoring"
+    },
+    {
+      "title": "12.2 Coflows: Modeling the Attributes of a Stock",
+      "level": 3,
+      "anchor": "12.2 Coflows:"
+    },
+    {
+      "title": "12.2.1 Coflows with Nonconserved Flows",
+      "level": 4,
+      "anchor": "12.2.1 Coflows"
+    },
+    {
+      "title": "12.2.2 Integrating Coflows and Aging Chains",
+      "level": 4,
+      "anchor": "12.2.2 Integrating"
+    },
+    {
+      "title": "12.3 Summary",
+      "level": 3,
+      "anchor": "12.3 Summary"
+    },
+    {
+      "title": "Chapter 13: Modeling Decision Making",
+      "level": 2,
+      "anchor": "Modeling Decision"
+    },
+    {
+      "title": "13.1 Principles for Modeling Decision Making",
+      "level": 3,
+      "anchor": "13.1 Principles"
+    },
+    {
+      "title": "13.1.1 Decisions and Decision Rules",
+      "level": 4,
+      "anchor": "13.1.1 Decisions"
+    },
+    {
+      "title": "13.1.2 Five Formulation Fundamentals",
+      "level": 4,
+      "anchor": "13.1.2 Five"
+    },
+    {
+      "title": "13.2 Formulating Rate Equations",
+      "level": 3,
+      "anchor": "13.2 Formulating"
+    },
+    {
+      "title": "13.2.1 Fractional Increase Rate",
+      "level": 4,
+      "anchor": "13.2.1 Fractional"
+    },
+    {
+      "title": "13.2.2 Fractional Decrease Rate",
+      "level": 4,
+      "anchor": "13.2.2 Fractional"
+    },
+    {
+      "title": "13.2.3 Adjustment to a Goal",
+      "level": 4,
+      "anchor": "13.2.3 Adjustment"
+    },
+    {
+      "title": "13.2.4 The Stock Management Structure: Rate = Normal Rate + Adjustments",
+      "level": 4,
+      "anchor": "13.2.4 The"
+    },
+    {
+      "title": "13.2.5 Flow = Resource * Productivity",
+      "level": 4,
+      "anchor": "13.2.5 Flow"
+    },
+    {
+      "title": "13.2.6 Y = Y * Effect of Xj on Y * Effect of X2 on Y * ... * Effect of Xn on Y",
+      "level": 4,
+      "anchor": "13.2.6 Y"
+    },
+    {
+      "title": "13.2.7 Y = Y* + Effect of X1 on Y + Effect of X2 on Y + • • • + Effect of Xn on Y",
+      "level": 4,
+      "anchor": "13.2.7 Y"
+    },
+    {
+      "title": "13.2.8 Fuzzy MIN Function",
+      "level": 4,
+      "anchor": "13.2.8 Fuzzy"
+    },
+    {
+      "title": "13.2.9 Fuzzy MAX Function",
+      "level": 4,
+      "anchor": "13.2.9 Fuzzy"
+    },
+    {
+      "title": "13.2.10 Floating Goals",
+      "level": 4,
+      "anchor": "13.2.10 Floating"
+    },
+    {
+      "title": "13.2.11 Nonlinear Weighted Average",
+      "level": 4,
+      "anchor": "13.2.11 Nonlinear"
+    },
+    {
+      "title": "13.2.12 Modeling Search: Hill-Climbing Optimization",
+      "level": 4,
+      "anchor": "13.2.12 Modeling"
+    },
+    {
+      "title": "13.2.13 Resource Allocation",
+      "level": 4,
+      "anchor": "13.2.13 Resource"
+    },
+    {
+      "title": "13.3 Common Pitfalls",
+      "level": 3,
+      "anchor": "13.3 Common"
+    },
+    {
+      "title": "13.3.1 All Outflows Require First-Order Control",
+      "level": 4,
+      "anchor": "13.3.1 All"
+    },
+    {
+      "title": "13.3.2 Avoid IF. . . THEN. . . ELSE Formulations",
+      "level": 4,
+      "anchor": "13.3.2 Avoid"
+    },
+    {
+      "title": "13.3.3 Disaggregate Net Flows",
+      "level": 4,
+      "anchor": "13.3.3 Disaggregate"
+    },
+    {
+      "title": "13.4 Summary",
+      "level": 3,
+      "anchor": "13.4 Summary"
+    },
+    {
+      "title": "Chapter 14: Formulating Nonlinear Relationships",
+      "level": 2,
+      "anchor": "Formulating Nonlinear"
+    },
+    {
+      "title": "14.1 Table Functions",
+      "level": 3,
+      "anchor": "14.1 Table"
+    },
+    {
+      "title": "14.1.1 Specifying Table Functions 552 *",
+      "level": 4,
+      "anchor": "14.1.1 Specifying"
+    },
+    {
+      "title": "14.1.2 Example: Building a Nonlinear Function",
+      "level": 4,
+      "anchor": "14.1.2 Example:"
+    },
+    {
+      "title": "14.1.3 Process Point: Table Functions versus Analytic Functions",
+      "level": 4,
+      "anchor": "14.1.3 Process"
+    },
+    {
+      "title": "14.2 Case Study: Cutting Corners versus Overtime",
+      "level": 3,
+      "anchor": "14.2 Case"
+    },
+    {
+      "title": "14.2.1 Working Overtime: The Effect of Schedule Pressure on Workweek",
+      "level": 4,
+      "anchor": "14.2.1 Working"
+    },
+    {
+      "title": "14.2.2 Cutting Corners: The Effect of Schedule Pressure on Time per Task",
+      "level": 4,
+      "anchor": "14.2.2 Cutting"
+    },
+    {
+      "title": "14.3 Case Study: Estimating Nonlinear Functions with Qualitative and Numerical Data",
+      "level": 3,
+      "anchor": "14.3 Case"
+    },
+    {
+      "title": "14.4 Common Pitfalls",
+      "level": 3,
+      "anchor": "14.4 Common"
+    },
+    {
+      "title": "14.4.1 Using the Wrong Input",
+      "level": 4,
+      "anchor": "14.4.1 Using"
+    },
+    {
+      "title": "14.4.2 Improper Normalization",
+      "level": 4,
+      "anchor": "14.4.2 Improper"
+    },
+    {
+      "title": "14.4.3 Avoid Hump-Shaped Functions",
+      "level": 4,
+      "anchor": "14.4.3 Avoid"
+    },
+    {
+      "title": "14.5 Eliciting Model Relationships Interactively",
+      "level": 3,
+      "anchor": "14.5 Eliciting"
+    },
+    {
+      "title": "14.5.1 Case Study: Estimating Precedence Relationships in Product Development",
+      "level": 4,
+      "anchor": "14.5.1 Case"
+    },
+    {
+      "title": "14.6 Summary",
+      "level": 3,
+      "anchor": "14.6 Summary"
+    },
+    {
+      "title": "Chapter 15: Modeling Human Behavior: Bounded Rationality or Rational Expectations?",
+      "level": 2,
+      "anchor": "Modeling Human"
+    },
+    {
+      "title": "15.1 Human Decision Making: Bounded Rationality or Rational Expectations?",
+      "level": 3,
+      "anchor": "15.1 Human"
+    },
+    {
+      "title": "15.2 Cognitive Limitations",
+      "level": 3,
+      "anchor": "15.2 Cognitive"
+    },
+    {
+      "title": "15.3 Individual and Organizational Responses to Bounded Rationality",
+      "level": 3,
+      "anchor": "15.3 Individual"
+    },
+    {
+      "title": "15.3.1 Habit, Routines, and Rules of Thumb",
+      "level": 4,
+      "anchor": "15.3.1 Habit,"
+    },
+    {
+      "title": "15.3.2 Managing Attention",
+      "level": 4,
+      "anchor": "15.3.2 Managing"
+    },
+    {
+      "title": "15.3.3 Goal Formation and Satisficing",
+      "level": 4,
+      "anchor": "15.3.3 Goal"
+    },
+    {
+      "title": "15.3.4 Problem Decomposition and Decentralized Decision Making",
+      "level": 4,
+      "anchor": "15.3.4 Problem"
+    },
+    {
+      "title": "15.4 Intended Rationality",
+      "level": 3,
+      "anchor": "15.4 Intended"
+    },
+    {
+      "title": "15.4.1 Testing for Intended Rationality: Partial Model Tests",
+      "level": 4,
+      "anchor": "15.4.1 Testingfor"
+    },
+    {
+      "title": "15.5 Case Study: Modeling High-Tech Growth Firms",
+      "level": 3,
+      "anchor": "15.5 Case"
+    },
+    {
+      "title": "15.5.1 Model Structure: Overview",
+      "level": 4,
+      "anchor": "15.5.1 Model"
+    },
+    {
+      "title": "15.5.2 Order Fulfillment",
+      "level": 4,
+      "anchor": "15.5.2 Order"
+    },
+    {
+      "title": "15.5.3 Capacity Acquisition",
+      "level": 4,
+      "anchor": "15.5.3 Capacity"
+    },
+    {
+      "title": "15.5.4 The Sales Force",
+      "level": 4,
+      "anchor": "15.5.4 The"
+    },
+    {
+      "title": "15.5.5 The Market",
+      "level": 4,
+      "anchor": "15.5.5 The"
+    },
+    {
+      "title": "15.5.6 Behavior ofthe Full System",
+      "level": 4,
+      "anchor": "15.5.6 Behavior"
+    },
+    {
+      "title": "15.6 Summary",
+      "level": 3,
+      "anchor": "15.6 Summary"
+    },
+    {
+      "title": "Chapter 16: Forecasts and Fudge Factors: Modeling Expectation Formation",
+      "level": 2,
+      "anchor": "Forecasts and"
+    },
+    {
+      "title": "16.1 Modeling Expectation Formation",
+      "level": 3,
+      "anchor": "16.1 Modeling"
+    },
+    {
+      "title": "16.1.1 Modeling Growth Expectations: The TREND Function",
+      "level": 4,
+      "anchor": "16.1.1 Modeling"
+    },
+    {
+      "title": "16.1.2 Behavior of the TREND Function",
+      "level": 4,
+      "anchor": "16.1.2 Behavior"
+    },
+    {
+      "title": "16.2 Case Study: Energy Consumption",
+      "level": 3,
+      "anchor": "16.2 Case"
+    },
+    {
+      "title": "16.3 Case Study: Commodity Prices",
+      "level": 3,
+      "anchor": "16.3 Case"
+    },
+    {
+      "title": "16.4 Case Study: Inflation",
+      "level": 3,
+      "anchor": "16.4 Case"
+    },
+    {
+      "title": "16.5 Implications for Forecast Consumers",
+      "level": 3,
+      "anchor": "16.5 Implications"
+    },
+    {
+      "title": "16.6 Initialization and Steady State Response of the TREND Function",
+      "level": 3,
+      "anchor": "16.6 Initialization"
+    },
+    {
+      "title": "16.7 Summary",
+      "level": 3,
+      "anchor": "16.7 Summary"
+    },
+    {
+      "title": "Chapter 17: Supply Chains and the Origin of Oscillations",
+      "level": 2,
+      "anchor": "Supply Chains"
+    },
+    {
+      "title": "17.1 Supply Chains in Business and Beyond",
+      "level": 3,
+      "anchor": "17.1 Supply"
+    },
+    {
+      "title": "17.1.1 Oscillation, Amplification, and Phase Lag",
+      "level": 4,
+      "anchor": "17.1.1 Oscillation,"
+    },
+    {
+      "title": "17.2 The Stock Management Problem",
+      "level": 3,
+      "anchor": "17.2 The"
+    },
+    {
+      "title": "17.2.1 Managing a Stock: Structure",
+      "level": 4,
+      "anchor": "17.2.1 Managing"
+    },
+    {
+      "title": "17.2.2 Steady State Error",
+      "level": 4,
+      "anchor": "17.2.2 Steady"
+    },
+    {
+      "title": "17.2.3 Managing a Stock: Behavior",
+      "level": 4,
+      "anchor": "17.2.3 Managing"
+    },
+    {
+      "title": "17.3 The Stock Management Structure",
+      "level": 3,
+      "anchor": "17.3 The"
+    },
+    {
+      "title": "17.3.1 Behavior ofthe Stock Management Structure",
+      "level": 4,
+      "anchor": "17.3.1 Behavior"
+    },
+    {
+      "title": "17.4 The Origin of Oscillations",
+      "level": 3,
+      "anchor": "17.4 The"
+    },
+    {
+      "title": "17.4.1 Mismanaging the Supply Line: The Beer Distribution Game",
+      "level": 4,
+      "anchor": "17.4.1 Mismanaging"
+    },
+    {
+      "title": "17.4.2 Why Do We Ignore the Supply Line?",
+      "level": 4,
+      "anchor": "17.4.2 Why"
+    },
+    {
+      "title": "17.4.3 Case Study: Boom and Bust in Real Estate Markets",
+      "level": 4,
+      "anchor": "17.4.3 Case"
+    },
+    {
+      "title": "17.5 Summary",
+      "level": 3,
+      "anchor": "17.5 Summary"
+    },
+    {
+      "title": "Chapter 18: The Manufacturing Supply Chain",
+      "level": 2,
+      "anchor": "The Manufacturing"
+    },
+    {
+      "title": "18.1 The Policy Structure of Inventory and Production",
+      "level": 3,
+      "anchor": "18.1 The"
+    },
+    {
+      "title": "18.1.1 Order Fulfillment",
+      "level": 4,
+      "anchor": "18.1.1 Order"
+    },
+    {
+      "title": "18.1.2 Production",
+      "level": 4,
+      "anchor": "18.1.2 Production"
+    },
+    {
+      "title": "18.1.3 Production Starts",
+      "level": 4,
+      "anchor": "18.1.3 Production"
+    },
+    {
+      "title": "18.1.4 Demand Forecasting",
+      "level": 4,
+      "anchor": "18.1.4 Demand"
+    },
+    {
+      "title": "18.1.5 Process Point: Initializing a Model in Equilibrium",
+      "level": 4,
+      "anchor": "18.1.5 Process"
+    },
+    {
+      "title": "18.1.6 Behavior of the Production Model",
+      "level": 4,
+      "anchor": "18.1.6 Behavior"
+    },
+    {
+      "title": "18.1.7 Enriching the Model: Adding Order Backlogs",
+      "level": 4,
+      "anchor": "18.1.7 Enriching"
+    },
+    {
+      "title": "18.1.8 Behavior ofthe Firm with Order Backlogs",
+      "level": 4,
+      "anchor": "18.1.8 Behavior"
+    },
+    {
+      "title": "18.1.9 Adding Raw Materials Inventory",
+      "level": 4,
+      "anchor": "18.1.9 Adding"
+    },
+    {
+      "title": "18.2 Interactions among Supply Chain Partners",
+      "level": 3,
+      "anchor": "18.2 Interactions"
+    },
+    {
+      "title": "18.2.1 Instability and Trust in Supply Chains",
+      "level": 4,
+      "anchor": "18.2.1 Instability"
+    },
+    {
+      "title": "18.2.2 From Functional Silos to Integrated Supply Chain Management",
+      "level": 4,
+      "anchor": "18.2.2 From"
+    },
+    {
+      "title": "18.3 System Dynamics in Action: Reengineering the Supply Chain in a High-Velocity Industry",
+      "level": 3,
+      "anchor": "18.3 System"
+    },
+    {
+      "title": "18.3.1 Initial Problem Definition",
+      "level": 4,
+      "anchor": "18.3.1 Initial"
+    },
+    {
+      "title": "18.3.2 Reference Mode and Dynamic Hypothesis",
+      "level": 4,
+      "anchor": "18.3.2 Reference"
+    },
+    {
+      "title": "18.3.3 Model Formulation",
+      "level": 4,
+      "anchor": "18.3.3 Model"
+    },
+    {
+      "title": "18.3.4 Testing the Model",
+      "level": 4,
+      "anchor": "18.3.4 Testing"
+    },
+    {
+      "title": "18.3.5 Policy Analysis",
+      "level": 4,
+      "anchor": "18.3.5 Policy"
+    },
+    {
+      "title": "18.3.6 Implementation: Sequential Debottlenecking",
+      "level": 4,
+      "anchor": "18.3.6 Implementation:"
+    },
+    {
+      "title": "18.3.7 Results",
+      "level": 4,
+      "anchor": "18.3.7 Results"
+    },
+    {
+      "title": "18.4 Summary",
+      "level": 3,
+      "anchor": "18.4 Summary"
+    },
+    {
+      "title": "Chapter 19: The Labor Supply Chain and the Origin of Business Cycles",
+      "level": 2,
+      "anchor": "The Labor"
+    },
+    {
+      "title": "19.1 The Labor Supply Chain",
+      "level": 3,
+      "anchor": "19.1 The"
+    },
+    {
+      "title": "19.1.1 Structure of Labor and Hiring",
+      "level": 4,
+      "anchor": "19.1.1 Structure"
+    },
+    {
+      "title": "19.1.2 Behavior of the Labor Supply Chain",
+      "level": 4,
+      "anchor": "19.1.2 Behavior"
+    },
+    {
+      "title": "19.2 Interactions of Labor and Inventory Management",
+      "level": 3,
+      "anchor": "19.2 Interactions"
+    },
+    {
+      "title": "19.2.1 Inventory-Workforce Interactions: Behavior",
+      "level": 4,
+      "anchor": "19.2.1 Inventory-Workforce"
+    },
+    {
+      "title": "19.2.2 Process Point: Explaining Model Behavior",
+      "level": 4,
+      "anchor": "19.2.2 Process"
+    },
+    {
+      "title": "19.2.3 Understanding the Sources of Oscillation",
+      "level": 4,
+      "anchor": "19.2.3 Understanding"
+    },
+    {
+      "title": "19.2.4 Adding Overtime 11A",
+      "level": 4,
+      "anchor": "19.2.4 Adding"
+    },
+    {
+      "title": "19.2.5 Response to Flexible Workweeks",
+      "level": 4,
+      "anchor": "19.2.5 Response"
+    },
+    {
+      "title": "19.2.6 The Costs of Instability",
+      "level": 4,
+      "anchor": "19.2.6 The"
+    },
+    {
+      "title": "19.3 Inventory-Workforce Interactions and the Business Cycle",
+      "level": 3,
+      "anchor": "19.3 Inventory-Workforce"
+    },
+    {
+      "title": "19.3.1 Is the Business Cycle Dead?",
+      "level": 4,
+      "anchor": "19.3.1 Is"
+    },
+    {
+      "title": "19.4 Summary",
+      "level": 3,
+      "anchor": "19.4 Summary"
+    },
+    {
+      "title": "Chapter 20: The Invisible Hand Sometimes Shakes: Commodity Cycles",
+      "level": 2,
+      "anchor": "The Invisible"
+    },
+    {
+      "title": "20.1 Commodity Cycles: From Aircraft to Zinc",
+      "level": 3,
+      "anchor": "20.1 Commodity"
+    },
+    {
+      "title": "20.2 A Generic Commodity Market Model",
+      "level": 3,
+      "anchor": "20.2 A"
+    },
+    {
+      "title": "20.2.1 Production and Inventory",
+      "level": 4,
+      "anchor": "20.2.1 Production"
+    },
+    {
+      "title": "20.2.2 Capacity Utilization",
+      "level": 4,
+      "anchor": "20.2.2 Capacity"
+    },
+    {
+      "title": "20.2.3 Production Capacity",
+      "level": 4,
+      "anchor": "20.2.3 Production"
+    },
+    {
+      "title": "20.2.4 Desired Capacity",
+      "level": 4,
+      "anchor": "20.2.4 Desired"
+    },
+    {
+      "title": "20.2.5 Demand",
+      "level": 4,
+      "anchor": "20.2.5 Demand"
+    },
+    {
+      "title": "20.2.6 The Price-Setting Process",
+      "level": 4,
+      "anchor": "20.2.6 The"
+    },
+    {
+      "title": "20.3 Application: Cycles in the Pulp and Paper Industry",
+      "level": 3,
+      "anchor": "20.3 Application:"
+    },
+    {
+      "title": "20.4 Summary",
+      "level": 3,
+      "anchor": "20.4 Summary"
+    },
+    {
+      "title": "Chapter 21: Truth and Beauty: Validation and Model Testing",
+      "level": 2,
+      "anchor": "Truth and"
+    },
+    {
+      "title": "21.1 Validation and Verification Are Impossible",
+      "level": 3,
+      "anchor": "21.1 Validation"
+    },
+    {
+      "title": "21.2 Questions Model Users Should Ask—But Usually Don’t",
+      "level": 3,
+      "anchor": "21.2 Questions"
+    },
+    {
+      "title": "21.3 Pragmatics and Politics of Model Use",
+      "level": 3,
+      "anchor": "21.3 Pragmatics"
+    },
+    {
+      "title": "21.3.1 Types of Data",
+      "level": 4,
+      "anchor": "21.3.1 Types"
+    },
+    {
+      "title": "21.3.2 Documentation",
+      "level": 4,
+      "anchor": "21.3.2 Documentation"
+    },
+    {
+      "title": "21.3.3 Replicability",
+      "level": 4,
+      "anchor": "21.3.3 Replicability"
+    },
+    {
+      "title": "21.3.4 Protective versus Reflective Modeling",
+      "level": 4,
+      "anchor": "21.3.4 Protective"
+    },
+    {
+      "title": "21.4 Model Testing in Practice",
+      "level": 3,
+      "anchor": "21.4 Model"
+    },
+    {
+      "title": "21.4.1 Boundary Adequacy Tests",
+      "level": 4,
+      "anchor": "21.4.1 Boundary"
+    },
+    {
+      "title": "21.4.2 Structure Assessment Tests",
+      "level": 4,
+      "anchor": "21.4.2 Structure"
+    },
+    {
+      "title": "21.4.3 Dimensional Consistency",
+      "level": 4,
+      "anchor": "21.4.3 Dimensional"
+    },
+    {
+      "title": "21.4.4 Parameter Assessment",
+      "level": 4,
+      "anchor": "21.4.4 Parameter"
+    },
+    {
+      "title": "21.4.5 Extreme Condition Tests",
+      "level": 4,
+      "anchor": "21.4.5 Extreme"
+    },
+    {
+      "title": "21.4.6 Integration Error Tests",
+      "level": 4,
+      "anchor": "21.4.6 Integration"
+    },
+    {
+      "title": "21.4.7 Behavior Reproduction Tests",
+      "level": 4,
+      "anchor": "21.4.7 Behavior"
+    },
+    {
+      "title": "21.4.8 Behavior Anomaly Tests",
+      "level": 4,
+      "anchor": "21.4.8 Behavior"
+    },
+    {
+      "title": "21.4.9 Family Member Tests",
+      "level": 4,
+      "anchor": "21.4.9 Family"
+    },
+    {
+      "title": "21.4.10 Surprise Behavior Tests",
+      "level": 4,
+      "anchor": "21.4.10 Surprise"
+    },
+    {
+      "title": "21.4.11 Sensitivity Analysis",
+      "level": 4,
+      "anchor": "21.4.11 Sensitivity"
+    },
+    {
+      "title": "21.4.12 System Improvement Tests",
+      "level": 4,
+      "anchor": "21.4.12 System"
+    },
+    {
+      "title": "21.5 Summary",
+      "level": 3,
+      "anchor": "21.5 Summary"
+    },
+    {
+      "title": "Chapter 22: Challenges for the Future",
+      "level": 2,
+      "anchor": "Challenges for"
+    },
+    {
+      "title": "22.1 Theory",
+      "level": 3,
+      "anchor": "22.1 Theory"
+    },
+    {
+      "title": "22.2 Technology",
+      "level": 3,
+      "anchor": "22.2 Technology"
+    },
+    {
+      "title": "22.3 Implementation",
+      "level": 3,
+      "anchor": "22.3 Implementation"
+    },
+    {
+      "title": "22.4 Education",
+      "level": 3,
+      "anchor": "22.4 Education"
+    },
+    {
+      "title": "22.5 Applications",
+      "level": 3,
+      "anchor": "22.5 Applications"
+    },
+    {
+      "title": "Appendix A: Numerical Integration",
+      "level": 2,
+      "anchor": "APPENDIX A"
+    },
+    {
+      "title": "Appendix B: Noise",
+      "level": 2,
+      "anchor": "APPENDIX B"
+    }
+  ]
+}

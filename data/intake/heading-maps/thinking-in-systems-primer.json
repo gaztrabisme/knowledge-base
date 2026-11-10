@@ -1,0 +1,106 @@
+{
+  "replace_existing": true,
+  "back_matter_anchor": "Notes",
+  "entries": [
+    {
+      "title": "A Note from the Author",
+      "level": 2,
+      "anchor": "This book has been distilled out of the"
+    },
+    {
+      "title": "A Note from the Editor",
+      "level": 2,
+      "anchor": "In 1993, Donella (Dana) Meadows completed a draft"
+    },
+    {
+      "title": "Introduction: The System Lens",
+      "level": 2,
+      "anchor": "Early on in teaching about systems, I often"
+    },
+    {
+      "title": "Part One: System Structure and Behavior",
+      "level": 1,
+      "anchor": "PART ONE"
+    },
+    {
+      "title": "One: The Basics",
+      "level": 2,
+      "anchor": "**More Than the Sum of Its Parts**"
+    },
+    {
+      "title": "Two: A Brief Visit to the Systems Zoo",
+      "level": 2,
+      "anchor": "A Brief Visit to the Systems Zoo"
+    },
+    {
+      "title": "Part Two: Systems and Us",
+      "level": 1,
+      "anchor": "PART TWO"
+    },
+    {
+      "title": "Three: Why Systems Work So Well",
+      "level": 2,
+      "anchor": "Why Systems Work So Well"
+    },
+    {
+      "title": "Four: Why Systems Surprise Us",
+      "level": 2,
+      "anchor": "Why Systems Surprise Us"
+    },
+    {
+      "title": "Five: System Traps . . . and Opportunities",
+      "level": 2,
+      "anchor": "Delays, nonlinearities, lack of firm boundaries, and other"
+    },
+    {
+      "title": "Part Three: Creating Change—in Systems and in Our Philosophy",
+      "level": 1,
+      "anchor": "PART THREE"
+    },
+    {
+      "title": "Six: Leverage Points—Places to Intervene in a System",
+      "level": 2,
+      "anchor": "So, how do we change the structure of"
+    },
+    {
+      "title": "Seven: Living in a World of Systems",
+      "level": 2,
+      "anchor": "Living in a World of Systems"
+    },
+    {
+      "title": "Appendix",
+      "level": 1,
+      "anchor": "Appendix"
+    },
+    {
+      "title": "System Definitions: A Glossary",
+      "level": 2,
+      "anchor": "Common system structures that produce characteristic patterns of"
+    },
+    {
+      "title": "Summary of Systems Principles",
+      "level": 2,
+      "anchor": "Stocks, Flows, and Dynamic Equilibrium"
+    },
+    {
+      "title": "Springing the System Traps",
+      "level": 2,
+      "anchor": ": When various actors try to pull a"
+    },
+    {
+      "title": "Places to Intervene in a System",
+      "level": 2,
+      "anchor": "Constants and parameters such as subsidies, taxes, and"
+    },
+    {
+      "title": "Guidelines for Living in a World of Systems",
+      "level": 2,
+      "anchor": "1. Get the beat of the system."
+    },
+    {
+      "title": "Model Equations",
+      "level": 2,
+      "anchor": "There is much to be learned about systems"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "replace_existing": true,
+  "back_matter_anchor": "Reference",
+  "entries": [
+    {
+      "title": "Introduction",
+      "level": 2,
+      "anchor": "Albert Einstein once posed this question: “Have you"
+    },
+    {
+      "title": "The System Mindset",
+      "level": 2,
+      "anchor": "One of the most significant leaps in understanding"
+    },
+    {
+      "title": "Mental Models and Mind Maps",
+      "level": 2,
+      "anchor": "We are surrounded by models. We use them"
+    },
+    {
+      "title": "Cluster Maps",
+      "level": 2,
+      "anchor": "A cluster map has quite a self-descriptive name."
+    },
+    {
+      "title": "Interconnected Circle Maps",
+      "level": 2,
+      "anchor": "What do you think? Is an aggressive approach"
+    },
+    {
+      "title": "Causal Loop Diagrams",
+      "level": 2,
+      "anchor": "System dynamics is the sum of activities happening"
+    },
+    {
+      "title": "Behavior-Over-Time Graphs",
+      "level": 2,
+      "anchor": "Behavior-over-time graphs or BOTGs illustrate patterns and trends"
+    },
+    {
+      "title": "Stock-and-Flow Diagrams",
+      "level": 2,
+      "anchor": "Let’s recapitulate what we know about systems so"
+    },
+    {
+      "title": "In Closing",
+      "level": 2,
+      "anchor": "In this book, we took a closer look"
+    }
+  ]
+}

@@ -661,6 +661,30 @@ def convert_pdf_with_toc(pdf_path: Path) -> str | None:
     return "\n\n".join(parts)
 
 
+# Books whose PDFs store each word as its own span with no space character.
+# Opt-in so books already indexed keep byte-identical markdown.
+_SPACE_FROM_GAPS = {"business-dynamics"}
+
+
+def _join_spans(spans: list[dict], space_from_gaps: bool = False) -> str:
+    """Join a line's spans, adding a space where the PDF leaves a visible gap.
+
+    Some PDFs (Business Dynamics) store each word as its own span with no space
+    character; a plain join glues the words together. A gap wider than 15% of the
+    font size between two spans that carry no space of their own is a word break.
+    """
+    if not space_from_gaps:
+        return "".join(s["text"] for s in spans)
+    out = spans[0]["text"]
+    for prev, span in zip(spans, spans[1:]):
+        gap = span["bbox"][0] - prev["bbox"][2]
+        if (gap > 0.15 * max(prev["size"], span["size"])
+                and not prev["text"][-1:].isspace() and not span["text"][:1].isspace()):
+            out += " "
+        out += span["text"]
+    return out
+
+
 def convert_pdf_with_layout(pdf_path: Path) -> str:
     """Use PDF typography to recover headings when bookmarks are absent."""
     import fitz  # PyMuPDF
@@ -686,7 +710,7 @@ def convert_pdf_with_layout(pdf_path: Path) -> str:
                 items = [span for span in line["spans"] if span["text"].strip()]
                 if not items:
                     continue
-                body = re.sub(r"\s+", " ", "".join(s["text"] for s in items)).strip()
+                body = re.sub(r"\s+", " ", _join_spans(items, pdf_path.stem in _SPACE_FROM_GAPS)).strip()
                 if not body or re.fullmatch(r"\d{1,4}", body):
                     continue
                 size = max(s["size"] for s in items)

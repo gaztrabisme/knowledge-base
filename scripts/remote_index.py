@@ -361,6 +361,16 @@ BOOKS = {
     "software-engineering-at-google": "Software Engineering at Google (Hyrum Wright, Tom Manshreck, Titus Winters)",
     "value-based-fees": "Value-Based Fees: How to Charge What You're Worth and Get What You Charge (Alan Weiss)",
     # v9 intake END
+    # v10 intake START
+    "black-swan-2e": "The Black Swan: The Impact of the Highly Improbable, 2nd Edition (Nassim Nicholas Taleb)",
+    "business-dynamics": "Business Dynamics: Systems Thinking and Modeling for a Complex World (John D. Sterman)",
+    "fifth-discipline": "The Fifth Discipline: The Art and Practice of the Learning Organization (Peter M. Senge)",
+    "limits-to-growth-30-year-update": "Limits to Growth: The 30-Year Update (Donella Meadows, Jorgen Randers, Dennis Meadows)",
+    "small-is-beautiful": "Small Is Beautiful: Economics as if People Mattered (E. F. Schumacher)",
+    "thinking-in-systems-mental-models": "Thinking in Systems and Mental Models (Marcus P. Dawson)",
+    "thinking-in-systems-primer": "Thinking in Systems: A Primer (Donella H. Meadows)",
+    "tools-of-systems-thinkers": "Tools of Systems Thinkers (Albert Rutherford)",
+    # v10 intake END
 
 }
 

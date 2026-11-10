@@ -388,6 +388,20 @@
   ],
   "title": "Pattern Recognition and Machine Learning (Bishop)"
  },
+ "black-swan-2e": {
+  "domain": "management",
+  "summary": "Argues that rare high-impact events dominate history; covers the narrative fallacy, silent evidence, the ludic fallacy, limits of prediction, Mediocristan versus Extremistan, and robustness.",
+  "tags": [
+   "risk-uncertainty",
+   "decision-making",
+   "forecasting",
+   "statistics-inference",
+   "critical-thinking",
+   "cognitive-psychology",
+   "finance"
+  ],
+  "title": "The Black Swan: The Impact of the Highly Improbable, 2nd Edition (Nassim Nicholas Taleb)"
+ },
  "boneh-shoup-applied-cryptography": {
   "domain": "security",
   "summary": "Covers symmetric and asymmetric encryption, hashing, digital signatures, and secure protocols like key exchange and multi-party computation.",
@@ -658,6 +672,21 @@
    "embedded"
   ],
   "title": "Building Low Latency Applications with C++ (Sourav Ghosh)"
+ },
+ "business-dynamics": {
+  "domain": "management",
+  "summary": "Teaches system dynamics modeling: causal loops, stocks and flows, delays, growth, decision rules, supply-chain oscillation, and model validation, with business and policy cases.",
+  "tags": [
+   "system-dynamics",
+   "systems-thinking",
+   "forecasting",
+   "probabilistic-modeling",
+   "decision-making",
+   "economics",
+   "organization-design",
+   "leadership"
+  ],
+  "title": "Business Dynamics: Systems Thinking and Modeling for a Complex World (John D. Sterman)"
  },
  "candalgorithmicthinkingforthecompletebeginner": {
   "domain": "cpp",
@@ -1644,6 +1673,19 @@
   ],
   "title": "Facilitating Software Architecture (Harmel-Law)"
  },
+ "fifth-discipline": {
+  "domain": "management",
+  "summary": "Describes the learning organization through systems thinking, system archetypes, personal mastery, mental models, shared vision and team learning, with practice in organizations.",
+  "tags": [
+   "systems-thinking",
+   "organization-design",
+   "leadership",
+   "team-organization",
+   "decision-making",
+   "communication"
+  ],
+  "title": "The Fifth Discipline: The Art and Practice of the Learning Organization (Peter M. Senge)"
+ },
  "financial-ai-in-practice": {
   "domain": "ai-engineering",
   "summary": "Covers building AI systems for credit risk, fraud detection, and investment strategies using ML, LLMs, and RAG pipelines.",
@@ -2569,6 +2611,19 @@
    "algorithms-data-structures"
   ],
   "title": "Learn LLVM 17 (Kai Nacke and Amy Kwan)"
+ },
+ "limits-to-growth-30-year-update": {
+  "domain": "management",
+  "summary": "Uses the World3 model to examine exponential growth, resource sources and pollution sinks, overshoot and collapse, the ozone case, and transitions to a sustainable society.",
+  "tags": [
+   "system-dynamics",
+   "systems-thinking",
+   "sustainability",
+   "economics",
+   "forecasting",
+   "risk-uncertainty"
+  ],
+  "title": "Limits to Growth: The 30-Year Update (Donella Meadows, Jorgen Randers, Dennis Meadows)"
  },
  "linuxkernelprogramming": {
   "domain": "systems-ops",
@@ -3901,6 +3956,19 @@
   ],
   "title": "Site Reliability Engineering (Google SRE)"
  },
+ "small-is-beautiful": {
+  "domain": "management",
+  "summary": "Essays on economics at human scale: the problem of production, Buddhist economics, land and energy resources, intermediate technology for development, and large-scale organisation and ownership.",
+  "tags": [
+   "economics",
+   "sustainability",
+   "ethics",
+   "organization-design",
+   "systems-thinking",
+   "philosophy"
+  ],
+  "title": "Small Is Beautiful: Economics as if People Mattered (E. F. Schumacher)"
+ },
  "software-architect-elevator": {
   "domain": "architecture",
   "summary": "Explores architectural roles, decision-making frameworks, communication strategies, and organizational dynamics for modern software systems.",
@@ -4223,6 +4291,45 @@
    "analytics"
   ],
   "title": "Think Stats (Allen B. Downey)"
+ },
+ "thinking-in-systems-mental-models": {
+  "domain": "management",
+  "summary": "Two-part self-help primer on systems thinking (iceberg model, archetypes, chaos, problem solving) and mental models for decision making, habits and focus.",
+  "tags": [
+   "systems-thinking",
+   "decision-making",
+   "critical-thinking",
+   "cognitive-psychology",
+   "leadership",
+   "communication"
+  ],
+  "title": "Thinking in Systems and Mental Models (Marcus P. Dawson)"
+ },
+ "thinking-in-systems-primer": {
+  "domain": "management",
+  "summary": "Introduces stocks, flows and feedback loops, a zoo of simple systems, resilience and self-organization, system traps, and leverage points for intervening in a system.",
+  "tags": [
+   "systems-thinking",
+   "system-dynamics",
+   "sustainability",
+   "decision-making",
+   "organization-design",
+   "economics"
+  ],
+  "title": "Thinking in Systems: A Primer (Donella H. Meadows)"
+ },
+ "tools-of-systems-thinkers": {
+  "domain": "management",
+  "summary": "Short guide to systems-thinking tools: mental models and mind maps, cluster and circle maps, causal loop diagrams, behavior-over-time graphs and stock-and-flow diagrams.",
+  "tags": [
+   "systems-thinking",
+   "system-dynamics",
+   "critical-thinking",
+   "decision-making",
+   "data-visualization",
+   "communication"
+  ],
+  "title": "Tools of Systems Thinkers (Albert Rutherford)"
  },
  "training-data-for-machine-learning": {
   "domain": "applied-ml",
