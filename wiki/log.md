@@ -681,3 +681,10 @@ remain with the coordinator.
 - Indexed Business Dynamics (Sterman), Limits to Growth 30-Year Update, Small Is Beautiful, The Black Swan 2e, The Fifth Discipline, Thinking in Systems (Meadows), Thinking in Systems and Mental Models (Dawson), Tools of Systems Thinkers into `developer_knowledge_v11` (management domain): 330,833 → 337,911 points, every book's count equal to its chunk children.
 - Business Dynamics PDF stores each word as a separate text run; opt-in `_join_spans` gap spacing restores it (365k words, was 45k). Opt-in because applying it to all no-bookmark PDFs changes 11 indexed books. Five heading maps fix chapter structure.
 - Checks: intake check, markdown audit (0 flagged), regression ingest 15/15 byte-identical. Report: data/intake/v10-report.md. Uncommitted. MCP servers need a restart before `list_books` and the `book=` filter know the new slugs.
+
+### 2026-11-25 — v12 intake: seven management and data-engineering books
+
+- Indexed Ashby Introduction to Cybernetics, Beer Brain of the Firm, Hubbard How to Measure Anything Workbook, Allemang et al. Semantic Web for the Working Ontologist, Skelton and Pais Team Topologies, Deming The New Economics, Muller The Tyranny of Metrics into `developer_knowledge_v11`: 337,911 → 342,390 points (+4,479), every book's count equal to its chunk children. Domains: management 6, data-engineering 1. Staged copies in `~/Documents/books/v12`.
+- Tyranny of Metrics needed a heading map (contents table parsed as a heading; chapters 14 to 16 headings landed in the index); 592 → 309 children after front matter, notes and index were cut.
+- Toyota Kata held back: the EPUB in Downloads is a Spanish edition (language ca-ES), unsuitable for the English-only reranker and catalog. Needs an English copy. Markdown, chunks and link removed; nothing indexed.
+- Checks: intake check, catalog check (335 entries), markdown audit --strict (7 audited, 0 flagged). Embedded on the Mac CPU (KB_DEVICE=cpu); oMLX held a model and was not used. Enrichment not run (deferred pass, LM Studio not required for indexing). MCP servers need a restart before `list_books` and the `book=` filter know the new slugs.
