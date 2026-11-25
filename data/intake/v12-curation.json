@@ -1,0 +1,126 @@
+[
+  {
+    "file": "An Introduction to Cybernetics (W. Ross Ashby).pdf",
+    "slug": "ashby-introduction-to-cybernetics",
+    "title": "An Introduction to Cybernetics (W. Ross Ashby)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Builds cybernetics from first principles: machines with input, state and transformation, variety, regulation, the law of requisite variety, feedback, stability and amplifying regulation.",
+    "tags": [
+      "systems-thinking",
+      "math-foundations",
+      "organization-design",
+      "decision-making",
+      "risk-uncertainty",
+      "system-dynamics"
+    ]
+  },
+  {
+    "file": "Brain of the Firm (Stafford Beer).epub",
+    "slug": "brain-of-the-firm",
+    "title": "Brain of the Firm (Stafford Beer)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Applies neurocybernetics to management: the Viable System Model, five systems of control, variety engineering, recursion, autonomy and cohesion, and the Chilean Cybersyn project.",
+    "tags": [
+      "systems-thinking",
+      "organization-design",
+      "leadership",
+      "decision-making",
+      "system-dynamics",
+      "risk-uncertainty"
+    ]
+  },
+  {
+    "file": "How to Measure Anything Workbook Finding the Value of Intangibles in Business (Douglas W. Hubbard).pdf",
+    "slug": "how-to-measure-anything-workbook",
+    "title": "How to Measure Anything Workbook: Finding the Value of Intangibles in Business (Douglas W. Hubbard)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Exercises and worked answers for Hubbard's measurement method: calibrated estimates, decomposition, value of information, Monte Carlo simulation, Bayesian updating and measuring risk and intangibles.",
+    "tags": [
+      "decision-making",
+      "risk-uncertainty",
+      "statistics-inference",
+      "probabilistic-modeling",
+      "bayesian-inference",
+      "forecasting",
+      "analytics"
+    ]
+  },
+  {
+    "file": "Semantic Web for the Working Ontologist Effective Modeling for Linked Data, RDFS, and OWL (Dean Allemang, James Hendler, Fabien Gandon).pdf",
+    "slug": "semantic-web-working-ontologist",
+    "title": "Semantic Web for the Working Ontologist: Effective Modeling for Linked Data, RDFS, and OWL (Dean Allemang, James Hendler, Fabien Gandon)",
+    "domain": "data-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Teaches practical ontology modeling: RDF, RDFS, SPARQL, OWL, SKOS, SHACL, linked data, inferencing, and modeling patterns and challenges for building and publishing semantic data.",
+    "tags": [
+      "knowledge-graphs",
+      "data-architecture",
+      "metadata-management",
+      "data-governance",
+      "data-engineering",
+      "sql",
+      "web-apis"
+    ]
+  },
+  {
+    "file": "Team Topologies Organizing Business and Technology Teams for Fast Flow (Matthew Skelton Manuel Pais [Skelton etc.).epub",
+    "slug": "team-topologies",
+    "title": "Team Topologies: Organizing Business and Technology Teams for Fast Flow (Matthew Skelton, Manuel Pais)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Defines four team types and three interaction modes, team cognitive load, Conway's law, platform teams and evolving team structures for fast flow of software change.",
+    "tags": [
+      "team-organization",
+      "organization-design",
+      "platform-engineering",
+      "software-architecture",
+      "leadership",
+      "developer-experience",
+      "continuous-delivery"
+    ]
+  },
+  {
+    "file": "The New Economics for Industry, Government, Education (W. Edwards Deming).epub",
+    "slug": "new-economics-deming",
+    "title": "The New Economics for Industry, Government, Education (W. Edwards Deming)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Deming's System of Profound Knowledge: appreciation for a system, variation, theory of knowledge and psychology; the 14 points, management transformation, cooperation and the case against ranking.",
+    "tags": [
+      "systems-thinking",
+      "leadership",
+      "organization-design",
+      "statistics",
+      "decision-making",
+      "economics",
+      "critical-thinking"
+    ]
+  },
+  {
+    "file": "The Tyranny of Metrics (Jerry Z. Muller).epub",
+    "slug": "tyranny-of-metrics",
+    "title": "The Tyranny of Metrics (Jerry Z. Muller)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Critiques metric fixation: how measured performance and pay-for-performance distort goals, invite gaming, and crowd out judgment, with cases in education, medicine, policing, business and military.",
+    "tags": [
+      "analytics",
+      "decision-making",
+      "leadership",
+      "organization-design",
+      "economics",
+      "critical-thinking",
+      "risk-uncertainty"
+    ]
+  }
+]

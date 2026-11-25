@@ -261,6 +261,19 @@
   ],
   "title": "Artificial Intelligence for Cybersecurity"
  },
+ "ashby-introduction-to-cybernetics": {
+  "domain": "management",
+  "summary": "Builds cybernetics from first principles: machines with input, state and transformation, variety, regulation, the law of requisite variety, feedback, stability and amplifying regulation.",
+  "tags": [
+   "systems-thinking",
+   "math-foundations",
+   "organization-design",
+   "decision-making",
+   "risk-uncertainty",
+   "system-dynamics"
+  ],
+  "title": "An Introduction to Cybernetics (W. Ross Ashby)"
+ },
  "assembly-language-x86-processors": {
   "domain": "cpp",
   "summary": "Teaches x86 assembly fundamentals, registers, arithmetic, procedures, stack use, control flow, and low-level program execution.",
@@ -416,6 +429,19 @@
    "blockchain"
   ],
   "title": "Applied Cryptography (Boneh & Shoup)"
+ },
+ "brain-of-the-firm": {
+  "domain": "management",
+  "summary": "Applies neurocybernetics to management: the Viable System Model, five systems of control, variety engineering, recursion, autonomy and cohesion, and the Chilean Cybersyn project.",
+  "tags": [
+   "systems-thinking",
+   "organization-design",
+   "leadership",
+   "decision-making",
+   "system-dynamics",
+   "risk-uncertainty"
+  ],
+  "title": "Brain of the Firm (Stafford Beer)"
  },
  "build-reasoning-model": {
   "domain": "ai-engineering",
@@ -2162,6 +2188,20 @@
   ],
   "title": "Holacracy (Brian J. Robertson)"
  },
+ "how-to-measure-anything-workbook": {
+  "domain": "management",
+  "summary": "Exercises and worked answers for Hubbard's measurement method: calibrated estimates, decomposition, value of information, Monte Carlo simulation, Bayesian updating and measuring risk and intangibles.",
+  "tags": [
+   "decision-making",
+   "risk-uncertainty",
+   "statistics-inference",
+   "probabilistic-modeling",
+   "bayesian-inference",
+   "forecasting",
+   "analytics"
+  ],
+  "title": "How to Measure Anything Workbook: Finding the Value of Intangibles in Business (Douglas W. Hubbard)"
+ },
  "how-to-read-a-paper": {
   "domain": "research-methods",
   "summary": "Shows how to assess study design, results, statistics, and applicability when reading clinical and health research.",
@@ -3080,6 +3120,20 @@
   ],
   "title": "Natural Language Processing with Transformers (Lewis Tunstall etc.)"
  },
+ "new-economics-deming": {
+  "domain": "management",
+  "summary": "Deming's System of Profound Knowledge: appreciation for a system, variation, theory of knowledge and psychology; the 14 points, management transformation, cooperation and the case against ranking.",
+  "tags": [
+   "systems-thinking",
+   "leadership",
+   "organization-design",
+   "statistics",
+   "decision-making",
+   "economics",
+   "critical-thinking"
+  ],
+  "title": "The New Economics for Industry, Government, Education (W. Edwards Deming)"
+ },
  "new-ethics-of-journalism": {
   "domain": "research-methods",
   "summary": "Explores ethical principles and decision making for journalism amid changing media, technology, and public expectations.",
@@ -3922,6 +3976,20 @@
   ],
   "title": "Semantic Software Design (Hewitt)"
  },
+ "semantic-web-working-ontologist": {
+  "domain": "data-engineering",
+  "summary": "Teaches practical ontology modeling: RDF, RDFS, SPARQL, OWL, SKOS, SHACL, linked data, inferencing, and modeling patterns and challenges for building and publishing semantic data.",
+  "tags": [
+   "knowledge-graphs",
+   "data-architecture",
+   "metadata-management",
+   "data-governance",
+   "data-engineering",
+   "sql",
+   "web-apis"
+  ],
+  "title": "Semantic Web for the Working Ontologist: Effective Modeling for Linked Data, RDFS, and OWL (Dean Allemang, James Hendler, Fabien Gandon)"
+ },
  "seriouspython": {
   "domain": "systems-ops",
   "summary": "Covers Python software engineering practices including testing, API design, distribution, performance optimization, and database management.",
@@ -4240,6 +4308,20 @@
   ],
   "title": "Test-Driven Development by Example (Beck)"
  },
+ "team-topologies": {
+  "domain": "management",
+  "summary": "Defines four team types and three interaction modes, team cognitive load, Conway's law, platform teams and evolving team structures for fast flow of software change.",
+  "tags": [
+   "team-organization",
+   "organization-design",
+   "platform-engineering",
+   "software-architecture",
+   "leadership",
+   "developer-experience",
+   "continuous-delivery"
+  ],
+  "title": "Team Topologies: Organizing Business and Technology Teams for Fast Flow (Matthew Skelton, Manuel Pais)"
+ },
  "templatemetaprogrammingwithc": {
   "domain": "cpp",
   "summary": "Covers C++ templates and compile-time programming, from generic abstractions to metaprogramming techniques and practical applications.",
@@ -4373,6 +4455,20 @@
    "accessibility"
   ],
   "title": "TypeScript Cookbook (Stefan Baumgartner)"
+ },
+ "tyranny-of-metrics": {
+  "domain": "management",
+  "summary": "Critiques metric fixation: how measured performance and pay-for-performance distort goals, invite gaming, and crowd out judgment, with cases in education, medicine, policing, business and military.",
+  "tags": [
+   "analytics",
+   "decision-making",
+   "leadership",
+   "organization-design",
+   "economics",
+   "critical-thinking",
+   "risk-uncertainty"
+  ],
+  "title": "The Tyranny of Metrics (Jerry Z. Muller)"
  },
  "ui-design-principles": {
   "domain": "design",

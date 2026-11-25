@@ -371,6 +371,15 @@ BOOKS = {
     "thinking-in-systems-primer": "Thinking in Systems: A Primer (Donella H. Meadows)",
     "tools-of-systems-thinkers": "Tools of Systems Thinkers (Albert Rutherford)",
     # v10 intake END
+    # v12 intake START
+    "ashby-introduction-to-cybernetics": "An Introduction to Cybernetics (W. Ross Ashby)",
+    "brain-of-the-firm": "Brain of the Firm (Stafford Beer)",
+    "how-to-measure-anything-workbook": "How to Measure Anything Workbook: Finding the Value of Intangibles in Business (Douglas W. Hubbard)",
+    "new-economics-deming": "The New Economics for Industry, Government, Education (W. Edwards Deming)",
+    "semantic-web-working-ontologist": "Semantic Web for the Working Ontologist: Effective Modeling for Linked Data, RDFS, and OWL (Dean Allemang, James Hendler, Fabien Gandon)",
+    "team-topologies": "Team Topologies: Organizing Business and Technology Teams for Fast Flow (Matthew Skelton, Manuel Pais)",
+    "tyranny-of-metrics": "The Tyranny of Metrics (Jerry Z. Muller)",
+    # v12 intake END
 
 }
 
