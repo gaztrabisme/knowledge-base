@@ -4413,6 +4413,19 @@
   ],
   "title": "Tools of Systems Thinkers (Albert Rutherford)"
  },
+ "toyota-kata": {
+  "domain": "management",
+  "summary": "Explains Toyota's improvement kata and coaching kata: target conditions, PDCA cycles, the five questions, mentor/mentee coaching, and how to build these routines in other organizations.",
+  "tags": [
+   "leadership",
+   "systems-thinking",
+   "organization-design",
+   "decision-making",
+   "team-organization",
+   "critical-thinking"
+  ],
+  "title": "Toyota Kata: Managing People for Improvement, Adaptiveness, and Superior Results (Mike Rother)"
+ },
  "training-data-for-machine-learning": {
   "domain": "applied-ml",
   "summary": "Covers collection, labeling, quality, and management of training datasets for machine-learning projects and model development.",

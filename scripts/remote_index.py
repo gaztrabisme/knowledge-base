@@ -380,6 +380,9 @@ BOOKS = {
     "team-topologies": "Team Topologies: Organizing Business and Technology Teams for Fast Flow (Matthew Skelton, Manuel Pais)",
     "tyranny-of-metrics": "The Tyranny of Metrics (Jerry Z. Muller)",
     # v12 intake END
+    # v13 intake START
+    "toyota-kata": "Toyota Kata: Managing People for Improvement, Adaptiveness, and Superior Results (Mike Rother)",
+    # v13 intake END
 
 }
 
