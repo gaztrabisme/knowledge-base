@@ -688,3 +688,9 @@ remain with the coordinator.
 - Tyranny of Metrics needed a heading map (contents table parsed as a heading; chapters 14 to 16 headings landed in the index); 592 → 309 children after front matter, notes and index were cut.
 - Toyota Kata held back: the EPUB in Downloads is a Spanish edition (language ca-ES), unsuitable for the English-only reranker and catalog. Needs an English copy. Markdown, chunks and link removed; nothing indexed.
 - Checks: intake check, catalog check (335 entries), markdown audit --strict (7 audited, 0 flagged). Embedded on the Mac CPU (KB_DEVICE=cpu); oMLX held a model and was not used. Enrichment not run (deferred pass, LM Studio not required for indexing). MCP servers need a restart before `list_books` and the `book=` filter know the new slugs.
+
+### 2026-11-27 — v13 intake: Toyota Kata (English edition)
+
+- Indexed Toyota Kata (Mike Rother, McGraw-Hill 2010, ISBN 978-0-07-163985-9) into `developer_knowledge_v11` (management domain): 342,390 → 342,882 points (+492), equal to the book's chunk children (188 parents). Replaces the Spanish EPUB held back in the v12 intake.
+- Source was an RTF without heading styles. Converted with `textutil` to text, then rebuilt as markdown with chapter and section headings from the print layout; foreword, acknowledgments, bibliography and index were cut. The converted copy is staged in `~/Documents/books/v13` and hard-linked as `knowledge-base/management/toyota-kata.md`; both are untracked paid-book text.
+- Checks: intake check (v13 block), catalog check (336 entries), markdown audit --strict (1 audited, 0 flagged). Embedded on the Mac CPU (KB_DEVICE=cpu); no GPU tenant, oMLX had 0 models loaded, memory free 91-92%. Enrichment not run. Proof search "improvement kata coaching kata five questions" returns Toyota Kata, Chapter 6 "The Five Questions". MCP servers need a restart before `list_books` and the `book=` filter know the new slug.
