@@ -423,5 +423,21 @@ BOOKS = {
     # v13 intake START
     "toyota-kata": "Toyota Kata: Managing People for Improvement, Adaptiveness, and Superior Results (Mike Rother)",
     # v13 intake END
+    # v14 intake START
+    "accelerate-science-of-devops": "Accelerate: The Science of Lean Software and DevOps (Nicole Forsgren, Jez Humble, Gene Kim)",
+    "babok-guide-v3": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3 (IIBA)",
+    "business-analysis-for-practitioners": "Business Analysis for Practitioners: A Practice Guide (Project Management Institute)",
+    "business-analysis-techniques": "Business Analysis Techniques: 72 Essential Tools for Success (James Cadle, Debra Paul, Paul Turner)",
+    "business-analyst-project-manager": "The Business Analyst/Project Manager: A New Partnership for Managing Complexity and Uncertainty (Robert K. Wysocki)",
+    "graph-algorithms-practical-examples": "Graph Algorithms: Practical Examples in Apache Spark and Neo4j (Mark Needham, Amy E. Hodler)",
+    "guide-to-financial-management": "Guide to Financial Management (John Tennent)",
+    "information-dashboard-design": "Information Dashboard Design: The Effective Visual Communication of Data (Stephen Few)",
+    "management-consulting-in-practice": "Management Consulting in Practice: Award-winning International Case Studies (Fiona Czerniawska, Paul May)",
+    "performance-dashboards": "Performance Dashboards: Measuring, Monitoring, and Managing Your Business, 2nd Edition (Wayne W. Eckerson)",
+    "persuasion-tactics": "Persuasion Tactics: Covert Psychology Strategies to Influence, Persuade, Get Your Way (Without Manipulation) (Patrick King)",
+    "rise-of-the-knowledge-graph": "The Rise of the Knowledge Graph: Toward Modern Data Integration and the Data Fabric Architecture (Sean Martin, Ben Szekely, Dean Allemang)",
+    "strategic-storytelling": "Strategic Storytelling: How to Create Persuasive Business Presentations (Dave McKinsey)",
+    "visualizing-project-management": "Visualizing Project Management: Models and Frameworks for Mastering Complex Systems (Kevin Forsberg, Hal Mooz, Howard Cotterman)",
+    # v14 intake END
 
 }

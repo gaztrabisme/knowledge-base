@@ -1,0 +1,116 @@
+{
+  "replace_existing": true,
+  "back_matter_anchor": "ACKNOWLEDGMENTS",
+  "entries": [
+    {
+      "title": "Quick Reference: Capabilities to Drive Improvement",
+      "level": 2,
+      "anchor": "Our research has uncovered 24 key capabilities that drive"
+    },
+    {
+      "title": "About the Research (Preface)",
+      "level": 2,
+      "anchor": "Beginning in late 2013, we embarked on a four-year"
+    },
+    {
+      "title": "Chapter 1: Accelerate",
+      "level": 2,
+      "anchor": "“Business as usual” is no longer enough to remain"
+    },
+    {
+      "title": "Chapter 2: Measuring Performance",
+      "level": 2,
+      "anchor": "There are many frameworks and methodologies that aim to"
+    },
+    {
+      "title": "Chapter 3: Measuring and Changing Culture",
+      "level": 2,
+      "anchor": "It is practically a truism in DevOps circles that"
+    },
+    {
+      "title": "Chapter 4: Technical Practices",
+      "level": 2,
+      "anchor": "At the time the Agile Manifesto was published in"
+    },
+    {
+      "title": "Chapter 5: Architecture",
+      "level": 2,
+      "anchor": "We’ve seen that adopting continuous delivery practices improves delivery"
+    },
+    {
+      "title": "Chapter 6: Integrating Infosec into the Delivery Lifecycle",
+      "level": 2,
+      "anchor": "Arguably the DevOps movement is poorly named—ignoring functions such"
+    },
+    {
+      "title": "Chapter 7: Management Practices for Software",
+      "level": 2,
+      "anchor": "The theory and practice of management in the context"
+    },
+    {
+      "title": "Chapter 8: Product Development",
+      "level": 2,
+      "anchor": "The Agile brand has more or less won the"
+    },
+    {
+      "title": "Chapter 9: Making Work Sustainable",
+      "level": 2,
+      "anchor": "To ensure that software delivery performance is not achieved"
+    },
+    {
+      "title": "Chapter 10: Employee Satisfaction, Identity, and Engagement",
+      "level": 2,
+      "anchor": "People are at the heart of every technology transformation."
+    },
+    {
+      "title": "Chapter 11: Leaders and Managers",
+      "level": 2,
+      "anchor": "Over the years, our research has investigated the effects"
+    },
+    {
+      "title": "Chapter 12: The Science Behind This Book",
+      "level": 2,
+      "anchor": "Every day, our news feeds are full of strategies"
+    },
+    {
+      "title": "Chapter 13: Introduction to Psychometrics",
+      "level": 2,
+      "anchor": "The two most common questions we get about our"
+    },
+    {
+      "title": "Chapter 14: Why Use a Survey",
+      "level": 2,
+      "anchor": "Now that we know our survey data can be"
+    },
+    {
+      "title": "Chapter 15: The Data for the Project",
+      "level": 2,
+      "anchor": "This project started with a desire to understand how"
+    },
+    {
+      "title": "Chapter 16: High-Performance Leadership and Management",
+      "level": 2,
+      "anchor": "By Steve Bell and Karen Whitley Bell"
+    },
+    {
+      "title": "Conclusion",
+      "level": 2,
+      "anchor": "Over the past several years of surveying technology professionals"
+    },
+    {
+      "title": "Appendix A: Capabilities to Drive Improvement",
+      "level": 2,
+      "anchor": "CAPABILITIES TO DRIVE IMPROVEMENT"
+    },
+    {
+      "title": "Appendix B: The Stats",
+      "level": 2,
+      "anchor": "Want to know what we’ve found from a statistical"
+    },
+    {
+      "title": "Appendix C: Statistical Methods Used in Our Research",
+      "level": 2,
+      "anchor": "STATISTICAL METHODS USED IN OUR RESEARCH"
+    }
+  ]
+}

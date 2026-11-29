@@ -1,0 +1,264 @@
+[
+  {
+    "file": "Accelerate The Science of DevOps (Nicole Forsgren, Jez Humble, Gene Kim).epub",
+    "slug": "accelerate-science-of-devops",
+    "title": "Accelerate: The Science of Lean Software and DevOps (Nicole Forsgren, Jez Humble, Gene Kim)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Research-backed capabilities that predict software delivery performance: the four key metrics, continuous delivery, architecture, lean management, culture and leadership.",
+    "tags": [
+      "continuous-delivery",
+      "sre-operations",
+      "leadership",
+      "organization-design",
+      "software-engineering-practice",
+      "analytics",
+      "team-organization"
+    ]
+  },
+  {
+    "file": "BABOK Guide V3 ( etc.).pdf",
+    "slug": "babok-guide-v3",
+    "title": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3 (IIBA)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "IIBA standard for business analysis: six knowledge areas, tasks, inputs and outputs, underlying competencies, techniques and perspectives (agile, BI, IT, BPM).",
+    "tags": [
+      "project-management",
+      "decision-making",
+      "communication",
+      "organization-design",
+      "critical-thinking",
+      "software-engineering-practice",
+      "analytics"
+    ]
+  },
+  {
+    "file": "Business Analysis Techniques - 72 Essential Tools for Success (James Cadle, Debra Paul, Paul Turner).pdf",
+    "slug": "business-analysis-techniques",
+    "title": "Business Analysis Techniques: 72 Essential Tools for Success (James Cadle, Debra Paul, Paul Turner)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Catalogue of 72 business analysis techniques: strategy analysis, stakeholder analysis, process modelling, requirements, data modelling, evaluation and implementation.",
+    "tags": [
+      "project-management",
+      "decision-making",
+      "communication",
+      "organization-design",
+      "critical-thinking",
+      "software-engineering-practice",
+      "analytics"
+    ]
+  },
+  {
+    "file": "Business Analysis for Practitioners A Practice Guide provides a foundation for the practical application of business analysis (PMI).pdf",
+    "slug": "business-analysis-for-practitioners",
+    "title": "Business Analysis for Practitioners: A Practice Guide (Project Management Institute)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "PMI practice guide: business analysis in projects and programs, needs assessment, stakeholder engagement, requirements elicitation, analysis, traceability, solution evaluation.",
+    "tags": [
+      "project-management",
+      "decision-making",
+      "communication",
+      "organization-design",
+      "software-engineering-practice",
+      "critical-thinking"
+    ]
+  },
+  {
+    "file": "Graph Algorithms (Mark Needham and Amy E. Hodler).pdf",
+    "slug": "graph-algorithms-practical-examples",
+    "title": "Graph Algorithms: Practical Examples in Apache Spark and Neo4j (Mark Needham, Amy E. Hodler)",
+    "domain": "databases",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Graph analytics with worked Spark and Neo4j examples: pathfinding, centrality, community detection, link prediction and graph-based machine learning features.",
+    "tags": [
+      "graph-ml",
+      "algorithms-data-structures",
+      "analytics",
+      "knowledge-graphs",
+      "spark",
+      "data-mining",
+      "machine-learning"
+    ]
+  },
+  {
+    "file": "Guide to Financial Management (John Tennent).pdf",
+    "slug": "guide-to-financial-management",
+    "title": "Guide to Financial Management (John Tennent)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Financial management for non-specialists: accounts, ratios, budgets, cash flow, costing, investment appraisal, financing and risk, with practical examples.",
+    "tags": [
+      "finance",
+      "economics",
+      "decision-making",
+      "risk-uncertainty",
+      "leadership",
+      "analytics"
+    ]
+  },
+  {
+    "file": "Information Dashboard Design The Effective Visual Communication of Data (Stephen Few).pdf",
+    "slug": "information-dashboard-design",
+    "title": "Information Dashboard Design: The Effective Visual Communication of Data (Stephen Few)",
+    "domain": "design",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Design principles for single-screen dashboards: common mistakes, visual perception, choosing graphs and displays, reducing clutter, highlighting key data and sample designs.",
+    "tags": [
+      "data-visualization",
+      "visual-design",
+      "ui-design",
+      "analytics",
+      "design-communication",
+      "human-centered-design"
+    ]
+  },
+  {
+    "file": "Management Consulting in Practice Award-winning International Case Studies (Fiona Czerniawska, Paul May etc.).epub",
+    "slug": "management-consulting-in-practice",
+    "title": "Management Consulting in Practice: Award-winning International Case Studies (Fiona Czerniawska, Paul May)",
+    "domain": "sales",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Award-winning consulting case studies across strategy, change, technology and operations, showing how firms scoped, delivered and measured client work.",
+    "tags": [
+      "consulting",
+      "leadership",
+      "organization-design",
+      "decision-making",
+      "communication",
+      "economics"
+    ]
+  },
+  {
+    "file": "Performance Dashboards - Measuring, Monitoring, and Managing Your Business (2nd Edition) (Wayne W. Eckerson).pdf",
+    "slug": "performance-dashboards",
+    "title": "Performance Dashboards: Measuring, Monitoring, and Managing Your Business, 2nd Edition (Wayne W. Eckerson)",
+    "domain": "data-science",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Building performance dashboards and scorecards: KPIs, balanced scorecard, metric design, architecture, layered displays, project planning, team and common pitfalls.",
+    "tags": [
+      "analytics",
+      "data-visualization",
+      "decision-making",
+      "leadership",
+      "organization-design",
+      "data-quality",
+      "excel-bi"
+    ]
+  },
+  {
+    "file": "Persuasion Tactics Covert Psychology Strategies to Influence, Persuade, Get Your Way (Without Manipulation) (Patrick King).epub",
+    "slug": "persuasion-tactics",
+    "title": "Persuasion Tactics: Covert Psychology Strategies to Influence, Persuade, Get Your Way (Without Manipulation) (Patrick King)",
+    "domain": "sales",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Short practical guide to persuasion: rapport, framing, reciprocity, social proof, scarcity, body language and handling objections, with ethics of influence.",
+    "tags": [
+      "communication",
+      "negotiation",
+      "cognitive-psychology",
+      "sales-methodology",
+      "leadership",
+      "critical-thinking"
+    ]
+  },
+  {
+    "file": "Strategic Storytelling How to Create Persuasive Business Presentations (Dave McKinsey).pdf",
+    "slug": "strategic-storytelling",
+    "title": "Strategic Storytelling: How to Create Persuasive Business Presentations (Dave McKinsey)",
+    "domain": "design",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Structuring business presentations as persuasive stories: audience, message, narrative arc, slide design, data and delivery, with consulting-style examples.",
+    "tags": [
+      "data-storytelling",
+      "communication",
+      "business-writing",
+      "design-communication",
+      "visual-design",
+      "consulting"
+    ]
+  },
+  {
+    "file": "The Business Analyst Project Manager A New Partnership for Managing Complexity and Uncertainty (Robert K. Wysocki).pdf",
+    "slug": "business-analyst-project-manager",
+    "title": "The Business Analyst/Project Manager: A New Partnership for Managing Complexity and Uncertainty (Robert K. Wysocki)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "How business analysts and project managers share the work: project landscape, requirements, project management life cycle models from linear to extreme, and team roles.",
+    "tags": [
+      "project-management",
+      "agile",
+      "communication",
+      "leadership",
+      "team-organization",
+      "decision-making"
+    ]
+  },
+  {
+    "file": "The Rise of the Knowledge Graph (Sean Martin, Ben Szekely, Dean Allemang).pdf",
+    "slug": "rise-of-the-knowledge-graph",
+    "title": "The Rise of the Knowledge Graph: Toward Modern Data Integration and the Data Fabric Architecture (Sean Martin, Ben Szekely, Dean Allemang)",
+    "domain": "data-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Why enterprises adopt knowledge graphs for data integration: the data silo problem, FAIR data, data fabric architecture, semantic models and the path to adoption.",
+    "tags": [
+      "knowledge-graphs",
+      "data-fabric",
+      "data-architecture",
+      "metadata-management",
+      "data-governance",
+      "data-engineering",
+      "enterprise-architecture"
+    ]
+  },
+  {
+    "file": "Thinking in Systems (Donella H. Meadows).epub",
+    "slug": "thinking-in-systems-primer-dup",
+    "title": "Thinking in Systems (Donella H. Meadows)",
+    "domain": "management",
+    "action": "skip-duplicate",
+    "reason": "Same book (Meadows, Thinking in Systems: A Primer) is already indexed as thinking-in-systems-primer (v10).",
+    "summary": "Duplicate edition of the indexed Meadows primer.",
+    "tags": [
+      "systems-thinking",
+      "system-dynamics",
+      "leadership",
+      "decision-making",
+      "organization-design",
+      "critical-thinking"
+    ]
+  },
+  {
+    "file": "Visualizing Project Management - Models and Frameworks for Mastering Complex Systems (Kevin Forsberg, Hal Mooz, Howard Cotterman).pdf",
+    "slug": "visualizing-project-management",
+    "title": "Visualizing Project Management: Models and Frameworks for Mastering Complex Systems (Kevin Forsberg, Hal Mooz, Howard Cotterman)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Visual models of project and systems management: the Vee model, project cycle, decision gates, stakeholders, risk and opportunity, teams, and the technical and business sides of projects.",
+    "tags": [
+      "project-management",
+      "systems-thinking",
+      "risk-uncertainty",
+      "leadership",
+      "organization-design",
+      "decision-making",
+      "communication"
+    ]
+  }
+]

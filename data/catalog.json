@@ -16,6 +16,20 @@
   "enforcement": "json_schema",
   "model": "Qwen3.8-Flash-Next-REAP-384-oQ4e-BF16-MTP-PLE"
  },
+ "accelerate-science-of-devops": {
+  "domain": "management",
+  "summary": "Research-backed capabilities that predict software delivery performance: the four key metrics, continuous delivery, architecture, lean management, culture and leadership.",
+  "tags": [
+   "continuous-delivery",
+   "sre-operations",
+   "leadership",
+   "organization-design",
+   "software-engineering-practice",
+   "analytics",
+   "team-organization"
+  ],
+  "title": "Accelerate: The Science of Lean Software and DevOps (Nicole Forsgren, Jez Humble, Gene Kim)"
+ },
  "advanced-analytics-pyspark": {
   "domain": "data-engineering",
   "summary": "Applies PySpark to large-scale data analysis, feature engineering, machine learning, and scalable analytics workflows.",
@@ -342,6 +356,20 @@
    "prompt-engineering"
   ],
   "title": "Azure AI-102 Certification Essentials"
+ },
+ "babok-guide-v3": {
+  "domain": "management",
+  "summary": "IIBA standard for business analysis: six knowledge areas, tasks, inputs and outputs, underlying competencies, techniques and perspectives (agile, BI, IT, BPM).",
+  "tags": [
+   "project-management",
+   "decision-making",
+   "communication",
+   "organization-design",
+   "critical-thinking",
+   "software-engineering-practice",
+   "analytics"
+  ],
+  "title": "A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3 (IIBA)"
  },
  "bare-metalembeddedcprogramming": {
   "domain": "cpp",
@@ -698,6 +726,46 @@
    "embedded"
   ],
   "title": "Building Low Latency Applications with C++ (Sourav Ghosh)"
+ },
+ "business-analysis-for-practitioners": {
+  "domain": "management",
+  "summary": "PMI practice guide: business analysis in projects and programs, needs assessment, stakeholder engagement, requirements elicitation, analysis, traceability, solution evaluation.",
+  "tags": [
+   "project-management",
+   "decision-making",
+   "communication",
+   "organization-design",
+   "software-engineering-practice",
+   "critical-thinking"
+  ],
+  "title": "Business Analysis for Practitioners: A Practice Guide (Project Management Institute)"
+ },
+ "business-analysis-techniques": {
+  "domain": "management",
+  "summary": "Catalogue of 72 business analysis techniques: strategy analysis, stakeholder analysis, process modelling, requirements, data modelling, evaluation and implementation.",
+  "tags": [
+   "project-management",
+   "decision-making",
+   "communication",
+   "organization-design",
+   "critical-thinking",
+   "software-engineering-practice",
+   "analytics"
+  ],
+  "title": "Business Analysis Techniques: 72 Essential Tools for Success (James Cadle, Debra Paul, Paul Turner)"
+ },
+ "business-analyst-project-manager": {
+  "domain": "management",
+  "summary": "How business analysts and project managers share the work: project landscape, requirements, project management life cycle models from linear to extreme, and team roles.",
+  "tags": [
+   "project-management",
+   "agile",
+   "communication",
+   "leadership",
+   "team-organization",
+   "decision-making"
+  ],
+  "title": "The Business Analyst/Project Manager: A New Partnership for Managing Complexity and Uncertainty (Robert K. Wysocki)"
  },
  "business-dynamics": {
   "domain": "management",
@@ -1962,6 +2030,20 @@
   ],
   "title": "GPU Programming with C++ and CUDA (Paulo Motta)"
  },
+ "graph-algorithms-practical-examples": {
+  "domain": "databases",
+  "summary": "Graph analytics with worked Spark and Neo4j examples: pathfinding, centrality, community detection, link prediction and graph-based machine learning features.",
+  "tags": [
+   "graph-ml",
+   "algorithms-data-structures",
+   "analytics",
+   "knowledge-graphs",
+   "spark",
+   "data-mining",
+   "machine-learning"
+  ],
+  "title": "Graph Algorithms: Practical Examples in Apache Spark and Neo4j (Mark Needham, Amy E. Hodler)"
+ },
  "graphmachinelearning_secondedition": {
   "domain": "applied-ml",
   "summary": "Covers graph machine learning fundamentals, GNN architectures, and practical applications in social networks, NLP, fraud detection, and LLM integration.",
@@ -1992,6 +2074,19 @@
    "refactoring"
   ],
   "title": "Growing Object-Oriented Software, Guided by Tests"
+ },
+ "guide-to-financial-management": {
+  "domain": "management",
+  "summary": "Financial management for non-specialists: accounts, ratios, budgets, cash flow, costing, investment appraisal, financing and risk, with practical examples.",
+  "tags": [
+   "finance",
+   "economics",
+   "decision-making",
+   "risk-uncertainty",
+   "leadership",
+   "analytics"
+  ],
+  "title": "Guide to Financial Management (John Tennent)"
  },
  "hands-on-large-language-models": {
   "domain": "ai-engineering",
@@ -2271,6 +2366,19 @@
    "data-governance"
   ],
   "title": "Implementing Data Mesh (Jean-Georges Perrin Eric Broda)"
+ },
+ "information-dashboard-design": {
+  "domain": "design",
+  "summary": "Design principles for single-screen dashboards: common mistakes, visual perception, choosing graphs and displays, reducing clutter, highlighting key data and sample designs.",
+  "tags": [
+   "data-visualization",
+   "visual-design",
+   "ui-design",
+   "analytics",
+   "design-communication",
+   "human-centered-design"
+  ],
+  "title": "Information Dashboard Design: The Effective Visual Communication of Data (Stephen Few)"
  },
  "infrastructure-as-code": {
   "domain": "systems-ops",
@@ -2871,6 +2979,19 @@
   ],
   "title": "Making Sense of Data: A Practical Guide to Exploratory Data Analysis and Data Mining (Glenn J. Myatt)"
  },
+ "management-consulting-in-practice": {
+  "domain": "sales",
+  "summary": "Award-winning consulting case studies across strategy, change, technology and operations, showing how firms scoped, delivered and measured client work.",
+  "tags": [
+   "consulting",
+   "leadership",
+   "organization-design",
+   "decision-making",
+   "communication",
+   "economics"
+  ],
+  "title": "Management Consulting in Practice: Award-winning International Case Studies (Fiona Czerniawska, Paul May)"
+ },
  "mastering-api-architecture": {
   "domain": "architecture",
   "summary": "Covers API design, gateway and mesh implementation, testing strategies, security, and evolutionary architecture patterns for distributed systems.",
@@ -3293,6 +3414,33 @@
    "relational-design"
   ],
   "title": "Patterns of Enterprise Application Architecture (Fowler)"
+ },
+ "performance-dashboards": {
+  "domain": "data-science",
+  "summary": "Building performance dashboards and scorecards: KPIs, balanced scorecard, metric design, architecture, layered displays, project planning, team and common pitfalls.",
+  "tags": [
+   "analytics",
+   "data-visualization",
+   "decision-making",
+   "leadership",
+   "organization-design",
+   "data-quality",
+   "excel-bi"
+  ],
+  "title": "Performance Dashboards: Measuring, Monitoring, and Managing Your Business, 2nd Edition (Wayne W. Eckerson)"
+ },
+ "persuasion-tactics": {
+  "domain": "sales",
+  "summary": "Short practical guide to persuasion: rapport, framing, reciprocity, social proof, scarcity, body language and handling objections, with ethics of influence.",
+  "tags": [
+   "communication",
+   "negotiation",
+   "cognitive-psychology",
+   "sales-methodology",
+   "leadership",
+   "critical-thinking"
+  ],
+  "title": "Persuasion Tactics: Covert Psychology Strategies to Influence, Persuade, Get Your Way (Without Manipulation) (Patrick King)"
  },
  "pmbok-guide-7e": {
   "domain": "management",
@@ -3814,6 +3962,20 @@
   ],
   "title": "Reverse Engineering for Beginners (Yurichev D.)"
  },
+ "rise-of-the-knowledge-graph": {
+  "domain": "data-engineering",
+  "summary": "Why enterprises adopt knowledge graphs for data integration: the data silo problem, FAIR data, data fabric architecture, semantic models and the path to adoption.",
+  "tags": [
+   "knowledge-graphs",
+   "data-fabric",
+   "data-architecture",
+   "metadata-management",
+   "data-governance",
+   "data-engineering",
+   "enterprise-architecture"
+  ],
+  "title": "The Rise of the Knowledge Graph: Toward Modern Data Integration and the Data Fabric Architecture (Sean Martin, Ben Szekely, Dean Allemang)"
+ },
  "rust_ebook": {
   "domain": "rust",
   "summary": "Covers Rust fundamentals, ownership, generics, concurrency, testing, and practical applications like web servers and data structures.",
@@ -4250,6 +4412,19 @@
   ],
   "title": "Storytelling with Data (Cole Nussbaumer Knaflic)"
  },
+ "strategic-storytelling": {
+  "domain": "design",
+  "summary": "Structuring business presentations as persuasive stories: audience, message, narrative arc, slide design, data and delivery, with consulting-style examples.",
+  "tags": [
+   "data-storytelling",
+   "communication",
+   "business-writing",
+   "design-communication",
+   "visual-design",
+   "consulting"
+  ],
+  "title": "Strategic Storytelling: How to Create Persuasive Business Presentations (Dave McKinsey)"
+ },
  "strategic-writing-for-ux": {
   "domain": "design",
   "summary": "Shows how UX writing aligns language with user and organizational goals through voice, content strategy, and iterative design.",
@@ -4621,6 +4796,20 @@
    "query-optimization"
   ],
   "title": "Vector Databases A Practical Introduction (Nitin Borwankar)"
+ },
+ "visualizing-project-management": {
+  "domain": "management",
+  "summary": "Visual models of project and systems management: the Vee model, project cycle, decision gates, stakeholders, risk and opportunity, teams, and the technical and business sides of projects.",
+  "tags": [
+   "project-management",
+   "systems-thinking",
+   "risk-uncertainty",
+   "leadership",
+   "organization-design",
+   "decision-making",
+   "communication"
+  ],
+  "title": "Visualizing Project Management: Models and Frameworks for Mastering Complex Systems (Kevin Forsberg, Hal Mooz, Howard Cotterman)"
  },
  "web-accessibility-cookbook": {
   "domain": "design",
