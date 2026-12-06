@@ -795,6 +795,19 @@
   ],
   "title": "CPP and Algorithmic Thinking for the Complete Beginner - Third Edition (Aristides S. Bouras)"
  },
+ "causal-inference-in-python": {
+  "domain": "applied-ml",
+  "summary": "Causal inference for product decisions: confounding, regression, propensity scores, instrumental variables, synthetic control and heterogeneous effects.",
+  "tags": [
+   "causal-inference",
+   "machine-learning",
+   "statistics",
+   "python",
+   "model-evaluation",
+   "analytics"
+  ],
+  "title": "Causal Inference in Python: Applying Causal Inference in the Tech Industry (Matheus Facure)"
+ },
  "causalinferenceanddiscoveryinpython": {
   "domain": "applied-ml",
   "summary": "Covers causal inference and discovery in Python, including DAGs, DoWhy, EconML, meta-learners, and deep learning applications.",
@@ -1562,6 +1575,20 @@
   ],
   "title": "Distributed Systems for Fun and Profit"
  },
+ "domain-driven-design-distilled": {
+  "domain": "software-engineering",
+  "summary": "Concise DDD: ubiquitous language, bounded contexts, subdomains, context mapping, aggregates, domain events and event-driven architecture.",
+  "tags": [
+   "domain-driven-design",
+   "software-architecture",
+   "design-patterns",
+   "microservices",
+   "event-driven",
+   "software-engineering-practice",
+   "organization-design"
+  ],
+  "title": "Domain-Driven Design Distilled (Vaughn Vernon)"
+ },
  "domain-driven-design-evans": {
   "domain": "software-engineering",
   "summary": "This book presents domain-driven design principles, covering strategic modeling, tactical implementation patterns, and refactoring techniques to manage complex software systems.",
@@ -1726,6 +1753,20 @@
   ],
   "title": "Essential Math for AI (Hala Nelson)"
  },
+ "evals-for-ai-engineers": {
+  "domain": "ai-engineering",
+  "summary": "Practical LLM evaluation: error analysis, labelled datasets, unit and end-to-end evals, LLM judges, regression suites and production monitoring.",
+  "tags": [
+   "llm-evaluation",
+   "llm",
+   "model-evaluation",
+   "ai-agents",
+   "prompt-engineering",
+   "guardrails",
+   "mlops"
+  ],
+  "title": "Evals for AI Engineers: Systematically Measuring and Improving AI Applications (Shreya Shankar, Hamel Husain)"
+ },
  "excel-for-accountants": {
   "domain": "data-science",
   "summary": "Applies Excel techniques to accounting work, including formulas, reporting, data analysis, and productivity-oriented spreadsheet workflows.",
@@ -1852,6 +1893,19 @@
    "design-patterns"
   ],
   "title": "Flow Architectures (Urquhart)"
+ },
+ "fluent-python-2e": {
+  "domain": "software-engineering",
+  "summary": "Idiomatic Python for experienced programmers: data model, sequences, functions, classes, typing, iterators, concurrency, metaprogramming and performance.",
+  "tags": [
+   "python",
+   "software-engineering-practice",
+   "design-patterns",
+   "async-concurrency",
+   "clean-code",
+   "programming-languages"
+  ],
+  "title": "Fluent Python: Clear, Concise, and Effective Programming, 2nd Edition (Luciano Ramalho)"
  },
  "fluent-react": {
   "domain": "frontend",
@@ -2270,6 +2324,19 @@
   ],
   "title": "High Performance Browser Networking (Ilya Grigorik)"
  },
+ "high-performance-python": {
+  "domain": "software-engineering",
+  "summary": "Profiling and optimizing Python: algorithmic and memory efficiency, NumPy, Cython, Numba, multiprocessing, asyncio and scaling across machines.",
+  "tags": [
+   "python",
+   "optimization",
+   "async-concurrency",
+   "scalability-reliability",
+   "cpp",
+   "systems-programming"
+  ],
+  "title": "High Performance Python: Practical Performant Programming for Humans, 2nd Edition (Micha Gorelick, Ian Ozsvald)"
+ },
  "holacracy": {
   "domain": "management",
   "summary": "Explains Holacracy’s distributed authority, roles, governance meetings, operational processes, and organizational adoption.",
@@ -2338,6 +2405,19 @@
    "mlops"
   ],
   "title": "Human-in-the-Loop Machine Learning (Monarch)"
+ },
+ "hypermodern-python-tooling": {
+  "domain": "software-engineering",
+  "summary": "Modern Python project setup: packaging with pyproject.toml, dependency and environment management, linting, testing, CI, publishing and reproducible workflows.",
+  "tags": [
+   "python",
+   "software-engineering-practice",
+   "version-control-git",
+   "continuous-delivery",
+   "developer-experience",
+   "testing-tdd"
+  ],
+  "title": "Hypermodern Python Tooling: Building Reliable Workflows for an Evolving Python Ecosystem (Claudio Jolowicz)"
  },
  "illustrated-guide-ai-agents": {
   "domain": "ai-engineering",
@@ -2914,6 +2994,21 @@
    "data-pipelines"
   ],
   "title": "Machine Learning Production Systems (Robert Crowe, Hannes Hapke etc.)"
+ },
+ "machine-learning-with-python-cookbook-2e": {
+  "domain": "applied-ml",
+  "summary": "Recipe-driven ML in Python: data loading and cleaning, feature engineering, model training and evaluation, text and image pipelines, and deployment basics.",
+  "tags": [
+   "machine-learning",
+   "scikit-learn",
+   "feature-engineering",
+   "python",
+   "model-evaluation",
+   "deep-learning",
+   "data-cleaning",
+   "pandas"
+  ],
+  "title": "Machine Learning with Python Cookbook: Practical Solutions from Preprocessing to Deep Learning, 2nd Edition (Kyle Gallatin, Chris Albon)"
  },
  "machinelearningengineeringwithpython_secondedition": {
   "domain": "applied-ml",
@@ -3499,6 +3594,19 @@
   ],
   "title": "The Internals of PostgreSQL (Suzuki)"
  },
+ "powerful-python": {
+  "domain": "software-engineering",
+  "summary": "Intermediate-to-advanced Python patterns: idiomatic classes, decorators, generators, context managers, testing, packaging and performance-minded design.",
+  "tags": [
+   "python",
+   "software-engineering-practice",
+   "design-patterns",
+   "clean-code",
+   "testing-tdd",
+   "refactoring"
+  ],
+  "title": "Powerful Python: Patterns and Strategies with Modern Python (Aaron Maxwell)"
+ },
  "practical-cloud-security": {
   "domain": "security",
   "summary": "Covers security architecture and operational controls for designing and deploying applications in cloud environments.",
@@ -3711,6 +3819,21 @@
   ],
   "title": "Project Planning, Scheduling, and Control (James P. Lewis)"
  },
+ "python-data-science-handbook-2e": {
+  "domain": "data-science",
+  "summary": "NumPy, pandas, Matplotlib and scikit-learn for data science: arrays, dataframes, visualization, model fitting and a tour of machine learning.",
+  "tags": [
+   "data-science",
+   "pandas",
+   "machine-learning",
+   "scikit-learn",
+   "data-visualization",
+   "python",
+   "statistics",
+   "data-analysis"
+  ],
+  "title": "Python Data Science Handbook: Essential Tools for Working with Data, 2nd Edition (Jake VanderPlas)"
+ },
  "python-for-devops": {
   "domain": "systems-ops",
   "summary": "Uses Python and command-line tools to automate infrastructure, testing, deployment, and operational workflows.",
@@ -3724,6 +3847,20 @@
    "observability"
   ],
   "title": "Python for DevOps: Learn Ruthlessly Effective Automation (Noah Gift, Kennedy Behrman, Alfredo Deza et al.)"
+ },
+ "python-polars": {
+  "domain": "data-science",
+  "summary": "Fast dataframe analysis with Polars: expressions, lazy queries, columnar data types, joins, reshaping, plotting and moving workloads from pandas.",
+  "tags": [
+   "pandas",
+   "data-analysis",
+   "data-science",
+   "data-cleaning",
+   "python",
+   "analytics",
+   "data-engineering"
+  ],
+  "title": "Python Polars (Jeroen Janssens)"
  },
  "pythonmachinelearningbyexample_fourthedition": {
   "domain": "applied-ml",
@@ -4276,6 +4413,20 @@
   ],
   "title": "Software Engineering at Google (Hyrum Wright, Tom Manshreck, Titus Winters)"
  },
+ "software-requirements-essentials": {
+  "domain": "management",
+  "summary": "Twenty core requirements practices: elicitation, user stories, acceptance criteria, prioritization, quality attributes, validation and requirements management.",
+  "tags": [
+   "project-management",
+   "decision-making",
+   "communication",
+   "organization-design",
+   "software-engineering-practice",
+   "critical-thinking",
+   "agile"
+  ],
+  "title": "Software Requirements Essentials: Core Practices for Successful Business Analysis (Karl Wiegers, Candase Hokanson)"
+ },
  "software-supply-chain-security": {
   "domain": "security",
   "summary": "Explains software supply-chain threats and controls across source, dependencies, build systems, releases, firmware, and hardware.",
@@ -4329,6 +4480,20 @@
    "data-governance"
   ],
   "title": "Spark: The Definitive Guide (Bill Chambers, Matei Zaharia)"
+ },
+ "specification-by-example": {
+  "domain": "software-engineering",
+  "summary": "Collaborative specification and living documentation: examples, acceptance criteria, automation, key process patterns and case studies of successful teams.",
+  "tags": [
+   "testing-tdd",
+   "agile",
+   "software-engineering-practice",
+   "continuous-delivery",
+   "communication",
+   "project-management",
+   "decision-making"
+  ],
+  "title": "Specification by Example: How Successful Teams Deliver the Right Software (Gojko Adzic)"
  },
  "speedupyourpythonwithrust": {
   "domain": "rust",
@@ -4509,6 +4674,20 @@
    "embedded"
   ],
   "title": "Template Metaprogramming with C++ (Marius Bancila)"
+ },
+ "test-driven-development-with-python": {
+  "domain": "software-engineering",
+  "summary": "Hands-on TDD with Django: functional and unit tests, the testing goat workflow, Selenium, mocking, fixtures, CI and refactoring under test.",
+  "tags": [
+   "testing-tdd",
+   "python",
+   "web-development",
+   "refactoring",
+   "clean-code",
+   "continuous-delivery",
+   "software-engineering-practice"
+  ],
+  "title": "Test-Driven Development with Python: Obey the Testing Goat: Using Django, Selenium, and JavaScript (Harry J.W. Percival)"
  },
  "testing-javascript-applications": {
   "domain": "software-engineering",
@@ -4876,6 +5055,19 @@
   ],
   "title": "The WebGPU Sourcebook: High-Performance Graphics and Machine Learning in the Browser (Matthew Scarpino)"
  },
+ "working-effectively-with-legacy-code": {
+  "domain": "software-engineering",
+  "summary": "Techniques for changing untested legacy code safely: seams, fakes, dependency breaking, characterization tests, refactoring and test-driven rescue.",
+  "tags": [
+   "refactoring",
+   "testing-tdd",
+   "clean-code",
+   "software-engineering-practice",
+   "design-patterns",
+   "code-review"
+  ],
+  "title": "Working Effectively with Legacy Code (Michael C. Feathers)"
+ },
  "writing-excel-macros-vba": {
   "domain": "data-science",
   "summary": "Automates Excel tasks with VBA macros, including workbook objects, procedures, user interaction, and application workflows.",
@@ -4888,6 +5080,19 @@
    "data-analysis"
   ],
   "title": "Writing Excel Macros with VBA (Steven Roman)"
+ },
+ "writing-great-specifications": {
+  "domain": "software-engineering",
+  "summary": "Writing clear executable specifications with Gherkin: scenarios, backgrounds, tables, reusable steps, living documentation and anti-patterns.",
+  "tags": [
+   "testing-tdd",
+   "software-engineering-practice",
+   "agile",
+   "communication",
+   "clean-code",
+   "design-communication"
+  ],
+  "title": "Writing Great Specifications: Using Specification by Example and Gherkin (Kamil Nicieja)"
  },
  "x86-software-reverse-engineering": {
   "domain": "reverse-engineering",

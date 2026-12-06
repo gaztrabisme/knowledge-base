@@ -399,6 +399,23 @@ BOOKS = {
     "strategic-storytelling": "Strategic Storytelling: How to Create Persuasive Business Presentations (Dave McKinsey)",
     "visualizing-project-management": "Visualizing Project Management: Models and Frameworks for Mastering Complex Systems (Kevin Forsberg, Hal Mooz, Howard Cotterman)",
     # v14 intake END
+    # v15 intake START
+    "causal-inference-in-python": "Causal Inference in Python: Applying Causal Inference in the Tech Industry (Matheus Facure)",
+    "domain-driven-design-distilled": "Domain-Driven Design Distilled (Vaughn Vernon)",
+    "evals-for-ai-engineers": "Evals for AI Engineers: Systematically Measuring and Improving AI Applications (Shreya Shankar, Hamel Husain)",
+    "fluent-python-2e": "Fluent Python: Clear, Concise, and Effective Programming, 2nd Edition (Luciano Ramalho)",
+    "high-performance-python": "High Performance Python: Practical Performant Programming for Humans, 2nd Edition (Micha Gorelick, Ian Ozsvald)",
+    "hypermodern-python-tooling": "Hypermodern Python Tooling: Building Reliable Workflows for an Evolving Python Ecosystem (Claudio Jolowicz)",
+    "machine-learning-with-python-cookbook-2e": "Machine Learning with Python Cookbook: Practical Solutions from Preprocessing to Deep Learning, 2nd Edition (Kyle Gallatin, Chris Albon)",
+    "powerful-python": "Powerful Python: Patterns and Strategies with Modern Python (Aaron Maxwell)",
+    "python-data-science-handbook-2e": "Python Data Science Handbook: Essential Tools for Working with Data, 2nd Edition (Jake VanderPlas)",
+    "python-polars": "Python Polars (Jeroen Janssens)",
+    "software-requirements-essentials": "Software Requirements Essentials: Core Practices for Successful Business Analysis (Karl Wiegers, Candase Hokanson)",
+    "specification-by-example": "Specification by Example: How Successful Teams Deliver the Right Software (Gojko Adzic)",
+    "test-driven-development-with-python": "Test-Driven Development with Python: Obey the Testing Goat: Using Django, Selenium, and JavaScript (Harry J.W. Percival)",
+    "working-effectively-with-legacy-code": "Working Effectively with Legacy Code (Michael C. Feathers)",
+    "writing-great-specifications": "Writing Great Specifications: Using Specification by Example and Gherkin (Kamil Nicieja)",
+    # v15 intake END
 
 }
 

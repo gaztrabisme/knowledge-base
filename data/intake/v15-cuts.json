@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "domain-driven-design-distilled",
+    "mode": "tail",
+    "marker": "# References"
+  },
+  {
+    "slug": "evals-for-ai-engineers",
+    "mode": "tail",
+    "marker": "# Bibliography"
+  },
+  {
+    "slug": "software-requirements-essentials",
+    "mode": "tail",
+    "marker": "# References"
+  },
+  {
+    "slug": "specification-by-example",
+    "mode": "tail",
+    "marker": "# Appendix A Resources"
+  },
+  {
+    "slug": "test-driven-development-with-python",
+    "mode": "tail",
+    "marker": "# Appendix C. Source Code Examples"
+  },
+  {
+    "slug": "writing-great-specifications",
+    "mode": "head",
+    "marker": "# Introduction to specification"
+  },
+  {
+    "slug": "writing-great-specifications",
+    "mode": "tail",
+    "marker": "# index"
+  }
+]

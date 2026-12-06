@@ -1,0 +1,320 @@
+[
+  {
+    "file": "3D Data Science with Python Building Accurate Digital Environments with 3D Point Cloud Workflows (Florent Poux).epub",
+    "slug": "3d-data-science-python",
+    "title": "3D Data Science with Python: Building Accurate Digital Environments with 3D Point Cloud Workflows (Florent Poux)",
+    "domain": "applied-ml",
+    "action": "skip-duplicate",
+    "reason": "Already indexed as 3d-data-science-python (v8).",
+    "summary": "Point-cloud workflows in Python: acquisition, cleaning, registration, visualization and machine-learning applications for 3D data.",
+    "tags": [
+      "machine-learning",
+      "python",
+      "computer-vision",
+      "3d-graphics",
+      "deep-learning",
+      "model-evaluation"
+    ]
+  },
+  {
+    "file": "Causal Inference in Python Applying Causal Inference in the Tech Industry (Matheus Facure).epub",
+    "slug": "causal-inference-in-python",
+    "title": "Causal Inference in Python: Applying Causal Inference in the Tech Industry (Matheus Facure)",
+    "domain": "applied-ml",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Causal inference for product decisions: confounding, regression, propensity scores, instrumental variables, synthetic control and heterogeneous effects.",
+    "tags": [
+      "causal-inference",
+      "machine-learning",
+      "statistics",
+      "python",
+      "model-evaluation",
+      "analytics"
+    ]
+  },
+  {
+    "file": "Domain-Driven Design Distilled (Vernon, Vaughn [Vernon, Vaughn]).pdf",
+    "slug": "domain-driven-design-distilled",
+    "title": "Domain-Driven Design Distilled (Vaughn Vernon)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Concise DDD: ubiquitous language, bounded contexts, subdomains, context mapping, aggregates, domain events and event-driven architecture.",
+    "tags": [
+      "domain-driven-design",
+      "software-architecture",
+      "design-patterns",
+      "microservices",
+      "event-driven",
+      "software-engineering-practice",
+      "organization-design"
+    ]
+  },
+  {
+    "file": "Evals for AI Engineers Systematically Measuring and Improving AI Applications (Shreya Shankar, Hamel Husain).epub",
+    "slug": "evals-for-ai-engineers",
+    "title": "Evals for AI Engineers: Systematically Measuring and Improving AI Applications (Shreya Shankar, Hamel Husain)",
+    "domain": "ai-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Practical LLM evaluation: error analysis, labelled datasets, unit and end-to-end evals, LLM judges, regression suites and production monitoring.",
+    "tags": [
+      "llm-evaluation",
+      "llm",
+      "model-evaluation",
+      "ai-agents",
+      "prompt-engineering",
+      "guardrails",
+      "mlops"
+    ]
+  },
+  {
+    "file": "Fluent Python Clear, Concise, and Effective Programming, 2nd Edition (Luciano Ramalho).pdf",
+    "slug": "fluent-python-2e",
+    "title": "Fluent Python: Clear, Concise, and Effective Programming, 2nd Edition (Luciano Ramalho)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Idiomatic Python for experienced programmers: data model, sequences, functions, classes, typing, iterators, concurrency, metaprogramming and performance.",
+    "tags": [
+      "python",
+      "software-engineering-practice",
+      "design-patterns",
+      "async-concurrency",
+      "clean-code",
+      "programming-languages"
+    ]
+  },
+  {
+    "file": "High Performance Python (Micha Gorelick, Ian Ozsvald).pdf",
+    "slug": "high-performance-python",
+    "title": "High Performance Python: Practical Performant Programming for Humans, 2nd Edition (Micha Gorelick, Ian Ozsvald)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Profiling and optimizing Python: algorithmic and memory efficiency, NumPy, Cython, Numba, multiprocessing, asyncio and scaling across machines.",
+    "tags": [
+      "python",
+      "optimization",
+      "async-concurrency",
+      "scalability-reliability",
+      "cpp",
+      "systems-programming"
+    ]
+  },
+  {
+    "file": "Hypermodern Python Tooling Building Reliable Workflows for an Evolving Python Ecosystem (Claudio Jolowicz).epub",
+    "slug": "hypermodern-python-tooling",
+    "title": "Hypermodern Python Tooling: Building Reliable Workflows for an Evolving Python Ecosystem (Claudio Jolowicz)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Modern Python project setup: packaging with pyproject.toml, dependency and environment management, linting, testing, CI, publishing and reproducible workflows.",
+    "tags": [
+      "python",
+      "software-engineering-practice",
+      "version-control-git",
+      "continuous-delivery",
+      "developer-experience",
+      "testing-tdd"
+    ]
+  },
+  {
+    "file": "Machine Learning with Python Cookbook Practical Solutions from Preprocessing to Deep Learning, 2nd Edition (Kyle Gallatin, Chris Albon).pdf",
+    "slug": "machine-learning-with-python-cookbook-2e",
+    "title": "Machine Learning with Python Cookbook: Practical Solutions from Preprocessing to Deep Learning, 2nd Edition (Kyle Gallatin, Chris Albon)",
+    "domain": "applied-ml",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Recipe-driven ML in Python: data loading and cleaning, feature engineering, model training and evaluation, text and image pipelines, and deployment basics.",
+    "tags": [
+      "machine-learning",
+      "scikit-learn",
+      "feature-engineering",
+      "python",
+      "model-evaluation",
+      "deep-learning",
+      "data-cleaning",
+      "pandas"
+    ]
+  },
+  {
+    "file": "Powerful Python Patterns and Strategies with Modern Python (Aaron Maxwell).pdf",
+    "slug": "powerful-python",
+    "title": "Powerful Python: Patterns and Strategies with Modern Python (Aaron Maxwell)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Intermediate-to-advanced Python patterns: idiomatic classes, decorators, generators, context managers, testing, packaging and performance-minded design.",
+    "tags": [
+      "python",
+      "software-engineering-practice",
+      "design-patterns",
+      "clean-code",
+      "testing-tdd",
+      "refactoring"
+    ]
+  },
+  {
+    "file": "Python Data Science Handbook Essential Tools for Working with Data, 2nd Edition (Jake VanderPlas).pdf",
+    "slug": "python-data-science-handbook-2e",
+    "title": "Python Data Science Handbook: Essential Tools for Working with Data, 2nd Edition (Jake VanderPlas)",
+    "domain": "data-science",
+    "action": "ingest",
+    "reason": "",
+    "summary": "NumPy, pandas, Matplotlib and scikit-learn for data science: arrays, dataframes, visualization, model fitting and a tour of machine learning.",
+    "tags": [
+      "data-science",
+      "pandas",
+      "machine-learning",
+      "scikit-learn",
+      "data-visualization",
+      "python",
+      "statistics",
+      "data-analysis"
+    ]
+  },
+  {
+    "file": "Python Polars (Jeroen Janssens).epub",
+    "slug": "python-polars",
+    "title": "Python Polars (Jeroen Janssens)",
+    "domain": "data-science",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Fast dataframe analysis with Polars: expressions, lazy queries, columnar data types, joins, reshaping, plotting and moving workloads from pandas.",
+    "tags": [
+      "pandas",
+      "data-analysis",
+      "data-science",
+      "data-cleaning",
+      "python",
+      "analytics",
+      "data-engineering"
+    ]
+  },
+  {
+    "file": "Software Requirements Essentials Core Practices for Successful Business Analysis (Karl Wiegers, Candase Hokanson).pdf",
+    "slug": "software-requirements-essentials",
+    "title": "Software Requirements Essentials: Core Practices for Successful Business Analysis (Karl Wiegers, Candase Hokanson)",
+    "domain": "management",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Twenty core requirements practices: elicitation, user stories, acceptance criteria, prioritization, quality attributes, validation and requirements management.",
+    "tags": [
+      "project-management",
+      "decision-making",
+      "communication",
+      "organization-design",
+      "software-engineering-practice",
+      "critical-thinking",
+      "agile"
+    ]
+  },
+  {
+    "file": "Specification by Example How Successful Teams Deliver the Right Software (Gojko Adzic).pdf",
+    "slug": "specification-by-example",
+    "title": "Specification by Example: How Successful Teams Deliver the Right Software (Gojko Adzic)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Collaborative specification and living documentation: examples, acceptance criteria, automation, key process patterns and case studies of successful teams.",
+    "tags": [
+      "testing-tdd",
+      "agile",
+      "software-engineering-practice",
+      "continuous-delivery",
+      "communication",
+      "project-management",
+      "decision-making"
+    ]
+  },
+  {
+    "file": "Test-Driven Development with Python Obey the Testing Goat Using Django, Selenium, and JavaScript (Harry J.W. Percival).pdf",
+    "slug": "test-driven-development-with-python",
+    "title": "Test-Driven Development with Python: Obey the Testing Goat: Using Django, Selenium, and JavaScript (Harry J.W. Percival)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Hands-on TDD with Django: functional and unit tests, the testing goat workflow, Selenium, mocking, fixtures, CI and refactoring under test.",
+    "tags": [
+      "testing-tdd",
+      "python",
+      "web-development",
+      "refactoring",
+      "clean-code",
+      "continuous-delivery",
+      "software-engineering-practice"
+    ]
+  },
+  {
+    "file": "Test-driven development by example (Beck, Kent).pdf",
+    "slug": "tdd-by-example",
+    "title": "Test-Driven Development by Example (Beck)",
+    "domain": "software-engineering",
+    "action": "skip-duplicate",
+    "reason": "Already indexed as tdd-by-example (v8).",
+    "summary": "Test-driven development through worked Java examples: unit testing, refactoring, iterative design and the red-green-refactor rhythm.",
+    "tags": [
+      "testing-tdd",
+      "software-engineering-practice",
+      "clean-code",
+      "refactoring",
+      "design-patterns",
+      "software-architecture",
+      "continuous-delivery",
+      "code-review"
+    ]
+  },
+  {
+    "file": "User Story Mapping Discover the Whole Story, Build the Right Product (Jeff Patton, Peter Economy).pdf",
+    "slug": "user-story-mapping",
+    "title": "User Story Mapping: Discover the Whole Story, Build the Right Product (Jeff Patton)",
+    "domain": "management",
+    "action": "skip-duplicate",
+    "reason": "Already indexed as user-story-mapping (v9).",
+    "summary": "Story maps that connect user activities, product scope, release planning, backlog prioritization and ongoing discovery.",
+    "tags": [
+      "team-organization",
+      "agile",
+      "user-story-mapping",
+      "product-management",
+      "product-discovery",
+      "project-management"
+    ]
+  },
+  {
+    "file": "Working Effectively with Legacy Code (Michael C. Feathers).pdf",
+    "slug": "working-effectively-with-legacy-code",
+    "title": "Working Effectively with Legacy Code (Michael C. Feathers)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Techniques for changing untested legacy code safely: seams, fakes, dependency breaking, characterization tests, refactoring and test-driven rescue.",
+    "tags": [
+      "refactoring",
+      "testing-tdd",
+      "clean-code",
+      "software-engineering-practice",
+      "design-patterns",
+      "code-review"
+    ]
+  },
+  {
+    "file": "Writing Great Specifications Using Specification by Example and Gherkin (Kamil Nicieja).pdf",
+    "slug": "writing-great-specifications",
+    "title": "Writing Great Specifications: Using Specification by Example and Gherkin (Kamil Nicieja)",
+    "domain": "software-engineering",
+    "action": "ingest",
+    "reason": "",
+    "summary": "Writing clear executable specifications with Gherkin: scenarios, backgrounds, tables, reusable steps, living documentation and anti-patterns.",
+    "tags": [
+      "testing-tdd",
+      "software-engineering-practice",
+      "agile",
+      "communication",
+      "clean-code",
+      "design-communication"
+    ]
+  }
+]
