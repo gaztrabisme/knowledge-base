@@ -31,9 +31,18 @@ GITHUB_API = "https://api.github.com/repos/gaztrabisme/knowledge-base"
 GITHUB_HEADERS = {"X-GitHub-Api-Version": "2022-11-28"}
 STREAM_SIZE = 8 * 1024 * 1024
 COLLECTION_NAMES = {
+    # Fallback used when a release manifest has no kb-core collection entry.
     "kb-core": "developer_knowledge_v10",
     "kb-philosophy": "philosophy",
 }
+
+
+def _core_collection_name(manifest: dict) -> str:
+    """Return the release's kb-core collection name, or the historical default."""
+    for name, info in manifest.get("collections", {}).items():
+        if info.get("bundle") == "kb-core":
+            return name
+    return COLLECTION_NAMES["kb-core"]
 
 
 class SafeRedirectHandler(HTTPRedirectHandler):
@@ -700,15 +709,17 @@ def _restore_collections(
     matching: set[str],
     install_dir: Path,
 ) -> None:
+    core_name = _core_collection_name(manifest)
+    collection_names = {**COLLECTION_NAMES, "kb-core": core_name}
     target_names = [
         name
         for name, collection_info in manifest["collections"].items()
-        if name in COLLECTION_NAMES.values()
+        if name in collection_names.values()
         and collection_info.get("bundle") in bundle_archives
     ]
     restore_names = set(target_names) - matching
     snapshots = {}
-    for bundle_name, collection in COLLECTION_NAMES.items():
+    for bundle_name, collection in collection_names.items():
         if collection not in restore_names:
             continue
         _extract_bundle(bundle_archives[bundle_name], install_dir)
@@ -733,13 +744,13 @@ def _restore_collections(
         if name in matching:
             continue
         if name in existing:
-            if name == "developer_knowledge_v10":
+            if name == core_name:
                 _remove_alias_for(base_url, name)
             _qdrant_request(
                 f"{base_url}/collections/{quote(name, safe='')}", method="DELETE",
             )
 
-    for bundle_name, collection in COLLECTION_NAMES.items():
+    for bundle_name, collection in collection_names.items():
         if collection not in restore_names:
             continue
         snapshot = snapshots[collection]
@@ -760,13 +771,13 @@ def _restore_collections(
         )
         snapshot.unlink()
 
-    if "developer_knowledge_v10" in target_names:
+    if core_name in target_names:
         aliases = _aliases(base_url)
         actions = []
         if "developer_knowledge" in aliases:
             actions.append({"delete_alias": {"alias_name": "developer_knowledge"}})
         actions.append({"create_alias": {
-            "collection_name": "developer_knowledge_v10",
+            "collection_name": core_name,
             "alias_name": "developer_knowledge",
         }})
         _change_alias(base_url, actions)
@@ -996,7 +1007,7 @@ def main() -> int:
     parser.add_argument("--qdrant-port", type=int, default=6333)
     parser.add_argument("--skip-models", action="store_true")
     parser.add_argument("--skip-register", action="store_true")
-    parser.add_argument("--release-tag", default="data-v10")
+    parser.add_argument("--release-tag", default="data-v15")
     parser.add_argument("--local-release", type=Path)
     args = parser.parse_args()
 
